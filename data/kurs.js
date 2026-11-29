@@ -91,7 +91,7 @@ window.KURS.hazirlik = [
     baslik: '2) Kurstan 1 hafta önce: kursiyer hesapları',
     aciklama: 'Hesap açmayı kursun ilk saatine bırakmayın. Aşağıdaki e-postayı kursiyerlere gönderin.',
     maddeler: [
-      '<strong>Google hesabı</strong> (Gemini, Gem’ler, NotebookLM, Google AI Studio, E-Tablolar/Apps Script, Teachable Machine’i Drive’a kaydetme, Formlar, Sites).',
+      '<strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar/Apps Script, Teachable Machine’i Drive’a kaydetme, Formlar, Sites).',
       '<strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
       '<strong>Canva</strong> hesabı (öğretmenler Canva Eğitim için başvurabilir; doğrulama birkaç gün sürebilir).',
       'ChatGPT, Padlet, Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (isteğe bağlı) için ücretsiz hesap. Google ile giriş seçeneği olanlar hızlıdır.',
@@ -119,7 +119,7 @@ window.KURS.hazirlik = [
       '60 saniyelik bir video ve 30 saniyelik avatar klibi; bir seslendirme ve bir şarkı (MP3)',
       'Eğitilmiş bir Teachable Machine modeli (paylaşılabilir bağlantısıyla) ve Drive’a kayıtlı proje dosyası',
       'Orange iş akışı dosyası (.ows) – öğrenci veri setiyle',
-      'Bir Gemini Gem’i (Proje Asistanı) ve kurulmuş, çalışan Proje Ajanı e-tablosu',
+      'Gemini’de bir “Proje Asistanı” becerisi (Özelleştir → Beceriler) ve kurulmuş, çalışan Proje Ajanı e-tablosu',
       'Örnek grup projesi: Proje Şablonları.xlsx içindeki doldurulmuş örnek'
     ]
   },
@@ -147,6 +147,7 @@ window.KURS.dosyalar = [
   { ad: 'Veri seti: Öğrenci çalışma alışkanlıkları (sentetik)', tur: 'CSV · 240 satır', yol: 'dosyalar/ogrenci_calisma_aliskanliklari.csv', aciklama: '<strong>Gerçek öğrenci verisi değildir</strong>; eğitim amacıyla üretilmiştir. Bilerek eksik değerler ve hatalı kayıtlar (ör. 25 saat uyku) içerir. Orange’da ön işleme, görselleştirme ve karar ağacı için.', ilgili: ['g2s6', 'g2s7'] },
   { ad: 'Veri seti: Piknik kararı', tur: 'CSV · 14 satır', yol: 'dosyalar/piknik.csv', aciklama: 'Karar ağacını elle ve Orange’da kurmak için klasik küçük veri seti (hava, sıcaklık, nem, rüzgâr → piknik).', ilgili: ['g2s7', 'g2s8'] },
   { ad: 'Proje Ajanı (Apps Script kodu)', tur: 'Google Apps Script', yol: 'dosyalar/proje-ajani.gs', aciklama: 'Google E-Tablolar + Gemini API ile insan onaylı basit ajan: kişisel veri filtresi, plan + taslak üretimi, otomatik doğrulama, onay kutusu, Google Doküman oluşturma, günlük kaydı ve test senaryoları.', ilgili: ['g3s4', 'g3s5'] },
+  { ad: 'Gemini becerisi: Okul Proje Asistanı (SKILL.md)', tur: 'Markdown · beceri dosyası', yol: 'dosyalar/okul-proje-asistani/SKILL.md', aciklama: 'Gemini → Özelleştir → Beceriler bölümüne yüklenebilen hazır beceri: plan sunup onay bekleyen, kişisel veri ve yetki sınırlarına uyan proje asistanı. Köşeli parantezleri düzenleyip yükleyin.', ilgili: ['g3s3', 'g3s5'] },
   { ad: 'Teachable Machine Model Test Sayfası', tur: 'Web sayfası', yol: 'araclar/tm-test.html', ac: true, aciklama: 'Teachable Machine’den “Upload my model” ile aldığınız paylaşılabilir bağlantıyı yapıştırın; web kamerasıyla canlı tahmin yapın. Dışa aktarımın nasıl kullanıldığını göstermek için.', ilgili: ['g2s5'] },
   { ad: 'Yazdırılabilir Kartlar ve Kanvaslar', tur: 'Web sayfası (yazdır)', yol: 'araclar/kartlar.html', ac: true, aciklama: 'ML senaryo kartları, ajan senaryo kartları, STEM vaka kartları, etik vaka kartları, ML Problem Kanvası, Ajan Tasarım Kanvası, sunum değerlendirme rubriği. Tarayıcıdan yazdırın.', ilgili: ['g2s3', 'g3s1', 'g3s2', 'g3s3', 'g3s6', 'g5s5'] },
   { ad: 'Deneme Sınavı → Google Form oluşturucu', tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }
