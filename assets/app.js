@@ -77,6 +77,10 @@
   TUM_SAATLER.forEach(function (s) {
     (s.istemler || []).forEach(function (p, i) { TUM_ISTEMLER.push({ p: p, s: s, i: i }); });
   });
+  var PR = K.program || { kazanimDers: [], dersYontem: {}, yontemler: [] };
+  var DERS_KAZANIM = {};
+  (PR.kazanimDers || []).forEach(function (liste, i) { liste.forEach(function (id) { (DERS_KAZANIM[id] = DERS_KAZANIM[id] || []).push(i + 1); }); });
+  function dersLink(id) { var s = saatBul(id); return s ? '<a href="#/gun/' + s.gun + '/' + s.id + '" title="' + esc(s.baslik) + '">G' + s.gun + '·' + dersNo(s) + '</a>' : ''; }
   var ARAC_KULLANIM = {};
   TUM_SAATLER.forEach(function (s) {
     (s.araclar || []).forEach(function (a) { (ARAC_KULLANIM[a] = ARAC_KULLANIM[a] || []).push(s); });
@@ -90,6 +94,7 @@
     h += '<div class="ilerleme-mini"><div class="ilerleme" aria-hidden="true"><i style="width:' + (t / TOPLAM_SAAT * 100) + '%"></i></div>' +
       '<div class="ilerleme-yazi">' + t + ' / ' + TOPLAM_SAAT + ' ders saati tamamlandı</div></div>';
     h += '<a href="#/" class="' + (aktif.sayfa === 'ana' ? 'aktif' : '') + '">🏠 Genel Bakış</a>';
+    h += '<a href="#/program" class="' + (aktif.sayfa === 'program' ? 'aktif' : '') + '">📄 Resmî Program ve Eşleştirme</a>';
     h += '<a href="#/hazirlik" class="' + (aktif.sayfa === 'hazirlik' ? 'aktif' : '') + '">🧰 Kurs Öncesi Hazırlık</a>';
     h += '<h5>Gün gün program</h5>';
     K.gunler.forEach(function (g) {
@@ -151,7 +156,9 @@
     });
     h += '<tr><td></td><td><strong>Toplam</strong></td><td><strong>' + K.moduller.reduce(function (a, b) { return a + b.saat; }, 0) + ' saat</strong></td><td></td></tr></tbody></table></div></div>';
 
-    h += '<div class="izgara iki"><div class="kart"><h2>Kursun kazanımları</h2><ul>' + m.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div class="izgara iki"><div class="kart"><h2>Kursun kazanımları</h2><ol>' + m.kazanimlar.map(function (k, i) {
+      return '<li>' + esc(k) + ' <small style="color:var(--muted)">→ ' + (PR.kazanimDers[i] || []).map(dersLink).join(', ') + '</small></li>';
+    }).join('') + '</ol><a class="btn kucuk" href="#/program">Resmî program ve tam eşleştirme →</a></div>';
     h += '<div><div class="kart"><h2>Kurs boyu grup projesi</h2>' + m.grupProjesi + '</div>';
     h += '<div class="kart"><h2>Rehber nasıl kullanılır?</h2>' + m.kullanim + '</div></div></div>';
     h += '<div class="kart"><h2>Uygulama koşulları ve ölçme-değerlendirme</h2>' + m.kosullar + '</div>';
@@ -192,7 +199,11 @@
     h += '<p class="saat-ozet">' + s.ozet + '</p>';
     h += '<div class="saat-eylem"><button class="btn birincil kucuk" data-yansit-ders="' + s.id + '">📽️ Projeksiyonda göster</button><button class="btn kucuk" data-yazdir-ders="' + s.id + '">🖨️ Bu dersi yazdır</button></div>';
 
-    h += '<section class="bolum"><h4><span class="b-ikon">🎯</span> Kazanımlar</h4>' + liste(s.kazanimlar, 'kazanim') + '</section>';
+    h += '<section class="bolum"><h4><span class="b-ikon">🎯</span> Kazanımlar</h4>' + liste(s.kazanimlar, 'kazanim') +
+      ((DERS_KAZANIM[s.id] || []).length || (PR.dersYontem[s.id] || []).length ? '<div class="program-bag">' +
+        ((DERS_KAZANIM[s.id] || []).length ? '<span><strong>Resmî program kazanımı:</strong> ' + DERS_KAZANIM[s.id].map(function (n) { return '<a class="etiket" href="#/program" title="' + esc(K.meta.kazanimlar[n - 1]) + '">K' + n + '</a>'; }).join(' ') + '</span>' : '') +
+        ((PR.dersYontem[s.id] || []).length ? '<span><strong>Yöntem/teknik:</strong> ' + PR.dersYontem[s.id].map(function (y) { return '<span class="etiket">' + esc(y) + '</span>'; }).join(' ') + '</span>' : '') +
+      '</div>' : '') + '</section>';
     if ((s.araclar && s.araclar.length) || (s.materyal && s.materyal.length)) {
       h += '<section class="bolum"><h4><span class="b-ikon">🧰</span> Araçlar ve materyal</h4><div class="saat-araclar">' + aracCipleri(s.araclar) + '</div>' +
         (s.materyal && s.materyal.length ? liste(s.materyal) : '') + '</section>';
@@ -239,6 +250,41 @@
     var sonraki = K.gunler.filter(function (x) { return x.no === no + 1; })[0];
     h += '<div class="gun-gecis">' + (onceki ? '<a class="btn" href="#/gun/' + onceki.no + '">← ' + onceki.no + '. Gün</a>' : '<span></span>') +
       (sonraki ? '<a class="btn birincil" href="#/gun/' + sonraki.no + '">' + sonraki.no + '. Gün →</a>' : '<a class="btn birincil egitmen-ozel" href="#/sinav">Deneme sınavı →</a>') + '</div>';
+    return h;
+  }
+
+  /* ---------- Resmî program ---------- */
+  function programSayfasi() {
+    var m = K.meta;
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Resmî program · ' + esc(m.kurum) + '</span><h1>' + esc(m.ad) + '</h1>' +
+      '<p>Programın 8 bölümü ve bu rehberdeki karşılıkları. Kazanım, içerik, yöntem ve ölçme bölümlerinin her biri ilgili derslere bağlanmıştır.</p></div>';
+    h += '<div class="kart"><div class="tablo-sar"><table><tbody>' + PR.kimlik.map(function (r) { return '<tr><th style="width:30%">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    h += '<div class="kart"><h2>1. Etkinliğin adı</h2><p>' + esc(m.ad) + '</p>';
+    h += '<h2>2. Etkinliğin amaçları</h2><p>' + esc(PR.amac) + '</p><p>Bu kursu başarı ile tamamlayan her kursiyer:</p>';
+    h += '<div class="tablo-sar"><table><thead><tr><th>No</th><th>Kazanım (programdaki ifade)</th><th>Karşılayan dersler</th></tr></thead><tbody>' +
+      m.kazanimlar.map(function (k, i) { return '<tr><td><span class="etiket">K' + (i + 1) + '</span></td><td>' + esc(k) + '</td><td style="white-space:nowrap">' + (PR.kazanimDers[i] || []).map(dersLink).join('<br>') + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+    h += '<div class="kart"><h2>3. Etkinliğin süresi</h2><p>Faaliyetin süresi 40 ders saatidir. Rehberde: 5 gün × 8 ders saati (ders saati 50 dk; saatleri ⚙️ Ayarlar’dan değiştirebilirsiniz).</p>';
+    h += '<h2>4. Etkinliğin hedef kitlesi</h2><p>' + esc(PR.hedefKitle) + '</p></div>';
+    h += '<div class="kart"><h2>5. Uygulama ile ilgili açıklamalar</h2><ul>' + PR.uygulama.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
+      '<p>Bu koşulların her biri <a href="#/hazirlik">Kurs Öncesi Hazırlık</a> sayfasında kontrol maddesi olarak yer alır.</p></div>';
+    h += '<div class="kart"><h2>6. Etkinliğin içeriği – konuların dağılım tablosu</h2><div class="tablo-sar"><table><thead><tr><th>Konular</th><th>Süre</th><th>Rehberdeki dersler</th></tr></thead><tbody>';
+    K.moduller.forEach(function (md) {
+      var dersler = TUM_SAATLER.filter(function (s) { return s.modul === md.id; });
+      h += '<tr><td><strong>' + esc(md.ad) + '</strong>' + (md.alt ? '<br><small style="color:var(--muted)">' + esc(md.alt) + '</small>' : '') + '</td><td style="white-space:nowrap">' + md.saat + ' saat</td><td>' +
+        dersler.map(function (s) { return dersLink(s.id); }).join(', ') + '</td></tr>';
+    });
+    h += '<tr><td><strong>Toplam</strong></td><td><strong>' + K.moduller.reduce(function (a, b) { return a + b.saat; }, 0) + ' saat</strong></td><td>' + TOPLAM_SAAT + ' ders saati planlandı</td></tr></tbody></table></div></div>';
+    h += '<div class="kart"><h2>7. Öğretim yöntem, teknik ve stratejileri</h2><ul>' + PR.yontemMetni.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>';
+    h += '<div class="tablo-sar"><table><thead><tr><th>Yöntem / teknik</th><th>Ders sayısı</th><th>Kullanıldığı dersler</th></tr></thead><tbody>' +
+      PR.yontemler.map(function (y) {
+        var ids = Object.keys(PR.dersYontem).filter(function (id) { return PR.dersYontem[id].indexOf(y) > -1; });
+        return '<tr><td>' + esc(y) + '</td><td>' + ids.length + '</td><td>' + ids.map(dersLink).join(', ') + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+    var say = {}; (K.sinav || []).forEach(function (q) { say[q.m] = (say[q.m] || 0) + 1; });
+    h += '<div class="kart"><h2>8. Ölçme ve değerlendirme</h2><ul>' + PR.olcme.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
+      '<p>Rehberde: sınav 5. günün son 2 ders saatindedir (' + dersLink('g5s7') + '). <span class="egitmen-ozel">Tüm konuları kapsayan 50 soruluk <a href="#/sinav">deneme sınavı</a> modüllere ders saatiyle orantılı dağıtılmıştır: ' +
+      K.moduller.filter(function (md) { return say[md.id]; }).map(function (md) { return md.id + ': ' + say[md.id]; }).join(' · ') + '.</span></p></div>';
     return h;
   }
 
@@ -474,6 +520,7 @@
     $('#aramaSonuc').hidden = true;
     if (!p[0]) html = anaSayfa();
     else if (p[0] === 'gun') { aktif.gun = +p[1]; aktif.saat = p[2] || null; html = gunSayfasi(+p[1]); odak = p[2]; }
+    else if (p[0] === 'program') html = programSayfasi();
     else if (p[0] === 'istemler') html = istemSayfasi();
     else if (p[0] === 'araclar') html = aracSayfasi();
     else if (p[0] === 'hazirlik') html = hazirlikSayfasi();

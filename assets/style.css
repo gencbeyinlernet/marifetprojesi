@@ -325,3 +325,8 @@ th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: 
   .istem pre { max-height: none; }
   body { background: #fff; color: #000; font-size: 11pt; }
 }
+
+/* ===== Resmî program bağlantıları ===== */
+.program-bag { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-size: .82rem; color: var(--ink-2); }
+.program-bag .etiket { margin: 0 2px 2px 0; }
+a.etiket:hover { border-color: var(--brand-2); text-decoration: none; }

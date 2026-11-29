@@ -9,16 +9,16 @@ window.KURS.meta = {
   giris: 'Bu site, 40 ders saatlik kursu <strong>5 gün × 8 ders saati</strong> olarak planlar. Her ders için kazanımlar, dakika dakika akış, kullanılacak araçlar, adım adım uygulama, kopyalanabilir hazır istemler, beklenen ürün, eğitmen notları ve kontrol soruları hazırdır. İlk 24 saat (1–3. gün) yapay zekâ, sonraki 14 saat proje yönetimi ve eğiticilik becerileri, son 2 saat sınavdır.',
   kazanimlar: [
     'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029) hedeflerini ve eğitim uygulamalarını bilir.',
-    'Yapay zekâ okuryazarlığı kazanarak etkili istem yazma tekniklerini (5S modeli, rol, ton, kısıtlama, çıktı formatı) uygular.',
-    'Büyük dil modelleri ile müfredat içerikleri, afiş, kavram kartı, infografik, ders klibi, kısa animasyon, avatar ve sesli anlatım materyalleri üretir.',
+    'Yapay zekâ okuryazarlığı kazanarak etkili prompt (istem) yazma tekniklerini (5 “S” modeli, rol, ton, kısıtlama, çıktı formatı) uygular.',
+    'Büyük dil modelleri (LLM) ile müfredat içerikleri, afiş, kavram kartı, infografik, ders klibi, kısa animasyon, avatar ve sesli anlatım materyalleri üretir.',
     'Farklı yapay zekâ araçlarından alınan çıktıları birleştirip düzenler; içerik doğrulama, telif hakkı, kişisel/öğrenci verisi mahremiyeti ve etik ilkelere uygun hareket eder.',
     'Makine öğrenmesi problem türlerini ve temel işlem basamaklarını kavrar.',
     'Teachable Machine ile örnek bir sınıflandırma modeli eğitir.',
     'Orange yazılımı ile temel veri işleme, görselleştirme ve karar ağacı uygulaması yapar.',
     'Yapay sinir ağlarının temel yapısını ve derin öğrenmenin çalışma mantığını açıklar; STEM odaklı gerçek hayat problemlerine yönelik yapay zekâ çözüm örneklerini kavrar.',
-    'Yapay zekâ ajanı, sohbet botu ve otomasyon arasındaki farkları açıklar; görev tanımlama, araç kullanımı, insan onayı ve çıktı doğrulama adımlarını içeren basit bir ajan uygulaması geliştirir ve test eder.',
-    'Proje hazırlama süreçlerini, Sorun Ağacını, Mantıksal Çerçeve Matrisini (MÇM), faaliyet planlamasını ve bütçelendirmeyi uygular.',
-    'Ulusal (TÜBİTAK, TEKNOFEST, kalkınma ajansları vb.) ve uluslararası (Erasmus+/AB) fon sağlayan kuruluşların yapısını bilir ve örnek proje teklif dosyası hazırlar.',
+    'Yapay zekâ ajanı, sohbet botu ve otomasyon arasındaki farkları açıklar; görev tanımlama, araç kullanımı, insan onayı ve çıktı doğrulama adımlarını içeren eğitim veya proje yönetimi odaklı basit bir ajan uygulaması geliştirir ve test eder.',
+    'Proje hazırlama süreçlerini, Sorun Ağacını, Mantıksal Çerçeve Matrisini (MÇM), faaliyet planlamasını ve bütçelendirmeyi eksiksiz uygular.',
+    'Ulusal (TÜBİTAK, TEKNOFEST, Kalkınma Ajansları vb.) ve uluslararası (Erasmus+/AB) fon sağlayan kuruluşların yapısını bilir ve örnek proje teklif dosyası hazırlar.',
     'Proje ekiplerinin yönetimini, iletişim ve görünürlük çalışmalarını, risk yönetimini, izleme-değerlendirme ve etki analizini yürütür.',
     'Yetişkin eğitimi ilkelerini, katılımcı merkezli öğretim tekniklerini (vaka, senaryo, simülasyon), kolaylaştırıcılık/mentorluk becerilerini ve yetişkinlerle etkili iletişim yöntemlerini eğitim oturumlarında uygular.'
   ],
@@ -48,21 +48,34 @@ window.KURS.meta = {
 window.KURS.moduller = [
   { id: 'M1', ad: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)', kisa: 'Politika Belgesi', saat: 1 },
   { id: 'M2', ad: 'Yapay Zekâ Okuryazarlığı, Araç Seçimi ve Prompt Mühendisliği', kisa: 'Okuryazarlık & İstem', saat: 3 },
-  { id: 'M3', ad: 'Üretken YZ ile Eğitim Materyalleri ve İçerik Üretimi', alt: 'Görsel (afiş, infografik, kavram kartı) · video ve animasyon (avatar, altyazı, senaryo) · ses/müzik · içerik iş akışı ve portfolyo', kisa: 'Üretken YZ', saat: 6 },
-  { id: 'M4', ad: 'Makine Öğrenmesi, Veri Analitiği ve Uygulamaları', alt: 'Problem türleri, veri ön işleme, Teachable Machine, Orange ile görselleştirme ve karar ağacı', kisa: 'Makine Öğrenmesi', saat: 5 },
-  { id: 'M5', ad: 'Derin Öğrenme, Yapay Sinir Ağları ve STEM', kisa: 'Derin Öğrenme & STEM', saat: 2 },
-  { id: 'M6', ad: 'Yapay Zekâ Ajanları ve İnsan Denetimli İş Akışları', alt: 'Ajan/sohbet botu/otomasyon ayrımı, görev tanımlama, araç kullanımı, insan onayı, basit ajan uygulaması, doğrulama ve test', kisa: 'YZ Ajanları', saat: 4 },
-  { id: 'M7', ad: 'Etik, Veri Güvenliği ve Yetişkin Eğitimi Pedagojisi', kisa: 'Etik & Pedagoji', saat: 3 },
-  { id: 'M8', ad: 'Proje Temelleri ve PDY Aşamaları', alt: 'Proje kavramı, PDY (analiz, planlama, uygulama, değerlendirme), TÜBİTAK, kalkınma ajansları, Erasmus+', kisa: 'Proje & PDY', saat: 3 },
-  { id: 'M9', ad: 'Mantıksal Çerçeve Yaklaşımı ve Tasarım', alt: 'Sorun ağacı ve ihtiyaç analizi, MÇM, faaliyet planlaması ve bütçe', kisa: 'MÇY & MÇM', saat: 4 },
-  { id: 'M10', ad: 'Proje Ekip Yönetimi, Risk ve Sürdürülebilirlik', alt: 'Ekip yönetimi, iletişim ve görünürlük, risk yönetimi, izleme-değerlendirme ve etki analizi', kisa: 'Ekip, Risk, İ-D', saat: 3 },
-  { id: 'M11', ad: 'Eğitici Becerileri ve Uygulamalı Proje Sunumları', alt: 'Vaka, senaryo, simülasyon, oyunlaştırma; proje teklifi ve mini eğitim oturumu', kisa: 'Eğiticilik & Sunum', saat: 4 },
+  { id: 'M3', ad: 'Üretken YZ ile Eğitim Materyalleri ve İçerik Üretimi', alt: 'Görsel Üretimi (Afiş, İnfografik, Kavram Kartı) · Metin/Görselden Video ve Animasyon Hazırlama (Avatar, Altyazı, Senaryo) · Metinden Sese Dönüştürme/Müzik Üretimi · Yapay Zekâ Destekli İçerik İş Akışı ve Portfolyo', kisa: 'Üretken YZ', saat: 6 },
+  { id: 'M4', ad: 'Makine Öğrenmesi, Veri Analitiği ve Uygulamaları', alt: 'Problem Türleri ve Temel Veri Ön İşleme, Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı, Orange ile Veri Görselleştirme ve Karar Ağacı Uygulaması', kisa: 'Makine Öğrenmesi', saat: 5 },
+  { id: 'M5', ad: 'Derin Öğrenme, Yapay Sinir Ağları ve STEM', alt: 'Yapay Sinir Ağlarının Temel Yapısı, Derin Öğrenmenin Çalışma Mantığı ve Gerçek Hayat Problemlerine STEM Odaklı YZ Çözüm Örnekleri', kisa: 'Derin Öğrenme & STEM', saat: 2 },
+  { id: 'M6', ad: 'Yapay Zekâ Ajanları ve İnsan Denetimli İş Akışları', alt: 'Ajan, Sohbet Botu ve Otomasyon Ayrımı; Görev Tanımlama, Araç Kullanımı ve İnsan Onayı; Eğitim veya Proje Yönetimine Yönelik Basit Ajan Uygulaması, Çıktı Doğrulama ve Test', kisa: 'YZ Ajanları', saat: 4 },
+  { id: 'M7', ad: 'Etik, Veri Güvenliği ve Yetişkin Eğitimi Pedagojisi', alt: 'Kişisel/Öğrenci Verisi Mahremiyeti, Telif Hakları, Yanlış Bilgi ve Kaynak Doğrulama, Yetişkinlerde Öğrenme İlkeleri, İletişim, Motivasyon ve YZ Entegreli Yenilikçi Ders Tasarımı', kisa: 'Etik & Pedagoji', saat: 3 },
+  { id: 'M8', ad: 'Proje Temelleri ve PDY Aşamaları', alt: 'Proje Kavramı, Proje Döngüsü Yönetimi (PDY) Aşamaları (Analiz, Planlama, Uygulama, Değerlendirme), Ulusal ve Uluslararası Fon Kuruluşları (TÜBİTAK, Kalkınma Ajansları, Erasmus+)', kisa: 'Proje & PDY', saat: 3 },
+  { id: 'M9', ad: 'Mantıksal Çerçeve Yaklaşımı ve Tasarım', alt: 'Sorun Ağacı ve İhtiyaç Analizi, Mantıksal Çerçeve Matrisi (MÇM) Oluşturma, Faaliyet Planlaması ve Bütçe Analizi', kisa: 'MÇY & MÇM', saat: 4 },
+  { id: 'M10', ad: 'Proje Ekip Yönetimi, Risk ve Sürdürülebilirlik', alt: 'Proje Ekip Yönetimi, İletişim ve Görünürlük, Risk Yönetimi, İzleme-Değerlendirme ve Etki Analizi', kisa: 'Ekip, Risk, İ-D', saat: 3 },
+  { id: 'M11', ad: 'Eğitici Becerileri ve Uygulamalı Proje Sunumları', alt: 'Katılımcı Merkezli Proje Eğitimi Teknikleri (Vaka, Senaryo, Simülasyon, Oyunlaştırma), Örnek Proje Teklifi / Mini Eğitim Oturumu Hazırlama ve Sunumu', kisa: 'Eğiticilik & Sunum', saat: 4 },
   { id: 'M12', ad: 'Ölçme ve Değerlendirme (Sınav)', kisa: 'Sınav', saat: 2 }
 ];
 
 window.KURS.sinavBilgi = 'Resmî programdaki ölçme biçimine uygun hazırlanmış 50 soruluk, 5 seçenekli deneme sınavı. Her soru 2 puandır; 25 doğru = 50 puan (başarı sınırı). Sorular modüllere ders saatiyle orantılı dağıtılmıştır. <strong>Site herkese açık olduğundan gerçek sınavda soruları değiştirerek veya karıştırarak kullanın.</strong> Google Formlar’da otomatik puanlanan test oluşturmak için aşağıdaki Apps Script dosyasını kullanabilirsiniz.';
 
 window.KURS.hazirlik = [
+  {
+    baslik: '0) Resmî programın uygulama koşulları (Program, 5. bölüm)',
+    aciklama: 'Programda yazılı koşullar. Kurs başlamadan hepsi sağlanmış olmalıdır.',
+    maddeler: [
+      'Eğitim görevlisi: “Eğitimde Yapay Zekâ Kullanımı veya Proje Yönetimi” konusunda uzman akademisyen ya da bu alanda hizmet içi eğitim veren öğretmen/uzman.',
+      'Kursiyer sayısı bu eğitim ortamında <strong>20 kişiyi geçmiyor</strong>.',
+      'Bilgisayar laboratuvarında <strong>kursiyer sayısı kadar internet bağlantılı bilgisayar</strong> ve projeksiyon cihazı ya da etkileşimli tahta var.',
+      'Oturma düzeni <strong>etkin iletişime</strong> uygun (U düzeni veya 4 grup masası; herkes ekranı ve birbirini görebiliyor).',
+      'Kursiyer sayısına uygun <strong>ışık ve ses düzeni</strong> (hoparlör, gerekirse mikrofon; projeksiyon için ışık ayarı) sağlandı.',
+      'Eğitim içerikleri <strong>uygun materyallerle</strong> destekleniyor (bu sitedeki dosyalar, yazdırılmış kartlar, örnek ürünler).',
+      'Eğitim yüz yüze yapılacak; ölçme için 50 soruluk, 5 seçenekli test hazır (5. gün, son 2 ders saati).'
+    ]
+  },
   {
     baslik: '1) Kurstan 2–3 hafta önce: laboratuvar ve ağ',
     maddeler: [
@@ -130,7 +143,7 @@ window.KURS.hazirlik = [
 ];
 
 window.KURS.dosyalar = [
-  { ad: 'Proje Şablonları (Excel)', tur: 'XLSX · 9 sayfa', yol: 'dosyalar/marifet-proje-sablonlari.xlsx', aciklama: 'Paydaş analizi, sorun ağacı, MÇM, faaliyet planı (otomatik Gantt), bütçe (formüllü, dolaylı maliyet oranı ayarlanabilir), risk matrisi (otomatik skor ve renk), RACI, izleme-değerlendirme ve iletişim-görünürlük planı. Doldurulmuş örnek içerir; Google E-Tablolar’da da açılır.', ilgili: ['g4s3', 'g4s4', 'g4s5', 'g4s6', 'g4s7', 'g4s8', 'g5s1', 'g5s2'] },
+  { ad: 'Proje Şablonları (Excel)', tur: 'XLSX · 10 sayfa', yol: 'dosyalar/marifet-proje-sablonlari.xlsx', aciklama: 'Paydaş analizi, sorun ağacı, MÇM, faaliyet planı (otomatik Gantt), bütçe (formüllü, dolaylı maliyet oranı ayarlanabilir), risk matrisi (otomatik skor ve renk), RACI, izleme-değerlendirme, iletişim-görünürlük planı ve <strong>proje teklif dosyası kontrol listesi</strong> (programdaki “örnek proje teklif dosyası hazırlar” kazanımı için). Doldurulmuş örnek içerir; Google E-Tablolar’da da açılır.', ilgili: ['g4s3', 'g4s4', 'g4s5', 'g4s6', 'g4s7', 'g4s8', 'g5s1', 'g5s2'] },
   { ad: 'Veri seti: Öğrenci çalışma alışkanlıkları (sentetik)', tur: 'CSV · 240 satır', yol: 'dosyalar/ogrenci_calisma_aliskanliklari.csv', aciklama: '<strong>Gerçek öğrenci verisi değildir</strong>; eğitim amacıyla üretilmiştir. Bilerek eksik değerler ve hatalı kayıtlar (ör. 25 saat uyku) içerir. Orange’da ön işleme, görselleştirme ve karar ağacı için.', ilgili: ['g2s6', 'g2s7'] },
   { ad: 'Veri seti: Piknik kararı', tur: 'CSV · 14 satır', yol: 'dosyalar/piknik.csv', aciklama: 'Karar ağacını elle ve Orange’da kurmak için klasik küçük veri seti (hava, sıcaklık, nem, rüzgâr → piknik).', ilgili: ['g2s7', 'g2s8'] },
   { ad: 'Proje Ajanı (Apps Script kodu)', tur: 'Google Apps Script', yol: 'dosyalar/proje-ajani.gs', aciklama: 'Google E-Tablolar + Gemini API ile insan onaylı basit ajan: kişisel veri filtresi, plan + taslak üretimi, otomatik doğrulama, onay kutusu, Google Doküman oluşturma, günlük kaydı ve test senaryoları.', ilgili: ['g3s4', 'g3s5'] },
