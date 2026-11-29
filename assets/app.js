@@ -1,0 +1,638 @@
+/* Marifet Eğitmen Rehberi – uygulama */
+(function () {
+  'use strict';
+
+  var K = window.KURS;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  /* ---------- Kalıcı depolama (try/catch ile güvenli) ---------- */
+  var depo = {
+    al: function (k, v) { try { var x = localStorage.getItem('marifet:' + k); return x === null ? v : JSON.parse(x); } catch (e) { return v; } },
+    yaz: function (k, v) { try { localStorage.setItem('marifet:' + k, JSON.stringify(v)); } catch (e) {} },
+    sil: function (k) { try { localStorage.removeItem('marifet:' + k); } catch (e) {} }
+  };
+
+  var VARSAYILAN_AYAR = { baslangic: '08:30', ders: 50, ara: 10, ogle: 60 };
+  var ayar = Object.assign({}, VARSAYILAN_AYAR, depo.al('ayar', {}));
+  var ilerleme = depo.al('ilerleme', {});
+
+  /* ---------- Yardımcılar ---------- */
+  function normal(s) {
+    return String(s || '').toLocaleLowerCase('tr')
+      .replace(/[çÇ]/g, 'c').replace(/[ğĞ]/g, 'g').replace(/[ıİI]/g, 'i').replace(/[öÖ]/g, 'o')
+      .replace(/[şŞ]/g, 's').replace(/[üÜ]/g, 'u').replace(/[âÂ]/g, 'a').replace(/[îÎ]/g, 'i').replace(/[ûÛ]/g, 'u');
+  }
+  function duzMetin(html) { var d = document.createElement('div'); d.innerHTML = html; return d.textContent || ''; }
+  function bildir(m) {
+    var b = $('#bildirim'); b.textContent = m; b.classList.add('goster');
+    clearTimeout(bildir._t); bildir._t = setTimeout(function () { b.classList.remove('goster'); }, 1800);
+  }
+  function kopyala(metin) {
+    function eski() {
+      var t = document.createElement('textarea'); t.value = metin; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); bildir('Panoya kopyalandı'); } catch (e) { bildir('Kopyalanamadı'); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(metin).then(function () { bildir('Panoya kopyalandı'); }, eski);
+    } else { eski(); }
+  }
+  function yerTutucu(metin) {
+    return esc(metin).replace(/\[([^\]\n]{1,90})\]/g, '<span class="yer-tutucu">[$1]</span>');
+  }
+  function dkToSaat(dk) { var h = Math.floor(dk / 60) % 24, m = dk % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  function slotBaslangic(i) {
+    var p = String(ayar.baslangic || '08:30').split(':');
+    var t = (+p[0]) * 60 + (+p[1] || 0), d = +ayar.ders, a = +ayar.ara, o = +ayar.ogle;
+    return i < 4 ? t + i * (d + a) : t + i * d + (i - 1) * a + o;
+  }
+  function saatAraligi(slot, sure) {
+    return dkToSaat(slotBaslangic(slot)) + '–' + dkToSaat(slotBaslangic(slot + (sure || 1) - 1) + (+ayar.ders));
+  }
+
+  /* ---------- Veri hazırlığı ---------- */
+  var MOD = {}; K.moduller.forEach(function (m) { MOD[m.id] = m; });
+  var TUM_SAATLER = [];
+  K.gunler.sort(function (a, b) { return a.no - b.no; });
+  K.gunler.forEach(function (g) {
+    var slot = 0;
+    g.saatler.forEach(function (s) {
+      s.gun = g.no; s.slot = slot; s.sure = s.sure || 1; slot += s.sure;
+      TUM_SAATLER.push(s);
+    });
+  });
+  var TOPLAM_SAAT = TUM_SAATLER.reduce(function (t, s) { return t + s.sure; }, 0);
+  function saatBul(id) { for (var i = 0; i < TUM_SAATLER.length; i++) if (TUM_SAATLER[i].id === id) return TUM_SAATLER[i]; return null; }
+  function dersNo(s) { return s.sure > 1 ? (s.slot + 1) + '–' + (s.slot + s.sure) : String(s.slot + 1); }
+  function tamamlananSaat() { return TUM_SAATLER.reduce(function (t, s) { return t + (ilerleme[s.id] ? s.sure : 0); }, 0); }
+  function gunTamam(g) { var t = 0, n = 0; g.saatler.forEach(function (s) { n += s.sure; if (ilerleme[s.id]) t += s.sure; }); return [t, n]; }
+  var TUM_ISTEMLER = [];
+  TUM_SAATLER.forEach(function (s) {
+    (s.istemler || []).forEach(function (p, i) { TUM_ISTEMLER.push({ p: p, s: s, i: i }); });
+  });
+  var ARAC_KULLANIM = {};
+  TUM_SAATLER.forEach(function (s) {
+    (s.araclar || []).forEach(function (a) { (ARAC_KULLANIM[a] = ARAC_KULLANIM[a] || []).push(s); });
+  });
+
+  /* ---------- Yan menü ---------- */
+  function yanMenu(aktif) {
+    var gunAktif = aktif.gun;
+    var h = '';
+    var t = tamamlananSaat();
+    h += '<div class="ilerleme-mini"><div class="ilerleme" aria-hidden="true"><i style="width:' + (t / TOPLAM_SAAT * 100) + '%"></i></div>' +
+      '<div class="ilerleme-yazi">' + t + ' / ' + TOPLAM_SAAT + ' ders saati tamamlandı</div></div>';
+    h += '<a href="#/" class="' + (aktif.sayfa === 'ana' ? 'aktif' : '') + '">🏠 Genel Bakış</a>';
+    h += '<a href="#/hazirlik" class="' + (aktif.sayfa === 'hazirlik' ? 'aktif' : '') + '">🧰 Kurs Öncesi Hazırlık</a>';
+    h += '<h5>Gün gün program</h5>';
+    K.gunler.forEach(function (g) {
+      var gt = gunTamam(g);
+      h += '<a class="gun-link ' + (gunAktif === g.no && !aktif.saat ? 'aktif' : '') + '" href="#/gun/' + g.no + '"><span class="gun-nokta" style="background:var(--' + g.renk + ')"></span>' +
+        g.no + '. Gün · ' + esc(g.kisa) + '<small style="margin-left:auto;color:var(--muted);font-weight:500">' + gt[0] + '/' + gt[1] + '</small></a>';
+      if (gunAktif === g.no) {
+        h += '<div class="gun-alt">';
+        g.saatler.forEach(function (s) {
+          h += '<a href="#/gun/' + g.no + '/' + s.id + '" class="' + (ilerleme[s.id] ? 'bitti ' : '') + (aktif.saat === s.id ? 'aktif' : '') + '">' + dersNo(s) + '. ' + esc(s.kisa || s.baslik) + '</a>';
+        });
+        h += '</div>';
+      }
+    });
+    h += '<h5>Kaynaklar</h5>';
+    h += '<a href="#/istemler" class="' + (aktif.sayfa === 'istemler' ? 'aktif' : '') + '">💬 İstem Kütüphanesi <small style="margin-left:auto;color:var(--muted)">' + TUM_ISTEMLER.length + '</small></a>';
+    h += '<a href="#/araclar" class="' + (aktif.sayfa === 'araclar' ? 'aktif' : '') + '">🛠️ Araç Kütüphanesi <small style="margin-left:auto;color:var(--muted)">' + Object.keys(K.araclar).length + '</small></a>';
+    h += '<a href="#/dosyalar" class="' + (aktif.sayfa === 'dosyalar' ? 'aktif' : '') + '">📁 Dosyalar ve Şablonlar</a>';
+    h += '<a href="#/sinav" class="egitmen-ozel ' + (aktif.sayfa === 'sinav' ? 'aktif' : '') + '">📝 Deneme Sınavı (50 soru)</a>';
+    h += '<h5 class="kursiyer-rozet" style="color:var(--accent)">Kursiyer modu açık</h5>';
+    $('#yanMenu').innerHTML = h;
+  }
+
+  /* ---------- Ana sayfa ---------- */
+  function anaSayfa() {
+    var m = K.meta;
+    var t = tamamlananSaat();
+    var sonraki = null;
+    for (var i = 0; i < TUM_SAATLER.length; i++) if (!ilerleme[TUM_SAATLER[i].id]) { sonraki = TUM_SAATLER[i]; break; }
+    var h = '<div class="ust-baslik"><span class="ust-etiket">' + esc(m.kurum) + ' · Kod ' + esc(m.kod) + '</span>' +
+      '<h1>' + esc(m.ad) + '</h1><p>' + m.giris + '</p></div>';
+    h += '<div class="sayi-kutu">' +
+      '<div><b>' + TOPLAM_SAAT + '</b><span>ders saati (50 dk)</span></div>' +
+      '<div><b>' + K.gunler.length + ' gün</b><span>günde 8 ders saati</span></div>' +
+      '<div><b>24</b><span>saat yapay zekâ (1–3. gün)</span></div>' +
+      '<div><b>14 + 2</b><span>saat proje/eğiticilik + sınav</span></div>' +
+      '<div><b>' + TUM_ISTEMLER.length + '</b><span>hazır istem</span></div>' +
+      '<div><b>' + Object.keys(K.araclar).length + '</b><span>araç ve kaynak</span></div></div>';
+
+    h += '<div class="kart"><h2>Kaldığınız yer</h2><div class="ilerleme"><i style="width:' + (t / TOPLAM_SAAT * 100) + '%"></i></div>' +
+      '<p class="ilerleme-yazi">' + t + ' / ' + TOPLAM_SAAT + ' ders saati tamamlandı olarak işaretlendi.</p>' +
+      (sonraki ? '<a class="btn birincil" href="#/gun/' + sonraki.gun + '/' + sonraki.id + '">Sıradaki ders: ' + sonraki.gun + '. Gün, ' + dersNo(sonraki) + '. ders – ' + esc(sonraki.baslik) + ' →</a>'
+        : '<p><strong>Tebrikler, tüm dersler tamamlandı.</strong></p>') + '</div>';
+
+    h += '<h2 style="margin-top:28px">Beş günlük program</h2><div class="izgara uc">';
+    K.gunler.forEach(function (g) {
+      var gt = gunTamam(g);
+      h += '<a class="kart gun-kart" style="--gc:var(--' + g.renk + ')" href="#/gun/' + g.no + '"><span class="gun-no">' + g.no + '. Gün</span><h3>' + esc(g.baslik) + '</h3><ol>';
+      g.saatler.forEach(function (s) { h += '<li>' + esc(s.kisa || s.baslik) + (s.sure > 1 ? ' (' + s.sure + ' saat)' : '') + '</li>'; });
+      h += '</ol><div class="ilerleme"><i style="width:' + (gt[0] / gt[1] * 100) + '%;background:var(--' + g.renk + ')"></i></div></a>';
+    });
+    h += '</div>';
+
+    h += '<div class="kart"><h2>Konuların dağılımı (resmî program) ve ilgili dersler</h2><div class="tablo-sar"><table><thead><tr><th>Modül</th><th>Konu</th><th>Süre</th><th>Bu rehberdeki dersler</th></tr></thead><tbody>';
+    K.moduller.forEach(function (md) {
+      var dersler = TUM_SAATLER.filter(function (s) { return s.modul === md.id; });
+      h += '<tr><td><span class="etiket">' + md.id + '</span></td><td><strong>' + esc(md.ad) + '</strong>' + (md.alt ? '<br><small style="color:var(--muted)">' + esc(md.alt) + '</small>' : '') + '</td><td>' + md.saat + ' saat</td><td>' +
+        dersler.map(function (s) { return '<a href="#/gun/' + s.gun + '/' + s.id + '">G' + s.gun + '·' + dersNo(s) + '</a>'; }).join(', ') + '</td></tr>';
+    });
+    h += '<tr><td></td><td><strong>Toplam</strong></td><td><strong>' + K.moduller.reduce(function (a, b) { return a + b.saat; }, 0) + ' saat</strong></td><td></td></tr></tbody></table></div></div>';
+
+    h += '<div class="izgara iki"><div class="kart"><h2>Kursun kazanımları</h2><ul>' + m.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><div class="kart"><h2>Kurs boyu grup projesi</h2>' + m.grupProjesi + '</div>';
+    h += '<div class="kart"><h2>Rehber nasıl kullanılır?</h2>' + m.kullanim + '</div></div></div>';
+    h += '<div class="kart"><h2>Uygulama koşulları ve ölçme-değerlendirme</h2>' + m.kosullar + '</div>';
+    return h;
+  }
+
+  /* ---------- Ders kartı ---------- */
+  function istemKutusu(p, kaynak) {
+    var sinif = 'istem' + (p.kod ? ' kod' : '');
+    var h = '<div class="' + sinif + '"><div class="istem-bas"><strong>' + esc(p.baslik) + '</strong>' +
+      (p.arac ? '<span class="istem-arac">' + esc(p.arac) + '</span>' : '') +
+      (kaynak ? '<a class="istem-arac" href="#/gun/' + kaynak.gun + '/' + kaynak.id + '">G' + kaynak.gun + ' · ' + dersNo(kaynak) + '. ders</a>' : '') +
+      '<button class="btn kucuk" data-kopyala>Kopyala</button>' +
+      (p.kod ? '' : '<button class="btn kucuk" data-yansit-istem>Yansıt</button>') + '</div>' +
+      '<pre' + (p.dosya ? ' data-dosya="' + esc(p.dosya) + '"' : '') + '>' + (p.kod ? esc(p.metin) : yerTutucu(p.metin)) + '</pre>' +
+      (p.dosya ? '<p class="istem-not"><a href="' + esc(p.dosya) + '" download>⬇ Dosya olarak indir</a></p>' : '') +
+      (p.not ? '<p class="istem-not">💡 ' + p.not + '</p>' : '') + '</div>';
+    return h;
+  }
+  function liste(arr, sinif) { return '<ul' + (sinif ? ' class="' + sinif + '"' : '') + '>' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function aracCipleri(keys) {
+    return (keys || []).map(function (k) {
+      var a = K.araclar[k]; if (!a) return '<span class="cip">' + esc(k) + '</span>';
+      return '<a class="cip" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.ad) + ' <small>↗</small></a>';
+    }).join('');
+  }
+  function dersKarti(s, g, acik) {
+    var md = MOD[s.modul] || { id: s.modul, kisa: '' };
+    var tamam = !!ilerleme[s.id];
+    var h = '<article class="saat' + (tamam ? ' tamamlandi' : '') + '" id="' + s.id + '" style="--gc:var(--' + g.renk + ')">';
+    h += '<div class="saat-bas"><button class="saat-ac" aria-expanded="' + (acik ? 'true' : 'false') + '" aria-controls="' + s.id + '-g">' +
+      '<span class="saat-no">' + dersNo(s) + '<small>DERS</small></span>' +
+      '<span class="saat-baslik">' + esc(s.baslik) + '</span>' +
+      '<span class="saat-alt"><span>🕘 ' + saatAraligi(s.slot, s.sure) + '</span><span class="etiket">' + md.id + ' · ' + esc(md.kisa) + (s.parca ? ' (' + s.parca + ')' : '') + '</span>' + (s.sure > 1 ? '<span class="etiket">' + s.sure + ' ders saati</span>' : '') + '</span>' +
+      '<svg class="saat-ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>' +
+      '<label class="tamam"><input type="checkbox" data-tamam="' + s.id + '"' + (tamam ? ' checked' : '') + '> Tamamlandı</label></div>';
+    h += '<div class="saat-govde" id="' + s.id + '-g"' + (acik ? '' : ' hidden') + '>';
+    h += '<p class="saat-ozet">' + s.ozet + '</p>';
+    h += '<div class="saat-eylem"><button class="btn birincil kucuk" data-yansit-ders="' + s.id + '">📽️ Projeksiyonda göster</button><button class="btn kucuk" data-yazdir-ders="' + s.id + '">🖨️ Bu dersi yazdır</button></div>';
+
+    h += '<section class="bolum"><h4><span class="b-ikon">🎯</span> Kazanımlar</h4>' + liste(s.kazanimlar, 'kazanim') + '</section>';
+    if ((s.araclar && s.araclar.length) || (s.materyal && s.materyal.length)) {
+      h += '<section class="bolum"><h4><span class="b-ikon">🧰</span> Araçlar ve materyal</h4><div class="saat-araclar">' + aracCipleri(s.araclar) + '</div>' +
+        (s.materyal && s.materyal.length ? liste(s.materyal) : '') + '</section>';
+    }
+    if (s.akis && s.akis.length) {
+      h += '<section class="bolum"><h4><span class="b-ikon">⏱️</span> Ders akışı (' + (s.sure * 50) + ' dk)</h4><div class="tablo-sar"><table class="akis"><thead><tr><th>Dakika</th><th>Etkinlik</th><th>Ne yapılır?</th></tr></thead><tbody>' +
+        s.akis.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + (r[2] || '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+    }
+    if (s.adimlar && s.adimlar.length) {
+      h += '<section class="bolum"><h4><span class="b-ikon">🛠️</span> Uygulama adımları</h4><ol class="adimlar">' + s.adimlar.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ol></section>';
+    }
+    if (s.ek) h += '<section class="bolum">' + s.ek + '</section>';
+    if (s.istemler && s.istemler.length) {
+      h += '<section class="bolum"><h4><span class="b-ikon">💬</span> Hazır istemler (köşeli parantezleri kendi bilgilerinizle değiştirin)</h4>' +
+        s.istemler.map(function (p) { return istemKutusu(p); }).join('') + '</section>';
+    }
+    if (s.urun) h += '<section class="bolum urun"><h4><span class="b-ikon">📦</span> Ürün / çıktı</h4><p>' + s.urun + '</p></section>';
+    if (s.notlar && s.notlar.length) h += '<section class="bolum egitmen egitmen-ozel"><h4><span class="b-ikon">🧑‍🏫</span> Eğitmen notları, ipuçları ve B planı</h4>' + liste(s.notlar) + '</section>';
+    if (s.sorular && s.sorular.length) {
+      h += '<section class="bolum sorular"><h4><span class="b-ikon">✅</span> Kontrol soruları (ders sonu)</h4><ol>' +
+        s.sorular.map(function (q) { return '<li>' + q[0] + (q[1] ? ' <details class="egitmen-ozel"><summary>cevap</summary><span class="cevap">' + q[1] + '</span></details>' : '') + '</li>'; }).join('') + '</ol></section>';
+    }
+    h += '<section class="bolum notlarim egitmen-ozel"><h4><span class="b-ikon">📝</span> Notlarım (bu tarayıcıda saklanır)</h4><textarea data-not="' + s.id + '" placeholder="Bu ders için kendi notlarınız, grup gözlemleri, değişiklikler…">' + esc(depo.al('not:' + s.id, '')) + '</textarea></section>';
+    h += '</div></article>';
+    return h;
+  }
+
+  /* ---------- Gün sayfası ---------- */
+  function gunSayfasi(no) {
+    var g = K.gunler.filter(function (x) { return x.no === no; })[0];
+    if (!g) return '<div class="kart"><h2>Gün bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';
+    var h = '<div class="kart gun-bas" style="--gc:var(--' + g.renk + ')"><span class="ust-etiket" style="color:var(--' + g.renk + ');font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase">' + g.no + '. Gün</span>' +
+      '<h1>' + esc(g.baslik) + '</h1><p>' + g.ozet + '</p><div class="zaman-cizelge">';
+    g.saatler.forEach(function (s, i) {
+      if (s.slot === 4 || (s.slot < 4 && s.slot + s.sure > 4)) h += '<div class="ogle">🍽️ Öğle arası<br>' + dkToSaat(slotBaslangic(3) + (+ayar.ders)) + '–' + dkToSaat(slotBaslangic(4)) + '</div>';
+      h += '<a href="#/gun/' + g.no + '/' + s.id + '" class="' + (ilerleme[s.id] ? 'bitti' : '') + '"><b>' + dersNo(s) + '. ders · ' + saatAraligi(s.slot, s.sure) + '</b>' + esc(s.kisa || s.baslik) + '</a>';
+    });
+    h += '</div>';
+    if (g.urunler) h += '<h4 style="margin-top:16px">Günün ürünleri</h4>' + liste(g.urunler);
+    if (g.hazirlik) h += '<div class="bilgi uyari egitmen-ozel"><strong>Bu gün için hazırlık:</strong>' + liste(g.hazirlik) + '</div>';
+    h += '<div class="btn-satir"><button class="btn kucuk" data-hepsini="ac">Tüm dersleri aç</button><button class="btn kucuk" data-hepsini="kapat">Tümünü kapat</button><button class="btn kucuk" data-yazdir-gun>🖨️ Günü yazdır</button></div></div>';
+    g.saatler.forEach(function (s) { h += dersKarti(s, g, false); });
+    var onceki = K.gunler.filter(function (x) { return x.no === no - 1; })[0];
+    var sonraki = K.gunler.filter(function (x) { return x.no === no + 1; })[0];
+    h += '<div class="gun-gecis">' + (onceki ? '<a class="btn" href="#/gun/' + onceki.no + '">← ' + onceki.no + '. Gün</a>' : '<span></span>') +
+      (sonraki ? '<a class="btn birincil" href="#/gun/' + sonraki.no + '">' + sonraki.no + '. Gün →</a>' : '<a class="btn birincil egitmen-ozel" href="#/sinav">Deneme sınavı →</a>') + '</div>';
+    return h;
+  }
+
+  /* ---------- İstem kütüphanesi ---------- */
+  function istemSayfasi() {
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Kaynak</span><h1>İstem Kütüphanesi</h1><p>Kurs boyunca kullanılan ' + TUM_ISTEMLER.length +
+      ' hazır istem. Köşeli parantez içindeki <span class="istem"><span class="yer-tutucu">[yer tutucuları]</span></span> kendi bağlamınıza göre değiştirin. Her istemi kopyalayabilir veya projeksiyonda gösterebilirsiniz.</p></div>';
+    h += '<input class="filtre-ara" id="istemAra" type="search" placeholder="İstemlerde ara (ör. rubrik, afiş, MÇM)…">';
+    h += '<div class="filtre" id="istemFiltre"><button class="aktif" data-m="">Tümü</button>' + K.moduller.map(function (m) { return '<button data-m="' + m.id + '">' + m.id + ' · ' + esc(m.kisa) + '</button>'; }).join('') + '</div>';
+    h += '<div id="istemListe">' + TUM_ISTEMLER.map(function (x, i) {
+      return '<div data-istem-i="' + i + '" data-m="' + x.s.modul + '" data-ara="' + esc(normal(x.p.baslik + ' ' + x.p.metin + ' ' + (x.p.arac || ''))) + '">' + istemKutusu(x.p, x.s) + '</div>';
+    }).join('') + '</div><p id="istemBos" hidden>Sonuç bulunamadı.</p>';
+    return h;
+  }
+  function istemFiltreBagla() {
+    var m = '', q = '';
+    function uygula() {
+      var n = 0;
+      $$('#istemListe > div').forEach(function (d) {
+        var g = (!m || d.getAttribute('data-m') === m) && (!q || d.getAttribute('data-ara').indexOf(q) > -1);
+        d.hidden = !g; if (g) n++;
+      });
+      $('#istemBos').hidden = n > 0;
+    }
+    $('#istemFiltre').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      $$('#istemFiltre button').forEach(function (x) { x.classList.remove('aktif'); }); b.classList.add('aktif');
+      m = b.getAttribute('data-m'); uygula();
+    });
+    $('#istemAra').addEventListener('input', function (e) { q = normal(e.target.value.trim()); uygula(); });
+  }
+
+  /* ---------- Araç kütüphanesi ---------- */
+  function aracSayfasi() {
+    var kats = [];
+    Object.keys(K.araclar).forEach(function (k) { var c = K.araclar[k].kat; if (kats.indexOf(c) < 0) kats.push(c); });
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Kaynak</span><h1>Araç Kütüphanesi</h1><p>Kursta kullanılan araçlar, ücret durumu, gereken hesap ve kullanıldığı dersler. ' +
+      'Ücretsiz plan koşulları sık değişir; <strong>kurs öncesi her aracı laboratuvar bilgisayarından ve okul ağından deneyin.</strong></p></div>';
+    h += '<input class="filtre-ara" id="aracAra" type="search" placeholder="Araç ara…">';
+    h += '<div class="filtre" id="aracFiltre"><button class="aktif" data-k="">Tümü</button>' + kats.map(function (c) { return '<button data-k="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
+    h += '<div class="izgara uc" id="aracListe">';
+    Object.keys(K.araclar).forEach(function (k) {
+      var a = K.araclar[k];
+      var kul = ARAC_KULLANIM[k] || [];
+      h += '<div class="kart arac-kart" data-k="' + esc(a.kat) + '" data-ara="' + esc(normal(a.ad + ' ' + a.aciklama + ' ' + a.kat)) + '"><h3><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.ad) + ' ↗</a></h3>' +
+        '<div class="arac-meta"><span class="etiket">' + esc(a.kat) + '</span><span class="etiket">' + esc(a.ucret) + '</span>' + (a.hesap ? '<span class="etiket">👤 ' + esc(a.hesap) + '</span>' : '') + (a.tr ? '<span class="etiket">TR ✓</span>' : '') + '</div>' +
+        '<p>' + a.aciklama + '</p>' +
+        (kul.length ? '<div class="kullanim">Kullanıldığı dersler: ' + kul.map(function (s) { return '<a href="#/gun/' + s.gun + '/' + s.id + '">G' + s.gun + '·' + dersNo(s) + '</a>'; }).join(', ') + '</div>' : '') + '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function aracFiltreBagla() {
+    var k = '', q = '';
+    function uygula() {
+      $$('#aracListe > .kart').forEach(function (d) {
+        d.hidden = !((!k || d.getAttribute('data-k') === k) && (!q || d.getAttribute('data-ara').indexOf(q) > -1));
+      });
+    }
+    $('#aracFiltre').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      $$('#aracFiltre button').forEach(function (x) { x.classList.remove('aktif'); }); b.classList.add('aktif');
+      k = b.getAttribute('data-k'); uygula();
+    });
+    $('#aracAra').addEventListener('input', function (e) { q = normal(e.target.value.trim()); uygula(); });
+  }
+
+  /* ---------- Hazırlık ---------- */
+  function hazirlikSayfasi() {
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Eğitmen</span><h1>Kurs Öncesi Hazırlık</h1><p>Bu kontrol listesi kurs öncesi ve her gün yapılacakları içerir. İşaretleriniz bu tarayıcıda saklanır.</p></div>';
+    K.hazirlik.forEach(function (b, i) {
+      h += '<div class="kart"><h2>' + esc(b.baslik) + '</h2>' + (b.aciklama ? '<p>' + b.aciklama + '</p>' : '') + '<ul class="kontrol">' +
+        b.maddeler.map(function (m, j) {
+          var key = 'hz:' + i + ':' + j;
+          return '<li><label><input type="checkbox" data-hz="' + key + '"' + (depo.al(key, false) ? ' checked' : '') + '><span>' + m + '</span></label></li>';
+        }).join('') + '</ul>' + (b.istem ? istemKutusu(b.istem) : '') + '</div>';
+    });
+    return h;
+  }
+
+  /* ---------- Dosyalar ---------- */
+  function dosyaSayfasi() {
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Kaynak</span><h1>Dosyalar ve Şablonlar</h1><p>Derslerde kullanılan veri setleri, şablonlar, kodlar ve yardımcı sayfalar. Dosyaları indirip kursiyerlerle ortak klasörde (ör. Google Drive) paylaşabilirsiniz.</p></div><div class="izgara iki">';
+    K.dosyalar.forEach(function (d) {
+      h += '<div class="kart arac-kart"><h3>' + esc(d.ad) + '</h3><div class="arac-meta"><span class="etiket">' + esc(d.tur) + '</span></div><p>' + d.aciklama + '</p>' +
+        '<div class="btn-satir" style="margin-top:10px"><a class="btn birincil kucuk" href="' + esc(d.yol) + '"' + (d.ac ? ' target="_blank" rel="noopener"' : ' download') + '>' + (d.ac ? 'Aç ↗' : 'İndir ⬇') + '</a></div>' +
+        (d.ilgili ? '<div class="kullanim">İlgili dersler: ' + d.ilgili.map(function (id) { var s = saatBul(id); return s ? '<a href="#/gun/' + s.gun + '/' + s.id + '">G' + s.gun + '·' + dersNo(s) + '</a>' : ''; }).join(', ') + '</div>' : '') + '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- Deneme sınavı ---------- */
+  var HARF = ['A', 'B', 'C', 'D', 'E'];
+  function sinavSayfasi() {
+    if (document.documentElement.classList.contains('kursiyer')) return '<div class="kart"><h2>Bu bölüm eğitmene özeldir.</h2><p>Kursiyer modu açıkken deneme sınavı gösterilmez.</p></div>';
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Ölçme ve değerlendirme</span><h1>Deneme Sınavı · 50 soru</h1><p>' + K.sinavBilgi + '</p></div>';
+    var say = {}; K.sinav.forEach(function (q) { say[q.m] = (say[q.m] || 0) + 1; });
+    h += '<div class="kart"><h3>Soru dağılımı (modüllere göre)</h3><div class="btn-satir">' + K.moduller.map(function (m) { return '<span class="etiket">' + m.id + ': ' + (say[m.id] || 0) + ' soru</span>'; }).join('') + '</div>' +
+      '<div class="btn-satir" style="margin-top:14px"><button class="btn birincil" id="sinavYansit">📽️ Projeksiyonda sınav modu</button><button class="btn" id="cevapGoster">Tüm cevapları göster</button><button class="btn" id="kitapcikYazdir">🖨️ Soru kitapçığı yazdır (cevapsız)</button><a class="btn" href="dosyalar/sinav-google-form.gs" download>Google Form oluşturucu (.gs)</a></div></div>';
+    h += '<div id="sinavListe">';
+    K.sinav.forEach(function (q, i) {
+      h += '<div class="soru" data-soru="' + i + '"><div class="soru-bas"><b>' + (i + 1) + '.</b><div>' + esc(q.s) + ' <span class="etiket">' + q.m + '</span></div></div><ul class="secenekler">' +
+        q.o.map(function (o, j) { return '<li class="' + (j === q.d ? 'dogru' : '') + '"><b>' + HARF[j] + ')</b> ' + esc(o) + '</li>'; }).join('') +
+        '</ul><button class="btn kucuk" data-soru-ac>Cevabı göster</button><div class="aciklama"><strong>Doğru cevap: ' + HARF[q.d] + '</strong> – ' + esc(q.a) + '</div></div>';
+    });
+    h += '</div><details class="kart"><summary><strong>Cevap anahtarı</strong></summary><div class="cevap-anahtari" style="margin-top:12px">' +
+      K.sinav.map(function (q, i) { return '<span>' + (i + 1) + '-' + HARF[q.d] + '</span>'; }).join('') + '</div></details>';
+    return h;
+  }
+
+  /* ---------- Arama ---------- */
+  var ARAMA_DIZIN = null;
+  function aramaDizini() {
+    if (ARAMA_DIZIN) return ARAMA_DIZIN;
+    ARAMA_DIZIN = [];
+    TUM_SAATLER.forEach(function (s) {
+      var link = '#/gun/' + s.gun + '/' + s.id;
+      var yer = s.gun + '. Gün · ' + dersNo(s) + '. ders';
+      ARAMA_DIZIN.push({ b: s.baslik, y: yer, l: link, t: normal(s.baslik + ' ' + duzMetin(s.ozet) + ' ' + s.kazanimlar.join(' ') + ' ' + duzMetin((s.adimlar || []).join(' ')) + ' ' + (s.araclar || []).map(function (a) { return K.araclar[a] ? K.araclar[a].ad : a; }).join(' ')) });
+      (s.istemler || []).forEach(function (p) { ARAMA_DIZIN.push({ b: '💬 ' + p.baslik, y: yer + ' · istem', l: link, t: normal(p.baslik + ' ' + p.metin) }); });
+    });
+    Object.keys(K.araclar).forEach(function (k) { var a = K.araclar[k]; ARAMA_DIZIN.push({ b: '🛠️ ' + a.ad, y: 'Araç Kütüphanesi · ' + a.kat, l: '#/araclar', t: normal(a.ad + ' ' + duzMetin(a.aciklama)) }); });
+    K.dosyalar.forEach(function (d) { ARAMA_DIZIN.push({ b: '📁 ' + d.ad, y: 'Dosyalar', l: '#/dosyalar', t: normal(d.ad + ' ' + duzMetin(d.aciklama)) }); });
+    return ARAMA_DIZIN;
+  }
+  function ara(q) {
+    var kutu = $('#aramaSonuc');
+    var n = normal(q.trim());
+    if (n.length < 2) { kutu.hidden = true; return; }
+    var kelimeler = n.split(/\s+/);
+    var sonuc = aramaDizini().filter(function (x) { return kelimeler.every(function (k) { return x.t.indexOf(k) > -1; }); }).slice(0, 30);
+    kutu.innerHTML = sonuc.length ? sonuc.map(function (x) { return '<a href="' + x.l + '">' + esc(x.b) + '<small>' + esc(x.y) + '</small></a>'; }).join('') : '<p style="padding:8px 10px;margin:0;color:var(--muted)">Sonuç yok.</p>';
+    kutu.hidden = false;
+  }
+
+  /* ---------- Projeksiyon ---------- */
+  var Y = { slaytlar: [], i: 0, olcek: depo.al('yolcek', 1), sinav: false };
+  function yansitAc(slaytlar, baslangic, secenek) {
+    Y.slaytlar = slaytlar; Y.i = baslangic || 0; Y.sinav = !!(secenek && secenek.sinav);
+    var y = $('#yansitma'); y.hidden = false; y.style.setProperty('--ys', Y.olcek);
+    document.body.style.overflow = 'hidden';
+    var cb = $('#yansitmaCevap');
+    if (Y.sinav && !cb) {
+      cb = document.createElement('button'); cb.className = 'btn'; cb.id = 'yansitmaCevap'; cb.textContent = 'Cevabı göster (C)';
+      $('#yansitmaKopyala').parentNode.insertBefore(cb, $('#yansitmaKopyala'));
+      cb.addEventListener('click', function () { $('#yansitmaGovde').classList.toggle('cevap-acik'); });
+    }
+    if (cb) cb.hidden = !Y.sinav;
+    yansitCiz();
+  }
+  function yansitCiz() {
+    var s = Y.slaytlar[Y.i]; if (!s) return;
+    var g = $('#yansitmaGovde'); g.classList.remove('cevap-acik');
+    g.innerHTML = s.html; g.scrollTop = 0;
+    $('#yansitmaSayac').textContent = (Y.i + 1) + ' / ' + Y.slaytlar.length;
+    $('#yansitmaKopyala').hidden = !s.kopya;
+    $('#yansitmaGeri').disabled = Y.i === 0; $('#yansitmaIleri').disabled = Y.i === Y.slaytlar.length - 1;
+  }
+  function yansitKapat() { $('#yansitma').hidden = true; document.body.style.overflow = ''; Y.slaytlar = []; }
+  function dersSlaytlari(s) {
+    var md = MOD[s.modul];
+    var et = '<span class="y-etiket">' + s.gun + '. Gün · ' + dersNo(s) + '. ders · ' + md.id + ' ' + esc(md.kisa) + '</span>';
+    var sl = [];
+    sl.push({ html: et + '<h1>' + esc(s.baslik) + '</h1><h2>Bu derste…</h2><ul>' + s.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' });
+    if (s.akis) sl.push({ html: et + '<h2>Ders akışı</h2><table>' + s.akis.map(function (r) { return '<tr><td style="white-space:nowrap">' + esc(r[0]) + ' dk</td><td><strong>' + r[1] + '</strong>' + (r[2] ? '<div style="font-size:.62em;color:#cbd5e1;margin-top:.2em">' + r[2] + '</div>' : '') + '</td></tr>'; }).join('') + '</table>' });
+    if (s.adimlar && s.adimlar.length) {
+      for (var i = 0; i < s.adimlar.length; i += 7) {
+        sl.push({ html: et + '<h2>Uygulama adımları' + (s.adimlar.length > 7 ? ' (' + (i / 7 + 1) + ')' : '') + '</h2><ol start="' + (i + 1) + '">' + s.adimlar.slice(i, i + 7).map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ol>' });
+      }
+    }
+    (s.istemler || []).forEach(function (p) { if (!p.kod) sl.push({ html: et + '<h2>💬 ' + esc(p.baslik) + '</h2><pre>' + yerTutucu(p.metin) + '</pre>', kopya: p.metin }); });
+    if (s.urun) sl.push({ html: et + '<h2>📦 Ürün / çıktı</h2><p>' + s.urun + '</p>' });
+    return sl;
+  }
+  function sinavSlaytlari() {
+    return K.sinav.map(function (q, i) {
+      return { html: '<span class="y-etiket">Deneme sınavı · ' + q.m + '</span><h2>' + (i + 1) + '. ' + esc(q.s) + '</h2><ul class="secenekler" style="font-size:.9em">' +
+        q.o.map(function (o, j) { return '<li class="' + (j === q.d ? 'dogru' : '') + '"><b>' + HARF[j] + ')</b> ' + esc(o) + '</li>'; }).join('') + '</ul><p class="aciklama" style="font-size:.7em">' + esc(q.a) + '</p>' };
+    });
+  }
+
+  /* ---------- Zamanlayıcı ---------- */
+  var Z = { toplam: 600, kalan: 600, calisiyor: false, t: null };
+  function zGoster() {
+    var m = Math.floor(Z.kalan / 60), s = Z.kalan % 60, yazi = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    var e = $('#sayacEkran'); e.textContent = yazi; e.classList.toggle('bitti', Z.kalan === 0);
+    var b = $('#ySayac'); if (b) { b.textContent = yazi; b.classList.toggle('bitti', Z.kalan === 0); }
+    $('#sayacBasla').textContent = Z.calisiyor ? 'Duraklat' : 'Başlat';
+    document.title = Z.calisiyor ? '⏱ ' + yazi + ' · Marifet' : 'Marifet YZ ve Proje Yönetimi – Eğitmen Rehberi';
+  }
+  function zDur() { Z.calisiyor = false; clearInterval(Z.t); zGoster(); }
+  function zBasla() {
+    if (Z.kalan === 0) Z.kalan = Z.toplam;
+    Z.calisiyor = true; clearInterval(Z.t);
+    Z.t = setInterval(function () {
+      Z.kalan = Math.max(0, Z.kalan - 1);
+      if (Z.kalan === 0) { zDur(); zBip(); }
+      zGoster();
+    }, 1000);
+    zGoster();
+  }
+  function zBip() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var c = new AC(); [0, .35, .7].forEach(function (d) {
+        var o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination);
+        g.gain.setValueAtTime(.2, c.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d + .3);
+        o.start(c.currentTime + d); o.stop(c.currentTime + d + .3);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- Kod dosyalarını istem kutularına yükleme ---------- */
+  var DOSYA_ONBELLEK = {};
+  function dosyalariYukle() {
+    $$('pre[data-dosya]').forEach(function (pre) {
+      var yol = pre.getAttribute('data-dosya');
+      function yaz(m) { pre.textContent = m; }
+      if (DOSYA_ONBELLEK[yol]) { yaz(DOSYA_ONBELLEK[yol]); return; }
+      if (!window.fetch) return;
+      fetch(yol).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (m) { DOSYA_ONBELLEK[yol] = m; yaz(m); })
+        .catch(function () { /* yerel dosyadan açıldıysa yer tutucu metin kalır */ });
+    });
+  }
+
+  /* ---------- Yönlendirme ---------- */
+  function yonlendir() {
+    var hash = location.hash.replace(/^#\/?/, '');
+    var p = hash.split('/');
+    var html, aktif = { sayfa: p[0] || 'ana' }, odak = null;
+    $('#aramaSonuc').hidden = true;
+    if (!p[0]) html = anaSayfa();
+    else if (p[0] === 'gun') { aktif.gun = +p[1]; aktif.saat = p[2] || null; html = gunSayfasi(+p[1]); odak = p[2]; }
+    else if (p[0] === 'istemler') html = istemSayfasi();
+    else if (p[0] === 'araclar') html = aracSayfasi();
+    else if (p[0] === 'hazirlik') html = hazirlikSayfasi();
+    else if (p[0] === 'dosyalar') html = dosyaSayfasi();
+    else if (p[0] === 'sinav') html = sinavSayfasi();
+    else html = '<div class="kart"><h2>Sayfa bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';
+    $('#icerik').innerHTML = html;
+    yanMenu(aktif);
+    $('#yanMenu').classList.remove('acik'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+    dosyalariYukle();
+    if (p[0] === 'istemler') istemFiltreBagla();
+    if (p[0] === 'araclar') aracFiltreBagla();
+    if (odak) {
+      var el = document.getElementById(odak);
+      if (el) { dersAcKapat(el, true); setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+    } else { window.scrollTo(0, 0); }
+    var bas = $('#icerik h1'); document.title = (bas ? bas.textContent + ' · ' : '') + 'Marifet Eğitmen Rehberi';
+  }
+  function dersAcKapat(art, ac) {
+    var b = $('.saat-ac', art), g = $('.saat-govde', art);
+    if (!b || !g) return;
+    var acik = typeof ac === 'boolean' ? ac : b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', acik ? 'true' : 'false'); g.hidden = !acik;
+  }
+  function yazdir(secici) {
+    var gizli = $$('.saat-govde[hidden]');
+    if (secici) {
+      document.body.classList.add('tek-yazdir');
+      $$('.saat').forEach(function (a) { if (a.id !== secici) a.style.display = 'none'; });
+      $$('.gun-bas').forEach(function (a) { a.style.display = 'none'; });
+    }
+    gizli.forEach(function (g) { g.hidden = false; });
+    setTimeout(function () {
+      window.print();
+      gizli.forEach(function (g) { g.hidden = true; });
+      $$('.saat, .gun-bas').forEach(function (a) { a.style.display = ''; });
+    }, 50);
+  }
+
+  /* ---------- Olaylar ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var ac = t.closest('.saat-ac'); if (ac) { dersAcKapat(ac.closest('.saat')); return; }
+    var kb = t.closest('[data-kopyala]'); if (kb) { var pre = kb.closest('.istem').querySelector('pre'); kopyala(pre.textContent); return; }
+    var yi = t.closest('[data-yansit-istem]');
+    if (yi) { var pr = yi.closest('.istem'); yansitAc([{ html: '<h2>💬 ' + esc($('strong', pr).textContent) + '</h2>' + '<pre>' + $('pre', pr).innerHTML + '</pre>', kopya: $('pre', pr).textContent }]); return; }
+    var yd = t.closest('[data-yansit-ders]'); if (yd) { yansitAc(dersSlaytlari(saatBul(yd.getAttribute('data-yansit-ders')))); return; }
+    var yz = t.closest('[data-yazdir-ders]'); if (yz) { yazdir(yz.getAttribute('data-yazdir-ders')); return; }
+    if (t.closest('[data-yazdir-gun]')) { yazdir(null); return; }
+    var hp = t.closest('[data-hepsini]'); if (hp) { var a = hp.getAttribute('data-hepsini') === 'ac'; $$('.saat').forEach(function (x) { dersAcKapat(x, a); }); return; }
+    var sa = t.closest('[data-soru-ac]'); if (sa) { var sq = sa.closest('.soru'); sq.classList.toggle('acik'); sa.textContent = sq.classList.contains('acik') ? 'Cevabı gizle' : 'Cevabı göster'; return; }
+    if (t.closest('#cevapGoster')) { var l = $('#sinavListe'); l.classList.toggle('goster-cevap'); t.closest('#cevapGoster').textContent = l.classList.contains('goster-cevap') ? 'Cevapları gizle' : 'Tüm cevapları göster'; return; }
+    if (t.closest('#sinavYansit')) { yansitAc(sinavSlaytlari(), 0, { sinav: true }); return; }
+    if (t.closest('#kitapcikYazdir')) { var sl = $('#sinavListe'); sl.classList.remove('goster-cevap'); $$('.soru.acik').forEach(function (x) { x.classList.remove('acik'); }); window.print(); return; }
+    var kp = t.closest('[data-kapat]'); if (kp) { $('#' + kp.getAttribute('data-kapat')).hidden = true; return; }
+    if (!t.closest('.arama')) $('#aramaSonuc').hidden = true;
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches('[data-tamam]')) {
+      var id = t.getAttribute('data-tamam');
+      if (t.checked) ilerleme[id] = true; else delete ilerleme[id];
+      depo.yaz('ilerleme', ilerleme);
+      var art = document.getElementById(id); if (art) art.classList.toggle('tamamlandi', t.checked);
+      var h = location.hash.replace(/^#\/?/, '').split('/');
+      yanMenu({ sayfa: h[0], gun: +h[1], saat: h[2] || null });
+      bildir(t.checked ? 'Ders tamamlandı olarak işaretlendi' : 'İşaret kaldırıldı');
+    }
+    if (t.matches('[data-hz]')) depo.yaz(t.getAttribute('data-hz'), t.checked);
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.matches('[data-not]')) {
+      clearTimeout(t._z);
+      t._z = setTimeout(function () { var v = t.value; if (v) depo.yaz('not:' + t.getAttribute('data-not'), v); else depo.sil('not:' + t.getAttribute('data-not')); }, 400);
+    }
+  });
+
+  $('#menuBtn').addEventListener('click', function () {
+    var y = $('#yanMenu'); y.classList.toggle('acik'); this.setAttribute('aria-expanded', y.classList.contains('acik') ? 'true' : 'false');
+  });
+  var aramaK = $('#aramaKutusu');
+  aramaK.addEventListener('input', function () { ara(this.value); });
+  aramaK.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { this.value = ''; $('#aramaSonuc').hidden = true; }
+    if (e.key === 'Enter') { var f = $('#aramaSonuc a'); if (f) { location.hash = f.getAttribute('href'); this.blur(); } }
+  });
+  $('#aramaSonuc').addEventListener('click', function (e) { if (e.target.closest('a')) { $('#aramaSonuc').hidden = true; aramaK.value = ''; } });
+
+  $('#temaBtn').addEventListener('click', function () {
+    var kok = document.documentElement;
+    var simdi = kok.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var yeni = simdi === 'dark' ? 'light' : 'dark';
+    kok.setAttribute('data-theme', yeni); depo.yaz('tema', yeni);
+  });
+
+  // Ayarlar
+  $('#ayarBtn').addEventListener('click', function () {
+    var f = $('#ayarForm');
+    f.baslangic.value = ayar.baslangic; f.ders.value = ayar.ders; f.ara.value = ayar.ara; f.ogle.value = ayar.ogle;
+    f.kursiyer.checked = document.documentElement.classList.contains('kursiyer');
+    $('#ayarModal').hidden = false;
+  });
+  $('#ayarForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = this;
+    ayar = { baslangic: f.baslangic.value || '08:30', ders: +f.ders.value || 50, ara: +f.ara.value || 0, ogle: +f.ogle.value || 0 };
+    depo.yaz('ayar', ayar);
+    document.documentElement.classList.toggle('kursiyer', f.kursiyer.checked);
+    depo.yaz('kursiyer', f.kursiyer.checked);
+    $('#ayarModal').hidden = true; yonlendir(); bildir('Ayarlar kaydedildi');
+  });
+  $('#ayarModal').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+  $('#notlariIndir').addEventListener('click', function () {
+    var satirlar = [];
+    TUM_SAATLER.forEach(function (s) { var n = depo.al('not:' + s.id, ''); if (n) satirlar.push(s.gun + '. Gün · ' + dersNo(s) + '. ders · ' + s.baslik + '\n' + n + '\n'); });
+    if (!satirlar.length) { bildir('Henüz not yok'); return; }
+    var blob = new Blob(['Marifet Eğitmen Notlarım\n\n' + satirlar.join('\n')], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'marifet-egitmen-notlarim.txt'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('#ilerlemeSifirla').addEventListener('click', function () {
+    if (!confirm('Tüm "tamamlandı" işaretleri silinsin mi? (Notlarınız silinmez.)')) return;
+    ilerleme = {}; depo.yaz('ilerleme', ilerleme); $('#ayarModal').hidden = true; yonlendir(); bildir('İlerleme sıfırlandı');
+  });
+
+  // Zamanlayıcı
+  $('#sayacBtn').addEventListener('click', function () { var p = $('#sayacPanel'); p.hidden = !p.hidden; });
+  $$('.sayac-hazir button').forEach(function (b) {
+    b.addEventListener('click', function () { zDur(); Z.toplam = Z.kalan = (+b.getAttribute('data-dk')) * 60; zGoster(); });
+  });
+  $('#sayacBasla').addEventListener('click', function () { if (Z.calisiyor) zDur(); else zBasla(); });
+  $('#sayacSifirla').addEventListener('click', function () { zDur(); Z.kalan = Z.toplam; zGoster(); });
+  $('#sayacBuyut').addEventListener('click', function () {
+    yansitAc([{ html: '<span class="y-etiket">Etkinlik süresi</span><div class="y-sayac" id="ySayac"></div>' }]); zGoster();
+  });
+
+  // Projeksiyon kontrolleri
+  $('#yansitmaKapat').addEventListener('click', yansitKapat);
+  $('#yansitmaIleri').addEventListener('click', function () { if (Y.i < Y.slaytlar.length - 1) { Y.i++; yansitCiz(); } });
+  $('#yansitmaGeri').addEventListener('click', function () { if (Y.i > 0) { Y.i--; yansitCiz(); } });
+  $('#yansitmaBuyut').addEventListener('click', function () { Y.olcek = Math.min(2, Y.olcek + .1); $('#yansitma').style.setProperty('--ys', Y.olcek); depo.yaz('yolcek', Y.olcek); });
+  $('#yansitmaKucult').addEventListener('click', function () { Y.olcek = Math.max(.6, Y.olcek - .1); $('#yansitma').style.setProperty('--ys', Y.olcek); depo.yaz('yolcek', Y.olcek); });
+  $('#yansitmaKopyala').addEventListener('click', function () { var s = Y.slaytlar[Y.i]; if (s && s.kopya) kopyala(s.kopya); });
+  document.addEventListener('keydown', function (e) {
+    if ($('#yansitma').hidden) {
+      if (e.key === 'Escape') { $('#ayarModal').hidden = true; $('#sayacPanel').hidden = true; }
+      if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); aramaK.focus(); }
+      return;
+    }
+    if (e.key === 'Escape') yansitKapat();
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); $('#yansitmaIleri').click(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); $('#yansitmaGeri').click(); }
+    else if (e.key === '+' || e.key === '=') $('#yansitmaBuyut').click();
+    else if (e.key === '-') $('#yansitmaKucult').click();
+    else if ((e.key === 'c' || e.key === 'C') && Y.sinav) $('#yansitmaGovde').classList.toggle('cevap-acik');
+  });
+
+  window.addEventListener('hashchange', yonlendir);
+  zGoster();
+  yonlendir();
+})();

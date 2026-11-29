@@ -1,0 +1,140 @@
+/* Kurs genel bilgileri, modüller, hazırlık listesi ve dosyalar */
+window.KURS = window.KURS || {};
+window.KURS.gunler = window.KURS.gunler || [];
+
+window.KURS.meta = {
+  ad: 'Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu',
+  kurum: 'MEB · Millî Eğitim Akademisi · Mesleki Gelişim Programı',
+  kod: '3.02.03.02.103',
+  giris: 'Bu site, 40 ders saatlik kursu <strong>5 gün × 8 ders saati</strong> olarak planlar. Her ders için kazanımlar, dakika dakika akış, kullanılacak araçlar, adım adım uygulama, kopyalanabilir hazır istemler, beklenen ürün, eğitmen notları ve kontrol soruları hazırdır. İlk 24 saat (1–3. gün) yapay zekâ, sonraki 14 saat proje yönetimi ve eğiticilik becerileri, son 2 saat sınavdır.',
+  kazanimlar: [
+    'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029) hedeflerini ve eğitim uygulamalarını bilir.',
+    'Yapay zekâ okuryazarlığı kazanarak etkili istem yazma tekniklerini (5S modeli, rol, ton, kısıtlama, çıktı formatı) uygular.',
+    'Büyük dil modelleri ile müfredat içerikleri, afiş, kavram kartı, infografik, ders klibi, kısa animasyon, avatar ve sesli anlatım materyalleri üretir.',
+    'Farklı yapay zekâ araçlarından alınan çıktıları birleştirip düzenler; içerik doğrulama, telif hakkı, kişisel/öğrenci verisi mahremiyeti ve etik ilkelere uygun hareket eder.',
+    'Makine öğrenmesi problem türlerini ve temel işlem basamaklarını kavrar.',
+    'Teachable Machine ile örnek bir sınıflandırma modeli eğitir.',
+    'Orange yazılımı ile temel veri işleme, görselleştirme ve karar ağacı uygulaması yapar.',
+    'Yapay sinir ağlarının temel yapısını ve derin öğrenmenin çalışma mantığını açıklar; STEM odaklı gerçek hayat problemlerine yönelik yapay zekâ çözüm örneklerini kavrar.',
+    'Yapay zekâ ajanı, sohbet botu ve otomasyon arasındaki farkları açıklar; görev tanımlama, araç kullanımı, insan onayı ve çıktı doğrulama adımlarını içeren basit bir ajan uygulaması geliştirir ve test eder.',
+    'Proje hazırlama süreçlerini, Sorun Ağacını, Mantıksal Çerçeve Matrisini (MÇM), faaliyet planlamasını ve bütçelendirmeyi uygular.',
+    'Ulusal (TÜBİTAK, TEKNOFEST, kalkınma ajansları vb.) ve uluslararası (Erasmus+/AB) fon sağlayan kuruluşların yapısını bilir ve örnek proje teklif dosyası hazırlar.',
+    'Proje ekiplerinin yönetimini, iletişim ve görünürlük çalışmalarını, risk yönetimini, izleme-değerlendirme ve etki analizini yürütür.',
+    'Yetişkin eğitimi ilkelerini, katılımcı merkezli öğretim tekniklerini (vaka, senaryo, simülasyon), kolaylaştırıcılık/mentorluk becerilerini ve yetişkinlerle etkili iletişim yöntemlerini eğitim oturumlarında uygular.'
+  ],
+  grupProjesi:
+    '<p>İlk derste kursiyerler <strong>4 gruba (5’er kişi)</strong> ayrılır ve her grup bir tema seçer. Kurs boyunca tüm ürünler bu tema üzerinde üretilir; son gün proje teklifi ve mini eğitim oturumu olarak sunulur.</p>' +
+    '<p><strong>Önerilen temalar:</strong> Sıfır Atık ve Geri Dönüşüm · Afet Bilinci · Dijital Vatandaşlık ve Güvenli İnternet · Okuma Kültürü (veya kursiyerlerin önerdiği tema).</p>' +
+    '<p><strong>Ürün zinciri:</strong> eylem önerisi → istem kütüphanesi → afiş, infografik, kavram kartları → video, avatar klibi, seslendirme, şarkı → dijital portfolyo → Teachable Machine modeli → Orange analizi → STEM proje fikri → proje asistanı ajanı → YZ entegreli ders tasarımı → sorun ağacı, MÇM, Gantt, bütçe → ekip/iletişim/risk/İ-D planları → proje teklifi + mini eğitim oturumu.</p>',
+  kullanim:
+    '<ul>' +
+    '<li><strong>Gün sayfası:</strong> saat çizelgesi + 8 ders kartı. Kartı açınca akış, adımlar ve istemler görünür.</li>' +
+    '<li><strong>📽️ Projeksiyonda göster:</strong> dersin kazanımları, akışı, adımları ve istemleri slayt gibi tam ekranda açılır (←/→ geçiş, A+/A− yazı boyutu, Esc çıkış). Eğitmen notları yansıtılmaz.</li>' +
+    '<li><strong>Kopyala / Yansıt:</strong> her istemi tek tıkla panoya alın veya büyük ekranda gösterin. <span class="etiket">[köşeli parantez]</span> kısımlarını değiştirin.</li>' +
+    '<li><strong>⏱ Zamanlayıcı:</strong> grup çalışmaları için sağ üstte; “Büyük göster” ile projeksiyona yansıtılır.</li>' +
+    '<li><strong>Tamamlandı + Notlarım:</strong> ilerleme ve notlar bu tarayıcıda saklanır; Ayarlar’dan notlarınızı indirebilirsiniz.</li>' +
+    '<li><strong>⚙️ Ayarlar:</strong> başlangıç saati, ders/teneffüs/öğle süreleri ve kursiyer modu.</li>' +
+    '<li><strong>Arama:</strong> “/” tuşuyla aramaya geçin; ders, istem, araç ve dosyalarda arar.</li>' +
+    '</ul>',
+  kosullar:
+    '<ul>' +
+    '<li>Kursiyer sayısı her eğitim ortamı için en fazla <strong>20</strong>; eğitim, kursiyer sayısı kadar internet bağlantılı bilgisayar ve projeksiyon/etkileşimli tahta bulunan bilgisayar laboratuvarında uygulamalı yapılır.</li>' +
+    '<li>Yöntemler: aktif öğrenme, problem temelli öğrenme, vaka analizi, grup çalışması, atölye ve senaryo tabanlı öğretim.</li>' +
+    '<li>Ölçme: tüm konuları kapsayan <strong>50 soruluk, 5 seçenekli</strong> çoktan seçmeli test; 100 tam puan üzerinden <strong>50 ve üzeri</strong> alanlar başarılıdır ve “Kurs Belgesi” alır.</li>' +
+    '<li>MEB hizmet içi eğitimlerinde bir ders saati <strong>50 dakikadır</strong>; mazeretsiz devam zorunludur, mazeretli devamsızlık toplam sürenin beşte birini aşamaz (güncel yönetmeliği kontrol edin).</li>' +
+    '</ul>'
+};
+
+window.KURS.moduller = [
+  { id: 'M1', ad: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)', kisa: 'Politika Belgesi', saat: 1 },
+  { id: 'M2', ad: 'Yapay Zekâ Okuryazarlığı, Araç Seçimi ve Prompt Mühendisliği', kisa: 'Okuryazarlık & İstem', saat: 3 },
+  { id: 'M3', ad: 'Üretken YZ ile Eğitim Materyalleri ve İçerik Üretimi', alt: 'Görsel (afiş, infografik, kavram kartı) · video ve animasyon (avatar, altyazı, senaryo) · ses/müzik · içerik iş akışı ve portfolyo', kisa: 'Üretken YZ', saat: 6 },
+  { id: 'M4', ad: 'Makine Öğrenmesi, Veri Analitiği ve Uygulamaları', alt: 'Problem türleri, veri ön işleme, Teachable Machine, Orange ile görselleştirme ve karar ağacı', kisa: 'Makine Öğrenmesi', saat: 5 },
+  { id: 'M5', ad: 'Derin Öğrenme, Yapay Sinir Ağları ve STEM', kisa: 'Derin Öğrenme & STEM', saat: 2 },
+  { id: 'M6', ad: 'Yapay Zekâ Ajanları ve İnsan Denetimli İş Akışları', alt: 'Ajan/sohbet botu/otomasyon ayrımı, görev tanımlama, araç kullanımı, insan onayı, basit ajan uygulaması, doğrulama ve test', kisa: 'YZ Ajanları', saat: 4 },
+  { id: 'M7', ad: 'Etik, Veri Güvenliği ve Yetişkin Eğitimi Pedagojisi', kisa: 'Etik & Pedagoji', saat: 3 },
+  { id: 'M8', ad: 'Proje Temelleri ve PDY Aşamaları', alt: 'Proje kavramı, PDY (analiz, planlama, uygulama, değerlendirme), TÜBİTAK, kalkınma ajansları, Erasmus+', kisa: 'Proje & PDY', saat: 3 },
+  { id: 'M9', ad: 'Mantıksal Çerçeve Yaklaşımı ve Tasarım', alt: 'Sorun ağacı ve ihtiyaç analizi, MÇM, faaliyet planlaması ve bütçe', kisa: 'MÇY & MÇM', saat: 4 },
+  { id: 'M10', ad: 'Proje Ekip Yönetimi, Risk ve Sürdürülebilirlik', alt: 'Ekip yönetimi, iletişim ve görünürlük, risk yönetimi, izleme-değerlendirme ve etki analizi', kisa: 'Ekip, Risk, İ-D', saat: 3 },
+  { id: 'M11', ad: 'Eğitici Becerileri ve Uygulamalı Proje Sunumları', alt: 'Vaka, senaryo, simülasyon, oyunlaştırma; proje teklifi ve mini eğitim oturumu', kisa: 'Eğiticilik & Sunum', saat: 4 },
+  { id: 'M12', ad: 'Ölçme ve Değerlendirme (Sınav)', kisa: 'Sınav', saat: 2 }
+];
+
+window.KURS.sinavBilgi = 'Resmî programdaki ölçme biçimine uygun hazırlanmış 50 soruluk, 5 seçenekli deneme sınavı. Her soru 2 puandır; 25 doğru = 50 puan (başarı sınırı). Sorular modüllere ders saatiyle orantılı dağıtılmıştır. <strong>Site herkese açık olduğundan gerçek sınavda soruları değiştirerek veya karıştırarak kullanın.</strong> Google Formlar’da otomatik puanlanan test oluşturmak için aşağıdaki Apps Script dosyasını kullanabilirsiniz.';
+
+window.KURS.hazirlik = [
+  {
+    baslik: '1) Kurstan 2–3 hafta önce: laboratuvar ve ağ',
+    maddeler: [
+      '20 bilgisayar, projeksiyon/etkileşimli tahta, hoparlör; mümkünse her bilgisayarda <strong>web kamerası ve mikrofon</strong> (Teachable Machine, ses kaydı). Yoksa 4 grup için en az 4 kameralı bilgisayar.',
+      'Güncel Chrome veya Edge tarayıcısı; açılır pencere ve kamera/mikrofon izinleri açık.',
+      '<strong>Orange Data Mining</strong> tüm bilgisayarlara kurulu (orangedatamining.com/download – yönetici yetkisi gerekir). Açılışta “Datasets” penceresinin çalıştığını deneyin.',
+      'Video düzenleme: Windows 11’de yerleşik <strong>Clipchamp</strong> veya CapCut masaüstü uygulaması.',
+      '<strong>Ağ testi:</strong> Araç Kütüphanesi’ndeki tüm adresleri laboratuvar bilgisayarından ve okul ağından açın. Engellenen siteler için il/ilçe BT birimiyle iletişime geçin; gerekirse mobil erişim noktası yedeği hazırlayın.',
+      'Okul (Workspace for Education) hesaplarında Gemini, NotebookLM, AI Studio ve Apps Script yönetici tarafından kapatılmış olabilir; kursiyerlerin <strong>kişisel Google hesabı</strong> kullanmasını planlayın.'
+    ]
+  },
+  {
+    baslik: '2) Kurstan 1 hafta önce: kursiyer hesapları',
+    aciklama: 'Hesap açmayı kursun ilk saatine bırakmayın. Aşağıdaki e-postayı kursiyerlere gönderin.',
+    maddeler: [
+      '<strong>Google hesabı</strong> (Gemini, Gem’ler, NotebookLM, Google AI Studio, E-Tablolar/Apps Script, Teachable Machine’i Drive’a kaydetme, Formlar, Sites).',
+      '<strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
+      '<strong>Canva</strong> hesabı (öğretmenler Canva Eğitim için başvurabilir; doğrulama birkaç gün sürebilir).',
+      'ChatGPT, Padlet, Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (isteğe bağlı) için ücretsiz hesap. Google ile giriş seçeneği olanlar hızlıdır.',
+      'Kursiyerlerden kendi branşlarından bir konu/kazanım ve bir ders planı örneği getirmelerini isteyin (öğrenci verisi olmadan).'
+    ],
+    istem: { baslik: 'Kursiyerlere hazırlık e-postası taslağı', arac: 'ChatGPT / Gemini', metin: 'Bir eğitici eğitimi kursuna katılacak öğretmenlere gönderilecek resmî ama sıcak bir hazırlık e-postası yaz. Kurs: "Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi", [TARİH] tarihleri arasında, [YER] adresinde, 5 gün, 08.30–17.10.\nE-postada şunlar olsun:\n1) Kurstan önce açılması gereken hesaplar: Google, Microsoft, Canva (öğretmen hesabı), ChatGPT, Padlet.\n2) Getirilecekler: kendi branşından bir konu/kazanım, varsa kulaklık.\n3) Öğrenci verisi içeren hiçbir dosyanın getirilmemesi gerektiği.\n4) Sınav bilgisi: 50 soru, 5 seçenek, 50 puan ve üzeri başarılı.\nEn fazla 200 kelime, maddeli, konu satırı önerisiyle.' }
+  },
+  {
+    baslik: '3) Materyaller',
+    maddeler: [
+      'Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029) PDF’i (YEĞİTEK) – yerel kopyası ortak klasörde.',
+      'MEB YZ etik belgeleri: Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi, Eğitimde YZ Uygulamaları Etik Kılavuzu, YAZEK bilgilendirmesi (yazek.meb.gov.tr) – güncel sürümler.',
+      'Fon rehberleri (güncel): TÜBİTAK 2204-A/B ve 4006 çağrıları, ilinizdeki kalkınma ajansının son program rehberi, Erasmus+ Program Rehberi (Türkiye Ulusal Ajansı).',
+      'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her grup için birer set).',
+      'Flipchart, yapışkan not (3 renk), kalın kalemler, bant; yazdırılmış kartlar (Dosyalar → Yazdırılabilir Kartlar ve Kanvaslar).',
+      'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, Proje Ajanı kodu → ortak Drive klasörüne.',
+      'Kurs Padlet duvarı: 4 grup sütunu + “Soru Otoparkı” sütunu. Bağlantıyı QR kod olarak ilk slayta koyun.'
+    ]
+  },
+  {
+    baslik: '4) Eğitmenin B planı örnekleri (önceden üretin)',
+    aciklama: 'Ücretsiz kotalar dolabilir veya site engellenebilir. Her ürün türünden bir örneğiniz hazır olsun.',
+    maddeler: [
+      'Bir afiş, bir infografik ve 4 kavram kartı',
+      '60 saniyelik bir video ve 30 saniyelik avatar klibi; bir seslendirme ve bir şarkı (MP3)',
+      'Eğitilmiş bir Teachable Machine modeli (paylaşılabilir bağlantısıyla) ve Drive’a kayıtlı proje dosyası',
+      'Orange iş akışı dosyası (.ows) – öğrenci veri setiyle',
+      'Bir Gemini Gem’i (Proje Asistanı) ve kurulmuş, çalışan Proje Ajanı e-tablosu',
+      'Örnek grup projesi: Proje Şablonları.xlsx içindeki doldurulmuş örnek'
+    ]
+  },
+  {
+    baslik: '5) Her sabah',
+    maddeler: [
+      'Projeksiyon, ses ve internet testi; günün araçlarına bir kez giriş yapın.',
+      'Günün sayfasını açın; “Bu gün için hazırlık” kutusunu kontrol edin.',
+      'Zamanlayıcıyı ve Padlet duvarını açık tutun.',
+      'Önceki günün “Soru Otoparkı”ndaki sorulara ilk 5 dakikada yanıt verin.'
+    ]
+  },
+  {
+    baslik: '6) Her akşam',
+    maddeler: [
+      'Tamamlanan dersleri işaretleyin, notlarınızı yazın.',
+      'Kursiyerlerin 3-2-1 yansıtmalarını okuyun (3 öğrendiğim, 2 uygulayacağım, 1 sorum).',
+      'Ertesi günün kotası sınırlı araçları için yedek hesap/araç belirleyin.'
+    ]
+  }
+];
+
+window.KURS.dosyalar = [
+  { ad: 'Proje Şablonları (Excel)', tur: 'XLSX · 9 sayfa', yol: 'dosyalar/marifet-proje-sablonlari.xlsx', aciklama: 'Paydaş analizi, sorun ağacı, MÇM, faaliyet planı (otomatik Gantt), bütçe (formüllü, dolaylı maliyet oranı ayarlanabilir), risk matrisi (otomatik skor ve renk), RACI, izleme-değerlendirme ve iletişim-görünürlük planı. Doldurulmuş örnek içerir; Google E-Tablolar’da da açılır.', ilgili: ['g4s3', 'g4s4', 'g4s5', 'g4s6', 'g4s7', 'g4s8', 'g5s1', 'g5s2'] },
+  { ad: 'Veri seti: Öğrenci çalışma alışkanlıkları (sentetik)', tur: 'CSV · 240 satır', yol: 'dosyalar/ogrenci_calisma_aliskanliklari.csv', aciklama: '<strong>Gerçek öğrenci verisi değildir</strong>; eğitim amacıyla üretilmiştir. Bilerek eksik değerler ve hatalı kayıtlar (ör. 25 saat uyku) içerir. Orange’da ön işleme, görselleştirme ve karar ağacı için.', ilgili: ['g2s6', 'g2s7'] },
+  { ad: 'Veri seti: Piknik kararı', tur: 'CSV · 14 satır', yol: 'dosyalar/piknik.csv', aciklama: 'Karar ağacını elle ve Orange’da kurmak için klasik küçük veri seti (hava, sıcaklık, nem, rüzgâr → piknik).', ilgili: ['g2s7', 'g2s8'] },
+  { ad: 'Proje Ajanı (Apps Script kodu)', tur: 'Google Apps Script', yol: 'dosyalar/proje-ajani.gs', aciklama: 'Google E-Tablolar + Gemini API ile insan onaylı basit ajan: kişisel veri filtresi, plan + taslak üretimi, otomatik doğrulama, onay kutusu, Google Doküman oluşturma, günlük kaydı ve test senaryoları.', ilgili: ['g3s4', 'g3s5'] },
+  { ad: 'Teachable Machine Model Test Sayfası', tur: 'Web sayfası', yol: 'araclar/tm-test.html', ac: true, aciklama: 'Teachable Machine’den “Upload my model” ile aldığınız paylaşılabilir bağlantıyı yapıştırın; web kamerasıyla canlı tahmin yapın. Dışa aktarımın nasıl kullanıldığını göstermek için.', ilgili: ['g2s5'] },
+  { ad: 'Yazdırılabilir Kartlar ve Kanvaslar', tur: 'Web sayfası (yazdır)', yol: 'araclar/kartlar.html', ac: true, aciklama: 'ML senaryo kartları, ajan senaryo kartları, STEM vaka kartları, etik vaka kartları, ML Problem Kanvası, Ajan Tasarım Kanvası, sunum değerlendirme rubriği. Tarayıcıdan yazdırın.', ilgili: ['g2s3', 'g3s1', 'g3s2', 'g3s3', 'g3s6', 'g5s5'] },
+  { ad: 'Deneme Sınavı → Google Form oluşturucu', tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }
+];

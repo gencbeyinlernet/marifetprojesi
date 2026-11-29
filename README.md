@@ -1,0 +1,47 @@
+# Marifet – Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi · Eğitmen Rehberi
+
+MEB Millî Eğitim Akademisi **3.02.03.02.103 – Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu** (40 ders saati) için gün gün, ders ders hazırlanmış eğitmen web sitesi.
+
+- **5 gün × 8 ders saati** (MEB hizmet içi ders saati: 50 dk). 1–3. gün yapay zekâ (24 saat), 4–5. gün proje yönetimi ve eğiticilik (14 saat) + sınav (2 saat).
+- Her ders: kazanımlar, dakika dakika akış, araçlar, adım adım uygulama, kopyalanabilir hazır istemler, ürün, eğitmen notları/B planı, kontrol soruları.
+- Projeksiyon modu, etkinlik zamanlayıcısı, ilerleme takibi, eğitmen notları, arama, kursiyer modu (`?kursiyer=1`).
+- Dosyalar: Proje Şablonları (Excel, formüllü), sentetik veri setleri (Orange), Proje Ajanı (Apps Script + Gemini API), Teachable Machine Model Test Sayfası, yazdırılabilir kartlar/kanvaslar, 50 soruluk deneme sınavı ve Google Form oluşturucu.
+
+## GitHub Pages ile yayımlama
+
+1. GitHub’da depo → **Settings → Pages**.
+2. **Source: Deploy from a branch** → Branch olarak bu dosyaların bulunduğu dalı ve **/ (root)** klasörünü seçin → **Save**.
+3. 1–2 dakika sonra site `https://<kullanıcı-adı>.github.io/<depo-adı>/` adresinde yayında olur.
+
+> Site tamamen statiktir (HTML/CSS/JS); derleme adımı gerekmez. `.nojekyll` dosyası Jekyll işlemesini kapatır.
+
+## Yerelde açma
+
+```bash
+python3 -m http.server 8000
+```
+
+Ardından tarayıcıda `http://localhost:8000` adresini açın. (Dosyaya çift tıklayarak açmak da çalışır; yalnızca kod dosyalarının istem kutusuna otomatik yüklenmesi ve kamera sunucu gerektirir.)
+
+## Klasör yapısı
+
+| Yol | İçerik |
+|---|---|
+| `index.html`, `assets/` | Uygulama (arayüz, stil, yönlendirme) |
+| `data/kurs.js` | Kurs bilgileri, modüller, hazırlık listesi, dosyalar |
+| `data/gun1.js` … `data/gun5.js` | Günlük ders içerikleri ve istemler |
+| `data/araclar.js` | Araç kütüphanesi |
+| `data/sinav.js` | 50 soruluk deneme sınavı |
+| `dosyalar/` | Excel şablonu, CSV veri setleri, Apps Script dosyaları |
+| `araclar/` | Teachable Machine test sayfası, yazdırılabilir kartlar |
+| `scripts/sinav-form-uret.js` | `data/sinav.js` değişince Google Form kodunu yeniden üretir: `node scripts/sinav-form-uret.js` |
+
+## İçeriği düzenleme
+
+Ders içerikleri `data/gunN.js` dosyalarındaki düz JavaScript nesneleridir. Bir istemi değiştirmek için ilgili dersin `istemler` dizisindeki `metin` alanını düzenleyin. Ücretsiz plan koşulları, model adları ve çağrı tarihleri sık değiştiği için kurs öncesi **Araç Kütüphanesi** ve **Kurs Öncesi Hazırlık** listelerini gözden geçirin.
+
+## Önemli notlar
+
+- Site herkese açıktır: deneme sınavı sorularını gerçek sınavda değiştirerek kullanın.
+- Hiçbir istemde ve dosyada öğrenci/kişisel veri kullanılmaz; veri setleri sentetiktir.
+- Bu rehber resmî bir MEB yayını değildir; mevzuat ve çağrılar için daima güncel resmî kaynaklara başvurun.

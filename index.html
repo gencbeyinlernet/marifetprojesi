@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marifet YZ ve Proje Yönetimi – Eğitmen Rehberi</title>
+<meta name="description" content="Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu (40 saat) için gün gün, ders ders eğitmen rehberi: uygulamalar, araçlar, hazır istemler, kazanımlar ve deneme sınavı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e8c'/%3E%3Cpath d='M18 44V20l14 14 14-14v24' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // Tema ve kursiyer modu, sayfa çizilmeden önce uygulanır (yanıp sönmeyi önler)
+  (function () {
+    try {
+      var t = localStorage.getItem('marifet:tema');
+      if (t) document.documentElement.setAttribute('data-theme', JSON.parse(t));
+      var k = localStorage.getItem('marifet:kursiyer');
+      if (/[?&]kursiyer=1/.test(location.search) || (k && JSON.parse(k))) document.documentElement.classList.add('kursiyer');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç/kapat" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="logo" href="#/">
+    <span class="logo-isaret" aria-hidden="true">M</span>
+    <span class="logo-yazi"><strong>Marifet</strong> <span>YZ &amp; Proje Yönetimi · Eğitmen Rehberi</span></span>
+  </a>
+  <div class="arama">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="aramaKutusu" type="search" placeholder="Ders, araç, istem ara…" autocomplete="off" aria-label="Sitede ara">
+    <div class="arama-sonuc" id="aramaSonuc" hidden></div>
+  </div>
+  <div class="ust-btnler">
+    <button class="ikon-btn" id="sayacBtn" title="Etkinlik zamanlayıcısı" aria-label="Zamanlayıcı">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <button class="ikon-btn" id="temaBtn" title="Açık/koyu tema" aria-label="Temayı değiştir">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ikon-btn" id="ayarBtn" title="Ayarlar (saat çizelgesi, kursiyer modu)" aria-label="Ayarlar">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="duzen">
+  <nav class="yan" id="yanMenu" aria-label="Kurs menüsü"></nav>
+  <main id="icerik" class="icerik" tabindex="-1"></main>
+</div>
+
+<!-- Zamanlayıcı paneli -->
+<div class="sayac-panel" id="sayacPanel" hidden>
+  <div class="sayac-bas"><strong>Etkinlik zamanlayıcısı</strong><button class="kapat" data-kapat="sayacPanel" aria-label="Kapat">×</button></div>
+  <div class="sayac-ekran" id="sayacEkran">10:00</div>
+  <div class="sayac-hazir">
+    <button data-dk="3">3 dk</button><button data-dk="5">5 dk</button><button data-dk="10">10 dk</button><button data-dk="15">15 dk</button><button data-dk="20">20 dk</button><button data-dk="25">25 dk</button>
+  </div>
+  <div class="sayac-kontrol">
+    <button id="sayacBasla" class="btn birincil">Başlat</button>
+    <button id="sayacSifirla" class="btn">Sıfırla</button>
+    <button id="sayacBuyut" class="btn">Büyük göster</button>
+  </div>
+</div>
+
+<!-- Ayarlar -->
+<div class="modal" id="ayarModal" hidden role="dialog" aria-modal="true" aria-labelledby="ayarBaslik">
+  <div class="modal-kutu">
+    <div class="modal-bas"><h2 id="ayarBaslik">Ayarlar</h2><button class="kapat" data-kapat="ayarModal" aria-label="Kapat">×</button></div>
+    <form id="ayarForm" class="ayar-form">
+      <fieldset>
+        <legend>Günlük saat çizelgesi</legend>
+        <label>Başlangıç saati <input type="time" name="baslangic" required></label>
+        <label>Ders saati (dk) <input type="number" name="ders" min="30" max="90" required></label>
+        <label>Teneffüs (dk) <input type="number" name="ara" min="0" max="30" required></label>
+        <label>Öğle arası (dk) <input type="number" name="ogle" min="0" max="120" required></label>
+        <p class="ipucu">MEB hizmet içi eğitimlerinde bir ders saati 50 dakikadır. Öğle arası 4. dersten sonra verilir. Ders akışlarındaki dakikalar 50 dk'ya göre yazılmıştır.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Görünüm</legend>
+        <label class="satir"><input type="checkbox" name="kursiyer"> Kursiyer modu (eğitmen notları, kontrol cevapları ve sınav gizlenir)</label>
+        <p class="ipucu">Kursiyerlerle paylaşmak için bağlantının sonuna <code>?kursiyer=1</code> ekleyebilirsiniz. Bu bir güvenlik önlemi değildir; site herkese açıktır.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Veriler</legend>
+        <p class="ipucu">İlerleme işaretleri ve notlarınız yalnızca bu tarayıcıda saklanır.</p>
+        <div class="btn-satir">
+          <button type="button" class="btn" id="notlariIndir">Notlarımı indir (.txt)</button>
+          <button type="button" class="btn tehlike" id="ilerlemeSifirla">İlerlemeyi sıfırla</button>
+        </div>
+      </fieldset>
+      <div class="btn-satir sag"><button type="submit" class="btn birincil">Kaydet</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Projeksiyon -->
+<div class="yansitma" id="yansitma" hidden role="dialog" aria-modal="true" aria-label="Projeksiyon modu">
+  <div class="yansitma-ust">
+    <span id="yansitmaSayac"></span>
+    <div>
+      <button class="btn" id="yansitmaKucult" title="Yazıyı küçült">A−</button>
+      <button class="btn" id="yansitmaBuyut" title="Yazıyı büyüt">A+</button>
+      <button class="btn" id="yansitmaKopyala" hidden>Kopyala</button>
+      <button class="btn" id="yansitmaKapat">Kapat (Esc)</button>
+    </div>
+  </div>
+  <div class="yansitma-govde" id="yansitmaGovde"></div>
+  <div class="yansitma-alt">
+    <button class="btn" id="yansitmaGeri">← Önceki</button>
+    <button class="btn" id="yansitmaIleri">Sonraki →</button>
+  </div>
+</div>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="data/kurs.js"></script>
+<script src="data/araclar.js"></script>
+<script src="data/gun1.js"></script>
+<script src="data/gun2.js"></script>
+<script src="data/gun3.js"></script>
+<script src="data/gun4.js"></script>
+<script src="data/gun5.js"></script>
+<script src="data/sinav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
