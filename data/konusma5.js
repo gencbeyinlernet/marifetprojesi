@@ -54,7 +54,8 @@ Object.assign(window.KURS.konusma, {
     [
       'Katılımcı merkezli dört teknik: Vaka çalışmasında gerçekçi bir durum analiz edilir. Senaryo tabanlı öğrenmede karar noktaları vardır ve her kararın sonucu görülür. Simülasyonda roller canlandırılır. Oyunlaştırmada puan, rozet, seviye ve meydan okuma kullanılır.',
       'Bu tekniklerde eğitici bir kolaylaştırıcıdır: Bilgiyi tek yönlü aktarmaz; amacı ve kuralları netleştirir, açık uçlu sorular sorar, söz hakkını dengeler, zamanı yönetir ve özetler.',
-      'Bir ipucu: Cevabını hemen veremediğiniz soruları “otopark” panosuna yazın ve dersin sonunda dönün.'
+      'Bir ipucu: Cevabını hemen veremediğiniz soruları “otopark” panosuna yazın ve dersin sonunda dönün.',
+      'Programımız bir beceri daha istiyor: mentorluk. Mentor, deneyimini paylaşır ama çözümü hazır vermez; soru sorarak karşısındakinin kendi çözümünü bulmasını sağlar. Bunu bugün hazırlık dersindeki provada uygulayacağız.'
     ],
     [
       'Grupların görevi: Öğleden sonraki mini eğitim oturumunuz için bir etkinlik tasarlamak. Bir teknik seçin ve ekrandaki istemlerden uygun olanıyla taslak alın.',
@@ -80,8 +81,10 @@ Object.assign(window.KURS.konusma, {
       '▸ 30. dakikada teknik kontrol hatırlatması: videolar, bağlantılar, QR kodlar laboratuvar bilgisayarında açılıyor mu?'
     ],
     [
-      '▸ Zamanlayıcıyı 8 dakikaya kurun.',
-      'Şimdi prova. Yan grup sizi rubrikle dinlesin ve tek bir öneri versin. Sekiz dakikayı aşan grup, yarın da aşar.'
+      '▸ Grupları eşleştirin, zamanlayıcıyı 8 dakikaya kurun.',
+      'Şimdi prova ve akran mentorluğu. Bir grup sekiz dakikalık sunumunu prova ediyor; eşleştiği grup mentor olarak dinliyor.',
+      'Mentorlar, prova bitince iki dakikalık bir mentorluk görüşmesi yapın. GROW sorularını kullanın: Hedefiniz neydi? Şu an ne oldu? Hangi seçenekleriniz var? İlk adımınız ne olacak? Dikkat: Çözümü siz söylemiyorsunuz, soru soruyorsunuz.',
+      'Sonra roller değişiyor. Sekiz dakikayı aşan grup, sunumda da aşar.'
     ]
   ],
 

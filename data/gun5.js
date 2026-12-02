@@ -115,7 +115,7 @@ window.KURS.gunler.push({
       materyal: ['Eğitmenin hazırladığı 8–10 soruluk kurs tekrar quiz’i (Kahoot/Wordwall)', 'Teknik karşılaştırma tablosu'],
       akis: [
         ['0–10', 'Deneyim: oyunlaştırılmış quiz', 'Eğitmen kurs konularından 8–10 soruluk quiz oynatır (Kahoot/Wordwall/Wayground). Ardından: “Sizi ne motive etti?”'],
-        ['10–20', 'Teknikler ve kolaylaştırıcı', 'Vaka (gerçekçi durum + analiz), senaryo (karar noktaları), simülasyon (rol kartları ile canlandırma), oyunlaştırma (puan, rozet, seviye, meydan okuma). Kolaylaştırıcı: açık uçlu/yansıtıcı sorular, “otopark” panosu, zaman tutucu, sessiz katılımcıyı dahil etme.'],
+        ['10–20', 'Teknikler, kolaylaştırıcılık ve mentorluk', 'Vaka (gerçekçi durum + analiz), senaryo (karar noktaları), simülasyon (rol kartları ile canlandırma), oyunlaştırma (puan, rozet, seviye, meydan okuma). Kolaylaştırıcı: açık uçlu/yansıtıcı sorular, “otopark” panosu, zaman tutucu, sessiz katılımcıyı dahil etme. Mentor: hazır cevap vermek yerine soru sorarak kişinin kendi çözümünü bulmasına rehberlik eder (GROW: Hedef – Gerçeklik – Seçenekler – Yol).'],
         ['20–42', 'Etkinlik tasarımı', 'Her grup mini oturumu için bir teknik seçer ve YZ ile taslak üretip düzenler; araçta (Kahoot/Wordwall/Genially) veya kâğıtta hazırlar.'],
         ['42–50', 'Hızlı paylaşım', 'Her grup 2 dk: teknik, amaç, nasıl yürütülecek.']
       ],
@@ -156,14 +156,15 @@ window.KURS.gunler.push({
       kazanimlar: [
         'Kurs boyunca üretilen çıktıları bütünleştirerek proje teklifi özetini hazırlar.',
         '10 dakikalık katılımcı merkezli mini eğitim oturumu planlar (amaç, akış, etkinlik, değerlendirme).',
-        'Sunum materyallerini YZ destekli araçlarla hazırlar, içeriğini doğrular ve prova eder.'
+        'Sunum materyallerini YZ destekli araçlarla hazırlar, içeriğini doğrular ve prova eder.',
+        'Akran grubuna mentor rolünde, GROW sorularıyla (Hedef, Gerçeklik, Seçenekler, Yol) rehberlik eder ve mentorluk alır.'
       ],
       araclar: ['canva', 'gamma', 'chatgpt', 'gemini'],
       materyal: ['Grup proje dosyası (Proje Şablonları.xlsx + Padlet portfolyosu)', 'Sunum değerlendirme rubriği (Dosyalar → Kartlar)'],
       akis: [
         ['0–5', 'Yönerge', 'Sunum formatı: 8 dk proje teklifi + 10 dk mini eğitim oturumu (diğer kursiyerler katılımcı) + 2 dk soru. Rubrik tanıtımı.'],
         ['5–40', 'Hazırlık', '(A) 1 sayfalık proje teklifi özeti · (B) 7 slaytlık sunum · (C) mini oturum planı ve materyali. Görev dağılımı: 2 kişi teklif, 2 kişi oturum, 1 kişi sunum tasarımı.'],
-        ['40–50', 'Prova', 'Zamanlayıcıyla 8 dk’lık sunum provası; arkadaş grubu rubrikle hızlı geri bildirim verir.']
+        ['40–50', 'Prova ve akran mentorluğu', 'Gruplar eşleşir: biri 8 dk’lık sunumunu prova eder, eşleştiği grup mentor rolünde dinler ve ardından GROW sorularıyla 2 dk mentorluk görüşmesi yapar (çözümü söylemeden soru sorarak).']
       ],
       adimlar: [
         'Proje dosyasındaki tüm parçaları (sorun ağacı, MÇM, Gantt, bütçe toplamı, riskler, İ-D, sürdürülebilirlik) tek bir belgede toplayın.',
@@ -171,13 +172,15 @@ window.KURS.gunler.push({
         '“Sunum taslağı” istemiyle 7 slaytlık yapı alın; Canva (Sunum) veya Gamma ile tasarlayın. Görselleri 1. günün ürünlerinden kullanın.',
         '“Mini oturum planı” istemiyle 10 dakikalık oturumu planlayın; önceki derste tasarladığınız etkinliği yerleştirin.',
         'Teknik kontrol: bağlantılar, videolar, QR kodlar laboratuvar bilgisayarında açılıyor mu?',
-        'Sağ üstteki ⏱ zamanlayıcıyla 8 dakikalık prova yapın.'
+        'Sağ üstteki ⏱ zamanlayıcıyla 8 dakikalık prova yapın.',
+        '<strong>Akran mentorluğu:</strong> Eşleştiğiniz grubun provasını mentor olarak dinleyin; “Mentorluk soruları (GROW)” istemindeki sorulardan en az dördünü sorun. Çözümü siz söylemeyin, soru sorarak grubun kendi iyileştirmesini bulmasını sağlayın. Sonra roller değişir.'
       ],
       istemler: [
         { baslik: 'Proje teklifi özeti', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki proje parçalarımızdan (sorun ağacı, MÇM, faaliyet planı, bütçe, riskler, izleme-değerlendirme) 1 sayfalık bir proje teklifi özeti oluştur.\nBaşlıklar: Proje adı | Sorun ve gerekçe | Genel amaç ve proje amacı | Hedef grup ve nihai yararlanıcılar | Beklenen sonuçlar ve göstergeler | Ana faaliyetler ve süre | Toplam bütçe | Temel riskler ve önlemler | İzleme-değerlendirme | Sürdürülebilirlik | Projede YZ kullanımı ve etik önlemler.\nBizim vermediğimiz hiçbir bilgiyi ekleme; eksikleri [EKSİK] diye işaretle.\n[PROJE PARÇALARI]' },
         { baslik: 'Örnek proje teklif dosyası (tam taslak)', arac: 'ChatGPT / Gemini → Google Dokümanlar', metin: 'Proje parçalarımızdan, seçtiğimiz fon programının ([PROGRAM ADI]) başvuru formu yapısına uygun bir "örnek proje teklif dosyası" taslağı oluştur. Bölümler:\n1) Başvuru sahibi ve ortaklar (yalnızca kurum adları)\n2) Proje özeti (en fazla 250 kelime)\n3) Sorun ve ihtiyaç analizi (sorun ağacı ve kanıtlar)\n4) Hedef grup ve paydaş analizi\n5) Genel amaç, proje amacı ve beklenen sonuçlar\n6) Mantıksal Çerçeve Matrisi (tablo)\n7) Faaliyetler ve uygulama takvimi (Gantt özeti)\n8) Bütçe ve gerekçesi (kategori toplamları)\n9) Proje ekibi ve görev dağılımı (RACI özeti)\n10) Risk yönetimi\n11) İzleme-değerlendirme ve etki\n12) Sürdürülebilirlik ve yaygınlaştırma\n13) İletişim ve görünürlük\n14) Projede YZ kullanımı, KVKK ve etik önlemler.\nYalnızca verdiğim bilgileri kullan; eksik her noktayı [EKSİK] diye işaretle; program rehberinde bölüm adı farklıysa onu kullan.\n[PROJE PARÇALARI]', not: 'Proje Şablonları.xlsx → “10 Teklif Dosyası” sayfası, hangi bölümün hangi şablondan geldiğini ve hazır olup olmadığını gösterir.' },
         { baslik: 'Sunum taslağı', arac: 'ChatGPT / Gemini → Canva / Gamma', metin: 'Bu proje özetinden 8 dakikalık sunum için 7 slaytlık taslak çıkar: her slayt için başlık, en fazla 3 kısa madde ve görsel önerisi. Konuşmacı notlarını ayrı ver (toplam yaklaşık 900–1000 kelime). Son slayt bir harekete çağrı içersin.\n[PROJE ÖZETİ]' },
         { baslik: 'Mini oturum planı', arac: 'ChatGPT / Gemini', metin: 'Kursiyer öğretmenlere "[Teachable Machine ile ilk modelim]" konusunda 10 dakikalık mini eğitim oturumu vereceğiz. Dakika dakika plan yap: 1 dk kanca, 2 dk kavram, 5 dk uygulama, 2 dk değerlendirme. Katılımcı merkezli bir teknik kullan, yetişkin öğrenme ilkelerinden birine açıkça dayan ve olası bir teknik sorun için B planı ekle.' },
+        { baslik: 'Mentorluk soruları (GROW)', arac: 'ChatGPT / Gemini', metin: 'Bir öğretmen grubuna, hazırladıkları 10 dakikalık mini eğitim oturumu ve proje sunumu provası sonrasında mentorluk yapacağım. GROW modeline göre (Hedef – Gerçeklik – Seçenekler – Yol/İrade) her aşama için 3 açık uçlu mentorluk sorusu yaz. Sorular çözüm dayatmasın, grubun kendi iyileştirmesini bulmasını sağlasın; yargılayıcı ifade kullanma.' },
         { baslik: 'Prova geri bildirimi', arac: 'ChatGPT / Gemini', metin: 'Sunum metnimi bir proje değerlendirme jürisi üyesi gibi oku. Netlik, mantıksal akış, süre (8 dk ≈ 1000 kelime), ikna gücü ve görsel önerileri açısından 5 somut iyileştirme öner. Metni yeniden yazma.\n[SUNUM METNİ]' }
       ],
       urun: 'Örnek proje teklif dosyası (14 bölüm) ve 1 sayfalık özeti, 7 slaytlık sunum ve 10 dakikalık mini eğitim oturumu planı/materyalleri.',
@@ -185,6 +188,7 @@ window.KURS.gunler.push({
         'Sunum sırasını kura ile belirleyin; her grubun teknik kurulum için 1 dakikası olsun.',
         'Gamma ve Canva’nın YZ sunum özellikleri hızlıdır ama içerik doğruluğu ve kurumsal üslup insan kontrolü ister; slaytlarda bilgi kalabalığından kaçının.',
         'Mini oturum, kursun bir konusunu <em>öğretmek</em> içindir (ör. 5S istem, Teachable Machine, sorun ağacı); proje sunumunun tekrarı değildir.',
+        '<strong>Mentorluk (programın 13. kazanımı):</strong> Mentor, deneyimini paylaşır ama asıl olarak soru sorarak mentinin kendi çözümünü bulmasına rehberlik eder. GROW (Sir John Whitmore’un yaygınlaştırdığı koçluk modeli) mentorluk görüşmesi için kullanışlı bir soru çerçevesidir: Hedef (Ne istiyorsunuz?), Gerçeklik (Şu an durum ne?), Seçenekler (Neler yapabilirsiniz?), Yol/İrade (İlk adımınız ne olacak?). Eğitmen bu görüşmelerden birine katılıp model olabilir.',
         'Rubrik (her ölçüt 1–4): Proje teklifi – sorun-amaç tutarlılığı, MÇM mantığı, bütçe-faaliyet uyumu, risk ve İ-D, YZ kullanımının etik ve gerekçeli olması. Mini oturum – açık hedef, katılımcı merkezli teknik, zaman yönetimi, iletişim ve kolaylaştırma, değerlendirme.'
       ],
       sorular: [
@@ -274,7 +278,7 @@ window.KURS.gunler.push({
     {
       id: 'g5s7', modul: 'M12', sure: 2, kisa: 'Ölçme ve değerlendirme (sınav)',
       baslik: 'Ölçme ve Değerlendirme (Sınav)',
-      ozet: 'Tüm konuları kapsayan 50 soruluk, 5 seçenekli çoktan seçmeli sınav uygulanır (100 tam puan üzerinden 50 ve üzeri başarılı). Sınavın ardından kurs değerlendirme anketi ve kapanış yapılır.',
+      ozet: 'Tüm konuları kapsayan 50 soruluk, 5 seçenekli çoktan seçmeli sınav uygulanır; 100 tam puan üzerinden 50 ve üzeri alanlar başarılı sayılır ve “Kurs Belgesi” (sertifika) alır. Sınavın ardından kurs değerlendirme anketi ve kapanış yapılır.',
       kazanimlar: [
         'Kursun tüm modüllerindeki kazanımlara ulaşma düzeyini sınavla gösterir.',
         'Kurs sürecini ve kendi öğrenmesini değerlendirir.'
@@ -292,7 +296,7 @@ window.KURS.gunler.push({
         'Kâğıt uygulamada: “Soru kitapçığı yazdır (cevapsız)” düğmesi ve cevap anahtarı Deneme Sınavı sayfasındadır.',
         'Dijital uygulamada: Dosyalar → “Deneme Sınavı → Google Form oluşturucu” kodunu script.google.com’da çalıştırın; form test modunda, her soru 2 puan, sorular karışık sırada oluşur. Soruları formda düzenleyin.',
         'Google Formlar ayarlarında: “Test yap” açık, “Notu yayınla: Manuel inceleme sonrası”, giriş gerekli (tek yanıt) seçeneklerini kontrol edin.',
-        'Sonuçları 100 üzerinden hesaplayın: doğru sayısı × 2. Başarı sınırı 50 puan (25 doğru).',
+        'Sonuçları 100 üzerinden hesaplayın: doğru sayısı × 2. Başarı sınırı 50 puan (25 doğru); 50 ve üzeri alanlara “Kurs Belgesi” (sertifika) verilir.',
         'Kurs değerlendirme anketini uygulayın ve kursu kapatın.'
       ],
       istemler: [
