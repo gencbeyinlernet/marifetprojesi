@@ -1,0 +1,363 @@
+/* Eğitmen konuşma metinleri – çizelgeye göre eklenen dersler. "▸ " ile başlayan satırlar eylemdir. */
+window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {};
+Object.assign(window.KURS.konusma, {
+  x_m1: [
+    [
+      'Bir önceki derste belgenin büyük resmini gördük: dört hedef, on beş politika, kırk eylem. Şimdi soruyu değiştiriyorum: Bu belge yarın sabah bizim okulda neyi değiştirir?',
+      'Belgenin ilk hedefi YZ kültürü; yani öğretmenin, öğrencinin, velinin yapay zekâyı bilinçli kullanması. Öğretmenlere yönelik eylemlerin çoğu kısa vadeli, yani sıfır ile bir yıl arası.',
+      'Belgenin yanında üç düzenleme var: Etik Kurul Yönergesi okullarda YZ etik ekiplerinin kurulmasını düzenliyor; Etik Kılavuz uygulamada ne yapıp ne yapmayacağımızı söylüyor; YAZEK ise öğrencilerle kullanacağımız uygulamalar için etik beyan sistemi.',
+      '▸ yazek.meb.gov.tr ve meb.gov.tr/yapay-zeka sayfalarını yansıtın.'
+    ],
+    [
+      'Şimdi gruplar kendi okulları için bir eylem planı yazacak. Tek kural: Her eylemin belgede bir karşılığı olmalı. Karşılığı yoksa “öneri” diye işaretleyeceğiz.',
+      'NotebookLM’e dönün; belge orada kaynak olarak duruyor. İstemi okul türünüze göre değiştirin ve çalıştırın.',
+      '▸ Grupları dolaşın; atıf numaralarına tıklatıp gerçekten belgede o cümle var mı kontrol ettirin.',
+      'Göstergeye dikkat: “Öğretmenler bilinçlenecek” bir gösterge değil. “Haziran sonuna kadar öğretmenlerin yüzde yetmişi en az bir YZ atölyesine katılmış olacak” bir göstergedir.',
+      'Son olarak her eylem için üç soruyu sorun: Öğrenci YZ ile doğrudan etkileşiyor mu? Öğrenci verisi YZ’ye veriliyor mu? Ölçmede YZ var mı? Cevaplardan biri evetse okulunuzun YZ etik ekibiyle görüşmeniz gerekir.'
+    ],
+    [
+      'İki gruptan dinleyelim; üçer dakika. Diğerleri şunu dinlesin: Bu plandaki en güçlü gösterge hangisi?',
+      '▸ Tüm planların Padlet’e yüklendiğini kontrol edin.',
+      'Bugünkü çıkarımımız şu zincir: Belge, okul, sınıf. Bu planı 4. ve 5. günde proje fikrine dönüştürebilirsiniz.'
+    ]
+  ],
+
+  y_m2a: [
+    [
+      'Yapay zekâ çatıdır; makine öğrenmesi onun içinde, derin öğrenme onun da içinde. Bugün kullandığımız sohbet araçları üretken yapay zekâ, yani yeni içerik üreten modeller.',
+      'Bir dil modeli aslında bir sonraki kelime parçasını, yani token’ı tahmin eder. Bilmediği yerde de tahmin etmeye devam eder. Halüsinasyon dediğimiz şey tam olarak budur.',
+      '▸ Tokenizer sayfasında bir Türkçe ve bir İngilizce cümleyi gösterin; token sayılarını karşılaştırın.'
+    ],
+    [
+      'Şimdi modelleri sınayacağız. Çiftler halinde, üç testi iki farklı araçta çalıştırın.',
+      'Kaynak testinde araç size makale ve DOI verecek. O DOI’leri doi.org’a yapıştırın. Açılmıyorsa, kaynak uydurma.',
+      '▸ Mantık testinin cevabını şimdi söylemeyin: 12 kız, 16 erkek; 6 artı 4, 10 gözlüklü.',
+      'Gözlem formuna üç şey yazın: Ne bekledim, ne oldu, buradan ne ders çıkarıyorum.'
+    ],
+    [
+      'Hangi aracı seçeceğimizi “hangisi daha akıllı” sorusu belirlemez. Beş ölçütümüz var: doğruluk, Türkçe, pedagojik uygunluk, biçim ve kaynak.',
+      'Aynı istemi iki araçta çalıştırın ve 1’den 5’e puanlayın.',
+      'Bir de aracın resmî yardım sayfasına gidin: Verilerim modeli eğitmek için kullanılıyor mu, nasıl kapatırım? Yaş sınırı ne? Öğrencilerle kullanacaksak bu soruların cevabını bilmek zorundayız.'
+    ],
+    [
+      'Bulgularınızı ortak matrise ekleyin. Sonra hep birlikte bir liste yapalım: YZ’ye ne zaman güvenmemeliyim?',
+      '▸ Önerileri tahtaya yazın: güncel bilgi, yerel bilgi, kaynak, hesap, kişiler hakkında bilgi.'
+    ]
+  ],
+
+  y_m3a: [
+    [
+      'İki ders saatinde dört ürün türüne dokunacağız. Önce görsel: iyi bir görsel istem sekiz parçadan oluşur. Özne, eylem, ortam, stil, kompozisyon, ışık ve renk, oran ve istemediklerimiz.',
+      '▸ Kötü istem: “okul afişi”. İyi istem: anatomi kartındaki örnek. İkisinin sonucunu yan yana gösterin.',
+      'Bir kural: Türkçe yazıyı görselin içine yazdırmayın. Harfler bozulur. Görseli üretin, yazıyı Canva’da ekleyin.'
+    ],
+    [
+      'Gruplara görev veriyorum. Birinci ve ikinci grup afiş, üçüncü grup infografik, dördüncü grup kavram kartı.',
+      'Afiş grupları önce içerik planını alsın, sonra görseli üretsin, sonra Canva’ya geçsin.',
+      'İnfografik grubu dikkat: Yapay zekâ istatistik uydurabilir. [KONTROL ET] işaretli her bilgiyi resmî kaynakta doğrulayın.',
+      'Kavram kartı grubu Frayer tablosunu CSV olarak alsın; tanım, özellikler, örnek, örnek olmayan.',
+      '▸ Ücretsiz kota için her grupta tek kişi görsel üretsin; diğerleri istem ve tasarıma odaklansın.'
+    ],
+    [
+      'Son on dakika: Başlığı, kaynağı ve logoyu ekleyin. Görme engelli bir öğrenci bu görseli nasıl anlayacak? İki cümlelik alternatif metin yazın.',
+      'Padlet’e yüklerken kullandığınız aracı ve “YZ ile üretildi” notunu ekleyin. Şeffaflık bizim sorumluluğumuz.'
+    ]
+  ],
+
+  y_m3b: [
+    [
+      'Şimdi hareketli ve sesli içerik. Ama önce iş akışı: Planla, üret, doğrula, düzenle, paylaş. Yapay zekâ ortadaki “üret” adımını hızlandırır; diğer dört adım bizim.',
+      'Buna “insan döngüde” diyoruz: Yayımlanan her şeyin sorumluluğu öğretmendedir.'
+    ],
+    [
+      'İstasyonlar: Birinci grup senaryo ve Clipchamp’te altyazılı video. İkinci grup HeyGen’de avatar klibi. Üçüncü grup seslendirme ve Suno’da jingle. Dördüncü grup Adobe Express’te konuşan karakter animasyonu.',
+      'Avatar grubunda kesin kural: Kendi yüzünüzü, sesinizi klonlamıyoruz. Hazır avatar ve hazır ses kullanıyoruz. Öğrencinin yüzü ve sesi asla.',
+      '▸ Kota dolan gruba B planı örnek klibinizi verin; o grup düzenleme ve altyazıya geçsin.',
+      'Otomatik altyazıyı mutlaka düzeltin; özel isimler ve Türkçe karakterler bozuk çıkar.'
+    ],
+    [
+      'Ürünleri grup Padlet’inde toplayın. Yanına iki şey: Üretim süreci tablosu, yani hangi adımda hangi aracı kullandınız ve ne düzelttiniz; bir de YZ kullanım beyanı.',
+      'Portfolyo, ürünlerin bir araya gelmesi değil; sürecin görünür olmasıdır.'
+    ],
+    [
+      'Galeri yürüyüşü: Her grup bir başka grubun portfolyosuna gidip dört soruyla bakacak: Bilgi doğru mu, altyazı var mı, telif sorunu var mı, kişisel veri var mı?',
+      'Bir yorum yazın; övgü artı bir öneri.'
+    ]
+  ],
+
+  x_ml1: [
+    [
+      'Önceki derste görüntüyle sınıflandırma yaptık. Mantık aynı kalıyor, sadece veri değişiyor. Ses projesinde model sesin resmini, yani spektrogramını görüyor. Poz projesinde ise vücudun eklem noktalarını.'
+    ],
+    [
+      'Audio Project’i açın. İlk sınıf hazır gelir: Background Noise. Önce bunu dolduracağız; en az yirmi örnek, sessiz ortamda.',
+      'Neden? Ortamda ne alkış ne şıklatma varken model yine de bir şey tahmin etmek zorunda kalır. Arka plan sınıfı ona “hiçbiri” deme şansı verir.',
+      'Şimdi iki sınıf ekleyin, alkış ve şıklatma; her birine en az sekiz örnek. Eğitin ve deneyin.',
+      '▸ Bir grubun arka plan sınıfını sildirip yeniden eğittirin; sonucu herkese gösterin.'
+    ],
+    [
+      'Pose Project: dik oturuş ve kambur oturuş. Kamera ekranda sizin noktalarınızı çizecek. Farklı açılardan, farklı kişilerden örnek toplayın.',
+      'Model nerede yanıldı? Işık mı, açı mı, az örnek mi? Bunu not edin; sınıfta öğrencilerinizle tartışacağınız soru tam olarak bu.'
+    ],
+    [
+      'Bunu derste nasıl kullanırız? Müzikte çalgıyı sesinden tanımak, beden eğitiminde duruşu ayırt etmek, dil dersinde telaffuz farkını göstermek.',
+      'Ama dikkat: Öğrencinin sesi ve görüntüsü kişisel veridir. Kayıt yapmıyoruz, tarayıcıda deniyoruz, gönüllülük esas ve YAZEK değerlendirmesi yapılıyor.',
+      '▸ Gizlilik kontrolü istemini yansıtıp çıkan altı önlemi birlikte okuyun.'
+    ]
+  ],
+
+  x_ml2: [
+    [
+      'Makine öğrenmesinin yakıtı veridir; ama veri bize hiçbir zaman temiz gelmez. Bugün kendi verimizi toplayıp temizleyeceğiz.',
+      'Döngü şu: soru, veri, temizlik, analiz, görselleştirme, karar. Sorumuz: Bu sınıftaki öğretmenler yapay zekâyı nasıl kullanıyor?',
+      'Anketimiz anonim: ad yok, okul yok, e-posta yok.'
+    ],
+    [
+      '▸ Anket QR kodunu yansıtın; herkesin yanıtladığından emin olun.',
+      'Beş soru, iki dakika. “En çok kullandığınız araç” sorusuna klavyeden ne geliyorsa yazın; bu bilerek açık uçlu.'
+    ],
+    [
+      'Yanıtlar e-tablosunu açın ve bir kopyasıyla çalışın. “Araç” sütununa bakın: chatgpt, Chat GPT, ChatGPT... Bilgisayar için bunlar üç ayrı araç.',
+      'Bul ve değiştir ile tek biçime getirin. İşte veri ön işleme budur: tutarsız yazımı standartlaştırmak.',
+      'Boş hücre var mı? Satırı mı sileceğiz, “belirtilmemiş” mi yazacağız? Kararı not edin; kararı belgelemek de ön işlemenin parçası.',
+      'Şimdi Ekle, Pivot tablo. Satırlara araç, değerlere sayı.'
+    ],
+    [
+      'Pivot tablodan grafik oluşturun ve bir bulgu cümlesi yazın.',
+      'Dikkat: Yirmi kişilik bir sınıftan “Türkiye’deki öğretmenler” diye genelleme yapamayız. Örneklem küçük.',
+      'Son soru: Bu veriyle hangi makine öğrenmesi problemi kurulabilir? Mesela kıdemden kullanım sıklığını tahmin etmek. Peki hangi etik risk doğar?'
+    ]
+  ],
+
+  x_ml3: [
+    [
+      'Bu blokta kavramları öğretmen gözüyle ele alıyoruz: Siz bunu kendi öğrencilerinize nasıl öğreteceksiniz?',
+      'İki örnek: Fen bilimlerinde öğrenciler yaprak fotoğraflarıyla bir sınıflandırma modeli eğitiyor. Türkçede bilgisayar bile kullanmadan, cümle kartlarını olumlu ve olumsuz diye ayırıp “model gibi” kural çıkarıyorlar.'
+    ],
+    [
+      'Çiftler halinde branşınızdan bir problem seçin. Önce ML Problem Kanvası: girdi ne, çıktı ne, veri nereden gelecek, nasıl temizlenecek, başarıyı nasıl ölçeceğiz, etik risk ne?',
+      'Sonra istemle kırk dakikalık bir taslak alın. Taslak sadece bir başlangıç; sınıfınızın gerçek koşullarına göre değiştirin.',
+      '▸ Dolaşırken sorun: Test adımı nerede? Eğitimde kullanılmayan örnekle deniyorlar mı?'
+    ],
+    [
+      'Etkinliğinizi başka bir çiftle değiştirin. Kontrol listesinde altı madde var; her biri için evet ya da hayır, ve bir öneri.',
+      'En sık kaçırılan madde: kişisel veri. Öğrencinin yüzü, sesi, adı etkinlikte var mı?'
+    ],
+    [
+      'Düzeltilmiş etkinlikleri Padlet’e yükleyin. İki örneği dinleyelim.',
+      '▸ Etkinliği en net olan iki çifti seçin.'
+    ]
+  ],
+
+  x_etik1: [
+    [
+      'Eğitici olarak sınıfta sadece içerikle değil, insanlarla da uğraşacaksınız. Dört zor durum kartımız var.',
+      'Birincisi: “Yapay zekâ gereksiz, işimizi elimizden alacak” diyen katılımcı. İkincisi: hiç konuşmayan katılımcı. Üçüncüsü: sözü bırakmayan katılımcı. Dördüncüsü: internet kesildi ve grup sabırsız.'
+    ],
+    [
+      'Üçlü gruplar: eğitici, katılımcı, gözlemci. Katılımcı rolündeki kişi kartı abartmadan canlandırsın.',
+      'Eğiticiden iki şey bekliyoruz: Etkin dinleme, yani “Şunu söylüyorsunuz…” diye yansıtmak. Ve ben dili: “Ben … gördüğümde … hissediyorum, çünkü …”.',
+      'Gözlemci SBI ile konuşacak: Hangi durumda, hangi davranışı gördüm, bunun etkisi ne oldu.',
+      '▸ Altı dakikada zamanlayıcıyı çaldırın, iki dakika geri bildirim, sonra roller dönsün.',
+      'Dirençli katılımcıyla tartışmaya girmeyin. Endişeyi kabul edin, sonra küçük bir deneyim yaşatın: “Beş dakikada bir soru ürettirelim, sonra siz karar verin.”'
+    ],
+    [
+      'En çok işe yarayan üç cümleyi Padlet’teki ortak rehbere yazın. Yanına ARCS’in hangi bileşenine hizmet ettiğini ekleyin: Dikkat, Uygunluk, Güven, Doyum.',
+      'Bu rehber sizin kendi eğitimlerinizde cebinizde duracak.'
+    ]
+  ],
+
+  x_etik2: [
+    [
+      'Önceki derste YZ entegreli bir ders tasarladınız. Şimdi onu deneyeceğiz. Dört-beş kişilik gruplar; her kişi beş dakika uygulama, iki dakika geri bildirim.',
+      '▸ Rubriği yansıtın ve zamanlayıcıyı 5 dakikaya kurun.'
+    ],
+    [
+      'Sadece yapay zekânın kullanıldığı bölümü uygulayın. Diğerleri öğrenci gibi davranacak.',
+      'Başlamadan öğrencilere YZ kullanım kuralını tek cümleyle söyleyin. Mesela: “Bu görevde YZ’yi yalnızca fikir üretmek için kullanabilirsiniz; son metni kendiniz yazacaksınız.” Bu, AIAS’ta ikinci düzey.',
+      'Gözlemciler rubrikteki beş ölçüte göre puanlasın ve SBI ile konuşsun.'
+    ],
+    [
+      'Geri bildirime göre planınızı düzeltin. Son kontrol: Öğrenci YZ ile doğrudan etkileşiyor mu? Öyleyse YAZEK değerlendirmesi gerekebilir; okulunuzun etik ekibiyle görüşün.',
+      'Planı Padlet’e yükleyin.'
+    ]
+  ],
+
+  x_etik3: [
+    [
+      'Veri güvenliğinin üç ayağı var: gizlilik, bütünlük, erişilebilirlik. Yani bilgiyi yalnızca yetkili kişi görür, bilgi bozulmaz, gerektiğinde ulaşılabilir.',
+      'Öğretmen olarak en büyük riskimiz iki şey: oltalama e-postaları ve YZ araçlarına farkında olmadan kişisel veri vermek.',
+      'Bir ayrım: Takma ad kullanmak anonimleştirme değildir. Başka bilgilerle birleşince kişi tanınabiliyorsa veri hâlâ kişiseldir.'
+    ],
+    [
+      'Ekrandaki veli mesajı tamamen kurgusal. İçindeki tüm kişisel verileri işaretleyin.',
+      '▸ Üç dakika verin, sonra listeyi birlikte çıkarın: ad soyad, sınıf, okul numarası, telefon, sağlık bilgisi, not, aile durumu.',
+      'Astım sağlık bilgisidir ve KVKK’da özel nitelikli kişisel veridir. Bu tür veriler en sıkı korunur.',
+      'Şimdi metni yapay zekâya verilebilecek hâle getirin. Sonra sorun: Bu metni okuyan biri öğrenciyi tanıyabilir mi?'
+    ],
+    [
+      'Hesaplarınızı açın. ChatGPT’de Ayarlar, Veri kontrolleri: modeli iyileştirme ayarına bakın; geçici sohbeti gösterin. Gemini’de Uygulama Etkinliği ayarı.',
+      'Daha önce paylaştığınız sohbet bağlantıları açık duruyor olabilir. Listeyi açın, gereksiz olanları silin.',
+      '▸ Ayar adları değişebilir; kendi ekranınızdan gösterin.'
+    ],
+    [
+      'Gruplar sekiz maddelik bir okul veri güvenliği kontrol listesi yazacak. Her madde evet ya da hayır sorusu olsun; yarın okulunuzda bir öğretmen bunu doldurabilsin.',
+      'Padlet’e yükleyin.'
+    ]
+  ],
+
+  y_m8a: [
+    [
+      'Önce bir oylama: Ekranda sekiz iş var. Hangisi proje, hangisi rutin iş?',
+      '▸ Mentimeter oylamasını başlatın.',
+      'Proje geçicidir, başı sonu bellidir, benzersiz bir çıktı üretir ve kaynakları sınırlıdır. Haftalık nöbet çizelgesi rutin iştir; okul bahçesine bir sera kurmak projedir.'
+    ],
+    [
+      'Her projede üç kısıt birbirine bağlıdır: kapsam, zaman, maliyet. Birini değiştirirseniz diğerleri etkilenir; ortada da kalite durur.',
+      'Süre kısaldıysa ya kapsamı daraltırsınız ya da kaynak eklersiniz. Üçünü birden korumak mümkün değildir.'
+    ],
+    [
+      'Proje Döngüsü Yönetiminin dört aşaması var: Analiz, Planlama, Uygulama, Değerlendirme. Her aşamanın bir sorusu var: Sorun ne? Nasıl çözeceğiz? Plana göre gidiyor muyuz? Ne değişti?',
+      'Şimdi başarısız bir okul projesi vakası okuyacağız. Grup olarak sorunları dört aşamaya yerleştirin ve her biri için bir önleyici tedbir yazın.',
+      '▸ Beklenen eşleştirme eğitmen notlarında; grupların bulduğunu tamamlayın.',
+      'Gördüğünüz gibi sorunların çoğu uygulamada patlıyor ama analiz ve planlamada doğuyor.'
+    ],
+    [
+      'Şimdi kendi projenize geçiyoruz. Temayı seçin, istemle fikirler üretin, birini seçin.',
+      'Proje fikri kartında beş şey: çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre. Kartı Padlet’e ekleyin; kursun geri kalanında bu fikir üzerinde çalışacaksınız.'
+    ]
+  ],
+
+  x_ekip1: [
+    [
+      'Çoğu okul projesi destek bittiği gün biter. Dört nedeni var: Kimse sahiplenmez, bütçe yoktur, her şey bir kişiye bağlıdır ve hiçbir şey yazılı değildir.',
+      'Sürdürülebilirlik, bu dört nedenin her biri için önceden çözüm yazmaktır.'
+    ],
+    [
+      'Projenizi dört boyutta düşünün: Kurumsal, yani okul yönetimi ve kurul kararları. Mali, yani bütçe gerektirmeyen yollar ve yerel paydaşlar. İnsan kaynağı, yani eğitici eğitimi ve görev devri. Çıktı, yani açık materyal ve kılavuz.',
+      'İstemi çalıştırın, sonra her satıra “Bu gerçekçi mi, sorumlusu kim?” diye sorun. Gerçekçi olmayanı silin.',
+      '▸ Büyük bütçeli önerilere itiraz edin: “Bu parayı kim verecek?”'
+    ],
+    [
+      'Yaygınlaştırma ile görünürlüğü karıştırmayın. Görünürlük projenin ve destekçinin bilinmesidir; yaygınlaştırma sonuçlarınızın başkaları tarafından kullanılmasıdır.',
+      'Tabloda en az beş faaliyet; her birine ölçülebilir bir gösterge. “Paylaşım yapılacak” değil, “ilçedeki 10 okula kılavuz gönderilecek ve 5’inde uygulanacak”.'
+    ],
+    [
+      'Tablonuzu yan gruba verin. Onlar tek bir cümle yazsın: Bu plandaki en zayıf halka hangisi?'
+    ]
+  ],
+
+  x_ekip2: [
+    [
+      'Şimdi bir proje toplantısı yapacağız. Roller: koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi ve gözlemci.',
+      'Tek kural: Her gündem maddesinin sonunda bir karar ve bir sorumlu olacak. Kararsız biten toplantı, toplantı değildir.'
+    ],
+    [
+      '▸ Zamanlayıcıyı 15 dakikaya kurun.',
+      'Toplantınız başladı. Projenin üçüncü ayındasınız.',
+      '▸ Sekizinci dakikada her gruba farklı bir kriz kartı verin.',
+      'Kriz geldi; gündeme ekleyin. Kim ne yapacak, ne zamana kadar?'
+    ],
+    [
+      'Notlarınızı istemle tutanağa çevirin. Dikkat: Yapay zekâ toplantıda alınmamış kararlar ekleyebilir. Her kararı kontrol edin.',
+      'Krizi risk tablonuza işleyin: olasılık, etki, önlem, sorumlu.'
+    ],
+    [
+      'Gözlemciler, iki dakika: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi?'
+    ]
+  ],
+
+  x_ekip3: [
+    [
+      'İzleme, “plana göre gidiyor muyuz?” sorusunu sayılarla cevaplamaktır. Dört sütun yeter: gösterge, hedef, gerçekleşen, oran.',
+      'Renkleri de kararlaştıralım: yüzde doksan ve üstü yeşil, altmış ile seksen dokuz arası sarı, altmışın altı kırmızı.'
+    ],
+    [
+      'Yeni bir e-tablo açın, sütunları yazın. Mantıksal çerçevenizden dört beş göstergeyi taşıyın.',
+      'Gerçekleşen sütununa altıncı ay için hayali değerler girin; birkaçı bilerek düşük olsun.',
+      'Oran hücresine eşittir C2 bölü B2 yazın, yüzde biçimine çevirin, aşağı çekin.',
+      '▸ Koşullu biçimlendirmeyi ekranda adım adım gösterin.'
+    ],
+    [
+      'Tabloyu kopyalayıp ara rapor istemine yapıştırın.',
+      'Rapor geldiğinde ilk iş: İçindeki her sayıyı tabloyla karşılaştırın. Yapay zekâ bazen olmayan bir sayı ekler.'
+    ],
+    [
+      'İki gruptan dinleyelim: Kırmızı yanan gösterge hangisi ve ne yapacaksınız?'
+    ]
+  ],
+
+  y_egit: [
+    [
+      'Bugün eğitici olarak dört teknikle çalışacağız. Vaka: gerçek bir durumu dışarıdan analiz ederiz. Senaryo: karar noktaları olan bir hikâye; her seçim başka bir sonuca gider. Simülasyon: bir rolü üstlenip durumu yaşarız. Oyunlaştırma: puan, süre, rekabet; quiz ya da kaçış odası.',
+      '▸ Her teknik için kısa örneği yansıtın.'
+    ],
+    [
+      'Gruplar bir teknik ve bir konu seçsin: mini eğitim oturumu ya da proje teklif sunumu. Süre on dakika.',
+      'Katılımcı etkinliği oturumun en az yarısı olmalı. Siz anlatırsanız oturum başarısız sayılır.',
+      'Rolleri dağıtın: kolaylaştırıcı, zaman tutucu, teknik sorumlu, sunucu.',
+      '▸ Gruplara hangi istemi kullanacaklarını gösterin; slayt sayısını 5 ile sınırlayın.'
+    ],
+    [
+      'Açılışınızı bir dakikada yan gruba prova edin.',
+      'Dinleyen grup GROW sorularından birini sorsun: Hedefiniz ne? Şu an ne durumda? Başka ne yapabilirsiniz? İlk adımınız ne?'
+    ]
+  ],
+
+  y_sunum: [
+    [
+      '▸ Zamanlayıcıyı 8 dakikaya kurun ve yansıtın.',
+      'Her grup sekiz dakika. Sürenin sonunda kibarca durduracağım; gerçek eğitimlerde de süre kutsaldır.',
+      'Dinleyen gruplar her sunumdan sonra bir dakikada formu doldursun.'
+    ],
+    [
+      'Şimdi kendinize dönün: Bu kurstan sonra ilk eğitimi ne zaman, kime, hangi araçla vereceksiniz?',
+      'İstemle kişisel eylem planınızı yazın ve Padlet’e ekleyin.'
+    ],
+    [
+      'Kurs Belgesi ve sınav hakkında bilgi: Ölçme-değerlendirme sınavının tarihi kurum tarafından duyurulacak.',
+      'Son olarak herkesten tek cümle: Okuluma döndüğümde ilk olarak … yapacağım.'
+    ]
+  ],
+
+  x_egit1: [
+    [
+      'Bir soru: Bir eğitimde en çok kim konuşmalı?',
+      '▸ Mentimeter sonuçlarını gösterin.',
+      'Kolaylaştırıcı eğitici beş şey yapar: soru sorar, dinler, süreci yönetir, katılımı dengeler ve sonucu katılımcılara toparlatır. Cevabı vermek yerine cevaba götürür.'
+    ],
+    [
+      '“Anladınız mı?” sorusu evet ya da hayır ile biter ve bize hiçbir şey söylemez. Onun yerine “Bunu kendi sınıfınızda nasıl uygularsınız?” diye sorun.',
+      'Ekrandaki beş kapalı soruyu açık uçlu sorulara çevirin.',
+      'Sonra istemle kendi oturumunuz için bir soru bankası alın; en iyi beşini seçin.'
+    ],
+    [
+      'Mentorluk görüşmesine geçiyoruz. GROW: Hedef, Gerçeklik, Seçenekler, İrade.',
+      'Danışan gerçek bir zorluk getirsin: Eylem planındaki bir engel. Mentor öneri vermeyecek, sadece soru soracak.',
+      '▸ 6 dakika görüşme, 1 dakika gözlemci notu; sonra roller dönsün.',
+      'Gözlemci şuna baksın: Mentor dört aşamanın hepsinden geçti mi? Kaç kez öneri vermeye kaydı?'
+    ],
+    [
+      'En çok işe yarayan soruyu Padlet’e yazın. Bu soru bankası, kendi eğitimlerinizin en değerli malzemesi olacak.'
+    ]
+  ],
+
+  x_egit2: [
+    [
+      'Şimdi tarafı değiştiriyoruz: Siz hakemsiniz. Bir fon kuruluşunun hakem kurulu olarak başka bir grubun teklifini değerlendireceksiniz.',
+      'Beş ölçüt: ihtiyaç ve amaç uyumu, yöntem ve faaliyetler, ekip ve yönetim, yaygın etki ve sürdürülebilirlik, bütçe uygunluğu.'
+    ],
+    [
+      '▸ Teklif özetlerini gruplar arasında çapraz dağıtın.',
+      'Önce herkes tek başına puan versin, konuşmadan. Sonra grupça uzlaşın. Gerçek hakem süreçleri de böyle işler.',
+      'Her ölçüt için bir güçlü yön ve bir somut öneri yazın. “Bütçe zayıf” bir öneri değil; “Eğitim materyali kalemi birim fiyatla gerekçelendirilmeli” bir öneridir.'
+    ],
+    [
+      'Kurul kararlarını dinleyelim: Desteklenir, revizyonla desteklenir veya desteklenmez. Bir dakikada gerekçesiyle.'
+    ],
+    [
+      'Hakem raporunuzu alın ve teklifinizi düzeltin.',
+      'İsterseniz yapay zekâdan ikinci görüş alın; ama hangi öneriyi kabul edeceğinize siz karar veriyorsunuz.'
+    ]
+  ]
+});

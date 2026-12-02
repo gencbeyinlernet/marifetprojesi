@@ -18,6 +18,21 @@ MEB Millî Eğitim Akademisi **3.02.03.02.103 – Marifet Projesi Yapay Zekâ ve
 
 Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse katılımcı bağlantısı bu saatleri de taşır (`?bas=09:00&ders=50&ara=10&ogle=60`). Site herkese açıktır; bu ayrım bir erişim kısıtlaması değildir.
 
+## Eğitmen girişi ve eğitmene özel programlar
+
+- Eğitmen Kılavuzu (`index.html`) giriş ister: kullanıcı adı **marifet**, şifre kurs eğitmenlerine ayrıca bildirilir. Şifre kodda düz metin olarak yer almaz (SHA-256 özeti karşılaştırılır).
+- **Uyarı:** Statik bir sitede tarayıcı tarafı giriş gerçek bir güvenlik sağlamaz; depo herkese açık olduğundan içerik `data/` dosyalarından okunabilir. Giriş yalnızca sayfanın kazara açılmasını önler. Gizli kalması gereken bilgi eklemeyin.
+- Girişten sonra eğitmen adını seçer; **Benim programım** sayfasında çizelgedeki kendi blokları (tarih, saat, şube), her bloğun iki dersi (akış 45 dakikaya ölçeklenmiş, konuşma metni, istemler, notlar), blok bağlamı (önceki/sonraki eğitmen, şubenin açılış/kapanışı) ve hazırlık listesi yer alır.
+- **Eğitmen Ders Çizelgesi:** tüm şubelerin haftalık tablosu ve çizelge–resmî program ders saati karşılaştırması.
+- **Şube programları:** `katilimci.html?sube=A#/sube/A` bağlantısı kursiyerleri doğrudan şubelerinin programına götürür.
+
+| Dosya | İçerik |
+|---|---|
+| `data/cizelge.js` | Eğitmen Ders Çizelgesi (76 blok, 9 eğitmen, 4 şube) |
+| `data/blokplan.js` | Her bloğa hangi iki dersin konacağı (konunun şubedeki blok sayısına göre) |
+| `data/ekdersler.js` | Çizelgeye özel 18 ders (yoğunlaştırılmış `y_…`, derinleştirme `x_…`) |
+| `data/konusma-ek.js` | Bu derslerin eğitmen konuşma metinleri |
+
 ## GitHub Pages ile yayımlama
 
 1. GitHub’da depo → **Settings → Pages**.
