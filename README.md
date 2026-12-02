@@ -34,10 +34,13 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 | `data/konusma-ek.js` | Bu derslerin eğitmen konuşma metinleri |
 | `assets/sunum.js`, `assets/sunum.css` | Canlı ders: deste üretimi; tahta, ders yönetimi (telefon) ve katılımcı görünümleri |
 | `data/icerik1.js` … `icerik5.js`, `data/icerik-ek.js` | Sunumdaki konu anlatımı slaytları (tanımlar, tablolar, örnekler); her ders ve aşama için. Tahtada ve katılımcı ekranında görünür |
+| `assets/durum.js` | Ortak kurs durumu: eğitmenlerin “tamamlandı” işaretleri (imzalı), tüm cihazlarda canlı; cihazlarda saklanır, aracı kaydı kaybolursa geri yüklenir |
 | `assets/canli.js` | Cihazlar arası canlı bağlantı (MQTT/WebSocket, ntfy yedeği, aynı cihaz) |
 | `assets/logo/` | MARİFET ve MEB Din Öğretimi Genel Müdürlüğü logoları (şablondan, değiştirilmeden) |
 
 ## Canlı ders: tahta + eğitmen telefonu + katılımcı ekranı
+
+**Kurs ilerlemesi (ortak):** Eğitmen kılavuzda her dersin sonunda “✅ … dersi tamamladım” (kapanışta “Bloğu tamamla”) düğmesine ya da başlıktaki “1. ders / 2. ders” çiplerine basar; eğitmen sayfasındaki blok kartında da “1. ders / 2. ders” kutuları vardır. İşaret tüm eğitmenlerin ve katılımcıların ekranına düşer: çizelgede ✓/◐, şube sayfalarında ilerleme çubuğu, sıradaki eğitmenin blok kartında “önceki ders tamamlandı”, **📊 Kurs ilerlemesi** sayfasında (`#/ilerleme`) konu × şube tablosu ve son işaretlenenler.
 
 **Cihaza göre açılış:** Eğitmen girişinde kullanıcı adı ve şifrenin yanında eğitmen adı ve “Bu cihazda ne açılsın?” seçilir (cihazda hatırlanır):
 - **📱 Kılavuz** (telefonda varsayılan) → `#/kilavuz`: sıradaki ders ve “Kılavuzu aç ve dersi yönet”. Kılavuzda her slayt için **SÖYLEYİN** (cümleler), **SORUN** (katılımcılara sorulacaklar, beklenen cevaplarla), **YAPIN** (etkinlikler) ayrı ayrı gösterilir.

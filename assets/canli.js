@@ -111,7 +111,10 @@
     window.addEventListener('storage', depoDinle);
     var cevrim = !(AYAR.kapali);
     if (cevrim && enc && window.WebSocket && MQTT_ADRES.length) tasiyicilar.push(MqttIstemci(MQTT_ADRES, kimlik, konu, al, durum));
-    if (cevrim && NTFY && window.WebSocket && secenek.ntfy !== false) tasiyicilar.push(NtfyIstemci(NTFY, ntfyKonu, al, durum));
+    var ntfyKur = function () { if (cevrim && NTFY && window.WebSocket && secenek.ntfy !== false && !kapali) tasiyicilar.push(NtfyIstemci(NTFY, ntfyKonu, al, durum)); };
+    var kapali = false, yedekZ = null;
+    // Katılımcılar yedek yola yalnız MQTT 5 sn'de bağlanamazsa geçer (ntfy'nin IP başına bağlantı sınırını korur)
+    if (secenek.ntfyYedek) yedekZ = setTimeout(function () { if (!durumlar.mqtt) ntfyKur(); }, 5000); else ntfyKur();
     var sayac = 0;
     return {
       kimlik: kimlik,
@@ -124,6 +127,7 @@
       },
       durum: ozet,
       kapat: function () {
+        kapali = true; clearTimeout(yedekZ);
         tasiyicilar.forEach(function (t) { t.kapat(); }); tasiyicilar = [];
         try { if (kanal) kanal.close(); } catch (e) {}
         window.removeEventListener('storage', depoDinle);

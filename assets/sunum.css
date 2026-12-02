@@ -465,3 +465,22 @@ body.sunum-acik { overflow: hidden; }
 .mk-kart-satir { display: grid; grid-template-columns: minmax(84px, 34%) minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px dashed #DCE2EC; font-size: .9rem; line-height: 1.4; }
 .mk-kart-satir small { color: #55657E; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; overflow-wrap: anywhere; }
 .mk-kart-satir span { overflow-wrap: anywhere; min-width: 0; }
+
+/* ===== Ortak kurs durumu: kılavuzda tamamlama ===== */
+.sn-kilavuz-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sn-ders-cipler { display: inline-flex; gap: 6px; }
+.sn-ders-cip { cursor: pointer; font-size: .72rem; font-weight: 700; color: #B8C4D9; border: 1px solid #2B4A7E; border-radius: 999px; padding: 3px 9px; user-select: none; }
+.sn-ders-cip.ok { color: #0A1B3D; background: #9BE39B; border-color: #9BE39B; }
+.sn-tamam-kutu { margin-top: 16px; padding: 14px; border-radius: 12px; background: #13305F; border: 1px dashed #0E8FA2; display: grid; gap: 8px; }
+.sn-tamam-kutu .buyuk { width: 100%; }
+.sn-tamam-kutu small { color: #B8C4D9; font-size: .8rem; }
+.sn-tamam-kutu.ok { border-style: solid; border-color: #9BE39B; color: #9BE39B; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sk-durum { margin-top: 18px; }
+.sk-durum > .sa-etiket { margin-bottom: 10px; }
+.sk-sube { background: #0E2551; border: 1px solid #1E3F73; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.sk-sube-bas { display: flex; justify-content: space-between; align-items: baseline; }
+.sk-sube-bas span { font-family: "JetBrains Mono", monospace; color: #7FD3E0; font-weight: 700; }
+.sk-cubuk { height: 6px; border-radius: 3px; background: #1E3F73; margin: 6px 0; overflow: hidden; }
+.sk-cubuk i { display: block; height: 100%; background: #0E8FA2; }
+.sk-sube small { color: #B8C4D9; font-size: .8rem; }
+.sk-tumu { display: inline-block; margin-top: 4px; color: #7FD3E0 !important; font-weight: 700; font-size: .88rem; }

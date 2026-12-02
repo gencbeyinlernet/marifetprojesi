@@ -722,3 +722,29 @@ h1 { font-weight: 800; } h2, h3 { font-weight: 700; }
   table.haftalik td:nth-child(n+3) { margin-top: 2px; }
   table.haftalik td:last-child:empty { display: none; }
 }
+
+/* ===== Ortak kurs durumu (site) ===== */
+.durum-rozet { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: .72rem; font-weight: 800; margin-right: 5px; vertical-align: middle; }
+.durum-rozet.tamam { background: #0E8FA2; color: #fff; }
+.durum-rozet.yarim { background: #F2C14E; color: #0A1B3D; }
+.durum-rozet.bekliyor { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); font-weight: 600; }
+.tamam-cift { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.tamam-cift label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.durum-yazi { gap: 4px; }
+.cz-hucre a .durum-rozet, .czm-hucre .durum-rozet { float: right; margin: 0 0 0 4px; }
+.ilerleme-kart .ik-bas { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ilerleme-kart .ik-bas h2 { margin: 0; }
+.ilerleme-izgara { margin-top: 10px; }
+.ilerleme-sube { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
+.ilerleme-sube.kart { margin-bottom: 14px; }
+.is-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.is-bas span { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.ilerleme-sube .ilerleme { margin: 8px 0; }
+.is-satir { display: grid; gap: 3px; font-size: .86rem; color: var(--ink-2); }
+.ilerleme-matris td { white-space: nowrap; }
+.im-blok { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 1px; border-radius: 8px; font-weight: 800; text-decoration: none !important; border: 1px solid var(--line); color: var(--muted); }
+.im-blok.tamam { background: #0E8FA2; border-color: #0E8FA2; color: #fff; }
+.im-blok.yarim { background: #F2C14E; border-color: #F2C14E; color: #0A1B3D; }
+.son-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.son-liste li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; }
+.sl-zaman { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-right: 8px; }
