@@ -347,3 +347,85 @@ body.sunum-acik { overflow: hidden; }
 .sl-kod pre { white-space: pre; font-size: 17px; line-height: 1.45; }
 .mk-asama p, .mk-satirlar div, .mk-akis div, .mk-madde li, .mk-panel p, .mk-baglanti, .mk-bas h2, .mk-koyu h1 { min-width: 0; overflow-wrap: anywhere; }
 .mk-asama > p { flex: 1; }
+
+/* ===== Kılavuzda "SORUN" satırları ===== */
+.sn-soru { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(127, 211, 224, .1); border-left: 4px solid #7FD3E0; color: #fff; }
+.sn-soru span { display: block; font-size: .64rem; font-weight: 800; letter-spacing: .16em; margin-bottom: 3px; color: #7FD3E0; }
+.sn-soru em { display: block; font-style: normal; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #2B4A7E; color: #9BE39B; font-size: .92em; }
+.sn-soru em b { color: #9BE39B; }
+
+/* ===== Başlangıç ekranları ===== */
+.sn-ana { overflow: auto; }
+.sa-etiket { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #7FD3E0; }
+.sa-baslat { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 14px 28px; margin-top: 18px; border-radius: 14px; background: #0E8FA2; color: #fff !important; font-family: "Montserrat", "Inter", sans-serif; font-weight: 800; font-size: 1.35rem; text-decoration: none !important; box-shadow: 0 8px 24px rgba(14, 143, 162, .35); }
+.sa-baslat:hover { filter: brightness(1.08); }
+.sa-gun { margin-bottom: 14px; }
+.sa-gun-bas { font-size: .78rem; font-weight: 700; color: #B8C4D9; margin: 0 0 6px; letter-spacing: .04em; }
+.sa-gun-bas b { color: #0A1B3D; background: #7FD3E0; border-radius: 4px; padding: 1px 6px; font-size: .68rem; margin-left: 4px; }
+.sa-satir { display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin-bottom: 6px; border-radius: 10px; background: #13305F; border: 1px solid #1E3F73; color: #fff !important; text-decoration: none !important; }
+.sa-satir:hover { border-color: #0E8FA2; }
+.sa-satir.siradaki { border: 2px solid #0E8FA2; background: #0E3A63; }
+.sa-satir.bitti { opacity: .6; }
+.sa-saat { font-family: "JetBrains Mono", monospace; font-size: .82rem; color: #7FD3E0; flex: none; min-width: 92px; }
+.sa-konu { flex: 1; min-width: 0; }
+.sa-konu strong { display: block; font-size: 1rem; line-height: 1.3; }
+.sa-konu strong small { color: #7FD3E0; font-weight: 600; }
+.sa-konu > small { display: block; color: #B8C4D9; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sa-git { flex: none; font-size: 1.2rem; color: #7FD3E0; font-weight: 800; }
+
+/* Tahta başlangıcı: şablonun kapak slaytı */
+.sn-ana-tahta { background: #fff; }
+.sa-kapak { min-height: 100%; display: grid; grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); }
+.sa-sol { position: relative; background: #0E2551; color: #fff; padding: clamp(28px, 6vh, 80px) clamp(24px, 6vw, 110px); border-right: 12px solid #0E8FA2; display: flex; flex-direction: column; justify-content: center; }
+.sa-serit { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #0E8FA2; }
+.sa-no { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.sa-no b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: clamp(3rem, 8vh, 6rem); color: #0E8FA2; line-height: .95; }
+.sa-no span { background: #0E8FA2; color: #fff; font-size: .74rem; font-weight: 800; letter-spacing: .16em; padding: 6px 14px; border-radius: 999px; }
+.sa-sol h1 { font-family: "Montserrat", sans-serif; font-size: clamp(1.8rem, 4.4vh, 3rem); font-weight: 800; margin: 4px 0 22px; color: #fff; }
+.sa-siradaki { background: #13305F; border: 1px solid #1E3F73; border-radius: 16px; padding: clamp(18px, 3vh, 30px) clamp(18px, 2.4vw, 32px); max-width: 860px; }
+.sa-siradaki h2 { font-family: "Montserrat", sans-serif; font-size: clamp(1.4rem, 3.6vh, 2.3rem); line-height: 1.2; margin: 10px 0 6px; color: #fff; }
+.sa-siradaki p { color: #B8C4D9; margin: 0; font-size: 1.05rem; }
+.sa-diger { margin-top: 18px; max-width: 860px; }
+.sa-diger summary { cursor: pointer; color: #7FD3E0; font-weight: 700; padding: 8px 0; }
+.sa-diger[open] summary { margin-bottom: 8px; }
+.sa-alt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.sa-kucuk { font: inherit; font-size: .86rem; font-weight: 600; color: #fff !important; background: transparent; border: 1px solid #2B4A7E; border-radius: 9px; padding: 8px 14px; cursor: pointer; text-decoration: none !important; }
+.sa-kucuk:hover { background: #13305F; }
+.sa-sag { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(20px, 5vh, 52px); padding: 40px clamp(20px, 3vw, 48px); background: #fff; color: #14213D; }
+.sa-l-marifet { width: min(300px, 70%); height: auto; }
+.sa-l-meb { width: min(330px, 80%); height: auto; }
+.sa-qr { width: min(300px, 90%); text-align: center; border: 2px solid #DCE2EC; border-radius: 16px; padding: 16px; }
+.sa-qr .sa-etiket { color: #0E8FA2; }
+.sa-qr svg { display: block; width: 62%; height: auto; margin: 10px auto; }
+.sa-qr p { margin: 0; font-size: .82rem; color: #55657E; line-height: 1.45; }
+@media (max-width: 900px) {
+  .sa-kapak { grid-template-columns: 1fr; }
+  .sa-sol { border-right: 0; border-bottom: 10px solid #0E8FA2; }
+  .sa-sag { flex-direction: row; flex-wrap: wrap; padding: 22px; }
+  .sa-l-marifet { width: 120px; } .sa-l-meb { width: 190px; }
+}
+
+/* Telefon kılavuz başlangıcı */
+.sn-ana-kilavuz { display: flex; flex-direction: column; background: #0A1B3D; }
+.sk-govde { flex: 1; overflow: auto; padding: 14px 14px 28px; -webkit-overflow-scrolling: touch; }
+.sk-siradaki { background: #0E2551; border: 1px solid #1E3F73; border-radius: 16px; padding: 18px; position: relative; overflow: hidden; }
+.sk-siradaki::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #0A1B3D 0 60%, #0E8FA2 60% 100%); }
+.sk-siradaki h1 { font-family: "Montserrat", sans-serif; font-size: 1.45rem; line-height: 1.25; margin: 8px 0 6px; color: #fff; }
+.sk-siradaki p { color: #B8C4D9; margin: 0; }
+.sk-siradaki .sa-baslat { font-size: 1.1rem; min-height: 58px; }
+.sk-ipucu { font-size: .84rem; margin-top: 14px !important; padding-top: 12px; border-top: 1px dashed #2B4A7E; }
+.sk-liste { margin-top: 18px; }
+.sk-liste > .sa-etiket { margin-bottom: 10px; }
+.sn-ana-kilavuz a.sn-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* Giriş: cihaz seçimi */
+.giris-sol #girisForm select { font: inherit; padding: 10px 12px; border: 1px solid #1E3F73; border-radius: 10px; background: #13305F; color: #fff; }
+.giris-cihaz { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
+.giris-cihaz legend { color: #B8C4D9; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; padding: 0; }
+.cihaz-sec { display: block; cursor: pointer; text-transform: none !important; letter-spacing: 0 !important; }
+.cihaz-sec input { position: absolute; opacity: 0; pointer-events: none; }
+.cihaz-sec span { display: block; padding: 10px 12px; border-radius: 10px; border: 1px solid #1E3F73; background: #13305F; }
+.cihaz-sec b { display: block; color: #fff; font-size: .95rem; }
+.cihaz-sec small { display: block; color: #B8C4D9; font-size: .78rem; font-weight: 500; }
+.cihaz-sec input:checked + span { border: 2px solid #0E8FA2; background: #0E3A63; }
+.cihaz-sec input:focus-visible + span { outline: 2px solid #7FD3E0; outline-offset: 2px; }

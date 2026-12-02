@@ -38,6 +38,11 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 
 ## Canlı ders: tahta + eğitmen telefonu + katılımcı ekranı
 
+**Cihaza göre açılış:** Eğitmen girişinde kullanıcı adı ve şifrenin yanında eğitmen adı ve “Bu cihazda ne açılsın?” seçilir (cihazda hatırlanır):
+- **📱 Kılavuz** (telefonda varsayılan) → `#/kilavuz`: sıradaki ders ve “Kılavuzu aç ve dersi yönet”. Kılavuzda her slayt için **SÖYLEYİN** (cümleler), **SORUN** (katılımcılara sorulacaklar, beklenen cevaplarla), **YAPIN** (etkinlikler) ayrı ayrı gösterilir.
+- **📽️ Sunum** (büyük ekranda varsayılan) → `#/tahta`: şablonun kapak tasarımında sıradaki ders ve büyük “Sunumu başlat”; telefondan kılavuzu açmak için QR kodu.
+- **🗂️ Eğitmen sayfası** → hazırlık ve tüm içerik.
+
 Her blok (ve 40 saatlik plandaki her ders) için MARİFET slayt şablonunda bir deste otomatik üretilir; aynı deste üç görünümde, aynı slayt numarasıyla açılır:
 
 | Görünüm | Adres | Kim | Ne görür |

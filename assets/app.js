@@ -231,12 +231,24 @@
     return out;
   }
   function girisVar() { return KAT || (depo.al('oturum', '') === GIRIS_OZET && !!depo.al('kontrol', '')); }
+  /* Bu cihaz ne için kullanılıyor: telefon → kılavuz, büyük ekran / akıllı tahta → sunum (cihazda hatırlanır) */
+  function cihazRol() {
+    var c = depo.al('cihaz', '');
+    if (c) return c;
+    var kucuk = false; try { kucuk = matchMedia('(max-width: 900px)').matches; } catch (e) {}
+    return kucuk ? 'kilavuz' : 'tahta';
+  }
   function girisEkrani() {
     document.body.classList.add('kilitli');
     $('#icerik').innerHTML = '<div class="giris-kapak"><div class="giris-sol"><div class="giris-no"><b>00</b><span>EĞİTMEN</span></div>' +
       '<h1>Eğitmen Girişi</h1><p>Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu</p><p><small>Bu sayfa yalnızca kursun eğitmenleri içindir.</small></p><div class="giris-cizgi"></div>' +
       '<form id="girisForm" autocomplete="on"><label>Kullanıcı adı<input name="kullanici" autocomplete="username" required></label>' +
       '<label>Şifre<input name="sifre" type="password" autocomplete="current-password" inputmode="numeric" required></label>' +
+      '<label>Eğitmen<select name="egitmen" required><option value="">Adınızı seçin</option>' + CZ.egitmenler.map(function (e) { return '<option value="' + e.slug + '"' + (e.slug === secEgitmen ? ' selected' : '') + '>' + esc(e.ad) + '</option>'; }).join('') + '</select></label>' +
+      '<fieldset class="giris-cihaz"><legend>Bu cihazda ne açılsın?</legend>' +
+      [['kilavuz', '📱', 'Kılavuz', 'Telefonunuz: dersi yönetirsiniz'], ['tahta', '📽️', 'Sunum', 'Akıllı tahta: katılımcılara gösterilir'], ['sayfa', '🗂️', 'Eğitmen sayfası', 'Hazırlık ve tüm içerik']].map(function (c) {
+        return '<label class="cihaz-sec"><input type="radio" name="cihaz" value="' + c[0] + '"' + (cihazRol() === c[0] ? ' checked' : '') + '><span><b>' + c[1] + ' ' + c[2] + '</b><small>' + c[3] + '</small></span></label>';
+      }).join('') + '</fieldset>' +
       '<p class="giris-hata" id="girisHata" role="alert" hidden>Kullanıcı adı veya şifre hatalı.</p>' +
       '<button class="btn birincil" type="submit">Giriş yap</button></form>' +
       '<p class="giris-alt">Kursiyer misiniz? <a href="katilimci.html">Katılımcı Sayfası →</a></p></div>' +
@@ -249,7 +261,10 @@
       var ka = f.kullanici.value.trim().toLocaleLowerCase('tr'), si = f.sifre.value.trim();
       if (sha256(ka + ':' + si) === GIRIS_OZET) {
         depo.yaz('oturum', GIRIS_OZET); depo.yaz('kontrol', sha256('kontrol|' + ka + '|' + si)); document.body.classList.remove('kilitli');
-        location.hash = secEgitmen ? '#/benim' : '#/egitmen-sec'; yonlendir();
+        if (f.egitmen.value) { secEgitmen = f.egitmen.value; depo.yaz('egitmen', secEgitmen); }
+        var cr = (f.querySelector('input[name="cihaz"]:checked') || {}).value || cihazRol(); depo.yaz('cihaz', cr);
+        var hedef = !secEgitmen ? '#/egitmen-sec' : cr === 'kilavuz' ? '#/kilavuz' : cr === 'tahta' ? '#/tahta' : '#/benim';
+        if (location.hash === hedef) yonlendir(); else location.hash = hedef;
       } else { $('#girisHata').hidden = false; f.sifre.value = ''; f.sifre.focus(); }
     });
   }
@@ -271,6 +286,7 @@
     if (!KAT) {
       h += '<a href="#/benim" class="menu-vurgu ' + (aktif.sayfa === 'benim' || (aktif.sayfa === 'egitmen' && aktif.slug === secEgitmen) ? 'aktif' : '') + '">👤 ' + (secEgitmen ? 'Benim programım' : 'Eğitmen seçin') +
         (secEgitmen ? '<small class="menu-alt">' + esc(egtAd(secEgitmen)) + '</small>' : '') + '</a>';
+      h += '<a href="#/kilavuz">📱 Kılavuz ekranı <small class="menu-alt">telefon</small></a><a href="#/tahta">📽️ Sunum ekranı <small class="menu-alt">akıllı tahta</small></a>';
       h += '<a href="#/cizelge" class="' + (aktif.sayfa === 'cizelge' || aktif.sayfa === 'egitmen-sec' ? 'aktif' : '') + '">🗓️ Eğitmen Ders Çizelgesi</a>';
     }
     if (SUBELER.length) h += '<a href="#/sube' + (secSube ? '/' + secSube : '') + '" class="' + (aktif.sayfa === 'sube' || aktif.sayfa === 'blok' ? 'aktif' : '') + '">🏫 ' + (KAT ? 'Şube programım' + (secSube ? ' (' + secSube + ')' : '') : 'Şube programları') + '</a>';
@@ -1014,6 +1030,11 @@
     } else if (window.MarifetSunum) window.MarifetSunum.kapat();
     document.body.classList.remove('kilitli');
     if (html) { /* sunum bulunamadı */ }
+    else if (!p[0] && !KAT && secEgitmen && (cihazRol() === 'kilavuz' || cihazRol() === 'tahta') && depo.al('cihaz', '') && window.MarifetSunum && window.MarifetSunum.ana(SUNUM_API, cihazRol())) return;
+    else if ((p[0] === 'kilavuz' || p[0] === 'tahta') && !KAT) {
+      if (!secEgitmen) html = egitmenSecSayfasi();
+      else { depo.yaz('cihaz', p[0]); if (window.MarifetSunum && window.MarifetSunum.ana(SUNUM_API, p[0])) return; html = egitmenSayfasi(secEgitmen); }
+    }
     else if (!p[0] && !KAT) { aktif.sayfa = secEgitmen ? 'benim' : 'egitmen-sec'; html = secEgitmen ? egitmenSayfasi(secEgitmen) : egitmenSecSayfasi(); }
     else if (!p[0]) html = anaSayfa();
     else if (p[0] === 'genel') { aktif.sayfa = 'ana'; html = anaSayfa(); }
@@ -1088,8 +1109,8 @@
     if (t.closest('#kitapcikYazdir')) { var sl = $('#sinavListe'); sl.classList.remove('goster-cevap'); $$('.soru.acik').forEach(function (x) { x.classList.remove('acik'); }); window.print(); return; }
     var km = t.closest('[data-kopyala-metin]'); if (km) { kopyala(km.getAttribute('data-kopyala-metin')); return; }
     var ka = t.closest('[data-kopyala-alan]'); if (ka) { var alan = document.getElementById(ka.getAttribute('data-kopyala-alan')); if (alan) kopyala(alan.value); return; }
-    var cx = t.closest('[data-cikis]'); if (cx) { e.preventDefault(); depo.sil('oturum'); location.hash = '#/'; girisEkrani(); bildir('Çıkış yapıldı'); return; }
-    var es = t.closest('[data-egitmen-sec]'); if (es) { secEgitmen = es.getAttribute('data-egitmen-sec'); depo.yaz('egitmen', secEgitmen); if (location.hash === '#/benim') yonlendir(); else location.hash = '#/benim'; bildir(egtAd(secEgitmen) + ' programı açıldı'); return; }
+    var cx = t.closest('[data-cikis]'); if (cx) { e.preventDefault(); depo.sil('oturum'); depo.sil('kontrol'); location.hash = '#/'; girisEkrani(); bildir('Çıkış yapıldı'); return; }
+    var es = t.closest('[data-egitmen-sec]'); if (es) { secEgitmen = es.getAttribute('data-egitmen-sec'); depo.yaz('egitmen', secEgitmen); var hd = depo.al('cihaz', '') === 'kilavuz' ? '#/kilavuz' : depo.al('cihaz', '') === 'tahta' ? '#/tahta' : '#/benim'; if (location.hash === hd) yonlendir(); else location.hash = hd; bildir(egtAd(secEgitmen) + ' programı açıldı'); return; }
     var ba = t.closest('[data-blok-ac]'); if (ba) { var bl = document.getElementById('blk-' + ba.getAttribute('data-blok-ac')); var ilk = bl && $('.saat-ac', bl); var acilsin = ilk && ilk.getAttribute('aria-expanded') !== 'true'; $$('.saat', bl).forEach(function (x) { dersAcKapat(x, acilsin); }); return; }
     var yb = t.closest('[data-yansit-blok]'); if (yb) { yansitAc(blokSlaytlari(BLOK[yb.getAttribute('data-yansit-blok')])); return; }
     if (t.closest('[data-qr-yansit]')) { var qs = t.closest('[data-qr-yansit]').getAttribute('data-qr-yansit'); var ku = katilimciUrl(qs || ''); yansitAc([{ html: '<span class="y-etiket">Katılımcı sayfası' + (qs ? ' · ' + esc(qs) + ' Şubesi' : '') + '</span><h2>Telefonunuzun kamerasıyla okutun</h2><div class="y-qr">' + qrSvg(ku) + '</div><p class="y-url">' + esc(ku) + '</p>', kopya: ku }]); return; }
@@ -1212,7 +1233,9 @@
     BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz,
     katilimciUrl: katilimciUrl, qrSvg: qrSvg, bildir: bildir, kopyala: kopyala, yerTutucu: yerTutucu,
     egitmen: function () { return secEgitmen; },
-    sha256: sha256, kontrol: function () { return KAT ? '' : depo.al('kontrol', ''); }
+    sha256: sha256, kontrol: function () { return KAT ? '' : depo.al('kontrol', ''); },
+    egitmenBloklari: egitmenBloklari, siradakiBlok: siradakiBlok, blokTamam: function (id) { return !!blokTamam[id]; },
+    cihaz: function () { return KAT ? '' : depo.al('cihaz', ''); }, cikis: function () { depo.sil('oturum'); depo.sil('kontrol'); }
   };
   window.addEventListener('hashchange', yonlendir);
   zGoster();
