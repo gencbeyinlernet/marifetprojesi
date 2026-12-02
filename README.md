@@ -33,6 +33,7 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 | `data/ekdersler.js` | Çizelgeye özel 18 ders (yoğunlaştırılmış `y_…`, derinleştirme `x_…`) |
 | `data/konusma-ek.js` | Bu derslerin eğitmen konuşma metinleri |
 | `assets/sunum.js`, `assets/sunum.css` | Canlı ders: deste üretimi; tahta, ders yönetimi (telefon) ve katılımcı görünümleri |
+| `data/icerik1.js` … `icerik5.js`, `data/icerik-ek.js` | Sunumdaki konu anlatımı slaytları (tanımlar, tablolar, örnekler); her ders ve aşama için. Tahtada ve katılımcı ekranında görünür |
 | `assets/canli.js` | Cihazlar arası canlı bağlantı (MQTT/WebSocket, ntfy yedeği, aynı cihaz) |
 | `assets/logo/` | MARİFET ve MEB Din Öğretimi Genel Müdürlüğü logoları (şablondan, değiştirilmeden) |
 
@@ -51,7 +52,7 @@ Her blok (ve 40 saatlik plandaki her ders) için MARİFET slayt şablonunda bir 
 | **Ders yönetimi** | `index.html#/yonet/<blok>` | Eğitmenin telefonu (yalnız eğitmen) | Tahtadaki slayt, o an **söyleyeceği** ve **yapacağı**, eğitmen notları, ders sonu cevapları, plan saati (geride/zamanında), süre, sıradaki slayt, slayt listesi; büyük İleri/Geri |
 | **Canlı ders** | `katilimci.html#/canli/<blok>` | Kursiyerler (QR ile) | O anki slaytın telefona uygun hâli: **İstemi kopyala**, **kodu kopyala/indir**, **dosyaları indir**, araç bağlantıları; eğitmeni canlı izler, isterse kendi hızında gezip “Canlıya dön” der |
 
-Deste içeriği: kapak, katılımcı QR’ı, gündem, her ders için bölüm sayfası, kazanımlar, ders akışı, her aşama (süre ve saatiyle), araçlar ve dosyalar, uygulama adımları, çalışma metni, hazır istemler, kodlar, ders sonu soruları, kapanış.
+Deste içeriği: kapak, katılımcı QR’ı, gündem, her ders için bölüm sayfası, kazanımlar, ders akışı, her aşama (süre ve saatiyle) ve o aşamanın **konu anlatımı** (tanım, açıklama, tablo, örnek), araçlar ve dosyalar, uygulama adımları, çalışma metni, hazır istemler, kodlar, ders sonu soruları, kapanış.
 
 **Eşleme:** Cihazlar aynı bloğu açınca aynı “oda”da buluşur; ek bir kod gerekmez (`assets/canli.js`). Mesajlar hesapsız, herkese açık MQTT aracıları (WebSocket) üzerinden, bunlar engelliyse 443 portundan ntfy.sh üzerinden iletilir; aynı bilgisayardaki pencereler arasında ağ gerekmez. Yalnız slayt numarası, zaman ve imza gönderilir. Tahtayı yönetme komutları eğitmen girişinde üretilen anahtarla imzalanır; katılımcılar tahtayı yönetemez. Kurumun kendi aracısı kullanılacaksa adresler `window.MARIFET_CANLI = { mqtt: ['wss://…'], ntfy: 'https://…' }` ile değiştirilebilir. Ağ yoksa tahta kendi başına çalışır.
 

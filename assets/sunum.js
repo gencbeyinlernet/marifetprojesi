@@ -70,11 +70,16 @@
       plan: plan(0, asamalar[0] ? asamalar[0].b : sure), not: ['▸ Kazanımları kısaca okuyun; dersin sonunda ortaya çıkacak ürünü gösterin.'] }, ortak));
     if (asamalar.length) sl.push(Object.assign({ tur: 'akis', etiket: 'DERS AKIŞI · ' + sure + ' DAKİKA', baslik: s.baslik, asamalar: asamalar, plan: plan(0, sure),
       not: asamalar.map(function (x, i) { return '▸ ' + (i + 1) + '. ' + x.ad + ' (' + x.a + '–' + x.b + '. dk): ' + duz(x.metin); }) }, ortak));
+    var icerik = konuIcerigi(s);
     asamalar.forEach(function (x, i) {
       var buUyg = i === uyg;
       sl.push(Object.assign({ tur: 'asama', etiket: 'AŞAMA ' + (i + 1) + ' / ' + asamalar.length + ' · ' + x.a + '–' + x.b + '. DAKİKA', baslik: x.ad, no: i + 1, metin: x.metin,
         sure: (x.b - x.a) + ' dk', saat: x.saat, arac: buUyg ? aracAd.slice(0, 3).join(' · ') : '', uyg: buUyg && (adimlar(s).length + istemler(s).length) > 0, plan: plan(x.a, x.b),
         not: konus[i] && konus[i].length ? konus[i] : ['ℹ Bu aşama için konuşma metni yok: ' + duz(x.metin)] }, ortak));
+      icerik.filter(function (c) { return (c.a || 0) === i || (i === asamalar.length - 1 && (c.a || 0) >= asamalar.length); }).forEach(function (c) {
+        sl.push(Object.assign({ tur: 'icerik', etiket: c.e || 'KONU', baslik: c.b, m: c.m || null, k: c.k || null, t: c.t || null, n: c.n || '', plan: plan(x.a, x.b),
+          not: ['ℹ Konu anlatımı: ' + c.b + ' (' + x.ad + ' aşaması)'].concat(konus[i] && konus[i].length ? ['— Bu aşamanın konuşma metni —'].concat(konus[i]) : []) }, ortak));
+      });
       if (!buUyg) return;
       var pl = plan(x.a, x.b), dosyalar = dersDosyalari(s), araclar = dersAraclari(s);
       if (araclar.length || dosyalar.length) sl.push(Object.assign({ tur: 'araclar', etiket: 'ARAÇLAR VE DOSYALAR', baslik: 'Bu derste kullanacaklarımız', araclar: araclar,
@@ -99,6 +104,15 @@
       plan: plan(asamalar.length ? asamalar[asamalar.length - 1].a : 0, sure),
       not: ['▸ Soruları tek tek sorun; cevapları kursiyerlerden alın, sonra doğrusunu söyleyin.'].concat(s.sorular.map(function (q) { return '❓' + duz(q[0]) + '⟶' + duz(q[1] || ''); })) }, ortak));
     return sl;
+  }
+  /* Konu anlatımı: data/icerik*.js; { ref: ['g1s2', 0] } başka dersin içerik slaytını kullanır */
+  function konuIcerigi(s) {
+    var tum = A.K.icerik || {};
+    return (tum[s.id] || []).map(function (c) {
+      if (!c.ref) return c;
+      var kay = (tum[c.ref[0]] || [])[c.ref[1]];
+      return kay ? Object.assign({}, kay, { a: c.a }) : null;
+    }).filter(Boolean);
   }
   function kapakNotu(b) {
     var n = [];
@@ -172,6 +186,29 @@
       return '<div class="slp-alan"><div class="sl-etiket">' + esc(a[0]) + '</div><div class="slp-deger ' + (a[2] || '') + '"' + (String(a[1]).length > 18 ? ' data-sigdir="15"' : '') + '>' + esc(a[1]) + '</div></div>';
     }).join('') + '</aside>';
   }
+  function tabloHtml(t, sinif) {
+    return '<table class="' + sinif + '"><thead><tr>' + t[0].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  /* Telefonda: 2 sütunlu tablo olduğu gibi; daha genişse her satır bir kart (sütun adları etiket olur) */
+  function mobilTablo(t) {
+    if (t[0].length <= 2) return '<div class="mk-tablo-sar">' + tabloHtml(t, 'mk-tablo') + '</div>';
+    return '<div class="mk-kartlar">' + t.slice(1).map(function (r) {
+      var bas = r[0] && r[0] !== '…' ? '<div class="mk-kart-bas">' + (t[0][0] ? '<small>' + t[0][0] + '</small>' : '') + r[0] + '</div>' : '';
+      if (r.every(function (c) { return c === '…' || c === ''; })) return '';
+      return '<div class="mk-kart">' + bas + r.slice(1).map(function (c, j) { return c && c !== '…' ? '<div class="mk-kart-satir"><small>' + t[0][j + 1] + '</small><span>' + c + '</span></div>' : ''; }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
+  function icerikT(sl) {
+    var not = sl.n ? '<p class="sl-icerik-not">' + sl.n + '</p>' : '';
+    if (sl.t) {
+      return '<div class="sl-icerik-dikey"><div class="sl-kol sl-tablo-kap" data-sigdir="13">' + tabloHtml(sl.t, 'sl-tablo') + '</div>' +
+        (sl.k ? '<div class="sl-serit-kutu"><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="15">' + sl.k[1] + '</p></div>' : '') + not + '</div>';
+    }
+    var madde = '<ul class="sl-madde sl-icerik-madde" data-sigdir="16">' + (sl.m || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    if (sl.k) return '<div class="sl-icerik-dikey"><div class="sl-iki"><div class="sl-kol">' + madde + '</div><aside class="sl-ipucu sl-kol"><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="15">' + sl.k[1] + '</p></aside></div>' + not + '</div>';
+    return '<div class="sl-icerik-dikey"><div class="sl-kol">' + madde + '</div>' + not + '</div>';
+  }
   function tahta(sl, i, n) {
     switch (sl.tur) {
       case 'kapak':
@@ -217,6 +254,7 @@
         return acik('<div class="sl-istem sl-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya ? sl.dosya.split('/').pop() : sl.arac) + '</span></div><pre data-sigdir="10" class="iki-sutun"' + (sl.dosya ? ' data-dosya="' + esc(sl.dosya) + '"' : '') + '>' + esc(sl.metin) + '</pre></div>' +
           '<p class="sl-istem-not">Kodun tamamını katılımcı sayfanızdan <strong>Kopyala</strong> veya <strong>İndir</strong> ile alın · tahtadan yazmayın</p>', sl, 'sl-istem-sl', i, n);
       case 'sorular': return acik(satirlarT(sl.sorular.map(function (q) { return [q]; })), sl, 'sl-sorular', i, n);
+      case 'icerik': return acik(icerikT(sl), sl, 'sl-icerik', i, n);
     }
     return acik('', sl, '', i, n);
   }
@@ -272,6 +310,12 @@
         break;
       case 'sorular':
         h = '<ol class="mk-satirlar">' + sl.sorular.map(function (q, k) { return '<li><b>' + iki(k) + '</b><div><strong>' + esc(q) + '</strong></div></li>'; }).join('') + '</ol>';
+        break;
+      case 'icerik':
+        h = (sl.m ? '<ul class="mk-madde">' + sl.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+          (sl.t ? mobilTablo(sl.t) : '') +
+          (sl.k ? '<div class="mk-panel"><div class="mk-etiket">' + esc(sl.k[0]) + '</div><p>' + sl.k[1] + '</p></div>' : '') +
+          (sl.n ? '<p class="mk-soluk">' + sl.n + '</p>' : '');
         break;
     }
     return '<article class="mk">' + mBas(sl) + '<div class="mk-govde">' + h + '</div><footer class="mk-alt"><span>' + esc(sl.altBilgi || '') + '</span><b>' + (i + 1) + ' / ' + n + '</b></footer></article>';
@@ -375,7 +419,7 @@
     KOK.setAttribute('role', 'dialog');
     var nav = '<button class="sn-btn" data-sn="geri" aria-label="Önceki">◀</button><span class="sn-sayac-yazi"></span><button class="sn-btn" data-sn="ileri" aria-label="Sonraki">▶</button>';
     var liste = '<div class="sn-cekmece" id="snCekmece" hidden><div class="sn-cekmece-ic"><div class="sn-cekmece-bas"><strong>Slaytlar</strong><button class="sn-btn" data-sn="liste" aria-label="Kapat">✕</button></div><ol>' +
-      S.deste.map(function (s, i) { return '<li><button data-sn-git="' + i + '"' + (s.tur === 'bolum' || s.tur === 'kapak' || s.tur === 'kapanis' ? ' class="ana"' : '') + '><span>' + (i + 1) + '</span>' + esc((s.tur === 'istem' || s.tur === 'kod' ? '💬 ' : '') + s.baslik) + '</button></li>'; }).join('') + '</ol></div></div>';
+      S.deste.map(function (s, i) { return '<li><button data-sn-git="' + i + '"' + (s.tur === 'bolum' || s.tur === 'kapak' || s.tur === 'kapanis' ? ' class="ana"' : '') + '><span>' + (i + 1) + '</span>' + esc((s.tur === 'istem' || s.tur === 'kod' ? '💬 ' : s.tur === 'icerik' ? '📘 ' : '') + s.baslik) + '</button></li>'; }).join('') + '</ol></div></div>';
     if (S.mod === 'sunum') {
       KOK.setAttribute('aria-label', 'Ders sunumu');
       KOK.innerHTML = '<div class="sn-cerceve tam" data-sahne="ana"></div><div class="sn-siyah" hidden></div>' +

@@ -429,3 +429,39 @@ body.sunum-acik { overflow: hidden; }
 .cihaz-sec small { display: block; color: #B8C4D9; font-size: .78rem; font-weight: 500; }
 .cihaz-sec input:checked + span { border: 2px solid #0E8FA2; background: #0E3A63; }
 .cihaz-sec input:focus-visible + span { outline: 2px solid #7FD3E0; outline-offset: 2px; }
+
+/* ===== Konu anlatımı slaytları (tahta) ===== */
+.sl-icerik-dikey { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.sl-icerik-dikey > .sl-iki, .sl-icerik-dikey > .sl-kol { flex: 1; min-height: 0; }
+.sl-icerik-madde { font-size: 30px; }
+.sl-icerik-madde li { margin-bottom: 16px; }
+.sl-icerik-madde strong, .sl-tablo strong { color: #0E2551; }
+.sl-tablo-kap { flex: 1; min-height: 0; font-size: 30px; }
+.sl-tablo { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1em; line-height: 1.35; background: #fff; border: 2px solid #DCE2EC; border-radius: 12px; overflow: hidden; }
+.sl-tablo th { background: #0E2551; color: #fff; text-align: left; font-weight: 700; padding: .55em .8em; font-size: .9em; }
+.sl-tablo td { padding: .5em .8em; border-top: 1px solid #DCE2EC; vertical-align: top; color: #14213D; }
+.sl-tablo tr:nth-child(even) td { background: #F4F6FA; }
+.sl-tablo td:first-child { font-weight: 700; color: #0E2551; }
+.sl-serit-kutu { flex: none; display: flex; align-items: baseline; gap: 22px; background: #0E2551; border-radius: 12px; padding: 16px 26px; max-height: 150px; overflow: hidden; }
+.sl-serit-kutu .sl-etiket { flex: none; }
+.sl-serit-kutu p { margin: 0; color: #F4F6FA; font-size: 24px; line-height: 1.4; }
+.sl-icerik-not { flex: none; margin: 0; font-size: 19px; color: #55657E; }
+.sl-ipucu p strong { color: #7FD3E0; }
+
+/* ===== Konu anlatımı (telefon / katılımcı) ===== */
+.mk-tablo-sar { overflow-x: auto; margin: 4px 0 6px; -webkit-overflow-scrolling: touch; }
+.mk-tablo { width: 100%; min-width: 300px; border-collapse: collapse; font-size: .88rem; line-height: 1.4; }
+.mk-tablo th { background: #0E2551; color: #fff; text-align: left; padding: 7px 9px; font-size: .8rem; }
+.mk-tablo td { padding: 7px 9px; border-bottom: 1px solid #DCE2EC; vertical-align: top; }
+.mk-tablo tr:nth-child(even) td { background: #F4F6FA; }
+.mk-tablo td:first-child { font-weight: 700; color: #0E2551; }
+.mk-madde strong { color: #0E2551; }
+
+/* Telefonda geniş tablolar: satır kartları */
+.mk-kartlar { display: grid; gap: 8px; margin: 4px 0 6px; }
+.mk-kart { border: 1px solid #DCE2EC; border-left: 4px solid #0E8FA2; border-radius: 10px; padding: 10px 12px; background: #fff; }
+.mk-kart-bas { font-weight: 800; color: #0E2551; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
+.mk-kart-bas small { display: block; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #0E8FA2; font-weight: 800; }
+.mk-kart-satir { display: grid; grid-template-columns: minmax(84px, 34%) minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px dashed #DCE2EC; font-size: .9rem; line-height: 1.4; }
+.mk-kart-satir small { color: #55657E; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; overflow-wrap: anywhere; }
+.mk-kart-satir span { overflow-wrap: anywhere; min-width: 0; }
