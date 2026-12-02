@@ -32,6 +32,17 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 | `data/blokplan.js` | Her bloğa hangi iki dersin konacağı (konunun şubedeki blok sayısına göre) |
 | `data/ekdersler.js` | Çizelgeye özel 18 ders (yoğunlaştırılmış `y_…`, derinleştirme `x_…`) |
 | `data/konusma-ek.js` | Bu derslerin eğitmen konuşma metinleri |
+| `assets/sunum.js`, `assets/sunum.css` | Ders sunumu: slayt üretimi, tahta ve sunucu görünümü, eş zamanlama |
+| `assets/logo/` | MARİFET ve MEB Din Öğretimi Genel Müdürlüğü logoları (şablondan, değiştirilmeden) |
+
+## Ders sunumları (tahta + sunucu görünümü)
+
+- Her blok için MARİFET slayt şablonunun (lacivert/turkuaz, Montserrat/Inter, orijinal logolar) birebir HTML karşılığı olan bir sunum otomatik üretilir: kapak, katılımcı QR kodu, gündem, her ders için bölüm sayfası, kazanımlar, ders akışı, aşama slaytları (süre ve plan saatiyle), uygulama adımları, hazır istemler, ders sonu soruları ve kapanış.
+- **Sunucu görünümü** (`#/sunucu/<blok>`): eğitmenin ekranı – o anki ve sıradaki slayt, o aşamanın konuşma metni, eğitmen notları, ders sonu cevapları, plan saati ve süre sayacı.
+- **Tahta görünümü** (`#/sunum/<blok>`): akıllı tahta/projeksiyon için tam ekran; yalnız katılımcıya uygun içerik. Sunucu görünümündeki **📽️ Tahtayı aç** ikinci pencereyi açar; iki pencere aynı bilgisayarda eş zamanlı ilerler (ok tuşları, sunum kumandası, dokunma/kaydırma; F tam ekran, B siyah ekran).
+- Kursiyerler katılımcı sayfasında aynı sunumu açabilir (`katilimci.html#/sunum/<blok>`); istemleri oradan kopyalar.
+- Eğitmen profilinden erişim: Sıradaki bloğunuz kartı, Haftalık programınız tablosundaki **🎤 Sunum** sütunu ve her blok kartı.
+- 40 saatlik plandaki her dersin de tek başına sunumu vardır (`#/sunum/d/<ders>`).
 
 ## GitHub Pages ile yayımlama
 
