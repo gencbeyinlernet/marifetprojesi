@@ -3,7 +3,8 @@
    - İşaret, eğitmen girişinde üretilen anahtarla imzalanır ve canlı bağlantı (assets/canli.js) üzerinden
      tek bir "durum haritası" olarak yayınlanır; tüm eğitmenlerin ve katılımcıların ekranına düşer.
    - Her cihaz haritayı kendinde de saklar; aracıdaki kayıt kaybolursa ilk bağlanan eğitmen cihazı geri yükler.
-   - Gönderilen veri: blok kodu, ders bitleri (1. ders = 1, 2. ders = 2, ikisi = 3), zaman ve imza. Ad gönderilmez. */
+   - Gönderilen veri: blok kodu, bitler (1. ders tamam = 1, 2. ders tamam = 2, katılımcılara açık = 4), zaman ve imza. Ad gönderilmez.
+   - "Açık" biti: eğitmen dersi başlatınca katılımcı sayfasında o bloğun içeriği görünür; öncesinde kilitlidir. */
 (function () {
   'use strict';
   var D = { api: null, h: {}, bag: null, dinleyici: [], yayinZ: null, ilkZ: null, aldi: false, onek: 'marifet:' };
@@ -25,7 +26,7 @@
     Object.keys(gelen || {}).forEach(function (id) {
       var e = gelen[id];
       if (!gecerli(id, e)) return;
-      if (!D.h[id] || zNum(e) > zNum(D.h[id])) { D.h[id] = [e[0] & 3, e[1], e[2]]; degisti = true; }
+      if (!D.h[id] || zNum(e) > zNum(D.h[id])) { D.h[id] = [e[0] & 7, e[1], e[2]]; degisti = true; }
     });
     Object.keys(D.h).forEach(function (id) { var g = (gelen || {})[id]; if (!g || zNum(D.h[id]) > zNum(g)) bizdeFazla = true; });
     return { degisti: degisti, bizdeFazla: bizdeFazla };
@@ -54,13 +55,14 @@
         if (d.ag && anahtar() && Object.keys(D.h).length) { clearTimeout(D.ilkZ); D.ilkZ = setTimeout(function () { if (!D.aldi) yayinla(); }, 6000); }
       });
     },
-    // bitler: 1 = blokun 1. dersi, 2 = 2. dersi, 3 = ikisi
-    al: function (id) { var e = D.h[id]; return e ? e[0] & 3 : 0; },
+    // bitler: 1 = blokun 1. dersi tamam, 2 = 2. dersi tamam, 4 = katılımcılara açık
+    al: function (id) { var e = D.h[id]; return e ? e[0] & 7 : 0; },
     zaman: function (id) { var e = D.h[id]; return e && e[0] ? zNum(e) : 0; },
     yaz: function (id, bitler) {
       if (!anahtar()) return false;
       var z = Date.now().toString(36);
-      D.h[id] = [bitler & 3, z, imza(id, bitler & 3, z)];
+      bitler = bitler & 7;
+      D.h[id] = [bitler, z, imza(id, bitler, z)];
       depoYaz(); haber(); yayinla();
       return true;
     },

@@ -4,7 +4,7 @@
    dersler[id].ek / urun → katılımcıya özel ek bilgi / ürün metni */
 window.KURS = window.KURS || {};
 window.KURS.katilimci = {
-  giris: 'Bu sayfada eğitimin akışını gün gün takip edebilir, derste kullanacağımız hazır istemleri tek tıkla kopyalayabilir ve dosyaları indirebilirsiniz. Eğitmeninizin yönlendirmesiyle ilerleyin; her dersin sonunda “Tamamladım” kutusunu işaretleyip kendi notlarınızı alabilirsiniz.',
+  giris: 'Dersleri bu sayfadan canlı takip edersiniz. Eğitmeniniz dersi başlattığında sunum ekranınıza gelir ve tahtayla birlikte ilerler; uygulama adımları, kopyalanabilir istemler, indirilecek dosyalar ve oylamalar sunumun içindedir. Bir dersin içeriği, eğitmen dersi başlatmadan görünmez.',
   hazirlik: [
     'Kişisel bir <strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar, Formlar, Sites, Teachable Machine’i Drive’a kaydetme). Okul hesaplarında bazı özellikler kapalı olabilir.',
     'Bir <strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',

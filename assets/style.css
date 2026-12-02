@@ -755,3 +755,31 @@ h1 { font-weight: 800; } h2, h3 { font-weight: 700; }
 .canli-serit b { background: #0E8FA2; border-radius: 9px; padding: 7px 14px; white-space: nowrap; }
 .canli-serit.secim { background: #E3F3F6; color: #0E2551 !important; box-shadow: none; border: 1px solid #0E8FA2; font-weight: 700; }
 .canli-nokta { flex: none !important; width: 12px; height: 12px; border-radius: 50%; background: #E5534B; box-shadow: 0 0 0 4px rgba(229, 83, 75, .3); }
+
+/* ---------- Ders kilidi (katılımcı) ve "katılımcılara açık" (eğitmen) ---------- */
+.tamam-cift .acik-sec { margin-top: 2px; padding-top: 4px; border-top: 1px dashed var(--line); font-size: .82rem; color: var(--ink-2); }
+.tamam-cift .acik-sec input:disabled { opacity: .6; }
+.kilit-rozet { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.acik-rozet { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: .78rem; font-weight: 700; }
+.blok.kilitli-blok { opacity: .88; }
+.blok.kilitli-blok .blok-bas { align-items: center; }
+.blok.kilitli-blok h3 { margin: 4px 0 2px; }
+.kilit-kart { text-align: center; padding: 28px 18px; }
+.kilit-kart .kilit-ikon { font-size: 2.4rem; line-height: 1; margin-bottom: 8px; }
+.kilit-kart .btn-satir { justify-content: center; }
+.ders-kilitli { color: var(--muted); border-bottom: 1px dotted var(--muted); cursor: help; }
+.acik-liste, .kilit-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.acik-liste li { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--radius); background: var(--panel); }
+.acik-liste li > div:first-child { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.acik-liste small, .kilit-liste small { color: var(--muted); }
+.acik-dersler { font-size: .84rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.kilit-liste li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--ink-2); }
+.kilit-liste li span { font-size: .8rem; color: var(--muted); }
+.kilit-liste li strong::before { content: "🔒 "; }
+.sube-degis { margin-top: 8px; }
+.sube-degis summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
+.iki-ekran .ie-kutu { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); }
+.iki-ekran .ie-kutu b { font-family: var(--baslik-font); font-size: 1.05rem; }
+.iki-ekran .ie-kutu p { margin: 6px 0 10px; font-size: .92rem; }
+.cihaz-sec.ikincil { opacity: .85; }
+.cihaz-sec.ikincil b { font-weight: 600; }

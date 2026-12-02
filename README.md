@@ -13,16 +13,16 @@ MEB Millî Eğitim Akademisi **3.02.03.02.103 – Marifet Projesi Yapay Zekâ ve
 
 | Sayfa | Adres | İçerik |
 |---|---|---|
-| **Eğitmen Kılavuzu** | `https://gencbeyinlernet.github.io/marifetprojesi/` | Akış, her bölüm için söylenecek cümleler (konuşma metni), uygulama adımları, istemler, eğitmen notları/B planı, kontrol cevapları, hazırlık listesi, deneme sınavı, katılımcı bağlantısı ve QR kodu |
-| **Katılımcı Sayfası** | `https://gencbeyinlernet.github.io/marifetprojesi/katilimci.html` | Akış (sade), katılımcı adımları, kopyalanabilir istemler, indirilebilir dosyalar, kendi notları ve ilerlemesi; eğitmen notları, cevaplar ve sınav yok |
+| **Eğitmen Paneli** | `https://gencbeyinlernet.github.io/marifetprojesi/` | Derste iki ekran: **📱 Kılavuz** (yalnız eğitmen) ve **📽️ Sunum** (akıllı tahta). Ayrıca **🗂️ Hazırlık ve program**: çizelge, ders içerikleri, konuşma metinleri, hazırlık listesi, deneme sınavı |
+| **Katılımcı Sayfası** | `https://gencbeyinlernet.github.io/marifetprojesi/katilimci.html` | Canlı ders ekranı (sunumla eş zamanlı), kopyalanabilir istemler, indirilebilir dosyalar, oylamalar. **Bir dersin içeriği, eğitmen dersi başlatana kadar kilitlidir.** Eğitmen notları, cevaplar ve sınav yok |
 
 Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse katılımcı bağlantısı bu saatleri de taşır (`?bas=09:00&ders=50&ara=10&ogle=60`). Site herkese açıktır; bu ayrım bir erişim kısıtlaması değildir.
 
 ## Eğitmen girişi ve eğitmene özel programlar
 
-- Eğitmen Kılavuzu (`index.html`) giriş ister: kullanıcı adı **marifet**, şifre kurs eğitmenlerine ayrıca bildirilir. Şifre kodda düz metin olarak yer almaz (SHA-256 özeti karşılaştırılır).
+- Eğitmen Paneli (`index.html`) giriş ister: kullanıcı adı **marifet**, şifre kurs eğitmenlerine ayrıca bildirilir. Şifre kodda düz metin olarak yer almaz (SHA-256 özeti karşılaştırılır).
 - **Uyarı:** Statik bir sitede tarayıcı tarafı giriş gerçek bir güvenlik sağlamaz; depo herkese açık olduğundan içerik `data/` dosyalarından okunabilir. Giriş yalnızca sayfanın kazara açılmasını önler. Gizli kalması gereken bilgi eklemeyin.
-- Girişten sonra eğitmen adını seçer; **Benim programım** sayfasında çizelgedeki kendi blokları (tarih, saat, şube), her bloğun iki dersi (akış 45 dakikaya ölçeklenmiş, konuşma metni, istemler, notlar), blok bağlamı (önceki/sonraki eğitmen, şubenin açılış/kapanışı) ve hazırlık listesi yer alır.
+- Girişten sonra eğitmen adını seçer; **🗂️ Hazırlık ve program** sayfasında (derste kullanılmaz) çizelgedeki kendi blokları (tarih, saat, şube), her bloğun iki dersi (akış 45 dakikaya ölçeklenmiş, konuşma metni, istemler, notlar), blok bağlamı (önceki/sonraki eğitmen, şubenin açılış/kapanışı) ve hazırlık listesi yer alır.
 - **Eğitmen Ders Çizelgesi:** tüm şubelerin haftalık tablosu ve çizelge–resmî program ders saati karşılaştırması.
 - **Şube programları:** `katilimci.html?sube=A#/sube/A` bağlantısı kursiyerleri doğrudan şubelerinin programına götürür.
 
@@ -35,11 +35,15 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 | `assets/sunum.js`, `assets/sunum.css` | Canlı ders: deste üretimi; tahta, ders yönetimi (telefon) ve katılımcı görünümleri |
 | `data/icerik1.js` … `icerik5.js`, `data/icerik-ek.js` | Sunumdaki konu anlatımı slaytları (tanımlar, tablolar, örnekler); her ders ve aşama için. Tahtada ve katılımcı ekranında görünür |
 | `data/etkinlik.js` | Derslerdeki etkileşimli etkinlikler: oylama, bilgi yoklaması, kelime bulutu, Fikir Panosu, ölçek (Padlet ve Mentimeter yerine) |
-| `assets/durum.js` | Ortak kurs durumu: eğitmenlerin “tamamlandı” işaretleri (imzalı), tüm cihazlarda canlı; cihazlarda saklanır, aracı kaydı kaybolursa geri yüklenir |
+| `assets/durum.js` | Ortak kurs durumu: eğitmenlerin “tamamlandı” işaretleri ve “ders başladı / katılımcılara açık” işareti (imzalı), tüm cihazlarda canlı; cihazlarda saklanır, aracı kaydı kaybolursa geri yüklenir |
 | `assets/canli.js` | Cihazlar arası canlı bağlantı (MQTT/WebSocket, ntfy yedeği, aynı cihaz) |
 | `assets/logo/` | MARİFET ve MEB Din Öğretimi Genel Müdürlüğü logoları (şablondan, değiştirilmeden) |
 
 ## Canlı ders: tahta + eğitmen telefonu + katılımcı ekranı
+
+**İki ekran:** 📱 **Kılavuz** eğitmenin telefonunda veya kendi bilgisayarındadır; dersin akışı, söylenecek cümleler, örnekler, ara sorular ve beklenen cevaplar buradadır ve yalnız eğitmen görür. 📽️ **Sunum** akıllı tahtadadır; dersin tüm içeriği (önce kazanımlar, sonra konu anlatımı ve uygulama adımları, istemler, dosyalar, oylamalar) buradadır. Katılımcı ekranı sunumla eş zamanlı ilerler.
+
+**Ders kilidi:** Katılımcı sayfasında bir bloğun içeriği (canlı ekran, ders kartları, istemler, dosyalar, arama sonuçları) eğitmen dersi başlatana kadar görünmez; yalnız gün, saat, konu adı ve eğitmen görünür. Eğitmen kılavuzun üstündeki **▶ Dersi başlat · katılımcılara aç** düğmesine basar (tahtadaki denetim çubuğunda **🔒 Katılımcılara aç**, hazırlık sayfasındaki blok kartında **Katılımcılara açık** kutusu da aynı işi görür). Ders gününde ve saatinde (başlangıçtan 30 dk önce – bitişten 30 dk sonra) sunum açılınca veya ilerletilince ders kendiliğinden açılır. Katılımcı ekranı kilitliyken bekler ve ders açılınca yenilemeden açılır. İşlenmiş (tamamlandı işaretli) dersler açık kalır. Not: Bu bir görünürlük düzenidir; içerik herkese açık site dosyalarında durduğu için gerçek bir gizlilik sağlamaz.
 
 **Etkinlikler (Padlet ve Mentimeter yerine):** Derslerin içinde oylama, bilgi yoklaması (doğru cevap eğitmen açınca görünür), kelime bulutu, Fikir Panosu (gruba göre fikir/ürün bağlantısı) ve 1–5 ölçek slaytları vardır; her dersin sonunda “ne kadar anladınız” ölçeği otomatik eklenir. Katılımcılar yanıtı katılımcı sayfasından verir; sonuçlar tahtada (çubuk grafik, kelime bulutu, fikir kartları) ve eğitmenin kılavuzunda canlı görünür. Kılavuzdan doğru cevap gösterilir, uygunsuz paylaşım gizlenir, etkinlik sıfırlanır. Katılımcı sayfasında şubenin dersi sürerken her sayfada “Şu an dersiniz var · Derse katıl” şeridi çıkar.
 
@@ -48,7 +52,7 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 **Cihaza göre açılış:** Eğitmen girişinde kullanıcı adı ve şifrenin yanında eğitmen adı ve “Bu cihazda ne açılsın?” seçilir (cihazda hatırlanır):
 - **📱 Kılavuz** (telefonda varsayılan) → `#/kilavuz`: sıradaki ders ve “Kılavuzu aç ve dersi yönet”. Kılavuzda her slayt için **SÖYLEYİN** (cümleler), **SORUN** (katılımcılara sorulacaklar, beklenen cevaplarla), **YAPIN** (etkinlikler) ayrı ayrı gösterilir.
 - **📽️ Sunum** (büyük ekranda varsayılan) → `#/tahta`: şablonun kapak tasarımında sıradaki ders ve büyük “Sunumu başlat”; telefondan kılavuzu açmak için QR kodu.
-- **🗂️ Eğitmen sayfası** → hazırlık ve tüm içerik.
+- **🗂️ Hazırlık ve program** → derse hazırlık: çizelge, ders içerikleri, hazırlık listesi (derste kullanılmaz).
 
 Her blok (ve 40 saatlik plandaki her ders) için MARİFET slayt şablonunda bir deste otomatik üretilir; aynı deste üç görünümde, aynı slayt numarasıyla açılır:
 
