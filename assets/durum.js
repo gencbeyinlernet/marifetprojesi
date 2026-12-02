@@ -35,9 +35,9 @@
     D.bag.gonder({ tip: 'durum', h: D.h }, true);
   }
   function yayinPlanla() { clearTimeout(D.yayinZ); D.yayinZ = setTimeout(yayinla, 1500 + Math.random() * 2500); }
-  function mesaj(m) {
+  function mesaj(m, kaynak) {
     if (m.tip !== 'durum' || !m.h) return;
-    D.aldi = true;
+    if (kaynak !== 'yerel') D.aldi = true; // aynı bilgisayardaki sekmeden gelen kayıt, aracıda kayıt var demek değildir
     var r = birlestir(m.h);
     if (r.degisti) { depoYaz(); haber(); }
     if (r.bizdeFazla && anahtar()) yayinPlanla(); // eksik kaydı geri yükle

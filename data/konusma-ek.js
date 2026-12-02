@@ -17,7 +17,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'İki gruptan dinleyelim; üçer dakika. Diğerleri şunu dinlesin: Bu plandaki en güçlü gösterge hangisi?',
-      '▸ Tüm planların Padlet’e yüklendiğini kontrol edin.',
+      '▸ Tüm planların Fikir Panosu’na yüklendiğini kontrol edin.',
       'Bugünkü çıkarımımız şu zincir: Belge, okul, sınıf. Bu planı 4. ve 5. günde proje fikrine dönüştürebilirsiniz.'
     ]
   ],
@@ -60,7 +60,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Son on dakika: Başlığı, kaynağı ve logoyu ekleyin. Görme engelli bir öğrenci bu görseli nasıl anlayacak? İki cümlelik alternatif metin yazın.',
-      'Padlet’e yüklerken kullandığınız aracı ve “YZ ile üretildi” notunu ekleyin. Şeffaflık bizim sorumluluğumuz.'
+      'Fikir Panosu’na yüklerken kullandığınız aracı ve “YZ ile üretildi” notunu ekleyin. Şeffaflık bizim sorumluluğumuz.'
     ]
   ],
 
@@ -76,7 +76,7 @@ Object.assign(window.KURS.konusma, {
       'Otomatik altyazıyı mutlaka düzeltin; özel isimler ve Türkçe karakterler bozuk çıkar.'
     ],
     [
-      'Ürünleri grup Padlet’inde toplayın. Yanına iki şey: Üretim süreci tablosu, yani hangi adımda hangi aracı kullandınız ve ne düzelttiniz; bir de YZ kullanım beyanı.',
+      'Ürünleri grup Fikir Panosu’nda toplayın. Yanına iki şey: Üretim süreci tablosu, yani hangi adımda hangi aracı kullandınız ve ne düzelttiniz; bir de YZ kullanım beyanı.',
       'Portfolyo, ürünlerin bir araya gelmesi değil; sürecin görünür olmasıdır.'
     ],
     [
@@ -144,7 +144,7 @@ Object.assign(window.KURS.konusma, {
       'En sık kaçırılan madde: kişisel veri. Öğrencinin yüzü, sesi, adı etkinlikte var mı?'
     ],
     [
-      'Düzeltilmiş etkinlikleri Padlet’e yükleyin. İki örneği dinleyelim.',
+      'Düzeltilmiş etkinlikleri Fikir Panosu’na yükleyin. İki örneği dinleyelim.',
       '▸ Etkinliği en net olan iki çifti seçin.'
     ]
   ],
@@ -162,7 +162,7 @@ Object.assign(window.KURS.konusma, {
       'Dirençli katılımcıyla tartışmaya girmeyin. Endişeyi kabul edin, sonra küçük bir deneyim yaşatın: “Beş dakikada bir soru ürettirelim, sonra siz karar verin.”'
     ],
     [
-      'En çok işe yarayan üç cümleyi Padlet’teki ortak rehbere yazın. Yanına ARCS’in hangi bileşenine hizmet ettiğini ekleyin: Dikkat, Uygunluk, Güven, Doyum.',
+      'En çok işe yarayan üç cümleyi Fikir Panosu’ndaki ortak rehbere yazın. Yanına ARCS’in hangi bileşenine hizmet ettiğini ekleyin: Dikkat, Uygunluk, Güven, Doyum.',
       'Bu rehber sizin kendi eğitimlerinizde cebinizde duracak.'
     ]
   ],
@@ -179,7 +179,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Geri bildirime göre planınızı düzeltin. Son kontrol: Öğrenci YZ ile doğrudan etkileşiyor mu? Öyleyse YAZEK değerlendirmesi gerekebilir; okulunuzun etik ekibiyle görüşün.',
-      'Planı Padlet’e yükleyin.'
+      'Planı Fikir Panosu’na yükleyin.'
     ]
   ],
 
@@ -202,14 +202,14 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Gruplar sekiz maddelik bir okul veri güvenliği kontrol listesi yazacak. Her madde evet ya da hayır sorusu olsun; yarın okulunuzda bir öğretmen bunu doldurabilsin.',
-      'Padlet’e yükleyin.'
+      'Fikir Panosu’na yükleyin.'
     ]
   ],
 
   y_m8a: [
     [
       'Önce bir oylama: Ekranda sekiz iş var. Hangisi proje, hangisi rutin iş?',
-      '▸ Mentimeter oylamasını başlatın.',
+      '▸ Oylamayı açın; katılımcılar sayfalarından seçsin.',
       'Proje geçicidir, başı sonu bellidir, benzersiz bir çıktı üretir ve kaynakları sınırlıdır. Haftalık nöbet çizelgesi rutin iştir; okul bahçesine bir sera kurmak projedir.'
     ],
     [
@@ -224,7 +224,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Şimdi kendi projenize geçiyoruz. Temayı seçin, istemle fikirler üretin, birini seçin.',
-      'Proje fikri kartında beş şey: çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre. Kartı Padlet’e ekleyin; kursun geri kalanında bu fikir üzerinde çalışacaksınız.'
+      'Proje fikri kartında beş şey: çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre. Kartı Fikir Panosu’na ekleyin; kursun geri kalanında bu fikir üzerinde çalışacaksınız.'
     ]
   ],
 
@@ -312,7 +312,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Şimdi kendinize dönün: Bu kurstan sonra ilk eğitimi ne zaman, kime, hangi araçla vereceksiniz?',
-      'İstemle kişisel eylem planınızı yazın ve Padlet’e ekleyin.'
+      'İstemle kişisel eylem planınızı yazın ve Fikir Panosu’na ekleyin.'
     ],
     [
       'Kurs Belgesi ve sınav hakkında bilgi: Ölçme-değerlendirme sınavının tarihi kurum tarafından duyurulacak.',
@@ -323,7 +323,7 @@ Object.assign(window.KURS.konusma, {
   x_egit1: [
     [
       'Bir soru: Bir eğitimde en çok kim konuşmalı?',
-      '▸ Mentimeter sonuçlarını gösterin.',
+      '▸ Oylama sonuçlarını tahtada gösterin.',
       'Kolaylaştırıcı eğitici beş şey yapar: soru sorar, dinler, süreci yönetir, katılımı dengeler ve sonucu katılımcılara toparlatır. Cevabı vermek yerine cevaba götürür.'
     ],
     [
@@ -338,7 +338,7 @@ Object.assign(window.KURS.konusma, {
       'Gözlemci şuna baksın: Mentor dört aşamanın hepsinden geçti mi? Kaç kez öneri vermeye kaydı?'
     ],
     [
-      'En çok işe yarayan soruyu Padlet’e yazın. Bu soru bankası, kendi eğitimlerinizin en değerli malzemesi olacak.'
+      'En çok işe yarayan soruyu Fikir Panosu’na yazın. Bu soru bankası, kendi eğitimlerinizin en değerli malzemesi olacak.'
     ]
   ],
 

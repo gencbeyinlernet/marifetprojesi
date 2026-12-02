@@ -748,3 +748,10 @@ h1 { font-weight: 800; } h2, h3 { font-weight: 700; }
 .son-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .son-liste li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; }
 .sl-zaman { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-right: 8px; }
+
+/* Katılımcı: canlı ders şeridi */
+.canli-serit { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: #0E2551; color: #fff !important; text-decoration: none !important; box-shadow: 0 6px 18px rgba(14, 37, 81, .25); }
+.canli-serit span { flex: 1; min-width: 0; }
+.canli-serit b { background: #0E8FA2; border-radius: 9px; padding: 7px 14px; white-space: nowrap; }
+.canli-serit.secim { background: #E3F3F6; color: #0E2551 !important; box-shadow: none; border: 1px solid #0E8FA2; font-weight: 700; }
+.canli-nokta { flex: none !important; width: 12px; height: 12px; border-radius: 50%; background: #E5534B; box-shadow: 0 0 0 4px rgba(229, 83, 75, .3); }

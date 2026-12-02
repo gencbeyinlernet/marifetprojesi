@@ -543,7 +543,7 @@
     if (b.ilk) h += '<li class="baglam-onemli">🚪 <strong>Bu, ' + b.sube + ' şubesinin kurstaki ilk dersi.</strong> Açılışı siz yapacaksınız: kendinizi tanıtın, kursun amacını ve 40 saatlik programı kısaca anlatın, kursiyerlere ' + b.sube + ' şubesinin Katılımcı Sayfası bağlantısını QR koduyla verin. <button class="btn kucuk" data-qr-yansit="' + b.sube + '">📽️ ' + b.sube + ' şubesi QR kodunu yansıt</button></li>';
     if (b.subeOnceki) h += '<li>⬅️ Bu şubede sizden önceki ders' + (durumBit(b.subeOnceki.id) === 3 ? ' <span class="durum-rozet tamam">✓ tamamlandı</span>' : durumBit(b.subeOnceki.id) ? ' <span class="durum-rozet yarim">◐ yarım</span>' : ' <span class="durum-rozet bekliyor">henüz işaretlenmedi</span>') + ': <a href="#/blok/' + b.subeOnceki.id + '">' + esc(blokKisa(b.subeOnceki)) + '</a> – ' + esc(egtAd(b.subeOnceki.egitmen)) + ' <small>(' + esc(blokEtiket(b.subeOnceki)) + ')</small></li>';
     if (b.onceki) h += '<li>🔁 Bu konunun önceki bloğu bu şubede ' + (b.onceki.egitmen === b.egitmen ? 'yine sizde' : esc(egtAd(b.onceki.egitmen)) + ' tarafından işlendi') + ': <a href="#/blok/' + b.onceki.id + '">' + esc(blokEtiket(b.onceki)) + '</a>. Kursiyerlerin ürünlerine kısaca bakarak başlayın.</li>';
-    if (b.sonraki) h += '<li>➡️ Bu konu bu şubede <a href="#/blok/' + b.sonraki.id + '">' + esc(blokEtiket(b.sonraki)) + '</a> bloğunda ' + (b.sonraki.egitmen === b.egitmen ? 'sizinle' : esc(egtAd(b.sonraki.egitmen)) + ' ile') + ' devam edecek; ürünlerin Padlet’te kaldığından emin olun.</li>';
+    if (b.sonraki) h += '<li>➡️ Bu konu bu şubede <a href="#/blok/' + b.sonraki.id + '">' + esc(blokEtiket(b.sonraki)) + '</a> bloğunda ' + (b.sonraki.egitmen === b.egitmen ? 'sizinle' : esc(egtAd(b.sonraki.egitmen)) + ' ile') + ' devam edecek; ürünlerin Fikir Panosu’nda kaldığından emin olun.</li>';
     if (!b.sonraki && b.subeSonraki) h += '<li>⏭️ Sizden sonra bu şubede: <a href="#/blok/' + b.subeSonraki.id + '">' + esc(blokKisa(b.subeSonraki)) + '</a> – ' + esc(egtAd(b.subeSonraki.egitmen)) + ' <small>(' + esc(blokEtiket(b.subeSonraki)) + ')</small></li>';
     if (b.son) h += '<li class="baglam-onemli">🏁 <strong>Bu, ' + b.sube + ' şubesinin son dersi.</strong> Kapanışta kursiyerlerin eğitici eylem planlarını toplayın; ölçme-değerlendirme sınavı ve Kurs Belgesi hakkında bilgi verin (sınav çizelgede yer almıyor, tarihi kurs yönetimince duyurulur).</li>';
     var ms = MOD[b.modul === 'M4O' ? 'M4' : b.modul];
@@ -659,6 +659,14 @@
     h += '<tr><td>Ölçme-değerlendirme sınavı</td><td>2</td>' + SUBELER.map(function () { return '<td class="eksik">—</td>'; }).join('') + '</tr>';
     h += '<tr class="toplam"><td><strong>Toplam</strong></td><td><strong>40</strong></td>' + SUBELER.map(function (s) { return '<td><strong>' + top[s] + '</strong></td>'; }).join('') + '</tr></tbody></table></div>';
     return h + '<p class="ipucu"><span class="renk-ornek fazla"></span> programdan fazla · <span class="renk-ornek eksik"></span> programdan az. Fazla saat verilen konularda bloklara aynı alt konuyu derinleştiren uygulama dersleri, az saat verilenlerde yoğunlaştırılmış dersler konmuştur. Sınav çizelgede yer almamaktadır; zamanı kurs yönetimince belirlenmelidir.</p>';
+  }
+  /* Katılımcı: şubenin dersi şu an sürüyorsa her sayfanın üstünde “Derse katıl” şeridi */
+  function canliSerit() {
+    if (!secSube) return SUBELER.length ? '<a class="canli-serit secim" href="#/sube">🏫 Dersleri canlı izlemek için önce şubenizi seçin →</a>' : '';
+    var n = simdiDk();
+    var b = BLOKLAR.filter(function (x) { return x.sube === secSube && x.tarih === n.t && n.dk >= sDk(x.bas) - 15 && n.dk <= sDk(x.bit) + 10; })[0];
+    if (!b) return '';
+    return '<a class="canli-serit" href="#/canli/' + b.id + '"><span class="canli-nokta"></span><span><strong>Şu an dersiniz var:</strong> ' + esc(blokKisa(b)) + ' · ' + esc(egtAd(b.egitmen)) + ' · ' + esc(b.bas) + '–' + esc(b.bit) + '</span><b>Derse katıl →</b></a>';
   }
   /* ---------- Kurs ilerlemesi (ortak durum) ---------- */
   function subeIlerleme(s, ayrinti) {
@@ -1115,6 +1123,7 @@
     else if (p[0] === 'hazirlik' || p[0] === 'sinav') html = KAT ? '<div class="kart"><h2>Bu bölüm katılımcı sayfasında yer almaz.</h2><p><a href="#/">Başlangıca dön</a></p></div>' : (p[0] === 'sinav' ? sinavSayfasi() : hazirlikSayfasi());
     else if (p[0] === 'dosyalar') html = dosyaSayfasi();
     else html = '<div class="kart"><h2>Sayfa bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';
+    if (KAT) html = canliSerit() + html;
     $('#icerik').innerHTML = html;
     SON_AKTIF = aktif; yanMenu(aktif);
     $('#yanMenu').classList.remove('acik'); $('#menuBtn').setAttribute('aria-expanded', 'false');

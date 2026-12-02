@@ -96,10 +96,10 @@ window.KURS.hazirlik = [
       '<strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar/Apps Script, Teachable Machine’i Drive’a kaydetme, Formlar, Sites).',
       '<strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
       '<strong>Canva</strong> hesabı (öğretmenler Canva Eğitim için başvurabilir; doğrulama birkaç gün sürebilir).',
-      'ChatGPT, Padlet, Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (isteğe bağlı) için ücretsiz hesap. Google ile giriş seçeneği olanlar hızlıdır.',
+      'ChatGPT, Fikir Panosu, Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (isteğe bağlı) için ücretsiz hesap. Google ile giriş seçeneği olanlar hızlıdır.',
       'Kursiyerlerden kendi branşlarından bir konu/kazanım ve bir ders planı örneği getirmelerini isteyin (öğrenci verisi olmadan).'
     ],
-    istem: { baslik: 'Kursiyerlere hazırlık e-postası taslağı', arac: 'ChatGPT / Gemini', metin: 'Bir eğitici eğitimi kursuna katılacak öğretmenlere gönderilecek resmî ama sıcak bir hazırlık e-postası yaz. Kurs: "Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi", [TARİH] tarihleri arasında, [YER] adresinde, 5 gün, 08.30–17.10.\nE-postada şunlar olsun:\n1) Kurstan önce açılması gereken hesaplar: Google, Microsoft, Canva (öğretmen hesabı), ChatGPT, Padlet.\n2) Getirilecekler: kendi branşından bir konu/kazanım, varsa kulaklık.\n3) Öğrenci verisi içeren hiçbir dosyanın getirilmemesi gerektiği.\n4) Sınav bilgisi: 50 soru, 5 seçenek, 50 puan ve üzeri başarılı.\nEn fazla 200 kelime, maddeli, konu satırı önerisiyle.' }
+    istem: { baslik: 'Kursiyerlere hazırlık e-postası taslağı', arac: 'ChatGPT / Gemini', metin: 'Bir eğitici eğitimi kursuna katılacak öğretmenlere gönderilecek resmî ama sıcak bir hazırlık e-postası yaz. Kurs: "Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi", [TARİH] tarihleri arasında, [YER] adresinde, 5 gün, 08.30–17.10.\nE-postada şunlar olsun:\n1) Kurstan önce açılması gereken hesaplar: Google, Microsoft, Canva (öğretmen hesabı), ChatGPT, Fikir Panosu.\n2) Getirilecekler: kendi branşından bir konu/kazanım, varsa kulaklık.\n3) Öğrenci verisi içeren hiçbir dosyanın getirilmemesi gerektiği.\n4) Sınav bilgisi: 50 soru, 5 seçenek, 50 puan ve üzeri başarılı.\nEn fazla 200 kelime, maddeli, konu satırı önerisiyle.' }
   },
   {
     baslik: '3) Materyaller',
@@ -110,7 +110,7 @@ window.KURS.hazirlik = [
       'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her grup için birer set).',
       'Flipchart, yapışkan not (3 renk), kalın kalemler, bant; yazdırılmış kartlar (Dosyalar → Yazdırılabilir Kartlar ve Kanvaslar).',
       'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, Proje Ajanı kodu → ortak Drive klasörüne.',
-      'Kurs Padlet duvarı: 4 grup sütunu + “Soru Otoparkı” sütunu. Bağlantıyı QR kod olarak ilk slayta koyun.'
+      'Katılımcı sayfası: Her bloğun sunumunda QR kodu hazırdır; oylama, kelime bulutu ve Fikir Panosu bu sayfada çalışır (ek hesap gerekmez).'
     ]
   },
   {
@@ -130,7 +130,7 @@ window.KURS.hazirlik = [
     maddeler: [
       'Projeksiyon, ses ve internet testi; günün araçlarına bir kez giriş yapın.',
       'Günün sayfasını açın; “Bu gün için hazırlık” kutusunu kontrol edin.',
-      'Zamanlayıcıyı ve Padlet duvarını açık tutun.',
+      'Zamanlayıcıyı açık tutun; etkinlik sonuçları tahtada ve kılavuzda canlı görünür.',
       'Önceki günün “Soru Otoparkı”ndaki sorulara ilk 5 dakikada yanıt verin.'
     ]
   },

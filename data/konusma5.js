@@ -121,9 +121,9 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ Akran değerlendirme sonuçlarını grup ortalamalarıyla yansıtın.',
-      'Hepinizi tebrik ederim. Beş gün önce boş bir Padlet’le başladık; bugün dört proje teklifi ve dört mini eğitim oturumu var.',
+      'Hepinizi tebrik ederim. Beş gün önce boş bir Fikir Panosu’le başladık; bugün dört proje teklifi ve dört mini eğitim oturumu var.',
       'Son görev: İlinizde önümüzdeki üç ayda vereceğiniz eğitimler için bir eylem planı hazırlayın. Ekrandaki istemi kullanabilirsiniz. İlk eğitiminiz kısa ve uygulamalı olsun.',
-      'Padlet’e tek cümle yazın: “Bu kurstan ilime götüreceğim tek şey…”',
+      'Fikir Panosu’na tek cümle yazın: “Bu kurstan ilime götüreceğim tek şey…”',
       '▸ Sınav kurallarını hatırlatın ve 10 dakika ara verin.'
     ]
   ],
@@ -145,7 +145,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Beş gün boyunca büyük bir emekle çalıştınız. Artık siz de birer eğiticisiniz. Kurs belgesi süreciyle ilgili bilgiyi resmî kanallardan alacaksınız.',
-      'Padlet’imiz ve iletişim grubumuz açık kalıyor; ilinizde eğitim verirken takıldığınız her yerde birbirinize ve bana yazın. Teşekkür ederim.'
+      'Fikir Panosu’numiz ve iletişim grubumuz açık kalıyor; ilinizde eğitim verirken takıldığınız her yerde birbirinize ve bana yazın. Teşekkür ederim.'
     ]
   ]
 });

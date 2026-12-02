@@ -3,7 +3,7 @@ window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {}
 Object.assign(window.KURS.konusma, {
   g4s1: [
     [
-      '▸ Mentimeter’da “Proje / Rutin iş” oylamasını açın; 10 örneği sırayla okuyun.',
+      '▸ “Proje mi, rutin iş mi?” oylamasını açın; örnekleri sırayla okuyun, katılımcılar sayfalarından oylasın.',
       'Günaydın. Bugün programımızın proje bölümüne geçiyoruz ve ilk konu: Proje kavramı. Bir ısınmayla başlayalım: Okuyacağım her iş için oy verin, bu bir proje mi, yoksa rutin bir iş mi?',
       'Okul bahçesine sera kurmak. Her sabah yoklama almak. Altı aylık bir okuma kampanyası. Haftalık nöbet listesi…',
       '▸ Tartışmalı olanı konuşun.'
@@ -21,7 +21,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Şimdi kendi projenize dönün. İlk üç günde çalıştığınız temada üç proje fikri üretin ve birini seçin.',
-      'Proje fikri kartını doldurun: çalışma başlığı, sorun, hedef kitle, beklenen sonuç ve süre. Padlet’e ekleyin. Bu fikir yarın akşama kadar tam bir proje teklifine dönüşecek.'
+      'Proje fikri kartını doldurun: çalışma başlığı, sorun, hedef kitle, beklenen sonuç ve süre. Fikir Panosu’na ekleyin. Bu fikir yarın akşama kadar tam bir proje teklifine dönüşecek.'
     ]
   ],
 
@@ -66,7 +66,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Proje grupları, fikrinize en uygun fonu seçin. “Uygunluk kontrolü” istemiyle başvurabilir miyiz diye kontrol edin. Belirsiz noktaları da yazın.',
-      'Kararınızı ve gerekçenizi Padlet’e ekleyin.'
+      'Kararınızı ve gerekçenizi Fikir Panosu’na ekleyin.'
     ]
   ],
 
@@ -166,7 +166,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Bugün çok yol aldık. Proje dosyanızda şunlar hazır mı: paydaş analizi, sorun ve amaç ağacı, mantıksal çerçeve matrisi, Gantt, bütçe, RACI ve iletişim planı?',
-      'Eksiklerinizi Padlet’e yazın. Yarın sabah risk ve izleme-değerlendirmeyle dosyayı tamamlayıp öğleden sonra sunuyoruz.'
+      'Eksiklerinizi Fikir Panosu’na yazın. Yarın sabah risk ve izleme-değerlendirmeyle dosyayı tamamlayıp öğleden sonra sunuyoruz.'
     ]
   ]
 });

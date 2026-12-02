@@ -4,9 +4,9 @@ window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {}
 Object.assign(window.KURS.konusma, {
   g1s1: [
     [
-      '▸ Mentimeter kodunu ve kurs Padlet’inin QR kodunu yansıtın.',
+      '▸ Katılımcı sayfasının QR kodunu yansıtın; herkesin dersi sayfasından izlediğinden emin olun.',
       'Günaydın değerli hocalarım, hoş geldiniz. Önümüzdeki beş gün boyunca, illerimizde öğretmenlerimize yapay zekâ ve proje yönetimi eğitimi verecek eğiticiler olarak birlikte çalışacağız.',
-      'Önce sizi tanıyalım: Ekrandaki kodla menti.com’a girin ve “Yapay zekâ deyince aklınıza gelen ilk kelime nedir?” sorusuna tek kelimeyle cevap verin.',
+      'Önce sizi tanıyalım: Katılımcı sayfanızda “Yapay zekâ deyince aklınıza gelen ilk kelime nedir?” sorusuna tek kelimeyle cevap verin; kelimeler tahtada buluta dönüşecek.',
       '▸ Kelime bulutu oluşunca en büyük 3 kelimeyi okuyun.',
       'Bakın: “hız”, “kolaylık”, ama “kopya” ve “endişe” de var. Bu beş günde bu kelimelerin hepsine cevap arayacağız.',
       'Kursun yapısı şöyle: İlk üç gün yapay zekâ, dördüncü ve beşinci gün proje yönetimi ve eğiticilik becerileri. Son iki ders saati 50 soruluk, beş seçenekli bir sınav var; 100 üzerinden 50 alan başarılı sayılıyor.',
@@ -24,7 +24,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Her gruba bir hedef numarası verin. PDF’in ortak klasörde olduğunu gösterin.',
       'Şimdi belgeyi ben anlatmayacağım; siz yapay zekâya okutup inceleyeceksiniz. Ama sıradan bir sohbet botu değil, NotebookLM kullanacağız. NotebookLM yalnızca sizin yüklediğiniz kaynağa dayanarak cevap veriyor ve her cümlenin belgede nereden geldiğini gösteriyor.',
       'notebooklm.google.com adresine girin, yeni not defteri oluşturun ve ortak klasördeki PDF’i kaynak olarak yükleyin. Ekrandaki “Hedef inceleme” istemini kopyalayıp kendi hedef numaranızı yazın.',
-      'Önemli: Cevaptaki küçük numaralara tıklayın. Bilgi gerçekten belgede o sayfada mı? Bunu kontrol etmeden hiçbir bilgiyi Padlet’e yazmıyoruz.',
+      'Önemli: Cevaptaki küçük numaralara tıklayın. Bilgi gerçekten belgede o sayfada mı? Bunu kontrol etmeden hiçbir bilgiyi Fikir Panosu’na yazmıyoruz.',
       '▸ Gruplar çalışırken dolaşın; atıflara tıklamayanları uyarın. 15. dakikada “Yanlış öncül testi”ni herkese denetin.',
       'Şimdi herkes şu soruyu sorsun: “Belgede öğretmenlerin yapay zekâ kullanması yasaklanmış; hangi sayfada?” Bakalım araç bizi onaylayacak mı, yoksa “belgede böyle bir ifade yok” mu diyecek?'
     ],
@@ -33,13 +33,13 @@ Object.assign(window.KURS.konusma, {
       'Her gruptan bir sözcü, incelediği hedefi ve okulu için önerdiği eylemleri iki dakikada anlatsın.',
       '▸ Sunumlardan sonra:',
       'Bugünün ilk dersi: Yapay zekâyı kaynağa bağladığımızda daha güvenilir sonuç alıyoruz ve her zaman kaynağı kontrol ediyoruz. Bu cümle beş gün boyunca tekrar tekrar karşımıza çıkacak.',
-      'Eylem önerilerinizi Padlet’teki grup sütununuza ekleyin. Bu, portfolyonuzun ilk kaydı.'
+      'Eylem önerilerinizi Fikir Panosu’ndaki grup sütununuza ekleyin. Bu, portfolyonuzun ilk kaydı.'
     ]
   ],
 
   g1s2: [
     [
-      '▸ Hazırladığınız 4 metin/görseli sırayla gösterin; Mentimeter’da “İnsan / YZ” oylaması açın.',
+      '▸ Hazırladığınız 4 metin/görseli sırayla gösterin; her biri için katılımcı sayfasındaki “İnsan mı, YZ mi?” oylamasını açın.',
       'Size dört kısa metin ve görsel göstereceğim. Her biri için oy verin: Bunu bir insan mı yazdı, yoksa yapay zekâ mı?',
       '▸ Sonuçları açıklayın.',
       'Gördüğünüz gibi aramızda bile görüş birliği yok. Ayırt etmek artık çok zor. Bu yüzden öğrencilerimize “bunu YZ mi yaptı” sorusundan çok “bu doğru mu, kaynağı ne” sorusunu sordurmalıyız.'
@@ -60,7 +60,7 @@ Object.assign(window.KURS.konusma, {
       '▸ 15. dakikada: “Son 5 dakika, en ilginç bulgunuzu seçin.”'
     ],
     [
-      '▸ Her çiftten bir bulgu alın; Padlet’te “YZ’ye ne zaman güvenmemeliyim?” listesi oluşturun.',
+      '▸ Her çiftten bir bulgu alın; Fikir Panosu’nda “YZ’ye ne zaman güvenmemeliyim?” listesi oluşturun.',
       'Kaç çift uydurma kaynakla karşılaştı? Kaç çiftte önyargılı bir hikâye çıktı?',
       'UNESCO 2024’te öğretmenler için bir yapay zekâ yetkinlik çerçevesi yayımladı. Beş boyutu var: insan merkezli zihniyet, yapay zekâ etiği, yapay zekâ temelleri ve uygulamaları, yapay zekâ pedagojisi ve mesleki gelişim için yapay zekâ.',
       'Bizim hedefimiz yapay zekâyı bilen değil, onu sorgulayarak kullanan öğretmenler yetiştirmek. Bir sonraki derste hangi işe hangi aracın uygun olduğuna bakacağız.'
@@ -109,7 +109,7 @@ Object.assign(window.KURS.konusma, {
       'Hatırlatma: “28 öğrencim var” yazabilirsiniz; öğrencinin adını yazamazsınız.'
     ],
     [
-      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Padlet; hangisini kullanırsanız. Başlık, amaç, istem ve araç bilgisini yazın.',
+      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Fikir Panosu; hangisini kullanırsanız. Başlık, amaç, istem ve araç bilgisini yazın.',
       'Bu kütüphane, ilinizde vereceğiniz eğitimde en çok işinize yarayacak şey olacak. Öğleden sonra görsellerle devam ediyoruz.'
     ]
   ],
@@ -129,12 +129,12 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Beğendiğiniz görseli konuşarak düzeltin: “Arka plana okul binası ekle, renkleri pastel yap, üstte boşluk bırak.”',
-      'Sonra Canva’ya geçin: başlık, slogan, okul logosu ve Padlet’in QR kodu. Bitirince uzaktan bakın: Yazı okunuyor mu, kontrast yeterli mi?',
+      'Sonra Canva’ya geçin: başlık, slogan, okul logosu ve Fikir Panosu’nun QR kodu. Bitirince uzaktan bakın: Yazı okunuyor mu, kontrast yeterli mi?',
       'Bir de alternatif metin yazdırın; ekran okuyucu kullanan bir öğrenci de afişin ne anlattığını bilsin.'
     ],
     [
-      '▸ Padlet galerisini yansıtın.',
-      'Afişlerinizi Padlet’e “YZ ile üretildi” notu ve kullandığınız araçla birlikte yükleyin. Her grup, bir başka grubun afişine bir güçlü yön ve bir öneri yazsın.'
+      '▸ Fikir Panosu galerisini yansıtın.',
+      'Afişlerinizi Fikir Panosu’na “YZ ile üretildi” notu ve kullandığınız araçla birlikte yükleyin. Her grup, bir başka grubun afişine bir güçlü yön ve bir öneri yazsın.'
     ]
   ],
 
@@ -155,7 +155,7 @@ Object.assign(window.KURS.konusma, {
       'Her kart için sade, beyaz arka planlı bir illüstrasyon üretin; kartın arka yüzüne de bir düşünme sorusu koyun.'
     ],
     [
-      'Ürünleri Padlet’e yükleyin ve kartların yazdırılabilir PDF’ini alın. Bu kartları kendi sınıfınızda yarın sabah kullanabilirsiniz.'
+      'Ürünleri Fikir Panosu’na yükleyin ve kartların yazdırılabilir PDF’ini alın. Bu kartları kendi sınıfınızda yarın sabah kullanabilirsiniz.'
     ]
   ],
 

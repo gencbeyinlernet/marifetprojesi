@@ -29,7 +29,7 @@ Object.assign(window.KURS.icerik, {
       k: ['DİKKAT', 'Rekabet bazı yetişkinleri kaygılandırabilir; takım modunu ve öğrenme odaklı geri bildirimi tercih edin.'] },
     { a: 1, e: 'KOLAYLAŞTIRICILIK', b: 'Eğitici bir kolaylaştırıcıdır', m: ['Amacı ve kuralları netleştirir.', 'Açık uçlu sorular sorar; cevabı hazır vermez.', 'Söz hakkını dengeler; sessiz katılımcıyı dahil eder.', 'Zamanı yönetir ve sonunda özetletir.', 'Cevabı hemen verilemeyen sorular “<strong>otopark</strong>” panosuna yazılır, derste sonra dönülür.'],
       k: ['MENTORLUK', 'Mentor deneyimini paylaşır ama çözümü hazır vermez; soru sorarak karşısındakinin kendi çözümünü bulmasını sağlar.'] },
-    { a: 2, e: 'ARAÇLAR', b: 'Etkinliği hangi araçla hazırlarız?', t: [['Teknik', 'Araç'], ['Quiz', 'Kahoot, Wordwall, Wayground (Quizizz’in yeni adı)'], ['Dallanan senaryo', 'Google Formlar (bölümlere git), Genially'], ['Dijital kaçış odası', 'Genially, Google Formlar'], ['Vaka ve simülasyon', 'Kâğıt rol kartları, Padlet']],
+    { a: 2, e: 'ARAÇLAR', b: 'Etkinliği hangi araçla hazırlarız?', t: [['Teknik', 'Araç'], ['Quiz', 'Kahoot, Wordwall, Wayground (Quizizz’in yeni adı)'], ['Dallanan senaryo', 'Google Formlar (bölümlere git), Genially'], ['Dijital kaçış odası', 'Genially, Google Formlar'], ['Vaka ve simülasyon', 'Kâğıt rol kartları, Fikir Panosu']],
       n: 'Ücretsiz planlarda katılımcı, soru türü veya etkinlik sayısı sınırları olabilir.' }
   ],
   g5s4: [

@@ -18,21 +18,21 @@ window.KURS.gunler.push({
         'Okullarda yürütülen proje türlerini (öğrenci araştırma projesi, okul geliştirme, hareketlilik, ortaklık, sosyal sorumluluk) örneklerle tanır.',
         'Grup temasında bir proje fikrini çalışma başlığı, hedef kitle ve çözülecek sorunla tanımlar.'
       ],
-      araclar: ['mentimeter', 'padlet', 'chatgpt', 'gemini'],
+      araclar: ['chatgpt', 'gemini'],
       materyal: ['“Proje mi, rutin iş mi?” 10 örnek (eğitmen notlarında)', 'Proje fikri kartı: çalışma başlığı · sorun · hedef kitle · beklenen sonuç · süre'],
       akis: [
-        ['0–8', 'Proje mi, rutin iş mi?', 'Mentimeter ile 10 örnek oylanır: okul bahçesine sera kurmak, her sabah yoklama almak, 6 aylık okuma kampanyası, haftalık nöbet, Erasmus+ öğretmen hareketliliği…'],
+        ['0–8', 'Proje mi, rutin iş mi?', 'katılımcı sayfasındaki oylamayla 10 örnek oylanır: okul bahçesine sera kurmak, her sabah yoklama almak, 6 aylık okuma kampanyası, haftalık nöbet, Erasmus+ öğretmen hareketliliği…'],
         ['8–20', 'Proje kavramı ve üçlü kısıt', 'Tanım ve özellikler; kapsam–zaman–maliyet üçgeni ve ortada kalite; başarılı proje ölçütleri (zamanında, bütçesinde, kapsamında, amacına ulaşmış).'],
         ['20–35', 'Okulda proje türleri ve üçlü kısıt senaryosu', 'Öğrenci araştırma projesi, okul geliştirme projesi, öğretmen/öğrenci hareketliliği, eTwinning ortaklığı, sosyal sorumluluk projesi; gruplar “bütçe %30 kesildi” senaryosunu tartışır.'],
-        ['35–50', 'Grup proje fikri', 'YZ bölümündeki tema → 3 fikir → 1 seçim; proje fikri kartı Padlet’e.']
+        ['35–50', 'Grup proje fikri', 'YZ bölümündeki tema → 3 fikir → 1 seçim; proje fikri kartı Fikir Panosu’na.']
       ],
       adimlar: [
-        'Mentimeter’daki 10 işi “proje” veya “rutin iş” olarak oylayın; tartışmalı olanların gerekçesini söyleyin.',
+        'Katılımcı sayfasındaki 10 işi “proje” veya “rutin iş” olarak oylayın; tartışmalı olanların gerekçesini söyleyin.',
         'Projenin dört özelliğini (geçici, özgün, amaç odaklı, sınırlı kaynaklı) kendi okulunuzdan bir örnek üzerinde gösterin.',
         '“Üçlü kısıt senaryosu” istemiyle bir vaka üretin ya da eğitmenin verdiği senaryoyu kullanın: Bütçe azalınca kapsam, süre ve kaliteye ne olur? Grubunuzun tercihini gerekçelendirin.',
         '“Okulda proje türleri” istemiyle her proje türü için bir örnek inceleyin: amacı, süresi, kaynağı ve çıktısı ne?',
         '“Tema → proje fikri” istemiyle 3 fikir üretin, birini seçin.',
-        'Proje fikri kartını (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) doldurup Padlet’e ekleyin. Bu fikir 4–5. gün boyunca tam bir proje teklifine dönüşecek.'
+        'Proje fikri kartını (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) doldurup Fikir Panosu’na ekleyin. Bu fikir 4–5. gün boyunca tam bir proje teklifine dönüşecek.'
       ],
       istemler: [
         { baslik: 'Üçlü kısıt senaryosu', arac: 'ChatGPT / Gemini', metin: 'Bir okul projesinde bütçe %30 kesildi ve süre değişmedi. Kapsam ve kalite açısından proje ekibinin seçeneklerini tartışan, öğretmenlere yönelik kısa bir vaka sorusu ve 3 farklı çözüm yaklaşımı yaz. Gerçek kurum adı kullanma.' },
@@ -64,7 +64,7 @@ window.KURS.gunler.push({
         'Başarısız bir projedeki sorunları PDY aşamalarındaki eksikliklerle ilişkilendirir ve önleyici tedbir önerir.',
         'Analiz aşamasının ilk adımı olarak paydaş analizi yapar ve paydaşları etki–ilgi matrisinde önceliklendirir.'
       ],
-      araclar: ['padlet', 'chatgpt', 'gemini', 'sheets'],
+      araclar: ['chatgpt', 'gemini', 'sheets'],
       materyal: ['PDY aşama tablosu (aşağıda)', 'Başarısız Okul Projesi vakası (aşağıda)', 'Proje Şablonları.xlsx → “1 Paydaş Analizi”', 'Yapışkan notlar (4 renk)'],
       akis: [
         ['0–12', 'PDY döngüsü', 'Aşama | Temel soru | Araçlar | Çıktı tablosu. Analiz → Planlama → Uygulama → Değerlendirme ve yeniden Analiz.'],
@@ -79,7 +79,7 @@ window.KURS.gunler.push({
         'Kendi projeniz için aklınıza gelen tüm paydaşları yazın; “Paydaş analizi” istemiyle eksikleri kontrol edin (okulunuzun gerçek bağlamını düşünün: kantin, servis, muhtarlık…).',
         'Proje Şablonları.xlsx → “1 Paydaş Analizi” sayfasını doldurun: Paydaş | Tür | Beklenti | Etki | İlgi | Katılım stratejisi.',
         'Paydaşları etki–ilgi matrisine yerleştirin: Yakından yönet · Memnun tut · Bilgilendir · İzle.',
-        '“PDY yol haritası” istemiyle projeniz için dört aşamada yapılacak başlıca işleri çıkarın ve Padlet’e ekleyin.'
+        '“PDY yol haritası” istemiyle projeniz için dört aşamada yapılacak başlıca işleri çıkarın ve Fikir Panosu’na ekleyin.'
       ],
       ek: '<div class="bilgi"><strong>PDY aşama tablosu</strong><div class="tablo-sar" style="margin-top:8px"><table><thead><tr><th>Aşama</th><th>Temel soru</th><th>Araçlar</th><th>Çıktı</th></tr></thead><tbody>' +
         '<tr><td><strong>Analiz</strong></td><td>Sorun ne, kimin sorunu, neden?</td><td>Paydaş analizi, sorun ağacı, ihtiyaç analizi, amaç ağacı</td><td>Kanıtlanmış sorun ve proje fikri</td></tr>' +
@@ -131,7 +131,7 @@ window.KURS.gunler.push({
         '“Çağrı analiz kartı” istemini çalıştırır; atıfları tıklayarak her bilgiyi belgede doğrular.',
         'Kartı doldurur: Program adı/kodu · Amaç · Kim başvurabilir · Ortaklık şartı · Destek türü ve üst limit · Süre · Son başvuru · Değerlendirme ölçütleri · Gerekli belgeler · Başvuru kanalı.',
         'Ana gruplara dönülür; her uzman 3 dakikada kendi fonunu anlatır.',
-        'Ana grup, “Uygunluk kontrolü” istemiyle proje fikrinin seçilen fona uygunluğunu kontrol eder ve kararını Padlet’e yazar.'
+        'Ana grup, “Uygunluk kontrolü” istemiyle proje fikrinin seçilen fona uygunluğunu kontrol eder ve kararını Fikir Panosu’na yazar.'
       ],
       istemler: [
         { baslik: 'Çağrı analiz kartı', arac: 'NotebookLM', metin: 'Bu çağrı/program rehberinden şu bilgileri tablo hâlinde çıkar: Program adı ve kodu, amaç, kimler başvurabilir, ortaklık şartı, destek türü ve üst limit, proje süresi, son başvuru tarihi, değerlendirme ölçütleri ve puanları, istenen belgeler, başvuru kanalı. Her bilgi için belgede geçtiği yeri atıfla göster. Belgede olmayan bilgi için "belgede yok" yaz; tahmin etme.' },
@@ -180,7 +180,7 @@ window.KURS.gunler.push({
         'Ağacı metin olarak yazıp “Sorun ağacını eleştir” istemine verir; geri bildirimlere göre kartları düzenler.',
         '“Mermaid diyagramı” istemiyle kodu alır → <a href="https://mermaid.live" target="_blank" rel="noopener">mermaid.live</a> → sol panele yapıştırır → PNG/SVG indirir.',
         '“Amaç ağacı” istemiyle dönüştürür ve şablondaki tabloya işler.',
-        '“İhtiyaç analizi anketi” istemiyle anketi hazırlar; Google Formlar’da oluşturup bağlantıyı Padlet’e ekler (kursta uygulanmaz, projede kullanılacak).'
+        '“İhtiyaç analizi anketi” istemiyle anketi hazırlar; Google Formlar’da oluşturup bağlantıyı Fikir Panosu’na ekler (kursta uygulanmaz, projede kullanılacak).'
       ],
       istemler: [
         { baslik: 'Sorun ağacını eleştir', arac: 'ChatGPT / Gemini', metin: 'Ana sorunumuz: "[Okulumuzdaki öğrencilerin afet anında doğru davranış bilgisi yetersiz]".\nNedenler: [LİSTE]\nEtkiler: [LİSTE]\nBu sorun ağacını Proje Döngüsü Yönetimi ilkelerine göre eleştir: (1) neden–sonuç mantığı hatalı olanlar, (2) "çözüm yokluğu" biçiminde yazılmış sorunlar, (3) eksik olabilecek kök nedenler, (4) ana sorunun kapsamı çok geniş/dar mı? Önerilerini madde madde yaz; ağacı baştan yazma.' },
@@ -377,7 +377,7 @@ window.KURS.gunler.push({
         '<strong>RACI:</strong> Responsible (yapan/sorumlu), Accountable (hesap veren/onaylayan – her faaliyette tek kişi), Consulted (danışılan), Informed (bilgilendirilen).',
         '<strong>Görünürlük:</strong> Erasmus+ projelerinde AB amblemi ve “Avrupa Birliği tarafından finanse edilmektedir / Co-funded by the European Union” ifadesi kullanılır; TÜBİTAK ve kalkınma ajanslarının kendi görünürlük rehberleri vardır. Güncel kuralları ilgili kurumun sitesinden alın.',
         'Öğrenci görüntüsü paylaşımı: veli açık rızası, okul yönetimi onayı ve MEB’in sosyal medya/iletişim düzenlemeleri.',
-        'Gün sonu: Proje dosyasının eksiklerini Padlet’e yazdırın; yarın ilk iki derste risk ve izleme-değerlendirme ile dosya tamamlanacak.'
+        'Gün sonu: Proje dosyasının eksiklerini Fikir Panosu’na yazdırın; yarın ilk iki derste risk ve izleme-değerlendirme ile dosya tamamlanacak.'
       ],
       sorular: [
         ['Tuckman modelinde ekip içi çatışmaların yoğunlaştığı aşama hangisidir?', 'Çatışma (storming).'],

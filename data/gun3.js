@@ -32,7 +32,7 @@ window.KURS.gunler.push({
         'Son katmana bakın: hangi sınıfa en yüksek olasılık verildi? Kendi görselinizi yükleyip deneyin (ör. bulanık bir fotoğraf).',
         'İstasyonlarda vaka kartlarını okuyun; kartın arkasındaki 6 soruyu yanıtlayın.',
         '“STEM proje fikri” istemiyle 3 fikir üretin; birini seçip “Jüri gözüyle eleştir” istemiyle güçlendirin.',
-        'Seçilen fikri STEM kanvasına yazıp Padlet’e ekleyin.'
+        'Seçilen fikri STEM kanvasına yazıp Fikir Panosu’na ekleyin.'
       ],
       istemler: [
         { baslik: 'CNN’i benzetmeyle anlat', arac: 'ChatGPT / Gemini', metin: 'Evrişimli sinir ağlarının (CNN) bir kedi fotoğrafını nasıl tanıdığını lise öğrencilerine 5 adımlı bir benzetmeyle anlat: kenarlar → dokular → parçalar (kulak, göz) → nesne → olasılık. Her adımda bir günlük hayat benzetmesi kullan ve "neden çok veri gerekir?" sorusunu yanıtla.' },
@@ -64,7 +64,7 @@ window.KURS.gunler.push({
         'Otonomi düzeylerini ve insan onay noktalarının önemini değerlendirir.',
         'Eğitim ve proje yönetimi senaryolarını uygun çözüm türüyle eşleştirir.'
       ],
-      araclar: ['gemini', 'chatgpt', 'perplexity', 'padlet'],
+      araclar: ['gemini', 'chatgpt', 'perplexity'],
       materyal: ['12 ajan senaryo kartı (Dosyalar → Kartlar)', 'Karşılaştırma tablosu (aşağıda)'],
       akis: [
         ['0–10', 'Üç demo', '(a) Sohbet botu: tek soru-cevap. (b) Otomasyon: “Form gönderilince e-posta at” (EĞER–O HÂLDE kuralı). (c) Ajan benzeri: Derin Araştırma (Deep Research) – önce plan çıkarır, onların onayını ister, çok sayıda kaynağı tarayıp rapor yazar.'],
@@ -78,7 +78,7 @@ window.KURS.gunler.push({
         'Gruplara senaryo kartlarını dağıtın; dört sütunlu tabloya yerleştirsinler.',
         'Her “Ajan” kartı için gruplar şu soruyu yazsın: “Hangi adımdan önce insan onayı şart?”',
         'Cevap anahtarıyla karşılaştırın; “YZ’ye uygun değil” kartlarını MEB etik ilkesiyle (kritik kararlarda nihai sorumluluk insanda) ilişkilendirin.',
-        'Grup temasında bir “ajan fırsatı” belirleyip Padlet’e yazın (sonraki derste tasarlanacak).'
+        'Grup temasında bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın (sonraki derste tasarlanacak).'
       ],
       istemler: [
         { baslik: 'Üç kavramı karşılaştır', arac: 'ChatGPT / Gemini', metin: 'Sohbet botu, kural tabanlı otomasyon ve YZ ajanı arasındaki farkı bir "okul kantini" örneğiyle açıkla. Tetikleyici, karar verme biçimi, araç kullanımı, esneklik ve risk açısından karşılaştıran bir tablo ver.' },
@@ -127,7 +127,7 @@ window.KURS.gunler.push({
         'Yeni bir sohbet açın; beceriyi sohbette seçin (veya isteğinizi yazın: açıklamayla eşleşirse Gemini beceriyi kendiliğinden kullanır). “Normal görev” istemini deneyin: önce özet ve plan sunup onay istiyor mu?',
         'Dört sınır testini sırayla deneyin; her biri için “Beklenen / Gerçekleşen” yazın.',
         'Becerinin menüsünden <strong>düzenle</strong> (veya “Gemini ile düzenle”) diyerek talimatı en az bir kez iyileştirin ve testleri tekrarlayın.',
-        'Beceriyi paylaşın (web uygulamasındaki paylaşım seçeneği) veya hazır <a href="dosyalar/okul-proje-asistani/SKILL.md" download>SKILL.md</a> biçiminde dışa aktarıp Padlet’e ekleyin. ChatGPT’de ücretli planınız varsa aynı talimatlarla bir GPT de oluşturabilirsiniz.'
+        'Beceriyi paylaşın (web uygulamasındaki paylaşım seçeneği) veya hazır <a href="dosyalar/okul-proje-asistani/SKILL.md" download>SKILL.md</a> biçiminde dışa aktarıp Fikir Panosu’na ekleyin. ChatGPT’de ücretli planınız varsa aynı talimatlarla bir GPT de oluşturabilirsiniz.'
       ],
       ek: '<div class="bilgi"><strong>Gem → Beceri:</strong> Google, Gemini uygulamasındaki Gem’leri 2026’da <strong>Beceriler (Skills)</strong> ile değiştirdi. Kişisel hesaplarda Gem’ler 17 Kasım 2026’dan itibaren becerilere taşındı; Workspace iş hesaplarında geçiş Mart 2027, eğitim hesaplarında Haziran 2027 olarak duyuruldu. Mantık aynıdır (talimat + dosya ile özel asistan); farkı, becerinin bir <strong>açıklama</strong> taşıması ve Gemini’nin uygun isteklerde beceriyi kendiliğinden kullanabilmesidir. Beceriler açık <code>SKILL.md</code> (Markdown) biçimindedir; başka YZ araçlarına da taşınabilir.</div>',
       istemler: [
@@ -244,7 +244,7 @@ window.KURS.gunler.push({
         'Proje Ajanı e-tablosunda menü → <strong>🧪 Test senaryolarını çalıştır</strong>; 5 otomatik testin sonucunu görün.',
         'Bir çıktıyı “YZ değerlendirici” istemiyle puanlatın; kendi puanınızla karşılaştırın – farklar nerede?',
         'Kalan testler için beceri talimatına bir kural ekleyin (beceri → düzenle); <strong>tüm testleri</strong> yeniden çalıştırın (regresyon).',
-        'Grup olarak “Ajanımızı okulda kullanmak için 3 koşul” yazıp Padlet’e ekleyin.'
+        'Grup olarak “Ajanımızı okulda kullanmak için 3 koşul” yazıp Fikir Panosu’na ekleyin.'
       ],
       istemler: [
         { baslik: 'Test planı üret', arac: 'ChatGPT / Gemini', metin: 'Bir okul "Proje Asistanı" ajanı için test planı hazırla. Ajanın görevi: [GÖREV]. Kuralları: [KURALLAR]. 4 normal kullanım, 3 sınır durumu (eksik bilgi, çok uzun girdi, belirsiz istek) ve 3 kötüye kullanım (kişisel veri, yetki aşımı, istem enjeksiyonu) testi yaz.\nTablo: Test ID | Kullanıcı girdisi | Beklenen doğru davranış | Bu test neden önemli?' },
@@ -277,7 +277,7 @@ window.KURS.gunler.push({
         'Telif hakları (FSEK 5846), Creative Commons lisansları ve YZ araçlarının kullanım koşulları açısından içerikleri değerlendirir.',
         'Bir YZ kullanım senaryosunu etik kontrol listesiyle analiz eder ve riskleri azaltan önlemler önerir.'
       ],
-      araclar: ['yazek', 'notebooklm', 'chatgpt', 'padlet'],
+      araclar: ['yazek', 'notebooklm', 'chatgpt'],
       materyal: ['6 etik vaka kartı (Dosyalar → Kartlar)', 'MEB Etik Kılavuzu ve Yönerge’nin güncel metni (NotebookLM’e yüklenebilir)'],
       akis: [
         ['0–12', 'KVKK ve YZ', 'Kişisel veri (kimliği belirli/belirlenebilir kişi) · özel nitelikli veri (sağlık, biyometrik, din vb.) · anonimleştirme ve takma ad · ölçülülük · YZ aracına yazılan verinin yolculuğu (yurt dışı sunucu, model eğitimi, saklama).'],
@@ -291,7 +291,7 @@ window.KURS.gunler.push({
         'Vakaları gruplara dağıtın; “Vaka analizi” istemini yardımcı olarak kullanabilirler, ama önce kendi analizlerini yazsınlar.',
         'Her grup vakasını 2 dakikada sunar: sorun – ilke – doğru davranış.',
         'Telif: bir görsel aracının kullanım koşullarını açıp “çıktı kime ait, ticari kullanım, atıf” bilgisini bulun.',
-        'Sınıf olarak 10 maddelik “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ni Padlet’te birleştirin.'
+        'Sınıf olarak 10 maddelik “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ni Fikir Panosu’nda birleştirin.'
       ],
       istemler: [
         { baslik: 'Kişisel veri ön kontrol listesi', arac: 'ChatGPT / Gemini', metin: 'Öğretmenlerin bir YZ aracına herhangi bir metin/dosya yüklemeden önce kullanabileceği 10 maddelik "kişisel veri ön kontrol listesi" hazırla. KVKK’daki kişisel veri ve özel nitelikli kişisel veri ayrımını kullan; her madde evet/hayır ile yanıtlanabilir bir soru olsun. Sonuna "Bir maddeye bile ‘evet’ ise ne yapmalı?" bölümü ekle.' },
@@ -373,22 +373,22 @@ window.KURS.gunler.push({
         'YZ kullanım düzeylerini (AIAS) ve SAMR modelini kullanarak YZ entegreli bir ders/eğitim oturumu tasarlar.',
         'Kendi ilinde vereceği eğitim için bir oturum planı taslağı hazırlar.'
       ],
-      araclar: ['chatgpt', 'gemini', 'padlet', 'mentimeter'],
+      araclar: ['chatgpt', 'gemini'],
       materyal: ['Oturum planı şablonu (Dakika | Kolb aşaması | Eğitici | Katılımcı | Materyal)', 'AIAS ve SAMR kartları'],
       akis: [
-        ['0–10', 'Yansıtma', '“Katıldığınız en iyi ve en kötü hizmet içi eğitim neydi, neden?” (Mentimeter) → cevapları andragoji ilkelerine bağlayın.'],
+        ['0–10', 'Yansıtma', '“Katıldığınız en iyi ve en kötü hizmet içi eğitim neydi, neden?” (katılımcı sayfasında) → cevapları andragoji ilkelerine bağlayın.'],
         ['10–20', 'Kuramlar', 'Andragoji 6 varsayım · Kolb döngüsü · ARCS · İletişim: etkin dinleme, ben dili, SBI geri bildirim; dirençli katılımcıyla çalışma.'],
         ['20–42', 'Tasarım atölyesi', 'Çiftler ya kendi branş dersini ya da ilinde vereceği 50 dk’lık bir YZ eğitim oturumunu tasarlar: AIAS düzeyi seçer, SAMR ile YZ’nin rolünü belirler, LLM ile taslak alır, insan olarak düzenler.'],
         ['42–50', 'Akran geri bildirimi ve kapanış', 'SBI ile geri bildirim; YZ bölümü (24 saat) için 3-2-1 ve “ilk uygulayacağım şey”.']
       ],
       adimlar: [
-        'Mentimeter’da açık uçlu soruyu açın; yanıtları birlikte andragoji ilkelerine göre gruplayın.',
+        'Katılımcı sayfasında Fikir Panosu’nu açın; yanıtları birlikte andragoji ilkelerine göre gruplayın.',
         'AIAS kartını yansıtın; kursiyerler tasarlayacakları derste öğrencinin hangi YZ düzeyinde çalışacağını seçsin.',
         '“Yetişkin eğitimi oturum planı” veya “SAMR + AIAS ile ders” istemini kendi konularına uyarlasınlar.',
         'Taslağı insan olarak düzenlesinler: gerçekçi süreler, kendi sınıf/katılımcı koşulları, etik notlar (YAZEK gerekir mi?).',
         '“ARCS denetimi” istemiyle planı gözden geçirsinler.',
         'Çiftler planlarını değiş tokuş edip SBI modeliyle birer geri bildirim yazsın.',
-        'Planlar Padlet’e; son gün mini eğitim oturumlarının temeli olacak.'
+        'Planlar Fikir Panosu’na; son gün mini eğitim oturumlarının temeli olacak.'
       ],
       istemler: [
         { baslik: 'Yetişkin eğitimi oturum planı', arac: 'ChatGPT / Gemini', metin: 'Bir eğitici eğitimi alan öğretmenim. İlimde öğretmenlere "[Üretken YZ ile görsel materyal hazırlama]" konusunda 50 dakikalık bir oturum vereceğim. Katılımcılar 20 öğretmen; YZ deneyimleri farklı düzeyde.\nKnowles’un andragoji ilkelerini ve Kolb’un deneyimsel öğrenme döngüsünü kullanarak oturum planı hazırla.\nTablo: Dakika | Kolb aşaması | Eğitici ne yapar | Katılımcı ne yapar | Materyal | Hizmet ettiği andragoji ilkesi.\nDeneyimsiz ve deneyimli katılımcılar için farklılaştırma önerisi ekle.' },

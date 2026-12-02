@@ -4,7 +4,7 @@ window.KURS.gunler.push({
   no: 2, renk: 'g2', kisa: 'Üretken YZ, Makine Öğrenmesi, YSA',
   baslik: 'Metinden Sese, İçerik İş Akışı ve Portfolyo · Makine Öğrenmesi, Veri Analitiği ve Uygulamaları · Yapay Sinir Ağları',
   ozet: 'Sabah üretken YZ modülü ses, müzik ve portfolyo ile tamamlanır. Ardından makine öğrenmesinin mantığı fişsiz etkinliklerle kurulur; kursiyerler Teachable Machine ile kendi sınıflandırma modelini eğitip dışa aktarır, Orange ile veri ön işleme, görselleştirme ve karar ağacı uygular. Gün, yapay sinir ağlarının yapısıyla biter.',
-  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Grup dijital portfolyosu (Padlet/Google Sites)', 'Veri temizleme günlüğü (ön işleme kararları)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): veri görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
+  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Grup dijital portfolyosu (Fikir Panosu/Google Sites)', 'Veri temizleme günlüğü (ön işleme kararları)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): veri görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
   hazirlik: ['Orange tüm bilgisayarlarda kurulu ve açılıyor', 'Veri setleri (ogrenci_calisma_aliskanliklari.csv, piknik.csv) ortak klasörde', 'Her grup için atık nesneleri seti (kâğıt, plastik şişe, metal kutu)', 'Web kameraları ve mikrofonlar test edildi', 'Yazdırılmış ML senaryo kartları (Dosyalar → Kartlar)'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
@@ -42,7 +42,7 @@ window.KURS.gunler.push({
         { baslik: 'Suno stil alanı', arac: 'Suno (Custom → Style)', metin: 'neşeli çocuk şarkısı, ukulele ve el çırpma, 110 BPM, net Türkçe vokal, eğlenceli' },
         { baslik: 'Jingle (okul duyurusu)', arac: 'ChatGPT / Gemini → Suno', metin: 'Okulumuzun "[Sıfır Atık Haftası]" için 15 saniyelik, akılda kalıcı bir jingle sözü yaz: en fazla 4 dize, tekrar eden bir slogan, Türkçe ve kolay telaffuz edilir.' }
       ],
-      urun: 'Video için MP3 seslendirme, Türkçe sesli özet ve 1 eğitim şarkısı/jingle; hepsi kullanılan araç ve lisans notuyla grup Padlet’inde.',
+      urun: 'Video için MP3 seslendirme, Türkçe sesli özet ve 1 eğitim şarkısı/jingle; hepsi kullanılan araç ve lisans notuyla grup Fikir Panosu’nda.',
       notlar: [
         'ElevenLabs’ın ücretsiz planında aylık kredi sınırı ve atıf/ticari kullanım koşulları vardır; güncel koşulları kontrol edin. Clipchamp’ın metinden konuşma özelliği ücretsizdir ve Türkçe sesler içerir.',
         '<strong>Ses klonlama</strong> (kendi sesinizi kopyalamak) biyometrik veri işler; kursta yapılmaz. Öğrenci sesi asla klonlanmaz.',
@@ -67,22 +67,22 @@ window.KURS.gunler.push({
         'İçerik doğrulama kontrol listesiyle materyalleri denetler.',
         'YZ kullanım beyanı içeren bir dijital portfolyo oluşturur.'
       ],
-      araclar: ['padlet', 'googlesites', 'canva', 'chatgpt', 'gemini'],
+      araclar: ['googlesites', 'canva', 'chatgpt', 'gemini'],
       materyal: ['İçerik doğrulama kontrol listesi (aşağıda)', '3-2-1 yansıtma kâğıtları'],
       akis: [
         ['0–8', 'İş akışı modeli', 'İnsan döngüde (human-in-the-loop): her üretimden sonra insan doğrular ve düzenler. Kim, hangi aracı, hangi amaçla kullandı?'],
-        ['8–30', 'Materyal paketi + portfolyo', 'Afiş, infografik, kartlar, video, avatar, ses ve şarkı tek bir Padlet panosunda veya Google Sites sayfasında; her ürün için “Üretim süreci” kartı.'],
+        ['8–30', 'Materyal paketi + portfolyo', 'Afiş, infografik, kartlar, video, avatar, ses ve şarkı tek bir Fikir Panosu’nda veya Google Sites sayfasında; her ürün için “Üretim süreci” kartı.'],
         ['30–42', 'Akran denetimi', 'Gruplar başka bir grubun paketini kontrol listesiyle inceler, en az 3 somut geri bildirim yazar.'],
         ['42–50', 'Modül yansıtması', 'Üretken YZ modülü (6 saat) için 3-2-1; en çok işe yarayan araç oylaması.']
       ],
       adimlar: [
-        'Grup için Padlet’te <strong>Izgara</strong> veya <strong>Raf</strong> düzeninde yeni pano (ya da Google Sites’ta tek sayfa) açın: “[Tema] – YZ Destekli Öğrenme Paketi”.',
+        'Her ürünü katılımcı sayfasındaki Fikir Panosu’na grubunuzu seçerek ayrı paylaşım olarak ekleyin; ürünün Canva/Drive paylaşım bağlantısını da yazın (isterseniz paketi Google Sites’ta tek sayfada da toplayın: “[Tema] – YZ Destekli Öğrenme Paketi”).',
         'Her ürünü ayrı kart olarak yükleyin; başlık + 1 cümlelik kullanım önerisi yazın.',
         '“Üretim süreci belgesi” istemiyle her ürün için tablo oluşturup panoya ekleyin.',
         '“YZ kullanım beyanı” istemiyle panonun en üstüne şeffaflık notu ekleyin.',
         'Akran denetimi: aşağıdaki kontrol listesini kullanın – <strong>Doğruluk</strong> (resmî kaynakla karşılaştırıldı mı?), <strong>Düzey</strong> (yaşa uygun mu?), <strong>Kapsayıcılık</strong> (önyargı/kalıp yargı var mı?), <strong>Erişilebilirlik</strong> (altyazı, alt metin, kontrast), <strong>Telif/lisans</strong> (araç koşulları, kaynak gösterimi), <strong>Kişisel veri</strong> (yok mu?), <strong>YZ beyanı</strong> (var mı?).',
         'Geri bildirimleri yorum olarak yazın; grup 1 düzeltmeyi hemen yapsın.',
-        'Kursiyerler kişisel portfolyolarına (Padlet/Sites) kendi ürünlerinin bağlantısını ekler.'
+        'Kursiyerler kişisel portfolyolarına (Fikir Panosu/Sites) kendi ürünlerinin bağlantısını ekler.'
       ],
       istemler: [
         { baslik: 'Üretim süreci belgesi', arac: 'ChatGPT / Gemini', metin: 'Aşağıda kullandığım araçları ve adımları not ettim. Bunu bir portfolyo için "Üretim Süreci" tablosuna dönüştür: Ürün | Kullanılan YZ aracı | Kullanılan istem (kısaltılmış) | İnsan katkısı/düzenlemesi | Doğrulama yöntemi | Lisans/kullanım notu. Notlarımda olmayan bilgi ekleme.\nNotlarım: [NOTLAR]' },
@@ -93,8 +93,8 @@ window.KURS.gunler.push({
       urun: 'Grubun “YZ Destekli Öğrenme Paketi” portfolyosu (tüm ürünler + üretim süreci tablosu + YZ beyanı) ve kursiyerlerin kişisel portfolyo bağlantıları.',
       notlar: [
         'Bu ders, üretken YZ modülünün resmî kazanımı olan “farklı araçlardan alınan çıktıları birleştirip düzenler” maddesini karşılar; akran denetimine yeterli süre ayırın.',
-        'Padlet ücretsiz planında pano sayısı sınırlıdır; grup başına 1 pano yeterlidir. Alternatif: Google Sites (sınırsız, ücretsiz).',
-        'Portfolyo bağlantılarını kurs Padlet’inde toplayın; son gün sunumlarda kullanılacak.',
+        'Fikir Panosu katılımcı sayfasının içindedir, hesap gerektirmez; görsel ve videolar için Canva/Drive paylaşım bağlantısı eklenir. Kalıcı portfolyo için Google Sites kullanılabilir.',
+        'Portfolyo bağlantılarını kurs Fikir Panosu’nda toplayın; son gün sunumlarda kullanılacak.',
         'Gözlem: en sık bulunan hata türlerini not edin (ör. kaynak yok, alt metin yok); 3. gün etik derste örnek olarak kullanın.'
       ],
       sorular: [
@@ -236,7 +236,7 @@ window.KURS.gunler.push({
         'Bu sitenin <a href="araclar/tm-test.html" target="_blank" rel="noopener">Model Test Sayfası</a>’nı açın → bağlantıyı yapıştırın → <strong>Modeli yükle ve kamerayı başlat</strong>. Modeliniz artık Teachable Machine dışında, başka bir web sayfasında çalışıyor.',
         'Diğer dışa aktarım biçimlerini inceleyin: <strong>Tensorflow</strong> (Keras) ve <strong>Tensorflow Lite</strong> (telefon ve mikrodenetleyiciler için).',
         'İsteğe bağlı: <a href="https://stretch3.github.io" target="_blank" rel="noopener">Stretch3</a> → Uzantı ekle → <strong>TM2Scratch</strong> → model bağlantısını girin → “Plastik görüldüğünde ‘Mavi kutuya at’ de” bloğunu kurun.',
-        '<a href="araclar/kartlar.html#mlk" target="_blank" rel="noopener">ML Problem Kanvası</a>’nı “akıllı geri dönüşüm kutusu” için doldurun ve Padlet’e yükleyin.'
+        '<a href="araclar/kartlar.html#mlk" target="_blank" rel="noopener">ML Problem Kanvası</a>’nı “akıllı geri dönüşüm kutusu” için doldurun ve Fikir Panosu’na yükleyin.'
       ],
       istemler: [
         { baslik: 'Test sonuçlarını yorumla', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine modelimin 20 testlik sonuçları: Kâğıt 6/7 doğru, Plastik 5/7 doğru, Metal 6/6 doğru. Genel doğruluğu hesapla, en zayıf sınıfı belirt ve modeli iyileştirmek için veri toplama açısından 3 öneri ver.', not: 'Doğru cevap: 17/20 = %85; en zayıf sınıf Plastik (%71).' },
@@ -396,7 +396,7 @@ window.KURS.gunler.push({
         { baslik: 'Playground sorun giderme', arac: 'ChatGPT / Gemini', metin: 'TensorFlow Playground’da spiral veri setinde test kaybım 0.45 civarında takıldı. Ayarlarım: [1 gizli katman, 2 nöron, öğrenme oranı 0.03, aktivasyon tanh, yalnızca x1 ve x2 özellikleri]. Kaybı düşürmek için deneyebileceğim değişiklikleri öncelik sırasıyla öner ve her birinin nedenini tek cümleyle açıkla.' },
         { baslik: 'Öğrenciler için fişsiz etkinlik', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle bilgisayarsız yapılabilecek, öğrencilerin "nöron" rolüne girdiği 20 dakikalık bir yapay sinir ağı etkinliği tasarla. Malzeme listesi, roller, adımlar ve etkinlik sonunda sorulacak 3 soru olsun.' }
       ],
-      urun: 'Nöron hesap tablosu ve 5 Playground görevinin tek cümlelik bulguları (grup Padlet’i).',
+      urun: 'Nöron hesap tablosu ve 5 Playground görevinin tek cümlelik bulguları (Fikir Panosu).',
       notlar: [
         'Yapay nöron biyolojik nörondan <strong>esinlenmiştir</strong>, onun kopyası değildir; “YZ beyin gibi düşünür” yanılgısını düzeltin.',
         'Aktivasyon fonksiyonu doğrusal olmayanlığı sağlar; aktivasyon olmasaydı çok katmanlı ağ da tek katmanlı doğrusal bir model gibi davranırdı.',

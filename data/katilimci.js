@@ -9,7 +9,7 @@ window.KURS.katilimci = {
     'Kişisel bir <strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar, Formlar, Sites, Teachable Machine’i Drive’a kaydetme). Okul hesaplarında bazı özellikler kapalı olabilir.',
     'Bir <strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
     '<strong>Canva</strong> hesabı (öğretmenseniz Canva Eğitim için önceden başvurun; doğrulama birkaç gün sürebilir).',
-    '<strong>ChatGPT</strong> ve <strong>Padlet</strong> hesabı; isteğe bağlı Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (çoğu “Google ile giriş” destekler).',
+    '<strong>ChatGPT</strong> hesabı (oylama ve Fikir Panosu bu sayfadadır, hesap gerekmez); isteğe bağlı Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (çoğu “Google ile giriş” destekler).',
     'Kendi branşınızdan bir konu/kazanım ve varsa kulaklık getirin.',
     '<strong>Öğrenci adı, numarası, notu veya fotoğrafı içeren hiçbir dosya getirmeyin ve hiçbir yapay zekâ aracına yazmayın.</strong>'
   ],
@@ -24,7 +24,7 @@ window.KURS.katilimci = {
         '<strong>Görev 3:</strong> Veri = Exclusive or (XOR); en az kaç nöronla çözebildiniz?',
         '<strong>Görev 4:</strong> Veri = Spiral; katman ve nöron ekleyin. Öğrenme oranını 3 ve 0,003 yapın: Her birinde ne gözlediniz?',
         '<strong>Görev 5:</strong> Noise = 50, “Show test data” işaretli, büyük bir ağla uzun süre eğitin. Eğitim ve test kaybı nasıl davranıyor? Regularization = L2 deneyin.',
-        'Her görev için bulgunuzu tek cümleyle Padlet’e yazın.'
+        'Her görev için bulgunuzu tek cümleyle Fikir Panosu’na yazın.'
       ]
     },
     g3s2: {
@@ -33,7 +33,7 @@ window.KURS.katilimci = {
         'İsterseniz “Ajan benzeri araştırma” istemini Gemini veya ChatGPT’nin Derin Araştırma özelliğiyle kendiniz deneyin.',
         '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört gruba ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
         '“Ajan” dediğiniz her kart için yazın: Hangi adımdan önce insan onayı şart?',
-        'Grubunuzun temasında bir “ajan fırsatı” belirleyip Padlet’e yazın.'
+        'Grubunuzun temasında bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın.'
       ]
     },
     g3s6: {
@@ -43,18 +43,18 @@ window.KURS.katilimci = {
         'Önce kendi analizinizi yazın; sonra isterseniz “Vaka analizi” istemiyle karşılaştırın.',
         'Vakanızı 2 dakikada sınıfa anlatın.',
         'Kullandığınız bir görsel aracının resmî kullanım koşullarını açın: Çıktı kime ait, ticari kullanım ve atıf koşulları ne?',
-        'Sınıfın ortak “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ne Padlet’te en az bir madde ekleyin.'
+        'Sınıfın ortak “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ne Fikir Panosu’nda en az bir madde ekleyin.'
       ]
     },
     g3s8: {
       adimlar: [
-        'Mentimeter sorusunu yanıtlayın: Katıldığınız en iyi ve en kötü hizmet içi eğitim neydi, neden?',
+        'Bu sayfadaki Fikir Panosu sorusunu yanıtlayın: Katıldığınız en iyi ve en kötü hizmet içi eğitim neydi, neden?',
         'Çiftinizle bir konu seçin: kendi branşınızdan bir ders veya ilinizde vereceğiniz 50 dakikalık bir YZ eğitim oturumu.',
         'Öğrencinin/katılımcının YZ kullanım düzeyini AIAS ölçeğinden seçin (1 YZ yok · 2 YZ ile planlama · 3 YZ ile iş birliği · 4 Tam YZ · 5 YZ ile keşif).',
         'Uygun istemle (“Yetişkin eğitimi oturum planı” veya “SAMR + AIAS ile ders”) taslak alın; süreleri ve koşulları kendinize göre düzenleyin. YAZEK etik beyanı gerekir mi, not edin.',
         '“ARCS denetimi” istemiyle planınızı gözden geçirin.',
         'Planınızı başka bir çiftle değiştirip SBI modeliyle (Durum – Davranış – Etki) bir geri bildirim yazın.',
-        'Planınızı Padlet’e ekleyin; son gün mini eğitim oturumunuzun temeli olabilir.'
+        'Planınızı Fikir Panosu’na ekleyin; son gün mini eğitim oturumunuzun temeli olabilir.'
       ]
     },
     g4s3: {
@@ -63,7 +63,7 @@ window.KURS.katilimci = {
         'Kurumunuzun güncel çağrı/rehber PDF’ini NotebookLM’e yükleyin ve “Çağrı analiz kartı” istemini çalıştırın.',
         'Atıflara tıklayarak her bilgiyi belgede doğrulayın ve kartı doldurun: program adı/kodu, amaç, kim başvurabilir, ortaklık şartı, destek türü ve üst limit, süre, son başvuru, değerlendirme ölçütleri, belgeler, başvuru kanalı.',
         'Ana proje grubunuza dönüp kendi fonunuzu 3 dakikada anlatın.',
-        'Proje grubu olarak en uygun fonu seçin; “Uygunluk kontrolü” istemiyle kontrol edip kararınızı gerekçesiyle Padlet’e yazın.'
+        'Proje grubu olarak en uygun fonu seçin; “Uygunluk kontrolü” istemiyle kontrol edip kararınızı gerekçesiyle Fikir Panosu’na yazın.'
       ]
     },
     g5s3: {
@@ -89,7 +89,7 @@ window.KURS.katilimci = {
       adimlar: [
         'Grup 3 ve Grup 4’ün sunumlarını dinleyin; akran değerlendirme formunu doldurun.',
         '“Eğitici eylem planı” istemiyle ilinizde önümüzdeki 3 ayda vereceğiniz eğitimleri planlayın ve portfolyonuza ekleyin.',
-        'Padlet’e “Bu kurstan ilime götüreceğim tek şey…” cümlesini yazın.'
+        'Fikir Panosu’na “Bu kurstan ilime götüreceğim tek şey…” cümlesini yazın.'
       ]
     },
     g5s7: {

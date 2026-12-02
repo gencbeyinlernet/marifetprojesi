@@ -4,7 +4,8 @@
      1) Aynı bilgisayardaki pencereler: BroadcastChannel / localStorage
      2) MQTT over WebSocket (hesapsız herkese açık aracılar; son konum "retained" olarak saklanır)
      3) ntfy.sh (443 portu; MQTT portlarını engelleyen ağlar için yedek)
-   Gönderilen veri yalnızca slayt numarası, zaman damgası ve imzadır; kişisel veri gönderilmez.
+   Kanallar: k = konum (saklanır), s = etkinlik sonuçları (saklanır), y = katılımcı yanıtları.
+   Gönderilen veri: slayt numarası, zaman, imza, katılımcı yanıtları (oy, kelime, fikir metni; ad istenmez).
    Aracı adresleri window.MARIFET_CANLI ile değiştirilebilir (ör. kurumun kendi aracısı). */
 (function () {
   'use strict';
@@ -30,7 +31,7 @@
         var tip = tampon[0] >> 4, bayrak = tampon[0] & 15, g = tampon.subarray(i, i + uz);
         tampon = tampon.slice(i + uz);
         if (tip === 2) { // CONNACK
-          if (g[1] === 0) { bagli = true; bekleme = 2000; gonder(paket(0x82, [0, 1].concat(utf(konu), [0]))); durum('mqtt', true); }
+          if (g[1] === 0) { bagli = true; bekleme = 2000; gonder(paket(0x82, [0, 1].concat(utf(konu + '/#'), [0]))); durum('mqtt', true); }
           else ws.close();
         } else if (tip === 3) { // PUBLISH
           var tl = (g[0] << 8) | g[1], k = 2 + tl + (((bayrak >> 1) & 3) ? 2 : 0);
@@ -60,7 +61,7 @@
     function sonraki() { if (kapandi) return; clearTimeout(tekrarZ); tekrarZ = setTimeout(baglan, bekleme); bekleme = Math.min(bekleme * 1.6, 20000); }
     baglan();
     return {
-      yayinla: function (metin, sakla) { if (bagli) gonder(paket(0x30 | (sakla ? 1 : 0), utf(konu).concat(Array.prototype.slice.call(enc.encode(metin))))); return bagli; },
+      yayinla: function (metin, sakla, kanal) { if (bagli) gonder(paket(0x30 | (sakla ? 1 : 0), utf(konu + '/' + (kanal || 'k')).concat(Array.prototype.slice.call(enc.encode(metin))))); return bagli; },
       bagli: function () { return bagli; },
       kapat: function () { kapandi = true; clearTimeout(tekrarZ); clearInterval(pingZ); if (ws) { gonder(new Uint8Array([0xE0, 0])); try { ws.close(); } catch (e) {} } }
     };
@@ -71,7 +72,7 @@
     var ws = null, kapandi = false, bagli = false, tekrarZ = null, bekleme = 3000, ilk = true;
     function baglan() {
       if (kapandi) return;
-      var u = taban.replace(/^http/, 'ws') + '/' + konu + '/ws' + (ilk ? '?since=latest' : '');
+      var u = taban.replace(/^http/, 'ws') + '/' + ['k', 's', 'y'].map(function (k) { return konu + k; }).join(',') + '/ws' + (ilk ? '?since=latest' : '');
       try { ws = new WebSocket(u); } catch (e) { sonraki(); return; }
       ws.onopen = function () { bagli = true; bekleme = 3000; ilk = false; durum('ntfy', true); };
       ws.onmessage = function (e) { try { var m = JSON.parse(e.data); if (m.event === 'message' && m.message) alindi(m.message, 'ntfy'); } catch (x) {} };
@@ -80,10 +81,10 @@
     function sonraki() { if (kapandi) return; clearTimeout(tekrarZ); tekrarZ = setTimeout(baglan, bekleme); bekleme = Math.min(bekleme * 1.8, 30000); }
     baglan();
     return {
-      yayinla: function (metin, sakla) {
+      yayinla: function (metin, sakla, kanal) {
         if (!window.fetch) return false;
         var h = { 'Content-Type': 'text/plain' }; if (!sakla) h.Cache = 'no';
-        fetch(taban + '/' + konu, { method: 'POST', body: metin, headers: h, mode: 'cors' }).catch(function () {});
+        fetch(taban + '/' + konu + (kanal || 'k'), { method: 'POST', body: metin, headers: h, mode: 'cors' }).catch(function () {});
         return true;
       },
       bagli: function () { return bagli; },
@@ -118,12 +119,12 @@
     var sayac = 0;
     return {
       kimlik: kimlik,
-      gonder: function (m, sakla) {
+      gonder: function (m, sakla, kanal) {
         m.oda = oda; m.kim = kimlik; m.id = kimlik + '-' + (++sayac); m.t = Date.now();
         var metin = JSON.stringify(m);
         try { if (kanal) kanal.postMessage(metin); } catch (e) {}
         try { localStorage.setItem('marifet-canli', metin); } catch (e) {}
-        tasiyicilar.forEach(function (t) { t.yayinla(metin, sakla); });
+        tasiyicilar.forEach(function (t) { t.yayinla(metin, sakla, kanal); });
       },
       durum: ozet,
       kapat: function () {

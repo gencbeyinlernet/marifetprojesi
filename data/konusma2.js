@@ -34,7 +34,7 @@ Object.assign(window.KURS.konusma, {
       'Temel ilke “insan döngüde”: Yapay zekâ üretir ama doğrulayan, düzenleyen ve sorumluluğu alan biziz.'
     ],
     [
-      'Her grup Padlet’te ya da Google Sites’ta “YZ Destekli Öğrenme Paketi” sayfası açsın. Her ürünü ayrı kart olarak yükleyin ve bir cümleyle derste nasıl kullanılacağını yazın.',
+      'Her grup Fikir Panosu’nda ya da Google Sites’ta “YZ Destekli Öğrenme Paketi” sayfası açsın. Her ürünü ayrı kart olarak yükleyin ve bir cümleyle derste nasıl kullanılacağını yazın.',
       'Sonra her ürün için “Üretim süreci” tablosunu ekleyin: hangi araç, hangi istem, siz neyi değiştirdiniz, nasıl doğruladınız, lisansı ne?',
       'Panonun en üstüne de kısa bir yapay zekâ kullanım beyanı koyun.'
     ],

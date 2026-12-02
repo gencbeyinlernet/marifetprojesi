@@ -139,7 +139,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Telif konusu: Türk hukukunda eser sahibi eseri meydana getiren kişidir; tamamen yapay zekânın ürettiği bir çıktının eser sayılıp sayılmayacağı tartışmalı. Pratik kurallarımız şunlar: Aracın kullanım koşullarına uy, ünlü karakterleri ve markaları taklit etme, başkasının kitabını izinsiz yükleyip paylaşma, yapay zekâ kullandığını beyan et.',
-      'Şimdi sınıf olarak on maddelik “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ni Padlet’te birleştirelim.'
+      'Şimdi sınıf olarak on maddelik “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ni Fikir Panosu’nda birleştirelim.'
     ]
   ],
 
@@ -168,7 +168,7 @@ Object.assign(window.KURS.konusma, {
 
   g3s8: [
     [
-      '▸ Mentimeter’da açık uçlu soruyu açın.',
+      '▸ Fikir Panosu slaytını açın; katılımcılar cevaplarını sayfalarından göndersin.',
       'Bugüne kadar katıldığınız en iyi ve en kötü hizmet içi eğitimi düşünün. En iyisi neden iyiydi, en kötüsü neden kötüydü? Kısa yazın.',
       '▸ Cevapları okuyun.',
       '“Bize hiç söz vermediler”, “sınıfta hemen uygulayabildim”… Bu cevapların hepsinin bir kuramı var.'

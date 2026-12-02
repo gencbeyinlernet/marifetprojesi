@@ -34,11 +34,14 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 | `data/konusma-ek.js` | Bu derslerin eğitmen konuşma metinleri |
 | `assets/sunum.js`, `assets/sunum.css` | Canlı ders: deste üretimi; tahta, ders yönetimi (telefon) ve katılımcı görünümleri |
 | `data/icerik1.js` … `icerik5.js`, `data/icerik-ek.js` | Sunumdaki konu anlatımı slaytları (tanımlar, tablolar, örnekler); her ders ve aşama için. Tahtada ve katılımcı ekranında görünür |
+| `data/etkinlik.js` | Derslerdeki etkileşimli etkinlikler: oylama, bilgi yoklaması, kelime bulutu, Fikir Panosu, ölçek (Padlet ve Mentimeter yerine) |
 | `assets/durum.js` | Ortak kurs durumu: eğitmenlerin “tamamlandı” işaretleri (imzalı), tüm cihazlarda canlı; cihazlarda saklanır, aracı kaydı kaybolursa geri yüklenir |
 | `assets/canli.js` | Cihazlar arası canlı bağlantı (MQTT/WebSocket, ntfy yedeği, aynı cihaz) |
 | `assets/logo/` | MARİFET ve MEB Din Öğretimi Genel Müdürlüğü logoları (şablondan, değiştirilmeden) |
 
 ## Canlı ders: tahta + eğitmen telefonu + katılımcı ekranı
+
+**Etkinlikler (Padlet ve Mentimeter yerine):** Derslerin içinde oylama, bilgi yoklaması (doğru cevap eğitmen açınca görünür), kelime bulutu, Fikir Panosu (gruba göre fikir/ürün bağlantısı) ve 1–5 ölçek slaytları vardır; her dersin sonunda “ne kadar anladınız” ölçeği otomatik eklenir. Katılımcılar yanıtı katılımcı sayfasından verir; sonuçlar tahtada (çubuk grafik, kelime bulutu, fikir kartları) ve eğitmenin kılavuzunda canlı görünür. Kılavuzdan doğru cevap gösterilir, uygunsuz paylaşım gizlenir, etkinlik sıfırlanır. Katılımcı sayfasında şubenin dersi sürerken her sayfada “Şu an dersiniz var · Derse katıl” şeridi çıkar.
 
 **Kurs ilerlemesi (ortak):** Eğitmen kılavuzda her dersin sonunda “✅ … dersi tamamladım” (kapanışta “Bloğu tamamla”) düğmesine ya da başlıktaki “1. ders / 2. ders” çiplerine basar; eğitmen sayfasındaki blok kartında da “1. ders / 2. ders” kutuları vardır. İşaret tüm eğitmenlerin ve katılımcıların ekranına düşer: çizelgede ✓/◐, şube sayfalarında ilerleme çubuğu, sıradaki eğitmenin blok kartında “önceki ders tamamlandı”, **📊 Kurs ilerlemesi** sayfasında (`#/ilerleme`) konu × şube tablosu ve son işaretlenenler.
 

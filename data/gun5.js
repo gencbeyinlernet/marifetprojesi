@@ -111,7 +111,7 @@ window.KURS.gunler.push({
         'Kolaylaştırıcılık ve mentorluk becerilerini (soru sorma, zaman ve grup dinamiği yönetimi, geri bildirim) uygular.',
         'YZ yardımıyla bir vaka, dallanan senaryo, simülasyon veya oyunlaştırılmış etkinlik tasarlar.'
       ],
-      araclar: ['kahoot', 'wordwall', 'wayground', 'mentimeter', 'genially', 'chatgpt', 'gemini'],
+      araclar: ['kahoot', 'wordwall', 'wayground', 'genially', 'chatgpt', 'gemini'],
       materyal: ['Eğitmenin hazırladığı 8–10 soruluk kurs tekrar quiz’i (Kahoot/Wordwall)', 'Teknik karşılaştırma tablosu'],
       akis: [
         ['0–10', 'Deneyim: oyunlaştırılmış quiz', 'Eğitmen kurs konularından 8–10 soruluk quiz oynatır (Kahoot/Wordwall/Wayground). Ardından: “Sizi ne motive etti?”'],
@@ -160,7 +160,7 @@ window.KURS.gunler.push({
         'Akran grubuna mentor rolünde, GROW sorularıyla (Hedef, Gerçeklik, Seçenekler, Yol) rehberlik eder ve mentorluk alır.'
       ],
       araclar: ['canva', 'gamma', 'chatgpt', 'gemini'],
-      materyal: ['Grup proje dosyası (Proje Şablonları.xlsx + Padlet portfolyosu)', 'Sunum değerlendirme rubriği (Dosyalar → Kartlar)'],
+      materyal: ['Grup proje dosyası (Proje Şablonları.xlsx + Fikir Panosu portfolyosu)', 'Sunum değerlendirme rubriği (Dosyalar → Kartlar)'],
       akis: [
         ['0–5', 'Yönerge', 'Sunum formatı: 8 dk proje teklifi + 10 dk mini eğitim oturumu (diğer kursiyerler katılımcı) + 2 dk soru. Rubrik tanıtımı.'],
         ['5–40', 'Hazırlık', '(A) 1 sayfalık proje teklifi özeti · (B) 7 slaytlık sunum · (C) mini oturum planı ve materyali. Görev dağılımı: 2 kişi teklif, 2 kişi oturum, 1 kişi sunum tasarımı.'],
@@ -247,18 +247,18 @@ window.KURS.gunler.push({
         'Proje teklifini ve mini eğitim oturumunu yürütür; akran geri bildirimi verir.',
         'Kurs boyunca edindiği materyalleri ve etkinlikleri kullanarak ilinde vereceği eğitimler için eylem planı hazırlar.'
       ],
-      araclar: ['forms', 'padlet', 'chatgpt'],
+      araclar: ['forms', 'chatgpt'],
       materyal: ['Akran değerlendirme formu', 'Eylem planı şablonu (istemde)'],
       akis: [
         ['0–20', 'Grup 3', 'Proje teklifi (8) + mini oturum (10) + soru (2).'],
         ['20–40', 'Grup 4', 'Aynı akış.'],
-        ['40–50', 'Eylem planı ve kapanış', 'Geri bildirimler; kişisel eğitici eylem planı; “Bu kurstan ilime götüreceğim tek şey” (Padlet).']
+        ['40–50', 'Eylem planı ve kapanış', 'Geri bildirimler; kişisel eğitici eylem planı; “Bu kurstan ilime götüreceğim tek şey” (Fikir Panosu).']
       ],
       adimlar: [
         'Grup 3 ve 4 sunumlarını önceki dersteki düzenle yürütün.',
         'Form sonuçlarını grup bazında özetleyip (ortalama puanlar) ekrana yansıtın.',
         'Kursiyerler “Eğitici eylem planı” istemiyle ilk 3 ayın planını hazırlar ve kendi portfolyolarına ekler.',
-        'Padlet’e “İlime götüreceğim tek şey” cümlesini yazdırın.',
+        'Fikir Panosu’na “İlime götüreceğim tek şey” cümlesini yazdırın.',
         'Sınav kurallarını hatırlatın; 10 dakikalık ara verin.'
       ],
       istemler: [
@@ -289,7 +289,7 @@ window.KURS.gunler.push({
         ['0–10', 'Sınav düzeni', 'Oturma düzeni, telefonlar kapalı, kurallar: 50 soru, 5 seçenek, her soru 2 puan, süre.'],
         ['10–85', 'Sınav (75 dk)', 'Çoktan seçmeli test. Dijital uygulamada Google Formlar test modu.'],
         ['85–95', 'Kurs değerlendirme anketi', 'Anonim anket (Kirkpatrick 1. düzey).'],
-        ['95–100', 'Kapanış', 'Teşekkür, belge süreci bilgisi, kursiyer ağının (Padlet/WhatsApp grubu) devamı.']
+        ['95–100', 'Kapanış', 'Teşekkür, belge süreci bilgisi, kursiyer ağının (Fikir Panosu/WhatsApp grubu) devamı.']
       ],
       adimlar: [
         'Sınav sorularını Deneme Sınavı havuzundan <strong>değiştirerek</strong> hazırlayın (site herkese açıktır).',
