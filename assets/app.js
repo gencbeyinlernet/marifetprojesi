@@ -233,13 +233,14 @@
   function girisVar() { return KAT || depo.al('oturum', '') === GIRIS_OZET; }
   function girisEkrani() {
     document.body.classList.add('kilitli');
-    $('#icerik').innerHTML = '<div class="giris-kutu"><div class="giris-logo" aria-hidden="true">M</div>' +
-      '<h1>Eğitmen Girişi</h1><p>Marifet Projesi YZ ve Proje Yönetimi Eğitici Eğitimi Kursu<br><small>Bu sayfa yalnızca kursun eğitmenleri içindir.</small></p>' +
+    $('#icerik').innerHTML = '<div class="giris-kapak"><div class="giris-sol"><div class="giris-no"><b>00</b><span>EĞİTMEN</span></div>' +
+      '<h1>Eğitmen Girişi</h1><p>Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu</p><p><small>Bu sayfa yalnızca kursun eğitmenleri içindir.</small></p><div class="giris-cizgi"></div>' +
       '<form id="girisForm" autocomplete="on"><label>Kullanıcı adı<input name="kullanici" autocomplete="username" required></label>' +
       '<label>Şifre<input name="sifre" type="password" autocomplete="current-password" inputmode="numeric" required></label>' +
       '<p class="giris-hata" id="girisHata" role="alert" hidden>Kullanıcı adı veya şifre hatalı.</p>' +
       '<button class="btn birincil" type="submit">Giriş yap</button></form>' +
-      '<p class="giris-alt">Kursiyer misiniz? <a href="katilimci.html">Katılımcı Sayfası →</a></p></div>';
+      '<p class="giris-alt">Kursiyer misiniz? <a href="katilimci.html">Katılımcı Sayfası →</a></p></div>' +
+      '<div class="giris-sag"><img class="g-marifet" src="assets/logo/marifet.png" alt="MARİFET"><img class="g-meb" src="assets/logo/meb-dogm.png" alt="T.C. Millî Eğitim Bakanlığı Din Öğretimi Genel Müdürlüğü"></div></div>';
     $('#yanMenu').innerHTML = '';
     document.title = 'Eğitmen Girişi · Marifet';
     var f = $('#girisForm'); f.kullanici.focus();

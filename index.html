@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marifet YZ ve Proje Yönetimi – Eğitmen Kılavuzu</title>
 <meta name="description" content="Marifet Projesi Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu (40 saat) için gün gün, ders ders eğitmen kılavuzu: akış, söylenecek cümleler, uygulamalar, araçlar, hazır istemler, kazanımlar ve deneme sınavı.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e8c'/%3E%3Cpath d='M18 44V20l14 14 14-14v24' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/logo/marifet.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>
   // Eski "?kursiyer=1" bağlantıları katılımcı sayfasına yönlenir
@@ -31,6 +31,9 @@
   </button>
   <a class="logo" href="#/">
     <span class="logo-isaret" aria-hidden="true">M</span>
+    <img class="logo-gorsel logo-acik" src="assets/logo/marifet.png" alt="MARİFET">
+    <img class="logo-gorsel logo-koyu" src="assets/logo/marifet-koyu.png" alt="MARİFET">
+    <span class="logo-ayrac" aria-hidden="true"></span>
     <span class="logo-yazi"><strong>Marifet · Eğitmen Kılavuzu</strong> <span>YZ &amp; Proje Yönetimi Eğitici Eğitimi</span></span>
   </a>
   <div class="arama">
@@ -38,6 +41,8 @@
     <input id="aramaKutusu" type="search" placeholder="Ders, araç, istem ara…" autocomplete="off" aria-label="Sitede ara">
     <div class="arama-sonuc" id="aramaSonuc" hidden></div>
   </div>
+  <img class="ust-meb logo-acik" src="assets/logo/meb-dogm.png" alt="T.C. Millî Eğitim Bakanlığı Din Öğretimi Genel Müdürlüğü">
+  <img class="ust-meb logo-koyu" src="assets/logo/meb-dogm-koyu.png" alt="T.C. Millî Eğitim Bakanlığı Din Öğretimi Genel Müdürlüğü">
   <div class="ust-btnler">
     <button class="ikon-btn" id="sayacBtn" title="Etkinlik zamanlayıcısı" aria-label="Zamanlayıcı">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
@@ -55,6 +60,10 @@
   <nav class="yan" id="yanMenu" aria-label="Kurs menüsü"></nav>
   <main id="icerik" class="icerik" tabindex="-1"></main>
 </div>
+<footer class="alt-bilgi">
+  <div class="alt-sol"><img class="logo-acik" src="assets/logo/marifet.png" alt="MARİFET"><img class="logo-koyu" src="assets/logo/marifet-koyu.png" alt="MARİFET"><span>MARİFET Projesi · Yapay Zekâ ve Proje Yönetimi Eğitici Eğitimi Kursu · Eğitmen Kılavuzu</span></div>
+  <div><img class="alt-meb logo-acik" src="assets/logo/meb-dogm.png" alt="T.C. Millî Eğitim Bakanlığı Din Öğretimi Genel Müdürlüğü"><img class="alt-meb logo-koyu" src="assets/logo/meb-dogm-koyu.png" alt="T.C. Millî Eğitim Bakanlığı Din Öğretimi Genel Müdürlüğü"></div>
+</footer>
 
 <!-- Zamanlayıcı paneli -->
 <div class="sayac-panel" id="sayacPanel" hidden>
@@ -115,6 +124,7 @@
   </div>
   <div class="yansitma-govde" id="yansitmaGovde"></div>
   <div class="yansitma-alt">
+    <div class="yansitma-logolar"><img src="assets/logo/marifet-koyu.png" alt="MARİFET"><img src="assets/logo/meb-dogm-koyu.png" alt="MEB Din Öğretimi Genel Müdürlüğü"></div>
     <button class="btn" id="yansitmaGeri">← Önceki</button>
     <button class="btn" id="yansitmaIleri">Sonraki →</button>
   </div>
