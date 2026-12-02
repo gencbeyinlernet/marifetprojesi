@@ -5,8 +5,18 @@ MEB Millî Eğitim Akademisi **3.02.03.02.103 – Marifet Projesi Yapay Zekâ ve
 - **5 gün × 8 ders saati** (MEB hizmet içi ders saati: 50 dk). 1–3. gün yapay zekâ (24 saat), 4–5. gün proje yönetimi ve eğiticilik (14 saat) + sınav (2 saat).
 - Her ders: kazanımlar, dakika dakika akış, araçlar, adım adım uygulama, kopyalanabilir hazır istemler, ürün, eğitmen notları/B planı, kontrol soruları.
 - **Resmî Program ve Eşleştirme** sayfası: programın 8 bölümü birebir; 13 kazanım, konu tablosu ve öğretim yöntemleri ilgili derslere bağlı.
-- Projeksiyon modu, etkinlik zamanlayıcısı, ilerleme takibi, eğitmen notları, arama, kursiyer modu (`?kursiyer=1`).
+- Projeksiyon modu, etkinlik zamanlayıcısı, ilerleme takibi, eğitmen notları, arama; ayrı **Katılımcı Sayfası** ve QR kodu.
+- Her ders için **eğitmen konuşma metni**: akıştaki her bölümde söylenecek cümleler ve yapılacak eylemler.
 - Dosyalar: Proje Şablonları (Excel, formüllü), sentetik veri setleri (Orange), Proje Ajanı (Apps Script + Gemini API), Teachable Machine Model Test Sayfası, yazdırılabilir kartlar/kanvaslar, 50 soruluk deneme sınavı ve Google Form oluşturucu.
+
+## İki bağlantı
+
+| Sayfa | Adres | İçerik |
+|---|---|---|
+| **Eğitmen Kılavuzu** | `https://gencbeyinlernet.github.io/marifetprojesi/` | Akış, her bölüm için söylenecek cümleler (konuşma metni), uygulama adımları, istemler, eğitmen notları/B planı, kontrol cevapları, hazırlık listesi, deneme sınavı, katılımcı bağlantısı ve QR kodu |
+| **Katılımcı Sayfası** | `https://gencbeyinlernet.github.io/marifetprojesi/katilimci.html` | Akış (sade), katılımcı adımları, kopyalanabilir istemler, indirilebilir dosyalar, kendi notları ve ilerlemesi; eğitmen notları, cevaplar ve sınav yok |
+
+Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse katılımcı bağlantısı bu saatleri de taşır (`?bas=09:00&ders=50&ara=10&ogle=60`). Site herkese açıktır; bu ayrım bir erişim kısıtlaması değildir.
 
 ## GitHub Pages ile yayımlama
 
@@ -31,6 +41,9 @@ Ardından tarayıcıda `http://localhost:8000` adresini açın. (Dosyaya çift t
 | `index.html`, `assets/` | Uygulama (arayüz, stil, yönlendirme) |
 | `data/kurs.js` | Kurs bilgileri, modüller, hazırlık listesi, dosyalar |
 | `data/program.js` | Resmî program metni, kazanım–ders ve yöntem–ders eşleştirmeleri |
+| `data/konusma1.js` … `data/konusma5.js` | Eğitmen konuşma metinleri (her dersin akış satırlarıyla aynı sırada) |
+| `data/katilimci.js` | Katılımcı sayfasına özel giriş, hazırlık, adımlar ve gizlenen istemler |
+| `katilimci.html` | Katılımcı sayfası (aynı uygulama, katılımcı modu) |
 | `data/gun1.js` … `data/gun5.js` | Günlük ders içerikleri ve istemler |
 | `data/araclar.js` | Araç kütüphanesi |
 | `data/sinav.js` | 50 soruluk deneme sınavı |

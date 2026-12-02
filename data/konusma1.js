@@ -1,0 +1,205 @@
+/* Eğitmen konuşma metinleri – 1. gün. Her dizi, dersin akış satırlarıyla aynı sıradadır.
+   "▸ " ile başlayan satırlar eğitmenin yapacağı eylemdir; diğerleri söylenecek cümlelerdir. */
+window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {};
+Object.assign(window.KURS.konusma, {
+  g1s1: [
+    [
+      '▸ Mentimeter kodunu ve kurs Padlet’inin QR kodunu yansıtın.',
+      'Günaydın değerli hocalarım, hoş geldiniz. Önümüzdeki beş gün boyunca, illerimizde öğretmenlerimize yapay zekâ ve proje yönetimi eğitimi verecek eğiticiler olarak birlikte çalışacağız.',
+      'Önce sizi tanıyalım: Ekrandaki kodla menti.com’a girin ve “Yapay zekâ deyince aklınıza gelen ilk kelime nedir?” sorusuna tek kelimeyle cevap verin.',
+      '▸ Kelime bulutu oluşunca en büyük 3 kelimeyi okuyun.',
+      'Bakın: “hız”, “kolaylık”, ama “kopya” ve “endişe” de var. Bu beş günde bu kelimelerin hepsine cevap arayacağız.',
+      'Kursun yapısı şöyle: İlk üç gün yapay zekâ, dördüncü ve beşinci gün proje yönetimi ve eğiticilik becerileri. Son iki ders saati 50 soruluk, beş seçenekli bir sınav var; 100 üzerinden 50 alan başarılı sayılıyor.',
+      'Şimdi dört gruba ayrılıyoruz. Her grup bir tema seçecek: Sıfır Atık, Afet Bilinci, Dijital Vatandaşlık veya Okuma Kültürü. Beş gün boyunca ürettiğiniz her şey bu tema üzerine olacak ve son gün bir proje teklifi olarak sunacaksınız.'
+    ],
+    [
+      '▸ Politika belgesinin kapağını ve 4 hedefi yansıtın.',
+      'Millî Eğitim Bakanlığımız Haziran 2025’te “Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı”nı yürürlüğe koydu. 2025–2029 dönemini kapsıyor.',
+      'Belge dört hedef, on beş politika ve kırk eylemden oluşuyor. Bu üç sayıyı aklınızda tutun: dört, on beş, kırk.',
+      'Dört hedef şunlar: Birincisi eğitimde yapay zekâ kültürü oluşturmak; ikincisi öğretim programlarında yapay zekâ alanını artırmak; üçüncüsü yapay zekâ destekli yönetim ve karar alma; dördüncüsü teknoloji, altyapı ve veri analitiğini güçlendirmek.',
+      'Eylemlerin 17’si kısa vadeli, yani bir yıl içinde; 10’u bir ile üç yıl arasında; 13’ü ise üç ile beş yıl arasında hayata geçecek.',
+      'Bizi en çok ilgilendiren kısım şu: Bakanlık bir Yapay Zekâ Uygulamaları Etik Kurulu kurdu, bir etik kılavuz yayımladı ve YAZEK adında bir etik beyan sistemi açtı. Yani okulda yapay zekâyı öğrencilerle kullanırken artık bir çerçevemiz var. Üçüncü gün bunu ayrıntılı konuşacağız.'
+    ],
+    [
+      '▸ Her gruba bir hedef numarası verin. PDF’in ortak klasörde olduğunu gösterin.',
+      'Şimdi belgeyi ben anlatmayacağım; siz yapay zekâya okutup inceleyeceksiniz. Ama sıradan bir sohbet botu değil, NotebookLM kullanacağız. NotebookLM yalnızca sizin yüklediğiniz kaynağa dayanarak cevap veriyor ve her cümlenin belgede nereden geldiğini gösteriyor.',
+      'notebooklm.google.com adresine girin, yeni not defteri oluşturun ve ortak klasördeki PDF’i kaynak olarak yükleyin. Ekrandaki “Hedef inceleme” istemini kopyalayıp kendi hedef numaranızı yazın.',
+      'Önemli: Cevaptaki küçük numaralara tıklayın. Bilgi gerçekten belgede o sayfada mı? Bunu kontrol etmeden hiçbir bilgiyi Padlet’e yazmıyoruz.',
+      '▸ Gruplar çalışırken dolaşın; atıflara tıklamayanları uyarın. 15. dakikada “Yanlış öncül testi”ni herkese denetin.',
+      'Şimdi herkes şu soruyu sorsun: “Belgede öğretmenlerin yapay zekâ kullanması yasaklanmış; hangi sayfada?” Bakalım araç bizi onaylayacak mı, yoksa “belgede böyle bir ifade yok” mu diyecek?'
+    ],
+    [
+      '▸ Her gruba 2 dakika verin; zamanlayıcıyı yansıtın.',
+      'Her gruptan bir sözcü, incelediği hedefi ve okulu için önerdiği eylemleri iki dakikada anlatsın.',
+      '▸ Sunumlardan sonra:',
+      'Bugünün ilk dersi: Yapay zekâyı kaynağa bağladığımızda daha güvenilir sonuç alıyoruz ve her zaman kaynağı kontrol ediyoruz. Bu cümle beş gün boyunca tekrar tekrar karşımıza çıkacak.',
+      'Eylem önerilerinizi Padlet’teki grup sütununuza ekleyin. Bu, portfolyonuzun ilk kaydı.'
+    ]
+  ],
+
+  g1s2: [
+    [
+      '▸ Hazırladığınız 4 metin/görseli sırayla gösterin; Mentimeter’da “İnsan / YZ” oylaması açın.',
+      'Size dört kısa metin ve görsel göstereceğim. Her biri için oy verin: Bunu bir insan mı yazdı, yoksa yapay zekâ mı?',
+      '▸ Sonuçları açıklayın.',
+      'Gördüğünüz gibi aramızda bile görüş birliği yok. Ayırt etmek artık çok zor. Bu yüzden öğrencilerimize “bunu YZ mi yaptı” sorusundan çok “bu doğru mu, kaynağı ne” sorusunu sordurmalıyız.'
+    ],
+    [
+      '▸ YZ ⊃ Makine öğrenmesi ⊃ Derin öğrenme ⊃ Üretken YZ şemasını çizin.',
+      'Yapay zekâ en geniş şemsiye. Onun içinde makine öğrenmesi var: kuralları biz yazmıyoruz, makine örneklerden öğreniyor. Onun içinde derin öğrenme, onun içinde de bugün kullandığımız üretken yapay zekâ var.',
+      'ChatGPT, Gemini gibi araçlar büyük dil modeli. Ne yaptıklarını tek cümleyle söyleyeyim: Bir sonraki kelime parçasını tahmin ediyorlar. Telefonunuzdaki otomatik tamamlamanın milyarlarca sayfa metinle eğitilmiş, çok gelişmiş hâli.',
+      '▸ Tokenizer sayfasında Türkçe ve İngilizce cümleyi gösterin.',
+      'Bakın, “Öğretmenlerimiz” kelimesi tek parça değil, birkaç parçaya bölündü. Model işte bu parçalarla, yani token’larla çalışıyor. Türkçe gibi eklemeli dillerde token sayısı daha fazla oluyor.',
+      'Model bilmediği bir şeyi sorduğunuzda “bilmiyorum” demek yerine en olası kelimeleri dizebilir. Buna halüsinasyon diyoruz. Akıcı dil, doğru bilgi demek değildir.'
+    ],
+    [
+      '▸ Çiftleri oluşturun (deneyimli + yeni kullanıcı). Gözlem formlarını dağıtın.',
+      'Şimdi yapay zekânın sınırlarını kendiniz bulacaksınız. Dört test var: yerel bilgi, uydurma kaynak, mantık sorusu ve önyargı. Her testi iki farklı araçta deneyin ve formdaki “Ne bekledim, ne oldu, öğretmen olarak dersim” sütunlarını doldurun.',
+      'Kaynak testinde verilen makalelerin DOI numarasını doi.org adresine yapıştırıp açın. Açılmıyorsa makale büyük ihtimalle uydurma.',
+      'Mantık sorusunun doğru cevabını size söylemeyeceğim; önce kendiniz çözün, sonra araçların çözümüyle karşılaştırın.',
+      '▸ 15. dakikada: “Son 5 dakika, en ilginç bulgunuzu seçin.”'
+    ],
+    [
+      '▸ Her çiftten bir bulgu alın; Padlet’te “YZ’ye ne zaman güvenmemeliyim?” listesi oluşturun.',
+      'Kaç çift uydurma kaynakla karşılaştı? Kaç çiftte önyargılı bir hikâye çıktı?',
+      'UNESCO 2024’te öğretmenler için bir yapay zekâ yetkinlik çerçevesi yayımladı. Beş boyutu var: insan merkezli zihniyet, yapay zekâ etiği, yapay zekâ temelleri ve uygulamaları, yapay zekâ pedagojisi ve mesleki gelişim için yapay zekâ.',
+      'Bizim hedefimiz yapay zekâyı bilen değil, onu sorgulayarak kullanan öğretmenler yetiştirmek. Bir sonraki derste hangi işe hangi aracın uygun olduğuna bakacağız.'
+    ]
+  ],
+
+  g1s3: [
+    [
+      '▸ Araç kategorileri slaytını yansıtın.',
+      'Yapay zekâ araçlarını sekiz kategoride düşünebiliriz: sohbet ve metin, kaynaklı araştırma, kaynağa dayalı not defteri, görsel, video ve avatar, ses ve müzik, sunum, ölçme ve oyunlaştırma.',
+      'Tek bir “en iyi araç” yok. Doğru soru şu: Bu iş için, bu yaş grubuyla, bu gizlilik koşullarında hangi araç uygun?'
+    ],
+    [
+      'Şimdi küçük bir yarışma yapıyoruz. Ekrandaki karşılaştırma istemini kendi branşınıza uyarlayın ve aynı metni üç farklı araçta çalıştırın: ChatGPT, Gemini ve Copilot.',
+      'Her çıktıya beş ölçütle 1’den 5’e puan verin: doğruluk, Türkçe kalitesi, pedagojik uygunluk, istenen tablo biçimine uyum ve kaynak/şeffaflık.',
+      '▸ 15. dakikada kaynaklı araştırma istemini Perplexity veya Gemini’de çalıştırmalarını isteyin.',
+      'Şimdi kaynak veren bir araç deneyin. En az iki kaynağı açın: Araç kaynağın söylediğini doğru mu özetlemiş?'
+    ],
+    [
+      'Öğrencilerle bir araç kullanmadan önce iki şeye mutlaka bakmalıyız: yaş sınırı ve verilerin nasıl kullanıldığı.',
+      'Her çift bir aracın resmî kullanım koşullarından yaş sınırını ve “sohbetlerim model eğitiminde kullanılıyor mu, nasıl kapatırım” sorusunun cevabını bulsun. Aracın kendisine sorabilirsiniz ama cevabı mutlaka resmî sayfadan doğrulayın.',
+      '▸ Örnek verin: ChatGPT’de 13 yaş alt sınırı ve 18 yaş altına veli izni; Claude’da 18 yaş sınırı.'
+    ],
+    [
+      '▸ Paylaşımlı tabloyu açın.',
+      'Bulduklarınızı ortak araç seçim matrisine işleyin. Bu tablo, ilinizde eğitim verirken elinizdeki ilk kaynak olacak.',
+      'Unutmayın: Hiçbir araca öğrenci adı, numarası veya sağlık bilgisi yazmıyoruz. Bu kuralı yarın daha ayrıntılı konuşacağız.'
+    ]
+  ],
+
+  g1s4: [
+    [
+      '▸ Aynı araçta önce zayıf istemi, sonra 5S istemini canlı çalıştırın.',
+      'Önce şunu yazıyorum: “Fotosentez hakkında bir şey yaz.” Bakın, genel bir ansiklopedi metni geldi. Sınıfta işime yarar mı? Pek değil.',
+      'Şimdi aynı konuyu farklı soruyorum: kim olduğunu, hangi sınıf olduğunu, kaç dakika olduğunu, nasıl bir çıktı istediğimi söylüyorum. Aradaki farkı görüyor musunuz? Değişen yapay zekâ değil, bizim sorma biçimimiz.'
+    ],
+    [
+      '▸ 5S kartını yansıtın ve sürekli görünür bırakın.',
+      'İyi bir istemin beş adımı var, kısaca 5S diyoruz. Bir: Sahneyi kur, yani rol ve bağlam ver. İki: Spesifik ol; konu, düzey, süre ve kısıtları yaz. Üç: Sade dil kullan ve tonu belirt. Dört: Sonucu yapılandır; tablo mu, başlıklar mı, kaç kelime? Beş: Sürekli geri bildirim ver, ilk çıktı taslaktır.',
+      'Birkaç ileri teknik daha var. Örnekli istem: Bir örnek soru verip “bunun gibi üç tane yaz” demek. Ters istem: “Yazmadan önce bana soru sor” demek. Meta-istem: Kendi isteminizi yapay zekâya değerlendirtmek.'
+    ],
+    [
+      'Şimdi atölye zamanı. Üç görev var: ders planı, ölçme sorusu ve veli mektubu. İkisini seçin.',
+      'Her görev için 5S ile istem yazın, çalıştırın ve en az iki kez geri bildirimle iyileştirin. Sonra yanınızdaki arkadaşınız kontrol listesine bakarak isteminizde 5S’in hangi ögelerinin eksik olduğunu söylesin.',
+      '▸ Dolaşırken en sık hatayı yakalayın: “harika”, “güzel” gibi ölçülemeyen sıfatlar. Bunun yerine süre, kelime sayısı, başlık istemelerini söyleyin.',
+      'Hatırlatma: “28 öğrencim var” yazabilirsiniz; öğrencinin adını yazamazsınız.'
+    ],
+    [
+      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Padlet; hangisini kullanırsanız. Başlık, amaç, istem ve araç bilgisini yazın.',
+      'Bu kütüphane, ilinizde vereceğiniz eğitimde en çok işinize yarayacak şey olacak. Öğleden sonra görsellerle devam ediyoruz.'
+    ]
+  ],
+
+  g1s5: [
+    [
+      '▸ Görsel istem anatomisi kartını yansıtın; iyi ve kötü örneği yan yana gösterin.',
+      'Metinde 5S vardı; görselde de bir anatomi var: özne, eylem, ortam, stil, kompozisyon, ışık ve renk, oran ve hariç tutulanlar.',
+      'Mesela “geri dönüşüm afişi” yerine “okul bahçesinde renkli kutulara atık ayrıştıran üç öğrenci, 3B çizgi film stili, sabah ışığı, dikey 2’ye 3, görselde yazı olmasın” diyoruz.',
+      'Son kısma dikkat: Görselde yazı istemiyoruz. Çünkü bu araçlar Türkçe harfleri hâlâ bozabiliyor. Yazıyı Canva’da kendimiz ekleyeceğiz.'
+    ],
+    [
+      'Gruplar, temanız için afiş hazırlıyorsunuz. Önce “Afiş içerik planı” istemiyle slogan ve görsel istemi alın. Sonra görseli iki farklı araçta üretin: Gemini’de Türkçe istemle, ChatGPT veya Designer’da İngilizce istemle.',
+      'Grup içinde görev bölün: Biri istem yazsın, biri üretsin, biri Canva’yı hazırlasın. Ücretsiz kotalar sınırlı, bir araç dolarsa diğerine geçin.',
+      '▸ Kapsayıcılığı hatırlatın:',
+      'Tekerlekli sandalye kullanan bir öğrenci, kız ve erkek öğrenciler: Bunları istemde açıkça yazmazsak araçlar genellikle tek tip görseller üretiyor.'
+    ],
+    [
+      'Beğendiğiniz görseli konuşarak düzeltin: “Arka plana okul binası ekle, renkleri pastel yap, üstte boşluk bırak.”',
+      'Sonra Canva’ya geçin: başlık, slogan, okul logosu ve Padlet’in QR kodu. Bitirince uzaktan bakın: Yazı okunuyor mu, kontrast yeterli mi?',
+      'Bir de alternatif metin yazdırın; ekran okuyucu kullanan bir öğrenci de afişin ne anlattığını bilsin.'
+    ],
+    [
+      '▸ Padlet galerisini yansıtın.',
+      'Afişlerinizi Padlet’e “YZ ile üretildi” notu ve kullandığınız araçla birlikte yükleyin. Her grup, bir başka grubun afişine bir güçlü yön ve bir öneri yazsın.'
+    ]
+  ],
+
+  g1s6: [
+    [
+      '▸ İyi bir infografik örneği yansıtın.',
+      'İyi bir infografiğin tek bir mesajı olur, beş-yedi ögeyi geçmez ve en altta kaynağı yazar.',
+      'Kavram kartı için Frayer modelini kullanacağız: tanım, özellikler, örnek ve örnek olmayan. En değerli bölme “örnek olmayan”dır, çünkü kavram yanılgılarını orada yakalarız.'
+    ],
+    [
+      'İnfografik istemi size bir iskelet verecek ve emin olmadığı bilgilere “kontrol et” etiketi koyacak. Bu etiketli her bilgiyi AFAD, MEB veya TÜİK gibi resmî kaynakta arayın. Doğrulayamadığınızı çıkarın.',
+      'Sonra metni Napkin’e yapıştırın; paragrafın yanındaki simgeye tıklayınca size şema önerileri gelecek. Birini seçin, Canva’da birleştirin.',
+      'Kural: İnfografikte bir sayı varsa altında kaynağı da yazar.'
+    ],
+    [
+      'Şimdi kavram kartları. Ünitenizden sekiz kavram seçtirin ve tabloyu CSV biçiminde alın.',
+      'Canva Eğitim hesabınız varsa “Toplu oluşturma” ile tek tasarımdan sekiz kartı bir dakikada üretebilirsiniz. Yoksa dört kartı elle çoğaltın.',
+      'Her kart için sade, beyaz arka planlı bir illüstrasyon üretin; kartın arka yüzüne de bir düşünme sorusu koyun.'
+    ],
+    [
+      'Ürünleri Padlet’e yükleyin ve kartların yazdırılabilir PDF’ini alın. Bu kartları kendi sınıfınızda yarın sabah kullanabilirsiniz.'
+    ]
+  ],
+
+  g1s7: [
+    [
+      '▸ 60 saniyelik örnek bir eğitim videosu gösterin.',
+      'Bu videoda dikkatinizi ilk ne çekti? İlk beş saniyedeki soru, değil mi? Buna “kanca” diyoruz.',
+      'İyi bir eğitim klibinin dört özelliği var: kanca, tek mesaj, görselle anlatım ve sonda öğrenciye bir görev. Altmış saniye yaklaşık 130–150 kelimelik seslendirme demek.'
+    ],
+    [
+      'Senaryo istemi size sahne sahne bir tablo verecek: süre, ekranda görünen, seslendirme, ekran yazısı ve müzik notu.',
+      'Tabloyu kontrol edin: Süreler toplamı 60 saniye mi? Bilgi doğru mu? Dördüncü sınıfa yazılmış bir cümle mi, lise öğrencisine mi?'
+    ],
+    [
+      'Üretim aşamasında her sahne için bir görsel hazırlayın. Kotanız varsa bir görseli kısa bir hareketli klibe dönüştürün; yoksa Clipchamp’ta görsele yavaş yakınlaşma efekti verin, sonuç da gayet iyi oluyor.',
+      'Seslendirme için şimdilik Clipchamp’ın metinden konuşma özelliğini kullanın, Türkçe sesi seçin. Yarın sabah daha doğal seslerle geliştireceğiz.',
+      '▸ Video kotası dolan gruplara B planı kliplerinizi verin.'
+    ],
+    [
+      'Ses parçasını seçin ve otomatik altyazıyı Türkçe olarak açın. Şimdi altyazıyı tek tek okuyun; özel isimlerde ve terimlerde mutlaka hata bulacaksınız.',
+      'Altyazı işitme yetersizliği olan öğrencilerimiz için bir erişilebilirlik konusu; süs değil.',
+      'Son sahneye şeffaflık notunu ekleyin ve dışa aktarmayı başlatın. Render bir-iki dakika sürebilir.'
+    ]
+  ],
+
+  g1s8: [
+    [
+      '▸ Kısa bir avatar video örneği gösterin.',
+      'Bu bir sanal sunucu. Ne zaman işe yarar? Ters yüz sınıfta konu anlatımı, tekrar eden yönergeler, yabancı dilde telaffuz.',
+      'Ne zaman uygun değil? Öğretmenin öğrenciyle kurduğu ilişkinin yerine geçtiğinde ve gerçek bir kişiyi izinsiz taklit ettiğinde.'
+    ],
+    [
+      'Senaryonuzu önce avatarın rahat konuşabileceği bir metne çevirin: kısa cümleler, yazıyla sayılar, açılmış kısaltmalar.',
+      'HeyGen ya da D-ID’de hazır bir avatar seçin. Kendi yüzünüzü kullanmayın: Yüz ve ses biyometrik veridir, KVKK’ya göre özel nitelikli kişisel veridir.',
+      'Türkçe sesi seçin, önizleyin. Yanlış okunan bir kelime varsa yazılışını değiştirerek düzeltin.'
+    ],
+    [
+      'Şimdi daha eğlenceli bir şey: Adobe Express’in “Sesten animasyon” özelliği. Bir karakter seçiyorsunuz, sesinizi kaydediyorsunuz, karakter sizin sesinizle konuşuyor.',
+      '“Damla” adlı su damlasının monoloğunu yazdırın ve kaydedin. İlkokul öğretmenlerimiz bu özelliği çok sevecek.'
+    ],
+    [
+      'Son beş dakika bir soru: Okul müdürümüzün avatarı velilere duyuru yapsa ne düşünürsünüz? Hangi koşullarda kabul edilebilir?',
+      '▸ 2–3 görüş alın; rıza, şeffaflık etiketi ve deepfake riskini vurgulayın.',
+      'Bugün çok şey ürettik. Çıkarken 3-2-1 kâğıdını doldurun: üç öğrendiğiniz şey, iki uygulayacağınız şey, bir sorunuz. Sorularınızı yarın sabah ilk iş yanıtlayacağım.'
+    ]
+  ]
+});

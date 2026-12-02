@@ -33,7 +33,9 @@ window.KURS.meta = {
     '<li><strong>Kopyala / Yansıt:</strong> her istemi tek tıkla panoya alın veya büyük ekranda gösterin. <span class="etiket">[köşeli parantez]</span> kısımlarını değiştirin.</li>' +
     '<li><strong>⏱ Zamanlayıcı:</strong> grup çalışmaları için sağ üstte; “Büyük göster” ile projeksiyona yansıtılır.</li>' +
     '<li><strong>Tamamlandı + Notlarım:</strong> ilerleme ve notlar bu tarayıcıda saklanır; Ayarlar’dan notlarınızı indirebilirsiniz.</li>' +
-    '<li><strong>⚙️ Ayarlar:</strong> başlangıç saati, ders/teneffüs/öğle süreleri ve kursiyer modu.</li>' +
+    '<li><strong>🎤 Konuşma metni:</strong> her dersin akışındaki her bölüm için söylenecek cümleler ve ▸ ile yapılacak eylemler (yalnızca bu kılavuzda).</li>' +
+    '<li><strong>👥 Katılımcı Sayfası:</strong> kursiyerlerin takip edeceği ayrı bağlantı (yukarıdaki Bağlantılar kartı): akış, istemler, dosyalar ve kendi notları; eğitmen notları, cevaplar ve sınav yoktur.</li>' +
+    '<li><strong>⚙️ Ayarlar:</strong> başlangıç saati, ders/teneffüs/öğle süreleri ve katılımcı bağlantısı.</li>' +
     '<li><strong>Arama:</strong> “/” tuşuyla aramaya geçin; ders, istem, araç ve dosyalarda arar.</li>' +
     '</ul>',
   kosullar:
@@ -150,5 +152,5 @@ window.KURS.dosyalar = [
   { ad: 'Gemini becerisi: Okul Proje Asistanı (SKILL.md)', tur: 'Markdown · beceri dosyası', yol: 'dosyalar/okul-proje-asistani/SKILL.md', aciklama: 'Gemini → Özelleştir → Beceriler bölümüne yüklenebilen hazır beceri: plan sunup onay bekleyen, kişisel veri ve yetki sınırlarına uyan proje asistanı. Köşeli parantezleri düzenleyip yükleyin.', ilgili: ['g3s3', 'g3s5'] },
   { ad: 'Teachable Machine Model Test Sayfası', tur: 'Web sayfası', yol: 'araclar/tm-test.html', ac: true, aciklama: 'Teachable Machine’den “Upload my model” ile aldığınız paylaşılabilir bağlantıyı yapıştırın; web kamerasıyla canlı tahmin yapın. Dışa aktarımın nasıl kullanıldığını göstermek için.', ilgili: ['g2s5'] },
   { ad: 'Yazdırılabilir Kartlar ve Kanvaslar', tur: 'Web sayfası (yazdır)', yol: 'araclar/kartlar.html', ac: true, aciklama: 'ML senaryo kartları, ajan senaryo kartları, STEM vaka kartları, etik vaka kartları, ML Problem Kanvası, Ajan Tasarım Kanvası, sunum değerlendirme rubriği. Tarayıcıdan yazdırın.', ilgili: ['g2s3', 'g3s1', 'g3s2', 'g3s3', 'g3s6', 'g5s5'] },
-  { ad: 'Deneme Sınavı → Google Form oluşturucu', tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }
+  { ad: 'Deneme Sınavı → Google Form oluşturucu', egitmen: true, tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }
 ];
