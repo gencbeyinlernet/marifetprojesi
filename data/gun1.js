@@ -1,16 +1,16 @@
 /* 1. GÜN – Politika, YZ okuryazarlığı, istem mühendisliği, görsel ve video üretimi */
 window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
-  no: 1, renk: 'g1', kisa: 'Temeller, İstem, Görsel & Video',
-  baslik: 'Politika, YZ Okuryazarlığı, İstem Mühendisliği ve Görsel-Video Üretimi',
+  no: 1, renk: 'g1', kisa: 'Politika, YZ Okuryazarlığı, Üretken YZ',
+  baslik: 'Politika Belgesi · YZ Okuryazarlığı, Araç Seçimi ve Prompt Mühendisliği · Üretken YZ: Görsel, Video ve Animasyon',
   ozet: 'Kurs açılışı ve MEB politika belgesiyle başlanır; yapay zekânın nasıl çalıştığı ve sınırları deneyimlenir, 5S modeliyle istem yazılır. Öğleden sonra gruplar kendi temalarında afiş, infografik, kavram kartı, video ve avatar klibi üretir.',
   urunler: ['Okul için 3 eylem önerisi (Padlet)', 'Araç seçim matrisi', 'Kişisel istem kütüphanesi (en az 5 istem)', 'Grup afişi, infografik, kavram kartı seti', '60 sn eğitim videosu ve avatar/animasyon klibi'],
   hazirlik: ['Politika belgesi PDF’i ortak klasörde', 'Kurs Padlet duvarı ve Mentimeter sunumu hazır', 'Grup temaları kartları', 'Görsel/video araçlarına önceden giriş yapılmış eğitmen hesabı ve B planı örnekleri'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
-      id: 'g1s1', modul: 'M1', kisa: 'Açılış + YZ Politika Belgesi',
-      baslik: 'Açılış ve MEB Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)',
+      id: 'g1s1', modul: 'M1', kisa: 'Politika Belgesi ve Eylem Planı',
+      baslik: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)',
       ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır; gruplar kurulur. Politika belgesi, NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her grup okulu için eylem önerisi yazar.',
       kazanimlar: [
         'Kursun amacını, 5 günlük yapısını ve ölçme-değerlendirme koşullarını açıklar.',
@@ -60,8 +60,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 2. DERS ---------------- */
     {
-      id: 'g1s2', modul: 'M2', parca: '1/3', kisa: 'YZ okuryazarlığı: nasıl çalışır?',
-      baslik: 'Yapay Zekâ Okuryazarlığı: YZ Nasıl Çalışır, Sınırları Nelerdir?',
+      id: 'g1s2', modul: 'M2', parca: '1/3', kisa: 'Yapay zekâ okuryazarlığı',
+      baslik: 'Yapay Zekâ Okuryazarlığı',
       ozet: 'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ ilişkisi; büyük dil modellerinin “sonraki token’ı tahmin etme” mantığı. Çiftler, dört test istasyonunda YZ’nin sınırlarını (halüsinasyon, uydurma kaynak, mantık, önyargı) kendileri keşfeder.',
       kazanimlar: [
         'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ kavramlarını ilişkilendirir.',
@@ -109,8 +109,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 3. DERS ---------------- */
     {
-      id: 'g1s3', modul: 'M2', parca: '2/3', kisa: 'Araç seçimi ve karşılaştırma',
-      baslik: 'Araç Seçimi: Doğru İş İçin Doğru Yapay Zekâ Aracı',
+      id: 'g1s3', modul: 'M2', parca: '2/3', kisa: 'Araç seçimi',
+      baslik: 'Araç Seçimi',
       ozet: 'YZ araçları kategorilere ayrılır; aynı istem üç sohbet botunda çalıştırılıp rubrikle puanlanır. Gizlilik ayarları ve yaş sınırları incelenir, okul için “araç seçim matrisi” oluşturulur.',
       kazanimlar: [
         'Metin, araştırma, görsel, video, ses, sunum ve kaynağa dayalı not defteri araçlarını kategorilere ayırır.',
@@ -154,8 +154,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 4. DERS ---------------- */
     {
-      id: 'g1s4', modul: 'M2', parca: '3/3', kisa: 'İstem mühendisliği: 5S modeli',
-      baslik: 'Prompt (İstem) Mühendisliği: 5S Modeli, Rol, Ton, Kısıtlama ve Çıktı Formatı',
+      id: 'g1s4', modul: 'M2', parca: '3/3', kisa: 'Prompt mühendisliği',
+      baslik: 'Prompt Mühendisliği',
       ozet: 'Zayıf ve güçlü istem canlı karşılaştırılır. 5S modeli (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) ile ileri teknikler (örnekli istem, adım adım, ters istem, meta-istem) uygulanır; herkes kişisel istem kütüphanesini başlatır.',
       kazanimlar: [
         '5S modelinin beş adımını bir öğretim görevine uygular.',
@@ -207,8 +207,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 5. DERS ---------------- */
     {
-      id: 'g1s5', modul: 'M3', parca: '1/6', kisa: 'Görsel I: görsel istem + afiş',
-      baslik: 'Görsel Üretimi I: Görsel İstem Anatomisi ve Afiş Tasarımı',
+      id: 'g1s5', modul: 'M3', parca: '1/6', kisa: 'Görsel üretimi: afiş',
+      baslik: 'Görsel Üretimi (1/2): Afiş',
       ozet: 'Görsel istemin ögeleri öğrenilir. Gruplar temaları için LLM ile afiş içeriği ve görsel istemi yazar, iki farklı araçta görsel üretir, düzenler ve Canva’da metin, logo ve QR kod ekleyerek afişi tamamlar.',
       kazanimlar: [
         'Görsel istem ögelerini (özne, eylem, ortam, stil, kompozisyon, ışık/renk, oran, hariç tutulanlar) kullanarak istem yazar.',
@@ -257,8 +257,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 6. DERS ---------------- */
     {
-      id: 'g1s6', modul: 'M3', parca: '2/6', kisa: 'Görsel II: infografik + kavram kartı',
-      baslik: 'Görsel Üretimi II: İnfografik ve Kavram Kartları',
+      id: 'g1s6', modul: 'M3', parca: '2/6', kisa: 'Görsel üretimi: infografik, kavram kartı',
+      baslik: 'Görsel Üretimi (2/2): İnfografik ve Kavram Kartı',
       ozet: 'Bir konunun içeriği YZ ile infografik iskeletine dönüştürülür, resmî kaynakla doğrulanır ve Napkin/Canva ile görselleştirilir. Frayer modeline göre kavram kartı seti üretilir.',
       kazanimlar: [
         'Bir konunun içeriğini YZ ile infografik yapısına (başlık, adımlar, veri, karşılaştırma) dönüştürür.',
@@ -307,8 +307,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 7. DERS ---------------- */
     {
-      id: 'g1s7', modul: 'M3', parca: '3/6', kisa: 'Video I: senaryo, klip, altyazı',
-      baslik: 'Video I: Senaryo, Metin/Görselden Video ve Altyazı',
+      id: 'g1s7', modul: 'M3', parca: '3/6', kisa: 'Video: senaryo, metin/görselden video, altyazı',
+      baslik: 'Metin/Görselden Video ve Animasyon Hazırlama (1/2): Senaryo, Video ve Altyazı',
       ozet: 'YZ ile 60 saniyelik eğitim videosunun senaryosu ve sahne planı (storyboard) yazılır; sahne görselleri ve kısa klipler üretilir, Clipchamp/CapCut’ta birleştirilir, otomatik altyazı eklenip düzeltilir.',
       kazanimlar: [
         'YZ ile kısa eğitim videosu için senaryo ve sahne planı hazırlar.',
@@ -357,8 +357,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 8. DERS ---------------- */
     {
-      id: 'g1s8', modul: 'M3', parca: '4/6', kisa: 'Video II: avatar + animasyon',
-      baslik: 'Video II: Avatar ile Ders Klibi ve Kısa Animasyon',
+      id: 'g1s8', modul: 'M3', parca: '4/6', kisa: 'Video ve animasyon: avatar',
+      baslik: 'Metin/Görselden Video ve Animasyon Hazırlama (2/2): Avatar ve Animasyon',
       ozet: 'Hazır avatarlarla Türkçe anlatıcılı kısa ders klibi ve bir ses kaydından konuşan karakter animasyonu üretilir. Avatar ve sentetik medya kullanımının etik sınırları (rıza, şeffaflık, deepfake) tartışılır.',
       kazanimlar: [
         'Avatar tabanlı araçlarla metinden anlatıcılı kısa ders klibi üretir.',

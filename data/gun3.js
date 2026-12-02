@@ -1,16 +1,16 @@
 /* 3. GÜN – Derin öğrenme & STEM, YZ ajanları, etik ve veri güvenliği, yetişkin eğitimi pedagojisi */
 window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
-  no: 3, renk: 'g3', kisa: 'Derin Öğrenme, Ajanlar, Etik',
-  baslik: 'Derin Öğrenme ve STEM, YZ Ajanları, Etik-Veri Güvenliği ve YZ Entegreli Ders Tasarımı',
+  no: 3, renk: 'g3', kisa: 'Derin Öğrenme, Ajanlar, Etik ve Pedagoji',
+  baslik: 'Derin Öğrenme ve STEM · YZ Ajanları ve İnsan Denetimli İş Akışları · Etik, Veri Güvenliği ve Yetişkin Eğitimi Pedagojisi',
   ozet: 'Derin öğrenmenin görüntüleri nasıl “gördüğü” ve STEM problemlerine çözümleri incelenir. Dört saat boyunca YZ ajanları tasarlanır, kodsuz ve kodlu olarak kurulur, test edilir. Öğleden sonra KVKK, telif, yanlış bilgi ve kaynak doğrulama ile yetişkin eğitimi ilkeleri işlenir; YZ bölümü (24 saat) YZ entegreli ders tasarımıyla kapanır.',
   urunler: ['YZ destekli STEM proje fikri', 'Ajan Tasarım Kanvası ve Gemini becerisi “Proje Asistanı”', 'Çalışan Proje Ajanı e-tablosu (Apps Script + Gemini API)', 'Ajan test planı ve sonuçları', 'Okul YZ etik kontrol listesi, doğrulama kartı', 'YZ entegreli ders/eğitim oturumu planı'],
   hazirlik: ['Kursiyerlerin Google AI Studio’ya erişimi denendi (kişisel hesap)', 'Proje Ajanı kodu (Dosyalar) ortak klasörde; eğitmen kendi e-tablosunda kurulu ve çalışır durumda', 'STEM ve etik vaka kartları, ajan senaryo kartları yazdırıldı', 'Doğrulama istasyonu için 2 görsel (biri gerçek fotoğraf, biri YZ üretimi) hazır'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
-      id: 'g3s1', modul: 'M5', parca: '2/2', kisa: 'Derin öğrenme ve STEM',
-      baslik: 'Derin Öğrenme ve STEM Odaklı YZ Çözümleri',
+      id: 'g3s1', modul: 'M5', parca: '2/2', kisa: 'Derin öğrenme ve STEM çözüm örnekleri',
+      baslik: 'Derin Öğrenmenin Çalışma Mantığı ve Gerçek Hayat Problemlerine STEM Odaklı YZ Çözüm Örnekleri',
       ozet: 'Quick, Draw! ve CNN Explainer ile derin öğrenmenin görüntüdeki desenleri katman katman öğrenmesi gözlenir. Tarım, afet, sağlık ve çevre alanlarından STEM vakaları istasyonlarda incelenir; gruplar temalarında YZ destekli bir STEM proje fikri tasarlar.',
       kazanimlar: [
         'Derin öğrenmenin çok katmanlı ağlarla özellikleri otomatik öğrenme mantığını açıklar.',
@@ -55,8 +55,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 2. DERS ---------------- */
     {
-      id: 'g3s2', modul: 'M6', parca: '1/4', kisa: 'Ajanlar I: bot, otomasyon, ajan',
-      baslik: 'Ajanlar I: Sohbet Botu, Otomasyon ve YZ Ajanı Ayrımı',
+      id: 'g3s2', modul: 'M6', parca: '1/4', kisa: 'Ajan, sohbet botu ve otomasyon ayrımı',
+      baslik: 'Ajan, Sohbet Botu ve Otomasyon Ayrımı',
       ozet: 'Üç kısa demo ile sohbet botu, kural tabanlı otomasyon ve YZ ajanı karşılaştırılır. Ajan döngüsü ve bileşenleri, otonomi düzeyleri, insan onay noktaları ve riskler (istem enjeksiyonu, yetki aşımı) işlenir; kart sıralama etkinliği yapılır.',
       kazanimlar: [
         'Sohbet botu, kural tabanlı otomasyon ve YZ ajanı arasındaki farkları tetikleyici, karar verme, araç kullanımı ve risk açısından açıklar.',
@@ -101,8 +101,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 3. DERS ---------------- */
     {
-      id: 'g3s3', modul: 'M6', parca: '2/4', kisa: 'Ajanlar II: tasarım + kodsuz ajan (Beceriler)',
-      baslik: 'Ajanlar II: Görev Tanımlama, Araçlar ve İnsan Onayı – Kodsuz Ajan (Gemini Becerileri)',
+      id: 'g3s3', modul: 'M6', parca: '2/4', kisa: 'Görev tanımlama, araç kullanımı, insan onayı',
+      baslik: 'Görev Tanımlama, Araç Kullanımı ve İnsan Onayı (Kodsuz Ajan: Gemini Becerileri)',
       ozet: 'Ajan Tasarım Kanvası ile hedef, girdi, çıktı, araçlar, sınırlar, onay noktaları ve başarı ölçütleri tanımlanır. Gruplar, Gemini’nin <strong>Beceriler</strong> özelliğiyle (Gem’lerin yerini aldı) plan sunup onay bekleyen, kişisel veri ve yetki sınırlarına uyan bir “Proje Asistanı” becerisi kurar ve sınır testleri yapar.',
       kazanimlar: [
         'Bir ajan için hedef, girdi, çıktı, adımlar, araçlar, sınırlar ve başarı ölçütlerini içeren görev tanımı yazar.',
@@ -163,8 +163,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 4. DERS ---------------- */
     {
-      id: 'g3s4', modul: 'M6', parca: '3/4', kisa: 'Ajanlar III: E-Tablo + Gemini API',
-      baslik: 'Ajanlar III: Basit Ajan Uygulaması – Google E-Tablolar + Apps Script + Gemini API',
+      id: 'g3s4', modul: 'M6', parca: '3/4', kisa: 'Basit ajan uygulaması',
+      baslik: 'Eğitim veya Proje Yönetimine Yönelik Basit Ajan Uygulaması',
       ozet: 'Hazır kodla, gerçek araçları kullanan insan onaylı bir ajan kurulur: kişisel veri filtresi → Gemini ile plan + taslak + öz kontrol → otomatik doğrulama → insan onay kutusu → Google Doküman oluşturma → günlük kaydı. Kursiyerler kendi görevlerini çalıştırır ve kuralları değiştirir.',
       kazanimlar: [
         'Bir ajanı model (Gemini API), araçlar (e-tablo, doğrulama fonksiyonu, doküman oluşturma) ve insan onay adımından oluşan bir iş akışı olarak kurar.',
@@ -219,8 +219,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 5. DERS ---------------- */
     {
-      id: 'g3s5', modul: 'M6', parca: '4/4', kisa: 'Ajanlar IV: doğrulama ve test',
-      baslik: 'Ajanlar IV: Çıktı Doğrulama, Test ve Kırmızı Takım',
+      id: 'g3s5', modul: 'M6', parca: '4/4', kisa: 'Çıktı doğrulama ve test',
+      baslik: 'Çıktı Doğrulama ve Test',
       ozet: 'Kural tabanlı, insan ve YZ destekli doğrulama yöntemleri karşılaştırılır. Gruplar ajanları için normal, sınır ve kötüye kullanım (istem enjeksiyonu dahil) test planı yazar, uygular, hataları sınıflandırır ve talimat/kodu iyileştirip regresyon testi yapar.',
       kazanimlar: [
         'YZ çıktıları için doğrulama ölçütleri (doğruluk, eksiksizlik, biçim, güvenlik, tutarlılık) belirler.',
@@ -268,8 +268,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 6. DERS ---------------- */
     {
-      id: 'g3s6', modul: 'M7', parca: '1/3', kisa: 'Etik: KVKK, MEB, telif',
-      baslik: 'Etik ve Veri Güvenliği: Kişisel/Öğrenci Verisi, KVKK, MEB YZ Etik Düzenlemeleri ve Telif',
+      id: 'g3s6', modul: 'M7', parca: '1/3', kisa: 'Veri mahremiyeti ve telif hakları',
+      baslik: 'Kişisel/Öğrenci Verisi Mahremiyeti ve Telif Hakları',
       ozet: 'KVKK kavramları YZ kullanımıyla ilişkilendirilir; MEB’in YZ etik düzenlemeleri (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK) okul uygulamasına yansıtılır. Altı okul vakası analiz edilir; telif, lisans ve YZ çıktılarının kullanım koşulları tartışılır; okul YZ etik kontrol listesi hazırlanır.',
       kazanimlar: [
         'KVKK (6698) kapsamında kişisel veri, özel nitelikli kişisel veri, açık rıza, ölçülülük (veri minimizasyonu) ve yurt dışına aktarım kavramlarını YZ kullanımıyla ilişkilendirir.',
@@ -317,7 +317,7 @@ window.KURS.gunler.push({
     /* ---------------- 7. DERS ---------------- */
     {
       id: 'g3s7', modul: 'M7', parca: '2/3', kisa: 'Yanlış bilgi ve kaynak doğrulama',
-      baslik: 'Yanlış Bilgi, Deepfake ve Kaynak Doğrulama',
+      baslik: 'Yanlış Bilgi ve Kaynak Doğrulama',
       ozet: 'Yanlış bilgi türleri ve deepfake tanıtılır; SIFT yöntemi ve yanal okuma öğretilir. Dört doğrulama istasyonunda YZ kaynakları, viral görseller, istatistik iddiaları ve içerik kimlik bilgileri kontrol edilir; öğrenciler için “doğrulama kartı” tasarlanır.',
       kazanimlar: [
         'Halüsinasyon, yanlış bilgi (misinformation), dezenformasyon ve mezenformasyon (malinformation) kavramlarını ayırt eder; deepfake örneklerini tanır.',
@@ -364,8 +364,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 8. DERS ---------------- */
     {
-      id: 'g3s8', modul: 'M7', parca: '3/3', kisa: 'Yetişkin eğitimi + YZ entegreli ders',
-      baslik: 'Yetişkin Eğitimi Pedagojisi ve YZ Entegreli Yenilikçi Ders Tasarımı',
+      id: 'g3s8', modul: 'M7', parca: '3/3', kisa: 'Yetişkin öğrenme, iletişim, YZ entegreli ders',
+      baslik: 'Yetişkinlerde Öğrenme İlkeleri, İletişim, Motivasyon ve YZ Entegreli Yenilikçi Ders Tasarımı',
       ozet: 'Kursiyerler kendi hizmet içi deneyimlerinden yola çıkarak andragoji ilkelerini, Kolb döngüsünü, ARCS motivasyon modelini ve yetişkinlerle etkili iletişimi işler. AIAS ve SAMR modelleriyle YZ entegreli bir ders veya eğitim oturumu tasarlanır; 24 saatlik YZ bölümü yansıtmayla kapanır.',
       kazanimlar: [
         'Yetişkin öğrenme ilkelerini (Knowles’un andragoji varsayımları) ve deneyimsel öğrenme döngüsünü (Kolb) açıklar.',

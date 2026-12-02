@@ -2,7 +2,7 @@
 window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
   no: 5, renk: 'g5', kisa: 'Risk, İ-D, Eğiticilik, Sınav',
-  baslik: 'Risk ve İzleme-Değerlendirme, Eğitici Becerileri, Uygulamalı Sunumlar ve Sınav',
+  baslik: 'Risk ve İzleme-Değerlendirme · Eğitici Becerileri ve Uygulamalı Proje Sunumları · Ölçme ve Değerlendirme',
   ozet: 'Proje dosyası risk yönetimi, izleme-değerlendirme, etki analizi ve sürdürülebilirlik planıyla tamamlanır. Katılımcı merkezli eğitim teknikleri deneyimlenir; her grup proje teklifini sunar ve kursiyerlere 10 dakikalık mini eğitim oturumu yürütür. Kurs 50 soruluk sınavla kapanır.',
   urunler: ['Risk kaydı ve risk matrisi', 'İzleme-değerlendirme planı, Kirkpatrick ölçme araçları, sürdürülebilirlik planı', 'Katılımcı merkezli etkinlik tasarımı (vaka/senaryo/simülasyon/oyun)', '1 sayfalık proje teklifi özeti + sunum', '10 dakikalık mini eğitim oturumu', 'Kişisel eğitici eylem planı'],
   hazirlik: ['Sunum sırası ve süre kartları (8 dk + 10 dk + 2 dk)', 'Akran değerlendirme formu (Google Formlar) ve QR kodu', 'Sınav: soru kitapçıkları/optik formlar veya Google Formlar testi hazır, oturma düzeni', 'Kurs değerlendirme anketi bağlantısı'],
@@ -10,7 +10,7 @@ window.KURS.gunler.push({
     /* ---------------- 1. DERS ---------------- */
     {
       id: 'g5s1', modul: 'M10', parca: '2/3', kisa: 'Risk yönetimi',
-      baslik: 'Risk Yönetimi: Tanımlama, Önceliklendirme ve Yanıt Stratejileri',
+      baslik: 'Risk Yönetimi',
       ozet: '“Pre-mortem” etkinliğiyle projeler “başarısız olmuş” varsayılarak riskler bulunur. Riskler olasılık × etki matrisiyle önceliklendirilir; kaçınma, azaltma, aktarma ve kabul stratejileriyle yanıt ve risk sahibi belirlenir. YZ/KVKK riskleri özellikle ele alınır.',
       kazanimlar: [
         'Risk, sorun ve varsayım kavramlarını ayırt eder.',
@@ -55,8 +55,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 2. DERS ---------------- */
     {
-      id: 'g5s2', modul: 'M10', parca: '3/3', kisa: 'İzleme-değerlendirme, etki, sürdürülebilirlik',
-      baslik: 'İzleme-Değerlendirme, Etki Analizi ve Sürdürülebilirlik',
+      id: 'g5s2', modul: 'M10', parca: '3/3', kisa: 'İzleme-değerlendirme ve etki analizi',
+      baslik: 'İzleme-Değerlendirme ve Etki Analizi',
       ozet: 'İzleme ve değerlendirmenin farkı, girdi–çıktı–sonuç–etki zinciri ve değerlendirme ölçütleri işlenir. Gruplar MÇM göstergelerinden izleme-değerlendirme planı çıkarır, eğitim faaliyetleri için Kirkpatrick’in dört düzeyinde ölçme araçları tasarlar, sürdürülebilirlik ve yaygınlaştırma planı yazar.',
       kazanimlar: [
         'İzleme ile değerlendirme arasındaki farkı ve girdi–çıktı–sonuç–etki zincirini açıklar.',
@@ -103,8 +103,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 3. DERS ---------------- */
     {
-      id: 'g5s3', modul: 'M11', parca: '1/4', kisa: 'Katılımcı merkezli teknikler',
-      baslik: 'Katılımcı Merkezli Eğitim Teknikleri: Vaka, Senaryo, Simülasyon ve Oyunlaştırma',
+      id: 'g5s3', modul: 'M11', parca: '1/4', kisa: 'Katılımcı merkezli proje eğitimi teknikleri',
+      baslik: 'Katılımcı Merkezli Proje Eğitimi Teknikleri (Vaka, Senaryo, Simülasyon, Oyunlaştırma)',
       ozet: 'Kursiyerler önce kısa bir oyunlaştırılmış quiz ile katılımcı olarak deneyim yaşar. Vaka, senaryo, simülasyon ve oyunlaştırma karşılaştırılır; kolaylaştırıcılık ve mentorluk becerileri işlenir. Gruplar mini eğitim oturumları için YZ yardımıyla bir etkinlik tasarlar.',
       kazanimlar: [
         'Vaka çalışması, senaryo tabanlı öğrenme, simülasyon ve oyunlaştırmanın özelliklerini ve uygun kullanım durumlarını karşılaştırır.',
@@ -150,8 +150,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 4. DERS ---------------- */
     {
-      id: 'g5s4', modul: 'M11', parca: '2/4', kisa: 'Proje teklifi + mini oturum hazırlığı',
-      baslik: 'Örnek Proje Teklifi ve Mini Eğitim Oturumu Hazırlama',
+      id: 'g5s4', modul: 'M11', parca: '2/4', kisa: 'Teklif / mini oturum hazırlama',
+      baslik: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Hazırlama',
       ozet: 'Gruplar dört günlük çıktılarını 1 sayfalık proje teklifi özetinde birleştirir, 8 dakikalık sunumu ve 10 dakikalık mini eğitim oturumunu hazırlar, zaman tutucu eşliğinde prova eder.',
       kazanimlar: [
         'Kurs boyunca üretilen çıktıları bütünleştirerek proje teklifi özetini hazırlar.',
@@ -195,8 +195,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 5. DERS ---------------- */
     {
-      id: 'g5s5', modul: 'M11', parca: '3/4', kisa: 'Sunumlar I (Grup 1–2)',
-      baslik: 'Uygulamalı Sunumlar I: Proje Teklifi ve Mini Eğitim Oturumu (Grup 1–2)',
+      id: 'g5s5', modul: 'M11', parca: '3/4', kisa: 'Teklif / mini oturum sunumu (1/2)',
+      baslik: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Sunumu (1/2): Grup 1–2',
       ozet: 'İlk iki grup proje teklifini sunar ve diğer kursiyerlere mini eğitim oturumu yürütür. Kursiyerler rubrikle akran değerlendirmesi yapar ve SBI modeliyle yapıcı geri bildirim verir.',
       kazanimlar: [
         'Proje teklifini yapılandırılmış ve ikna edici biçimde sunar.',
@@ -236,8 +236,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 6. DERS ---------------- */
     {
-      id: 'g5s6', modul: 'M11', parca: '4/4', kisa: 'Sunumlar II (Grup 3–4) + kapanış',
-      baslik: 'Uygulamalı Sunumlar II (Grup 3–4) ve Eğitici Eylem Planı',
+      id: 'g5s6', modul: 'M11', parca: '4/4', kisa: 'Teklif / mini oturum sunumu (2/2)',
+      baslik: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Sunumu (2/2): Grup 3–4 ve Eylem Planı',
       ozet: 'Son iki grup sunar; akran değerlendirmesi tamamlanır. Kursiyerler ilinde vereceği eğitimler için kişisel eylem planı hazırlar; kurs yansıtmasıyla sınava geçilir.',
       kazanimlar: [
         'Proje teklifini ve mini eğitim oturumunu yürütür; akran geri bildirimi verir.',
@@ -272,8 +272,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 7–8. DERS ---------------- */
     {
-      id: 'g5s7', modul: 'M12', sure: 2, kisa: 'Sınav (2 saat) ve kapanış',
-      baslik: 'Ölçme ve Değerlendirme: 50 Soruluk Sınav ve Kurs Kapanışı',
+      id: 'g5s7', modul: 'M12', sure: 2, kisa: 'Ölçme ve değerlendirme (sınav)',
+      baslik: 'Ölçme ve Değerlendirme (Sınav)',
       ozet: 'Tüm konuları kapsayan 50 soruluk, 5 seçenekli çoktan seçmeli sınav uygulanır (100 tam puan üzerinden 50 ve üzeri başarılı). Sınavın ardından kurs değerlendirme anketi ve kapanış yapılır.',
       kazanimlar: [
         'Kursun tüm modüllerindeki kazanımlara ulaşma düzeyini sınavla gösterir.',

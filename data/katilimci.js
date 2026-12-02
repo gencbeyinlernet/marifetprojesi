@@ -14,16 +14,6 @@ window.KURS.katilimci = {
     '<strong>Öğrenci adı, numarası, notu veya fotoğrafı içeren hiçbir dosya getirmeyin ve hiçbir yapay zekâ aracına yazmayın.</strong>'
   ],
   dersler: {
-    g2s3: {
-      adimlar: [
-        'Grubunuzla bir bilgisayara “elmayı armuttan ayırmayı” öğretecek kuralları yazın; eğitmenin göstereceği örneklerle kurallarınızı sınayın.',
-        '<a href="araclar/kartlar.html#ml" target="_blank" rel="noopener">ML senaryo kartlarını</a> dört sütuna yerleştirin: Sınıflandırma · Regresyon · Kümeleme · Pekiştirmeli öğrenme.',
-        'Her kart için “denetimli mi, denetimsiz mi?” sorusunu yanıtlayın.',
-        'Sınıf tartışmasında cevaplarınızı karşılaştırın; isterseniz “Cevap anahtarımı kontrol et” istemini kullanın.',
-        '<a href="https://quickdraw.withgoogle.com" target="_blank" rel="noopener">Quick, Draw!</a> ile 6 çizim yapın: Model hangisini tanıyamadı, neden olabilir?',
-        '<a href="araclar/kartlar.html#mlk" target="_blank" rel="noopener">ML Problem Kanvası</a>’nı grup temanızda doldurun ve fotoğrafını Padlet’e yükleyin.'
-      ]
-    },
     g2s8: {
       adimlar: [
         '<strong>Nöron hesabı:</strong> Girdiler güneşli (1/0), rüzgârlı (1/0), hafta sonu (1/0); ağırlıklar +2, −3, +2; eşik 2. Dört farklı durum için toplamı hesaplayıp “Git / Gitme” kararını yazın.',
@@ -67,17 +57,7 @@ window.KURS.katilimci = {
         'Planınızı Padlet’e ekleyin; son gün mini eğitim oturumunuzun temeli olabilir.'
       ]
     },
-    g4s1: {
-      adimlar: [
-        'Eğitmenin okuyacağı 10 işi “proje” veya “rutin iş” olarak oylayın.',
-        'Aşağıdaki vakayı okuyun. Sorunları yapışkan notlara yazıp Analiz – Planlama – Uygulama – Değerlendirme tablosuna yerleştirin; her sorun için bir önleyici tedbir yazın.',
-        'Analizinizi “Vakayı PDY’ye göre sınıflandır” istemiyle karşılaştırın: YZ neyi farklı gördü?',
-        '“Tema → proje fikri” istemiyle 3 fikir üretip birini seçin; Padlet’e çalışma başlığı, hedef kitle ve sorunu yazın.'
-      ],
-      gizliIstem: [2],
-      ek: '<div class="bilgi"><strong>Vaka: Başarısız Okul Projesi</strong><br>“Bir ortaokul, ‘Akıllı Sera’ projesi için kalkınma ajansına başvurdu ve destek aldı. İhtiyaç analizi yapılmamış, öğrencilerin ilgisi ölçülmemişti. Bütçede sera bakımı ve elektrik giderleri yoktu. Faaliyetlerin sorumluları yazılmamıştı. Proje koordinatörü ikinci ayda başka okula atandı ve yerine kimse belirlenmedi. Sensörler üç ay geç geldi; takvimde hiç tampon süre yoktu. Göstergeler ‘farkındalık artacak’ gibi ölçülemez ifadelerdi. Ara rapor yazılmadı. Proje bitince sera kullanılmadı ve bir yıl sonra söküldü.”</div>'
-    },
-    g4s2: {
+    g4s3: {
       adimlar: [
         'Eğitmenin yönlendirdiği uzman grubuna geçin: TÜBİTAK · TEKNOFEST · Kalkınma Ajansı · Erasmus+.',
         'Kurumunuzun güncel çağrı/rehber PDF’ini NotebookLM’e yükleyin ve “Çağrı analiz kartı” istemini çalıştırın.',

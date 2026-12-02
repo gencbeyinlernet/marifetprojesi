@@ -57,20 +57,30 @@ Object.assign(window.KURS.konusma, {
       'Kural “kırmızıysa elmadır” diyordu. Peki bu yeşil elma? Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralları biz yazmıyoruz; makineye yüzlerce örnek gösteriyoruz, kuralı o çıkarıyor.'
     ],
     [
-      'Dört kavram: Özellik, modelin baktığı şey, mesela renk ve şekil. Etiket, doğru cevap, yani “elma”. Model, öğrenilmiş kural. Eğitim ve test verisi.',
+      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Önce dört kavram: Özellik, modelin baktığı şey. Etiket, doğru cevap. Model, öğrenilmiş kural. Ve eğitim ile test verisi.',
       'Üç öğrenme türü var: Denetimli öğrenmede etiketli veri var. Denetimsiz öğrenmede etiket yok, makine benzerleri gruplar. Pekiştirmeli öğrenmede ödül ve ceza ile deneme-yanılma var.',
-      'Problem türleri: Sınıflandırma kategori tahmin eder, spam mı değil mi. Regresyon sayı tahmin eder, ev fiyatı gibi. Kümeleme etiket olmadan gruplar.'
+      'Problem türleri: Sınıflandırma kategori tahmin eder, spam mı değil mi. Regresyon sayı tahmin eder, ev fiyatı gibi. Kümeleme etiket olmadan gruplar.',
+      '▸ İşlem basamaklarını tahtaya yazın.',
+      'Makine öğrenmesinin işlem basamakları: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme ve kullanım. Bugün özellikle üçüncü basamağa, veri ön işlemeye odaklanacağız.'
     ],
     [
       '▸ Senaryo kartlarını dağıtın, tahtaya 4 sütun çizin.',
       'On iki kart var. Her kartı doğru sütuna yerleştirin ve denetimli mi denetimsiz mi olduğunu yazın. Sekiz dakikanız var.',
-      '▸ Cevap anahtarıyla karşılaştırın; en çok tartışılan kartı konuşun. Sonra Quick, Draw! açın.',
-      'Şimdi Quick, Draw! ile 20 saniyede çizim yapın. Model sizin çizimlerinizi tahmin edecek. Arkasında milyonlarca insanın çizimi var: Veri olmadan model olmaz.'
+      '▸ Cevap anahtarıyla karşılaştırın; en çok tartışılan kartı konuşun.',
+      'Sınıflandırma ile kümelemeyi en çok karıştırıyoruz. Farkı şu: Sınıflandırmada sınıfların adı önceden belli; kümelemede veri kendi benzerliğine göre gruplanıyor.'
     ],
     [
-      '▸ ML Problem Kanvası’nı dağıtın.',
-      'Temanızda makine öğrenmesiyle çözülebilecek bir problem bulun ve kanvası doldurun: girdi ne, çıktı ne, veriyi nereden ve nasıl toplarsınız, başarıyı nasıl ölçersiniz, etik risk ne?',
-      'Fikir lazımsa ekrandaki istemi kullanın ama kişisel veri gerektirmeyen bir problem seçin. Bu kanvas sonraki derste Teachable Machine projenizin fikri olabilir.'
+      'Şimdi gerçek bir veri setine bakalım. Dosyalar bölümünden öğrenci çalışma alışkanlıkları veri setini indirin ve Google E-Tablolar’a aktarın. Bu veri gerçek değil, bu kurs için üretilmiş sentetik bir veri.',
+      'Önce sütunları tanıyalım: Hangisi özellik, hangisi etiket, hangisi yalnızca kimlik numarası?',
+      'Filtre oluşturun ve uyku saati, ödev oranı, ekran süresi sütunlarında boş hücreleri sayın. Kaç tane buldunuz?',
+      'Şimdi uyku saati sütununu sıralayın. Yirmi beş, otuz saat uyku! Bir günde 24 saat var. Sıfır saat uyku da mantıksız. Bunlar veri girişi hatası.',
+      'EĞERSAY ile sınıfları sayın: Kaç başarılı, kaç destek gerekli? Sınıflar dengeli mi?',
+      'Şimdi kararları verin ve veri temizleme günlüğüne yazın: Hatalı satırları ne yapacaksınız? Boş hücreleri ortalamayla mı dolduracaksınız, satırı mı sileceksiniz? Neden?',
+      'Bir de şunu düşünün: Modeli verinin tamamıyla eğitirsek, nasıl test edeceğiz? Bu yüzden veriyi genellikle yüzde seksen eğitim, yüzde yirmi test diye ayırırız.'
+    ],
+    [
+      'Bilgisayarcıların bir sözü var: “Çöp girerse çöp çıkar.” Model ne kadar iyi olursa olsun, verisi kirliyse sonucu da yanlış olur.',
+      'Bugün yazdığınız kararları öğleden sonra Orange’da uygulayacağız. Şimdi Teachable Machine ile kendi modelimizi eğitmeye geçiyoruz.'
     ]
   ],
 
@@ -101,51 +111,50 @@ Object.assign(window.KURS.konusma, {
 
   g2s5: [
     [
-      'Görüntü dışında başka veri türleri de var. Ses projesinde önce arka plan gürültüsünü kaydedin, sonra alkış ve parmak şıklatma. Poz projesinde dik ve kambur oturuşu öğretin.',
-      'Bir grubun ses, bir grubun poz denemesi yeterli; sonra birbirinize gösterin.'
+      'Bir önceki derste modelinizi eğittiniz. Şimdi bilim insanı gibi test ediyoruz. Projenizi Drive’dan açın.',
+      'Eğitimde hiç kullanmadığınız yirmi yeni deneme yapın: farklı nesneler, farklı açılar, farklı ışık. Tabloya gerçek sınıfı ve modelin tahminini yazın.',
+      'Doğruluk, doğru tahmin sayısının toplam denemeye oranı. Teachable Machine’in kendi hesapladığı değerle sizin bulduğunuz aynı mı? Neden farklı olabilir?'
     ],
     [
-      'Şimdi görüntü modelinize dönün. Eğitimde hiç kullanmadığınız yirmi yeni deneme yapın: farklı açılar, farklı nesneler.',
-      'Tabloya gerçek sınıfı ve modelin tahminini yazın. Doğruluk, doğru tahmin sayısının toplam denemeye oranı. Teachable Machine’in söylediği değerle sizin bulduğunuz aynı mı?'
+      'Modeliniz en çok hangi iki sınıfı karıştırdı? O sınıflar için yeni örnekler toplayın: farklı açılar, farklı arka planlar. Sınıflardaki örnek sayılarını dengeleyin.',
+      'Yeniden eğitin ve aynı yirmi testi tekrarlayın. Doğruluk arttı mı? İşte makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir.'
     ],
     [
-      'Bir modeli eğitmek yetmez, başka yerde kullanabilmemiz gerekir. “Export Model”e tıklayın, TensorFlow.js sekmesinde “Upload my model” deyin ve paylaşılabilir bağlantıyı kopyalayın.',
+      'Bir modeli eğitmek yetmez, başka yerde kullanabilmemiz gerekir. Programdaki ifadeyle: dışa aktarım.',
+      '“Export Model”e tıklayın, TensorFlow.js sekmesinde “Upload my model” deyin ve paylaşılabilir bağlantıyı kopyalayın.',
       '▸ Model Test Sayfası’nın bağlantısını yansıtın.',
-      'Bu sitedeki Model Test Sayfası’na bağlantıyı yapıştırın, kamerayı açın. Modeliniz artık Teachable Machine’in dışında, başka bir web sayfasında çalışıyor. Dışa aktarmak tam olarak bu demek.',
-      'TensorFlow Lite seçeneği de var; bu, modeli telefon ya da küçük bir kart üzerinde çalıştırmak için.'
+      'Bu sitedeki Model Test Sayfası’na bağlantıyı yapıştırın, kamerayı açın. Modeliniz artık Teachable Machine’in dışında, başka bir web sayfasında çalışıyor.',
+      'TensorFlow seçeneği modeli bilgisayarda Python ile kullanmak için; TensorFlow Lite ise telefon ya da küçük bir kart üzerinde çalıştırmak için.'
     ],
     [
       'Bu modeli gerçek bir akıllı geri dönüşüm kutusuna dönüştürmek isteseydik neye ihtiyacımız olurdu?',
-      '▸ Cevapları tahtaya yazın: kamera, mikrodenetleyici, model, kapağı açan motor, güç.',
-      'İşte bu bir STEM projesi. ML kanvasınızı bu fikirle güncelleyin.'
+      '▸ Cevapları tahtaya yazın: kamera, mikrodenetleyici, TensorFlow Lite modeli, kapağı açan motor, güç kaynağı.',
+      'İşte bu bir STEM projesi. ML Problem Kanvası’nı bu fikirle doldurun.'
     ]
   ],
 
   g2s6: [
     [
       '▸ Orange’ı açıp boş kanvası yansıtın.',
-      'Orange’da kod yazmıyoruz; widget denen kutucukları birbirine bağlıyoruz. Veri soldan sağa akıyor.',
-      'Bugünkü veri setimiz 240 öğrencinin çalışma alışkanlıkları ve sonucu. Bu gerçek veri değil, bu kurs için üretilmiş sentetik bir veri. Gerçek öğrenci verisiyle bunu yapmak izin ve etik süreç gerektirir.'
+      'Programdaki konumuz: Orange ile veri görselleştirme. Orange’da kod yazmıyoruz; widget denen kutucukları birbirine bağlıyoruz. Veri soldan sağa akıyor.',
+      'Sabah E-Tablolar’da incelediğimiz sentetik veri setini kullanacağız.'
     ],
     [
-      'File widget’ını sürükleyin ve veri setini açın. Data Table ile tabloya bakın, sonra Feature Statistics’i bağlayın.',
-      'Hangi sütunlarda eksik değer var? Uyku saatinin en büyük değeri kaç?',
-      '▸ Cevapları bekleyin.',
-      'Yirmi beş, otuz saat uyku! Bir günde 24 saat var. Bunlar veri girişi hatası. Gerçek hayatta verinin büyük kısmı böyle kirli gelir; önce temizlenir.'
+      'File widget’ını sürükleyin ve veri setini açın. File penceresinde “sonuc” satırının rolünü target yapın.',
+      'Feature Statistics’i bağlayın: Sabah E-Tablolar’da bulduğunuz eksik ve hatalı değerler burada da görünüyor mu?',
+      'Şimdi veri temizleme günlüğünüzdeki kararları uygulayın: Select Rows ile uyku saati 4 ile 12 arasındaki satırları alın; kaç satır kaldı? Sonra Impute ile diğer eksikleri ortalamayla doldurun.'
     ],
     [
-      'Önce hedefi belirleyin: File penceresinde “sonuc” satırının rolünü target yapın.',
-      'Select Rows ile uyku saati 4 ile 12 arasında olan satırları alın; kaç satır kaldı? Sonra Impute ile diğer eksik değerleri ortalamayla doldurun.',
-      'Burada bir karar verdik: Hatalı uyku verilerini sildik, diğer eksikleri doldurduk. Veri ön işleme aslında bir dizi kararın adıdır ve bu kararları yazmalıyız.'
-    ],
-    [
-      'Şimdi görselleştirme. Distributions’da çalışma saatini sonuca göre ayırın. Box Plot’ta ekran süresini sonuca göre karşılaştırın. Scatter Plot’ta çalışma saati ile ödev oranını, renk sonuç olacak şekilde çizin.',
-      'Her grafik için grubunuzda bir cümle yazın: “Bu grafikte şunu görüyoruz.”'
+      'Dersin asıl konusu görselleştirme. Distributions’da çalışma saatini sonuca göre ayırın: Başarılı öğrencilerin dağılımı nerede yoğunlaşıyor?',
+      'Box Plot’ta ekran süresini sonuca göre karşılaştırın. Ortadaki çizgi medyan; iki grubun medyanı farklı mı?',
+      'Scatter Plot’ta çalışma saati ile ödev oranını çizin, renk sonuç olsun. “Find Informative Projections” düğmesine basın: Orange sizin için en çok bilgi veren ikiliyi arıyor.',
+      '▸ Grupları dolaşın; her grafikte bir bulgu cümlesi yazdırın.'
     ],
     [
       'Ekran süresi yüksek olanların sonucu daha düşük görünüyor. Peki ekran süresi başarıyı düşürüyor mu?',
       '▸ Kısa tartışma.',
-      'Bu bir ilişki, yani korelasyon. Neden-sonuç için deney gerekir. Öğrencilerimize de grafikten bu ayrımı yapmayı öğretmeliyiz.'
+      'Bu bir ilişki, yani korelasyon. Neden-sonuç için deney gerekir; belki de araya başka bir değişken giriyor. Öğrencilerimize grafikten bu ayrımı yapmayı öğretmeliyiz.',
+      'İş akışınızı kaydedin; bir sonraki derste aynı veriyle karar ağacı kuracağız.'
     ]
   ],
 

@@ -1,16 +1,16 @@
 /* 2. GÜN – Ses/müzik, iş akışı-portfolyo, makine öğrenmesi, Teachable Machine, Orange, yapay sinir ağları */
 window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
-  no: 2, renk: 'g2', kisa: 'Ses, Portfolyo, Makine Öğrenmesi',
-  baslik: 'Ses ve Portfolyo, Makine Öğrenmesi (Teachable Machine, Orange) ve Yapay Sinir Ağları',
+  no: 2, renk: 'g2', kisa: 'Üretken YZ, Makine Öğrenmesi, YSA',
+  baslik: 'Metinden Sese, İçerik İş Akışı ve Portfolyo · Makine Öğrenmesi, Veri Analitiği ve Uygulamaları · Yapay Sinir Ağları',
   ozet: 'Sabah üretken YZ modülü ses, müzik ve portfolyo ile tamamlanır. Ardından makine öğrenmesinin mantığı fişsiz etkinliklerle kurulur; kursiyerler Teachable Machine ile kendi sınıflandırma modelini eğitip dışa aktarır, Orange ile veri ön işleme, görselleştirme ve karar ağacı uygular. Gün, yapay sinir ağlarının yapısıyla biter.',
-  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Grup dijital portfolyosu (Padlet/Google Sites)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): ön işleme + görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
+  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Grup dijital portfolyosu (Padlet/Google Sites)', 'Veri temizleme günlüğü (ön işleme kararları)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): veri görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
   hazirlik: ['Orange tüm bilgisayarlarda kurulu ve açılıyor', 'Veri setleri (ogrenci_calisma_aliskanliklari.csv, piknik.csv) ortak klasörde', 'Her grup için atık nesneleri seti (kâğıt, plastik şişe, metal kutu)', 'Web kameraları ve mikrofonlar test edildi', 'Yazdırılmış ML senaryo kartları (Dosyalar → Kartlar)'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
-      id: 'g2s1', modul: 'M3', parca: '5/6', kisa: 'Ses: TTS, sesli özet, müzik',
-      baslik: 'Ses: Metinden Sese, Sesli Özet (Podcast) ve Müzik Üretimi',
+      id: 'g2s1', modul: 'M3', parca: '5/6', kisa: 'Metinden sese / müzik üretimi',
+      baslik: 'Metinden Sese Dönüştürme / Müzik Üretimi',
       ozet: 'Video senaryosu doğal Türkçe seslendirmeye dönüştürülür; NotebookLM ile kaynaklardan Türkçe sesli özet üretilir; Suno ile eğitim amaçlı kısa bir şarkı/jingle yapılır. Lisans ve ses klonlama riskleri değerlendirilir.',
       kazanimlar: [
         'Metinden sese (TTS) araçlarıyla doğal Türkçe seslendirme üretir; ses, hız ve telaffuzu ayarlar.',
@@ -58,8 +58,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 2. DERS ---------------- */
     {
-      id: 'g2s2', modul: 'M3', parca: '6/6', kisa: 'İçerik iş akışı + portfolyo',
-      baslik: 'YZ Destekli İçerik İş Akışı ve Dijital Portfolyo',
+      id: 'g2s2', modul: 'M3', parca: '6/6', kisa: 'YZ destekli içerik iş akışı ve portfolyo',
+      baslik: 'Yapay Zekâ Destekli İçerik İş Akışı ve Portfolyo',
       ozet: 'Farklı araçlardan gelen çıktılar tek bir öğrenme paketinde birleştirilir. “Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışı belgelenir; akran denetimi yapılır; grup ve kişisel dijital portfolyolar YZ kullanım beyanıyla tamamlanır.',
       kazanimlar: [
         'Farklı YZ araçlarının çıktılarını tutarlı bir öğrenme materyali paketinde birleştirir.',
@@ -105,54 +105,62 @@ window.KURS.gunler.push({
 
     /* ---------------- 3. DERS ---------------- */
     {
-      id: 'g2s3', modul: 'M4', parca: '1/5', kisa: 'ML’ye giriş: problem türleri',
-      baslik: 'Makine Öğrenmesine Giriş: Öğrenme ve Problem Türleri, ML Süreci',
-      ozet: 'Fişsiz “kural mı, örnek mi?” etkinliğiyle makine öğrenmesinin mantığı kurulur. Denetimli/denetimsiz/pekiştirmeli öğrenme ile sınıflandırma, regresyon ve kümeleme kartlarla eşleştirilir; gruplar temalarında bir ML problemi tanımlar.',
+      id: 'g2s3', modul: 'M4', parca: '1/5', kisa: 'Problem türleri ve temel veri ön işleme',
+      baslik: 'Problem Türleri ve Temel Veri Ön İşleme',
+      ozet: 'Makine öğrenmesinin “kuraldan değil örnekten öğrenme” mantığı fişsiz bir etkinlikle kurulur; öğrenme ve problem türleri senaryo kartlarıyla eşleştirilir. Ardından sentetik bir veri seti Google E-Tablolar’da incelenerek eksik veri, hatalı değer ve sınıf dengesi gibi temel veri ön işleme kararları verilir.',
       kazanimlar: [
-        'YZ, makine öğrenmesi ve derin öğrenme arasındaki ilişkiyi açıklar; kural tabanlı programlama ile öğrenmeyi karşılaştırır.',
-        'Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi örneklerle ayırt eder.',
-        'Sınıflandırma, regresyon ve kümeleme problem türlerini gerçek hayat örnekleriyle eşleştirir.',
-        'ML sürecini (problem tanımı → veri toplama → ön işleme → eğitim → değerlendirme → kullanım/izleme) sıralar.'
+        'Makine öğrenmesinin örneklerden öğrenme mantığını kural tabanlı programlamayla karşılaştırır.',
+        'Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi; sınıflandırma, regresyon ve kümeleme problem türlerini örneklerle ayırt eder.',
+        'Makine öğrenmesinin temel işlem basamaklarını (problem tanımı → veri toplama → veri ön işleme → eğitim → değerlendirme → kullanım) sıralar.',
+        'Bir veri setinde eksik veri, hatalı/aykırı değer ve sınıf dengesizliğini tespit eder; temel ön işleme kararlarını gerekçesiyle yazar.'
       ],
-      araclar: ['quickdraw', 'autodraw', 'wordwall', 'chatgpt'],
-      materyal: ['12 ML senaryo kartı (Dosyalar → Kartlar)', 'ML Problem Kanvası (yazdırılmış)', 'Meyve resimli kartlar veya gerçek meyveler (isteğe bağlı)'],
+      araclar: ['sheets', 'chatgpt'],
+      materyal: ['12 ML senaryo kartı (Dosyalar → Kartlar)', 'ogrenci_calisma_aliskanliklari.csv – sentetik veri seti (Dosyalar)', 'Elma/armut resimleri (yeşil elma ve kırmızımsı armut dahil)'],
       akis: [
-        ['0–10', 'Fişsiz: Kural mı, örnek mi?', 'Gruplar “elmayı armuttan ayıran kuralları” yazar; sonra eğitmen 10 resim gösterip “örneklerden öğrenin” der. Kuralların kırıldığı örnekler (yeşil elma, kırmızı armut) → ML’nin gerekçesi.'],
-        ['10–22', 'Kavramlar', 'Özellik (girdi), etiket (çıktı), model, eğitim/test verisi. Denetimli (etiketli), denetimsiz (etiketsiz), pekiştirmeli (ödül/ceza). Sınıflandırma (kategori), regresyon (sayı), kümeleme (benzerlik grubu).'],
-        ['22–38', 'Kart eşleştirme + demo', 'Gruplar 12 senaryo kartını problem ve öğrenme türüne göre sıralar; cevaplar tartışılır. Quick, Draw! ile 6 çizim: model nasıl tanıyor?'],
-        ['38–50', 'ML Problem Kanvası', 'Her grup temasında bir ML problemi tanımlar: Girdi, Çıktı/etiket, Veri kaynağı, Etiketleme, Başarı ölçütü, Etik risk.']
+        ['0–8', 'Fişsiz: Kural mı, örnek mi?', 'Gruplar “elmayı armuttan ayıran kuralları” yazar; yeşil elma ve kırmızımsı armut resimleri kuralları bozar → makineye kural değil örnek veririz.'],
+        ['8–18', 'Problem türleri ve işlem basamakları', 'Özellik, etiket, model; denetimli/denetimsiz/pekiştirmeli öğrenme; sınıflandırma/regresyon/kümeleme; ML işlem basamakları tahtada.'],
+        ['18–28', 'Kart eşleştirme', '12 senaryo kartı problem ve öğrenme türüne göre yerleştirilir; tartışmalı kartlar konuşulur.'],
+        ['28–46', 'Temel veri ön işleme', 'Sentetik veri seti E-Tablolar’da: eksik hücreler, mantıksız değerler (25 saat uyku), sınıf dağılımı, eğitim/test ayrımı; kararlar “veri temizleme günlüğü”ne yazılır.'],
+        ['46–50', 'Toparlama', '“Çöp girerse çöp çıkar.” Bu kararlar Orange dersinde uygulanacak.']
       ],
       adimlar: [
-        'Gruplara senaryo kartlarını dağıtın; tahtaya 4 sütun çizin: Sınıflandırma · Regresyon · Kümeleme · Pekiştirmeli.',
-        'Gruplar kartları yerleştirir ve her kart için “denetimli mi, denetimsiz mi?” sorusunu yanıtlar.',
-        'Cevap anahtarıyla (eğitmen notları) karşılaştırın; tartışmalı kartları konuşun.',
-        '<a href="https://quickdraw.withgoogle.com" target="_blank" rel="noopener">Quick, Draw!</a> oynayın; model hangi çizimi tanıyamadı, neden?',
-        'ML Problem Kanvası’nı grup temasında doldurun; isterseniz “Temada ML problemi” istemiyle fikir alın.',
-        'Kanvasın fotoğrafını Padlet’e yükleyin (yarınki Teachable Machine projesinin fikri olabilir).'
+        'Grubunuzla, bir bilgisayara elmayı armuttan ayırmayı öğretecek kuralları yazın; gösterilen resimlerle kurallarınızı sınayın.',
+        '<a href="araclar/kartlar.html#ml" target="_blank" rel="noopener">ML senaryo kartlarını</a> dört sütuna yerleştirin: Sınıflandırma · Regresyon · Kümeleme · Pekiştirmeli öğrenme. Her kart için “denetimli mi, denetimsiz mi?” sorusunu yanıtlayın.',
+        'Veri setini indirin: <a href="dosyalar/ogrenci_calisma_aliskanliklari.csv" download>ogrenci_calisma_aliskanliklari.csv</a> → <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> → <strong>Dosya → İçe aktar → Yükle</strong> → CSV dosyasını seçin.',
+        'Sütunları tanıyın: hangisi <strong>özellik</strong> (girdi), hangisi <strong>etiket</strong> (sonuc), hangisi yalnızca <strong>kimlik</strong> (kayit_no)?',
+        '<strong>Veri → Filtre oluştur</strong>. <code>uyku_saati</code>, <code>odev_orani</code> ve <code>ekran_suresi</code> sütunlarında <strong>Koşula göre filtrele → Boş</strong> seçerek eksik hücreleri sayın.',
+        '<code>uyku_saati</code> sütununu büyükten küçüğe, sonra küçükten büyüğe sıralayın: Hangi değerler mantıksız? Neden?',
+        'Boş bir hücreye <code>=EĞERSAY(H:H;"Başarılı")</code> ve <code>=EĞERSAY(H:H;"Destek Gerekli")</code> yazın: Sınıflar dengeli mi? (İngilizce arayüzde <code>COUNTIF</code>; Türkçe ayarda ayırıcı <code>;</code> olur.)',
+        'Ön işleme kararlarınızı bir <strong>veri temizleme günlüğü</strong>ne yazın: Hangi satırlar çıkarılacak, hangi eksikler nasıl doldurulacak (ortalama/en sık değer), neden?',
+        'Eğitim/test ayrımını tartışın: Modeli verinin yaklaşık %80’iyle eğitip kalan %20’siyle test etmek neden gerekir?'
       ],
       istemler: [
         { baslik: 'Öğrenme türlerini benzetmeyle anlat', arac: 'ChatGPT / Gemini', metin: 'Makine öğrenmesindeki denetimli, denetimsiz ve pekiştirmeli öğrenmeyi bir "okul bahçesi" benzetmesiyle 10 yaşındaki bir çocuğa anlat. Her biri için bir günlük hayat örneği ver ve sonunda 3 soruluk bir mini test ekle (cevap anahtarıyla).' },
-        { baslik: 'Temada ML problemi', arac: 'ChatGPT / Gemini', metin: 'Temamız "[Sıfır Atık]". Bu temada makine öğrenmesiyle çözülebilecek, okulda uygulanabilir 3 problem öner. Tablo: Problem | Problem türü (sınıflandırma/regresyon/kümeleme) | Girdi verisi | Çıktı/etiket | Veriyi nasıl toplarız | Olası etik risk. Kişisel veri gerektirmeyen fikirleri önceliklendir.' },
-        { baslik: 'Cevap anahtarımı kontrol et', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki 12 senaryoyu sınıflandırma, regresyon, kümeleme veya pekiştirmeli öğrenme olarak etiketledim. Etiketlerimi kontrol et; yanlış olanları gerekçesiyle düzelt, tartışmalı olanları belirt.\n[SENARYOLAR VE ETİKETLERİM]' }
+        { baslik: 'Kart cevaplarımı kontrol et', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki 12 senaryoyu sınıflandırma, regresyon, kümeleme veya pekiştirmeli öğrenme olarak etiketledim. Etiketlerimi kontrol et; yanlış olanları gerekçesiyle düzelt, tartışmalı olanları belirt.\n[SENARYOLAR VE ETİKETLERİM]' },
+        { baslik: 'Veri ön işleme kararları', arac: 'ChatGPT / Gemini', metin: 'Bir veri setinde şu sorunları buldum: [uyku_saati sütununda 8 boş hücre ve 0, 25, 30 değerleri; odev_orani sütununda 10 boş hücre; ekran_suresi sütununda 6 boş hücre; hedef sütunda 149 "Başarılı" ve 91 "Destek Gerekli"]. Her sorun için olası ön işleme seçeneklerini (satırı çıkarma, ortalama/medyan/en sık değerle doldurma, düzeltme, sınıf dengeleme) avantaj ve dezavantajlarıyla tablo hâlinde ver ve hangi kararın neden daha uygun olabileceğini açıkla. Kişisel veri kullanma.' },
+        { baslik: 'Temada ML problemi', arac: 'ChatGPT / Gemini', metin: 'Temamız "[Sıfır Atık]". Bu temada makine öğrenmesiyle çözülebilecek, okulda uygulanabilir 3 problem öner. Tablo: Problem | Problem türü (sınıflandırma/regresyon/kümeleme) | Girdi verisi | Çıktı/etiket | Veriyi nasıl toplarız | Hangi ön işleme gerekebilir | Olası etik risk. Kişisel veri gerektirmeyen fikirleri önceliklendir.' }
       ],
-      urun: 'Doldurulmuş ML Problem Kanvası (grup başına 1) ve eşleştirilmiş senaryo kartları.',
+      urun: 'Eşleştirilmiş senaryo kartları ve grubun “veri temizleme günlüğü” (eksik/hatalı veri, sınıf dengesi ve eğitim/test ayrımı kararları gerekçeleriyle).',
       notlar: [
         '<strong>Senaryo kartları cevap anahtarı:</strong> 1) Spam e-posta → sınıflandırma (denetimli) · 2) Ev fiyatı tahmini → regresyon · 3) Müşterileri alışkanlıklarına göre gruplama → kümeleme (denetimsiz) · 4) Yaprak fotoğrafından hastalık tespiti → sınıflandırma · 5) Yarınki sıcaklık → regresyon · 6) Robotun deneme-yanılmayla yürümeyi öğrenmesi → pekiştirmeli · 7) Kitapları etiketsiz konu gruplarına ayırma → kümeleme · 8) El yazısı rakam tanıma → sınıflandırma · 9) Okulun aylık elektrik tüketimi tahmini → regresyon · 10) Satranç/oyun oynayan YZ → pekiştirmeli · 11) Sensör verisinde olağandışı durum bulma → denetimsiz (anomali tespiti) · 12) Şarkının türünü belirleme → sınıflandırma.',
+        '<strong>Veri setindeki “sorunlar” (bilerek konuldu):</strong> <code>uyku_saati</code> 8 boş hücre ve 3 hatalı değer (0, 25, 30); <code>odev_orani</code> 10 boş; <code>ekran_suresi</code> 6 boş. Ham sınıf dağılımı: 149 Başarılı, 91 Destek Gerekli (yaklaşık %62–%38; hafif dengesiz). Veri <strong>sentetiktir</strong>, gerçek öğrenci verisi değildir.',
+        '<strong>Temel veri ön işleme kavramları:</strong> eksik veri (satırı çıkarma / doldurma), hatalı ve aykırı değer (düzeltme / çıkarma), tutarsız yazım (“evet/Evet”), kategorik veriyi sayıya çevirme, ölçekleme (farklı birimdeki sayıları aynı aralığa getirme), sınıf dengesizliği, eğitim/test ayrımı. Her karar yazılmalıdır; çünkü modelin sonucu bu kararlara bağlıdır.',
         'Sık yanılgı: “Sınıflandırma ile kümeleme aynı şey.” Fark: sınıflandırmada sınıflar (etiketler) önceden bellidir; kümelemede veri kendi benzerliğine göre gruplanır.',
-        'Quick, Draw! arkasında milyonlarca çizimden oluşan açık bir veri seti vardır; “veri olmadan model olmaz” mesajını verin.',
-        'ML süreci aşamalarını tahtada sürekli görünür tutun; sonraki 4 derste her etkinliği bu aşamalardan birine bağlayın.'
+        'Türkçe dil ayarlı E-Tablolar’da işlev adları Türkçedir (<code>EĞERSAY</code>) ve bağımsız değişken ayırıcısı noktalı virgüldür; İngilizce ayarda <code>COUNTIF</code> ve virgül kullanılır.',
+        'Kartlar için süre kısıtlıysa her gruba 6 kart verin; tamamı tahtada birlikte tamamlanır.'
       ],
       sorular: [
         ['Sınıflandırma ile regresyonun farkı nedir?', 'Sınıflandırma kategori (ör. spam/değil), regresyon sayısal değer (ör. fiyat) tahmin eder.'],
         ['Etiketli veri hangi öğrenme türünde gereklidir?', 'Denetimli öğrenmede.'],
-        ['Pekiştirmeli öğrenmede model nasıl öğrenir?', 'Bir ortamda eylemler yapıp ödül/ceza alarak, toplam ödülü artıran davranışı deneme-yanılmayla öğrenir.']
+        ['Uyku saati sütununda 25 değerini gördünüz. Ne yaparsınız?', 'Hatalı (mantıksız) değerdir; kaynağından düzeltilir, düzeltilemiyorsa satır çıkarılır veya eksik kabul edilip doldurulur; karar yazılır.'],
+        ['Model neden eğitimde görmediği verilerle test edilir?', 'Ezberleyip ezberlemediğini, yeni verilere genelleyip genelleyemediğini görmek için.']
       ]
     },
 
     /* ---------------- 4. DERS ---------------- */
     {
-      id: 'g2s4', modul: 'M4', parca: '2/5', kisa: 'Teachable Machine I: model eğitimi',
-      baslik: 'Teachable Machine I: Görüntü Sınıflandırma Modeli Eğitimi',
+      id: 'g2s4', modul: 'M4', parca: '2/5', kisa: 'Teachable Machine: model eğitimi',
+      baslik: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi',
       ozet: 'Gruplar web kamerasıyla “Atık Ayrıştırıcı” görüntü modelini (Kâğıt, Plastik, Metal, Boş) eğitir. Veri miktarı, çeşitliliği ve dengesinin etkisi deneylerle gözlenir; epoch, batch ve öğrenme oranı değiştirilerek sonuçlar yorumlanır.',
       kazanimlar: [
         'Teachable Machine’de sınıf tanımlar ve web kamerasıyla örnek veri toplar.',
@@ -202,48 +210,51 @@ window.KURS.gunler.push({
 
     /* ---------------- 5. DERS ---------------- */
     {
-      id: 'g2s5', modul: 'M4', parca: '3/5', kisa: 'Teachable Machine II: test + dışa aktarım',
-      baslik: 'Teachable Machine II: Ses/Poz Modeli, Test ve Dışa Aktarım',
-      ozet: 'Model yeni örneklerle sistematik test edilir, doğruluk hesaplanır. Bir ses veya poz modeli denenir. Model paylaşılabilir bağlantı olarak dışa aktarılıp bu sitedeki Model Test Sayfası’nda (ve isteğe bağlı Scratch’te) çalıştırılır.',
+      id: 'g2s5', modul: 'M4', parca: '3/5', kisa: 'Teachable Machine: test ve dışa aktarım',
+      baslik: 'Teachable Machine ile Sınıflandırma Modelinin Test Edilmesi ve Dışa Aktarımı',
+      ozet: 'Önceki derste eğitilen atık sınıflandırma modeli, eğitimde kullanılmamış örneklerle sistematik olarak test edilir ve doğruluk hesaplanır; sonuçlara göre veri iyileştirilip model yeniden eğitilir. Model paylaşılabilir bağlantı olarak dışa aktarılır ve bu sitedeki Model Test Sayfası’nda çalıştırılır.',
       kazanimlar: [
-        'Ses veya poz projesiyle farklı veri türlerinde sınıflandırma yapar.',
-        'Modeli eğitimde kullanılmayan test örnekleriyle değerlendirir; doğruluğu hesaplar ve karışıklık matrisini yorumlar.',
+        'Modeli eğitimde kullanılmayan örneklerle test eder; doğruluğu hesaplar ve karışıklık matrisini yorumlar.',
+        'Test sonuçlarına göre veriyi iyileştirip (örnek ekleme, sınıfları dengeleme, arka plan çeşitliliği) modeli yeniden eğitir.',
         'Modeli dışa aktarır (TensorFlow.js paylaşılabilir bağlantı / TensorFlow / TensorFlow Lite) ve bir web sayfasında çalıştırır.',
-        'Modelin gerçek bir STEM ürününe (ör. akıllı geri dönüşüm kutusu) dönüşmesi için gerekenleri tartışır.'
+        'Dışa aktarılan modelin gerçek bir STEM ürününe (ör. akıllı geri dönüşüm kutusu) dönüşmesi için gerekenleri açıklar.'
       ],
-      araclar: ['teachable', 'stretch3', 'chatgpt'],
-      materyal: ['Önceki dersin modeli', 'Mikrofon/kulaklık (ses projesi)', 'Test tablosu (20 deneme)', 'Model Test Sayfası (Dosyalar)'],
+      araclar: ['teachable', 'chatgpt', 'stretch3'],
+      materyal: ['Önceki dersin modeli (Drive’a kayıtlı proje)', 'Eğitimde kullanılmamış yeni atık nesneleri', 'Test tablosu (20 deneme)', 'Model Test Sayfası (Dosyalar)', 'ML Problem Kanvası (Dosyalar → Kartlar)'],
       akis: [
-        ['0–15', 'Ses VEYA poz projesi', 'Ses: “Arka plan gürültüsü” + “Alkış” + “Şıklatma” (Audio Project). Poz: “Dik oturuş / Kambur oturuş” (Pose Project).'],
-        ['15–25', 'Sistematik test', 'Görüntü modeline eğitimde kullanılmamış 20 yeni nesne/açı; doğru/yanlış tablosu → doğruluk %; karışıklık matrisi.'],
-        ['25–40', 'Dışa aktarım', 'Export Model → TensorFlow.js → Upload my model → bağlantıyı kopyala → Model Test Sayfası’nda çalıştır. İsteğe bağlı: Stretch3 + TM2Scratch.'],
-        ['40–50', 'STEM bağlantısı', 'Akıllı geri dönüşüm kutusu için ne gerekir? (kamera, mikrodenetleyici, TensorFlow Lite, servo motor). ML kanvasını güncelle.']
+        ['0–15', 'Sistematik test', 'Eğitimde kullanılmamış 20 yeni nesne/açı; “gerçek sınıf / tahmin” tablosu → doğruluk %; Under the hood → karışıklık matrisi.'],
+        ['15–25', 'İyileştir ve yeniden eğit', 'En çok karışan sınıf için yeni ve çeşitli örnekler ekle, sınıfları dengele, yeniden eğit, aynı testi tekrarla.'],
+        ['25–42', 'Dışa aktarım', 'Export Model → TensorFlow.js → Upload my model → bağlantıyı kopyala → Model Test Sayfası’nda çalıştır. TensorFlow ve TensorFlow Lite seçenekleri; isteğe bağlı Stretch3 + TM2Scratch.'],
+        ['42–50', 'STEM bağlantısı', 'Akıllı geri dönüşüm kutusu için ne gerekir? (kamera, mikrodenetleyici, TensorFlow Lite modeli, servo motor). ML Problem Kanvası’nı doldur.']
       ],
       adimlar: [
-        '<strong>Ses projesi:</strong> Audio Project → önce <strong>Background Noise</strong> sınıfına en az 20 örnek (her biri 1 sn) kaydedin → “Alkış” ve “Şıklatma” sınıflarına en az 8’er örnek → Train.',
-        '<strong>Poz projesi (alternatif):</strong> Pose Project → “Dik” ve “Kambur” sınıflarına webcam ile örnek → Train. (Yetişkin kursiyer kendi rızasıyla; görüntü tarayıcıda işlenir.)',
-        'Görüntü modeline dönün: eğitimde kullanmadığınız 20 nesne/açıyla deneyin; test tablosuna “gerçek sınıf / tahmin” yazın.',
-        'Doğruluk = doğru tahmin sayısı ÷ toplam deneme. En çok karışan sınıf çiftini belirleyin.',
+        'Drive’a kaydettiğiniz Teachable Machine projesini açın (☰ → <strong>Open project from Drive</strong>) ve modeli yeniden eğitin.',
+        'Eğitimde hiç kullanmadığınız 20 nesne/açıyla deneyin; test tablosuna her deneme için “gerçek sınıf / modelin tahmini” yazın.',
+        'Doğruluk = doğru tahmin sayısı ÷ toplam deneme. <strong>Training → Advanced → Under the hood</strong>’daki karışıklık matrisiyle karşılaştırın; en çok karışan sınıf çiftini belirleyin.',
+        'Karışan sınıflar için farklı açı, ışık ve arka planlarda yeni örnekler ekleyin; sınıflardaki örnek sayılarını dengeleyin; yeniden eğitip aynı 20 testi tekrarlayın. Doğruluk değişti mi?',
         '<strong>Export Model</strong> → <strong>Tensorflow.js</strong> sekmesi → <strong>Upload (shareable link)</strong> → <strong>Upload my model</strong> → çıkan bağlantıyı kopyalayın.',
-        'Bu sitenin <a href="araclar/tm-test.html" target="_blank" rel="noopener">Model Test Sayfası</a>’nı açın → bağlantıyı yapıştırın → <strong>Modeli yükle ve başlat</strong> → kamerayı izinleyin.',
-        'İsteğe bağlı: <a href="https://stretch3.github.io" target="_blank" rel="noopener">Stretch3</a> → Uzantı ekle → <strong>TM2Scratch</strong> → görüntü sınıflandırma modeli URL’sini girin → “Plastik görüldüğünde ‘Mavi kutuya at’ de” bloğunu kurun.',
-        'Diğer dışa aktarım seçeneklerini gösterin: <strong>Tensorflow</strong> (Keras) ve <strong>Tensorflow Lite</strong> (mobil/mikrodenetleyici için).'
+        'Bu sitenin <a href="araclar/tm-test.html" target="_blank" rel="noopener">Model Test Sayfası</a>’nı açın → bağlantıyı yapıştırın → <strong>Modeli yükle ve kamerayı başlat</strong>. Modeliniz artık Teachable Machine dışında, başka bir web sayfasında çalışıyor.',
+        'Diğer dışa aktarım biçimlerini inceleyin: <strong>Tensorflow</strong> (Keras) ve <strong>Tensorflow Lite</strong> (telefon ve mikrodenetleyiciler için).',
+        'İsteğe bağlı: <a href="https://stretch3.github.io" target="_blank" rel="noopener">Stretch3</a> → Uzantı ekle → <strong>TM2Scratch</strong> → model bağlantısını girin → “Plastik görüldüğünde ‘Mavi kutuya at’ de” bloğunu kurun.',
+        '<a href="araclar/kartlar.html#mlk" target="_blank" rel="noopener">ML Problem Kanvası</a>’nı “akıllı geri dönüşüm kutusu” için doldurun ve Padlet’e yükleyin.'
       ],
       istemler: [
         { baslik: 'Test sonuçlarını yorumla', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine modelimin 20 testlik sonuçları: Kâğıt 6/7 doğru, Plastik 5/7 doğru, Metal 6/6 doğru. Genel doğruluğu hesapla, en zayıf sınıfı belirt ve modeli iyileştirmek için veri toplama açısından 3 öneri ver.', not: 'Doğru cevap: 17/20 = %85; en zayıf sınıf Plastik (%71).' },
         { baslik: 'Modeli kullanan web sayfası kodu', arac: 'ChatGPT / Gemini / Claude', metin: 'Teachable Machine’den TensorFlow.js ile dışa aktardığım görüntü modelini kullanan basit bir HTML sayfası yaz. Sayfa web kamerasını açsın, her karede tahmin yapsın ve en yüksek olasılıklı sınıfı büyük harflerle, yüzdesiyle göstersin. Model bağlantım: [BAĞLANTI]. Kodu satır satır Türkçe yorumla.' },
         { baslik: 'STEM ürün tasarımı', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine ile eğittiğim atık sınıflandırma modelini okulda kullanılabilecek bir "akıllı geri dönüşüm kutusu" prototipine dönüştürmek istiyorum. Gerekli donanımı, yazılım akışını (kamera → model → karar → motor), tahmini maliyet kalemlerini ([DOĞRULANACAK] işaretli) ve öğrencilerin üstlenebileceği görevleri adım adım yaz.' }
       ],
-      urun: 'Doldurulmuş test tablosu (doğruluk %), paylaşılabilir model bağlantısı ve Model Test Sayfası’nda çalışan canlı demo; isteğe bağlı Scratch projesi.',
+      urun: 'İki turluk test tablosu (iyileştirme öncesi/sonrası doğruluk), paylaşılabilir model bağlantısı, Model Test Sayfası’nda çalışan canlı demo ve doldurulmuş ML Problem Kanvası.',
       notlar: [
+        'Program bu konuda <strong>tek bir örnek sınıflandırma modelinin eğitimi ve dışa aktarımını</strong> ister; bu yüzden iki ders aynı model üzerinde ilerler (4. ders eğitim, 5. ders test-iyileştirme-dışa aktarım).',
         'Dışa aktarım seçenekleri: <strong>Tensorflow.js</strong> (Upload ile paylaşılabilir bağlantı veya Download), <strong>Tensorflow</strong> (Keras/SavedModel), <strong>Tensorflow Lite</strong> (Floating point, Quantized, Edge TPU). Upload ile modelin kendisi Google sunucusunda barındırılır; bağlantıya sahip herkes kullanabilir.',
-        'Ses projesinde “Background Noise” sınıfı zorunludur ve en az 20 örnek ister; diğer sınıflar en az 8 örnek ister.',
         'Model Test Sayfası yalnızca <strong>görüntü</strong> modelleriyle çalışır; HTTPS üzerinden (GitHub Pages) açıldığında kamera izni istenir.',
         'Teachable Machine doğruluğu, kendi ayırdığı test verisiyle hesaplanır; gerçek ortamda başarı daha düşük olabilir. Bu nedenle “yeni örneklerle test” adımı kritik önemdedir.',
+        'Süre kalırsa genişletme (programın zorunlu kısmı değildir): Teachable Machine’in ses (Audio) ve poz (Pose) projeleri. Ses projesinde “Background Noise” sınıfı en az 20 örnek ister.',
         'TM2Scratch üçüncü taraf bir uzantıdır; erişilemezse bu adımı atlayın, Model Test Sayfası yeterlidir.'
       ],
       sorular: [
         ['20 testten 17’si doğruysa doğruluk kaçtır?', '%85.'],
+        ['Modeli iyileştirmek için veri açısından ne yapılabilir?', 'Karışan sınıflara farklı açı, ışık ve arka planda yeni örnekler eklemek ve sınıfları dengelemek.'],
         ['Teachable Machine modelini bir web sayfasında kullanmak için hangi dışa aktarım seçilir?', 'TensorFlow.js (Upload ile paylaşılabilir bağlantı).'],
         ['Modeli mikrodenetleyici/mobilde çalıştırmak için hangi biçim uygundur?', 'TensorFlow Lite.']
       ]
@@ -251,59 +262,59 @@ window.KURS.gunler.push({
 
     /* ---------------- 6. DERS ---------------- */
     {
-      id: 'g2s6', modul: 'M4', parca: '4/5', kisa: 'Orange I: ön işleme + görselleştirme',
-      baslik: 'Orange I: Veri Yükleme, Ön İşleme ve Görselleştirme',
-      ozet: 'Orange’ın widget mantığı tanıtılır. Sentetik öğrenci veri setindeki eksik değerler ve hatalı kayıtlar bulunup düzeltilir; dağılım, kutu ve saçılım grafikleriyle örüntüler incelenir; korelasyon–nedensellik farkı tartışılır.',
+      id: 'g2s6', modul: 'M4', parca: '4/5', kisa: 'Orange ile veri görselleştirme',
+      baslik: 'Orange ile Veri Görselleştirme',
+      ozet: 'Orange’ın widget mantığı tanıtılır. Önceki derste E-Tablolar’da verilen ön işleme kararları Orange’da uygulanır; ardından dağılım, kutu ve saçılım grafikleriyle verideki örüntüler görselleştirilir, korelasyon–nedensellik farkı tartışılır.',
       kazanimlar: [
-        'Orange’da widget’ları bağlayarak veri yükler ve tabloyu inceler.',
-        'Eksik değer, aykırı/hatalı değer ve yanlış rol gibi veri sorunlarını tespit edip giderir (Feature Statistics, Select Rows, Impute).',
-        'Özellik (feature), hedef (target) ve meta değişken rollerini belirler.',
-        'Dağılım, kutu ve saçılım grafikleriyle verideki örüntüleri yorumlar; korelasyon ile nedenselliği ayırt eder.'
+        'Orange’da widget’ları bağlayarak veri yükler; özellik (feature), hedef (target) ve meta rollerini belirler.',
+        'Önceki derste belirlenen ön işleme kararlarını Orange’da uygular (Feature Statistics, Select Rows, Impute).',
+        'Dağılım, kutu ve saçılım grafikleriyle verideki örüntüleri görselleştirir ve yorumlar.',
+        'Grafik bulgularında korelasyon ile nedenselliği ayırt eder.'
       ],
       araclar: ['orange', 'chatgpt'],
-      materyal: ['ogrenci_calisma_aliskanliklari.csv (Dosyalar)', 'Orange kurulu bilgisayarlar'],
+      materyal: ['ogrenci_calisma_aliskanliklari.csv (Dosyalar)', 'Önceki dersin veri temizleme günlüğü', 'Orange kurulu bilgisayarlar'],
       akis: [
-        ['0–8', 'Orange arayüzü', 'Kanvas, widget, bağlantı (veri akışı soldan sağa). Veri setinin <strong>sentetik</strong> olduğunu vurgulayın: 240 satır, 8 sütun (kayit_no kimlik/meta, 6 özellik, sonuc hedef).'],
-        ['8–20', 'Veriyi tanı', 'File → Data Table → Feature Statistics: eksik değerleri ve 25–30 saat uyku gibi hatalı kayıtları bul.'],
-        ['20–35', 'Ön işleme', 'File’da “sonuc” = target. Select Rows (uyku_saati 4–12 arası → 229 satır) → Impute (ortalama/en sık değer) → Data Table ile karşılaştır.'],
-        ['35–48', 'Görselleştirme', 'Distributions (calisma_saati, renk = sonuc), Box Plot (ekran_suresi, alt gruplar = sonuc), Scatter Plot (calisma_saati × odev_orani, renk = sonuc).'],
-        ['48–50', 'Yorum', '“Hangi değişkenler sonuçla ilişkili görünüyor? İlişki neden-sonuç mudur?”']
+        ['0–8', 'Orange arayüzü', 'Kanvas, widget, bağlantı (veri akışı soldan sağa). Veri seti <strong>sentetik</strong>: 240 satır, 8 sütun (kayit_no meta, 6 özellik, sonuc hedef).'],
+        ['8–18', 'Veriyi yükle ve hazırla', 'File → Data Table → Feature Statistics; veri temizleme günlüğündeki kararlar Orange’da: “sonuc” = target, Select Rows (uyku_saati 4–12 → 229 satır), Impute.'],
+        ['18–40', 'Görselleştirme', 'Distributions (calisma_saati, renk = sonuc), Box Plot (ekran_suresi, alt gruplar = sonuc), Scatter Plot (calisma_saati × odev_orani, renk = sonuc; Find Informative Projections).'],
+        ['40–50', 'Grafik okuma ve yorum', 'Her grafik için bir bulgu cümlesi. “Hangi değişkenler sonuçla ilişkili görünüyor? İlişki neden-sonuç mudur?”']
       ],
       adimlar: [
         'Orange’ı açın → <strong>New</strong>. Soldaki <strong>Data</strong> grubundan <strong>File</strong> widget’ını kanvasa sürükleyin; çift tıklayın → klasör simgesi → <code>ogrenci_calisma_aliskanliklari.csv</code>.',
         'File penceresindeki sütun listesinde <strong>sonuc</strong> satırının <strong>Role</strong> değerini <strong>target</strong> yapın → <strong>Apply</strong>.',
-        'File’ın sağ kenarından sürükleyerek <strong>Data Table</strong> ve <strong>Feature Statistics</strong> widget’larını bağlayın. Feature Statistics’te <strong>Missing</strong> ve <strong>Max</strong> sütunlarına bakın: eksik değerler hangi sütunlarda? <code>uyku_saati</code> en büyük değeri kaç?',
-        'File’a <strong>Select Rows</strong> bağlayın → koşul: <code>uyku_saati</code> <strong>is between</strong> <code>4</code> ve <code>12</code>. Bu koşul hem hatalı kayıtları (0, 25, 30) hem de uyku değeri eksik 8 satırı ayırır: <strong>Matching Data</strong> çıkışında <strong>229</strong> satır kalmalıdır. (Karar: uyku verisi eksik/hatalı satırları çıkarıyoruz; diğer sütunlardaki eksikleri dolduracağız.)',
-        'Select Rows → <strong>Impute</strong> (Transform grubu) → varsayılan yöntem <strong>Average/Most frequent</strong> → Impute’a yeni bir <strong>Data Table</strong> bağlayın; eksik hücre kaldı mı?',
+        'File’a <strong>Data Table</strong> ve <strong>Feature Statistics</strong> bağlayın. <strong>Missing</strong>, <strong>Min</strong> ve <strong>Max</strong> sütunlarını E-Tablolar’da bulduklarınızla karşılaştırın.',
+        'File’a <strong>Select Rows</strong> bağlayın → koşul: <code>uyku_saati</code> <strong>is between</strong> <code>4</code> ve <code>12</code>. Bu koşul hatalı kayıtları (0, 25, 30) ve uyku değeri eksik 8 satırı ayırır: <strong>Matching Data</strong> çıkışında <strong>229</strong> satır kalmalıdır.',
+        'Select Rows → <strong>Impute</strong> (Transform grubu) → <strong>Average/Most frequent</strong> → Impute’a yeni bir <strong>Data Table</strong> bağlayın; eksik hücre kaldı mı?',
         'Impute → <strong>Distributions</strong>: değişken <code>calisma_saati</code>, <strong>Split by</strong> = <code>sonuc</code>.',
         'Impute → <strong>Box Plot</strong>: değişken <code>ekran_suresi</code>, <strong>Subgroups</strong> = <code>sonuc</code>. Medyanları karşılaştırın.',
-        'Impute → <strong>Scatter Plot</strong>: X = <code>calisma_saati</code>, Y = <code>odev_orani</code>, <strong>Color</strong> = <code>sonuc</code>. İsterseniz <strong>Find Informative Projections</strong> düğmesini deneyin.',
-        'İş akışını kaydedin: <strong>File → Save As</strong> → <code>grup-adi.ows</code> (bir sonraki derste devam edilecek).'
+        'Impute → <strong>Scatter Plot</strong>: X = <code>calisma_saati</code>, Y = <code>odev_orani</code>, <strong>Color</strong> = <code>sonuc</code>. <strong>Find Informative Projections</strong> düğmesini deneyin.',
+        'Her grafik için grubunuzda bir bulgu cümlesi yazın; birini “Bu bir korelasyondur çünkü…” diye başlatın.',
+        'İş akışını kaydedin: <strong>File → Save As</strong> → <code>grup-adi.ows</code> (karar ağacı dersinde devam edilecek).'
       ],
       istemler: [
-        { baslik: 'Veri kalitesi sorunlarını yorumla', arac: 'ChatGPT / Gemini', metin: 'Orange’da bir veri setinin Feature Statistics çıktısı aşağıda. Hangi sütunlarda veri kalitesi sorunu var (eksik değer, mantıksız değer, aykırı değer)? Her sorun için Orange’da hangi widget ile nasıl çözebileceğimi adım adım yaz.\n[ÇIKTIYI YAPIŞTIRIN veya ÖZETLEYİN]' },
+        { baslik: 'Grafiği yorumla', arac: 'ChatGPT / Gemini', metin: 'Orange’da çizdiğim grafiğin açıklaması: [ör. Box Plot – ekran_suresi, "Başarılı" grubunun medyanı yaklaşık 3, "Destek Gerekli" grubunun medyanı yaklaşık 4,5 saat]. Bu grafikten çıkarılabilecek 3 bulguyu ve çıkarılamayacak 2 yargıyı yaz; grafiği öğrencilere okuturken sorulacak 3 soru öner.' },
         { baslik: 'Korelasyon mu, nedensellik mi?', arac: 'ChatGPT / Gemini', metin: 'Box Plot’ta "Destek Gerekli" grubundaki öğrencilerin ekran süresi medyanı "Başarılı" gruptan daha yüksek çıktı. Bu bulgudan hangi sonuçları çıkarabilirim, hangilerini çıkaramam? Korelasyon ile nedensellik farkını ve olası karıştırıcı değişkenleri öğretmenlere örnekle açıkla.' },
-        { baslik: 'Veri setini öğrencilerle kullan', arac: 'ChatGPT / Gemini', metin: '[Lise] öğrencileriyle Orange kullanarak 2 ders saatlik bir veri okuryazarlığı etkinliği planla. Kişisel veri içermeyen, açık bir veri seti öner (ör. hava durumu, enerji tüketimi, nüfus) ve öğrencilerin cevaplayacağı 5 araştırma sorusu yaz.' }
+        { baslik: 'Veri setini öğrencilerle kullan', arac: 'ChatGPT / Gemini', metin: '[Lise] öğrencileriyle Orange kullanarak 2 ders saatlik bir veri görselleştirme etkinliği planla. Kişisel veri içermeyen, açık bir veri seti öner (ör. hava durumu, enerji tüketimi, nüfus) ve öğrencilerin grafiklerle cevaplayacağı 5 araştırma sorusu yaz.' }
       ],
-      urun: 'Ön işlenmiş veri ve 3 grafik içeren Orange iş akışı (.ows) + grubun 3 bulgu cümlesi (biri “bu bir korelasyondur çünkü…” ile başlayan).',
+      urun: 'Ön işlenmiş veri ve 3 grafik içeren Orange iş akışı (.ows) + grubun 3 bulgu cümlesi (biri “Bu bir korelasyondur çünkü…” ile başlayan).',
       notlar: [
-        'Veri seti <strong>sentetiktir</strong>: bilerek eksik değerler (uyku_saati 8, odev_orani 10, ekran_suresi 6 hücre) ve 3 hatalı kayıt (uyku_saati = 25, 30, 0) içerir. <code>kayit_no</code> metin olduğu için Orange onu otomatik olarak <strong>meta</strong> rolüne atar; <code>sonuc</code> sütununu ise elle <strong>target</strong> yapmak gerekir (Orange hedefi kendiliğinden seçmez). Gerçek öğrenci verisiyle böyle bir analiz KVKK ve MEB etik düzenlemeleri açısından ciddi izin ve önlem gerektirir; 3. gün etik derste dönülecek.',
+        'Veri seti <strong>sentetiktir</strong>: bilerek eksik değerler (uyku_saati 8, odev_orani 10, ekran_suresi 6 hücre) ve 3 hatalı kayıt (uyku_saati = 25, 30, 0) içerir. <code>kayit_no</code> metin olduğu için Orange onu otomatik olarak <strong>meta</strong> rolüne atar; <code>sonuc</code> sütununu ise elle <strong>target</strong> yapmak gerekir (Orange hedefi kendiliğinden seçmez). Gerçek öğrenci verisiyle böyle bir analiz KVKK ve MEB etik düzenlemeleri açısından izin ve önlem gerektirir; 3. gün etik derste dönülecek.',
+        'Bu ders programdaki “Orange ile Veri Görselleştirme” konusudur; ön işleme kısmı önceki derste verilen kararların uygulanmasıyla sınırlı tutulur (10 dk), ağırlık görselleştirmededir.',
         'Orange arayüzü İngilizcedir. Widget adlarını tahtaya Türkçe karşılıklarıyla yazın: File (Dosya), Data Table (Veri tablosu), Feature Statistics (Özellik istatistikleri), Select Rows (Satır seç), Impute (Eksik doldur), Distributions (Dağılımlar), Box Plot (Kutu grafiği), Scatter Plot (Saçılım grafiği).',
-        'Orange’da widget’lar arasındaki çizgiye çift tıklayarak hangi çıkışın hangi girişe gittiğini değiştirebilirsiniz.',
-        'Hızlı kursiyerler için ek görev: <strong>Data → Datasets</strong> widget’ından “Titanic” veya “Heart disease” veri setini açıp aynı adımları uygulamak.',
-        'Orange açılmazsa B planı: veri setini Google E-Tablolar’a aktarıp filtre, ortalama ve grafik özellikleriyle aynı soruları yanıtlayın.'
+        'Hızlı kursiyerler için ek görev: <strong>Data → Datasets</strong> widget’ından “Titanic” veya “Heart disease” veri setini açıp aynı grafikleri çizmek.',
+        'Orange açılmazsa B planı: Google E-Tablolar’da <strong>Ekle → Grafik</strong> ile histogram ve dağılım grafiği çizip aynı soruları yanıtlayın.'
       ],
       sorular: [
-        ['Eksik değerleri doldurmak için Orange’da hangi widget kullanılır?', 'Impute.'],
         ['Hedef (target) değişken nedir?', 'Modelin tahmin etmeye çalıştığı sütun (burada “sonuc”).'],
+        ['Kutu grafiğinde ortadaki çizgi neyi gösterir?', 'Medyanı (ortanca değeri).'],
         ['“Ekran süresi yüksek olanların başarısı düşük” bulgusu ekran süresinin başarıyı düşürdüğünü kanıtlar mı?', 'Hayır; bu bir korelasyondur, nedensellik için deneysel tasarım gerekir; başka değişkenler etkili olabilir.']
       ]
     },
 
     /* ---------------- 7. DERS ---------------- */
     {
-      id: 'g2s7', modul: 'M4', parca: '5/5', kisa: 'Orange II: karar ağacı + değerlendirme',
-      baslik: 'Orange II: Karar Ağacı Modeli, Test ve Değerlendirme',
+      id: 'g2s7', modul: 'M4', parca: '5/5', kisa: 'Orange ile karar ağacı',
+      baslik: 'Orange ile Karar Ağacı Uygulaması',
       ozet: 'Karar ağacı önce kâğıt üzerinde “piknik” verisiyle elle kurulur, sonra Orange’da hem piknik hem öğrenci veri setiyle eğitilir. Çapraz doğrulama, karışıklık matrisi ve aşırı öğrenme deneyi yapılır; modelin etik kullanımı tartışılır.',
       kazanimlar: [
         'Karar ağacının “en ayırt edici soruyu sorarak bölme” mantığını açıklar.',
@@ -353,8 +364,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 8. DERS ---------------- */
     {
-      id: 'g2s8', modul: 'M5', parca: '1/2', kisa: 'Yapay sinir ağları',
-      baslik: 'Yapay Sinir Ağları: Nöron, Katman, Ağırlık ve Öğrenme',
+      id: 'g2s8', modul: 'M5', parca: '1/2', kisa: 'Yapay sinir ağlarının temel yapısı',
+      baslik: 'Yapay Sinir Ağlarının Temel Yapısı',
       ozet: '“İnsan sinir ağı” etkinliğiyle yapay nöronun girdi–ağırlık–toplam–aktivasyon mantığı kâğıt üzerinde hesaplanır. TensorFlow Playground’da katman, nöron, öğrenme oranı ve aktivasyonun öğrenmeye etkisi görev kartlarıyla keşfedilir.',
       kazanimlar: [
         'Yapay nöronun girdi, ağırlık, toplama, eşik/aktivasyon ve çıktı bileşenlerini açıklar.',

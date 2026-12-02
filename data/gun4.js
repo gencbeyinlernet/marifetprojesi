@@ -1,62 +1,116 @@
 /* 4. GÜN – Proje temelleri ve PDY, fon kuruluşları, MÇY: sorun ağacı, MÇM, faaliyet planı ve bütçe, ekip ve iletişim */
 window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
-  no: 4, renk: 'g4', kisa: 'Proje Döngüsü ve MÇY',
-  baslik: 'Proje Döngüsü Yönetimi, Fon Kuruluşları ve Mantıksal Çerçeve Yaklaşımı',
-  ozet: 'Gruplar YZ bölümünde ürettikleri temayı gerçek bir proje teklifine dönüştürmeye başlar: PDY aşamaları, fon kuruluşları ve çağrı analizi, paydaş analizi, sorun ve amaç ağacı, Mantıksal Çerçeve Matrisi, faaliyet planı (Gantt) ve bütçe; gün ekip, iletişim ve görünürlük planıyla biter. YZ her adımda “eleştirel yardımcı” olarak kullanılır, kararları grup verir.',
-  urunler: ['Fon karşılaştırma tablosu ve çağrı analiz kartı', 'Paydaş analizi ve etki–ilgi matrisi', 'Sorun ağacı ve amaç ağacı (Mermaid diyagramı)', 'Mantıksal Çerçeve Matrisi (4×4)', 'Gantt şeması ve faaliyet bazlı bütçe', 'RACI matrisi ve iletişim-görünürlük planı'],
+  no: 4, renk: 'g4', kisa: 'Proje Temelleri, PDY, MÇY',
+  baslik: 'Proje Temelleri ve PDY Aşamaları · Mantıksal Çerçeve Yaklaşımı ve Tasarım · Proje Ekip Yönetimi',
+  ozet: 'Gruplar YZ bölümünde ürettikleri temayı gerçek bir proje teklifine dönüştürmeye başlar: proje kavramı, PDY aşamaları (paydaş analiziyle), ulusal ve uluslararası fon kuruluşları, sorun ağacı ve ihtiyaç analizi, Mantıksal Çerçeve Matrisi, faaliyet planlaması ve bütçe; gün proje ekip yönetimi, iletişim ve görünürlükle biter. YZ her adımda “eleştirel yardımcı” olarak kullanılır, kararları grup verir.',
+  urunler: ['Proje fikri kartı', 'Paydaş analizi ve etki–ilgi matrisi, PDY yol haritası', 'Fon karşılaştırma tablosu ve çağrı analiz kartı', 'Sorun ağacı ve amaç ağacı (Mermaid diyagramı)', 'Mantıksal Çerçeve Matrisi (4×4)', 'Gantt şeması ve faaliyet bazlı bütçe', 'RACI matrisi ve iletişim-görünürlük planı'],
   hazirlik: ['Proje Şablonları.xlsx ortak klasörde (her grup bir kopya)', 'Güncel çağrı/rehber PDF’leri: TÜBİTAK 2204-A/B ve 4006, ilinizdeki kalkınma ajansı, Erasmus+ Program Rehberi', 'Flipchart, 3 renk yapışkan not, kalın kalem', '“Başarısız Okul Projesi” vaka metni yazdırıldı'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
-      id: 'g4s1', modul: 'M8', parca: '1/3', kisa: 'Proje kavramı ve PDY',
-      baslik: 'Proje Kavramı ve Proje Döngüsü Yönetimi (PDY) Aşamaları',
-      ozet: 'Projeyi rutin işten ayıran özellikler, üçlü kısıt ve PDY aşamaları işlenir. “Başarısız Okul Projesi” vakasındaki sorunlar PDY aşamalarına göre sınıflandırılır; gruplar temalarındaki proje fikrini netleştirir.',
+      id: 'g4s1', modul: 'M8', parca: '1/3', kisa: 'Proje kavramı',
+      baslik: 'Proje Kavramı',
+      ozet: 'Projenin tanımı ve onu rutin işten ayıran özellikler, üçlü kısıt ve başarılı proje ölçütleri işlenir. Okullarda yürütülen proje türleri örneklerle tanınır; gruplar YZ bölümünde çalıştıkları temada bir proje fikri belirler.',
       kazanimlar: [
-        'Projeyi rutin işten ayıran özellikleri (geçici, özgün, amaç odaklı, sınırlı kaynaklı) açıklar.',
+        'Proje kavramını tanımlar; projeyi rutin işten ayıran özellikleri (geçici, özgün, amaç odaklı, sınırlı kaynaklı) açıklar.',
         'Üçlü kısıtı (kapsam–zaman–maliyet) ve kaliteyle ilişkisini örneklendirir.',
-        'PDY aşamalarını (analiz/tanımlama, planlama/formülasyon, uygulama, izleme-değerlendirme) ve her aşamanın çıktılarını sıralar.',
-        'Başarısız bir projedeki sorunları PDY aşamalarındaki eksikliklerle ilişkilendirir.'
+        'Okullarda yürütülen proje türlerini (öğrenci araştırma projesi, okul geliştirme, hareketlilik, ortaklık, sosyal sorumluluk) örneklerle tanır.',
+        'Grup temasında bir proje fikrini çalışma başlığı, hedef kitle ve çözülecek sorunla tanımlar.'
       ],
-      araclar: ['padlet', 'mentimeter', 'chatgpt', 'gemini'],
-      materyal: ['“Proje mi, rutin iş mi?” 10 örnek (aşağıda)', 'Başarısız Okul Projesi vaka metni'],
+      araclar: ['mentimeter', 'padlet', 'chatgpt', 'gemini'],
+      materyal: ['“Proje mi, rutin iş mi?” 10 örnek (eğitmen notlarında)', 'Proje fikri kartı: çalışma başlığı · sorun · hedef kitle · beklenen sonuç · süre'],
       akis: [
         ['0–8', 'Proje mi, rutin iş mi?', 'Mentimeter ile 10 örnek oylanır: okul bahçesine sera kurmak, her sabah yoklama almak, 6 aylık okuma kampanyası, haftalık nöbet, Erasmus+ öğretmen hareketliliği…'],
-        ['8–22', 'Kavramlar', 'Proje tanımı, üçlü kısıt (kapsam–zaman–maliyet; ortada kalite). PDY: AB yaklaşımında programlama → tanımlama → formülasyon → finansman → uygulama → değerlendirme/denetim; kursta 4 aşama: Analiz – Planlama – Uygulama – Değerlendirme.'],
-        ['22–40', 'Vaka: Başarısız Okul Projesi', 'Gruplar sorunları bulur ve aşamalara yerleştirir; her sorun için önleyici tedbir yazar.'],
-        ['40–50', 'Grup proje fikri', 'YZ bölümündeki tema → çalışma başlığı, hedef kitle, çözülecek sorun, olası fon türü. Padlet’e yaz.']
+        ['8–20', 'Proje kavramı ve üçlü kısıt', 'Tanım ve özellikler; kapsam–zaman–maliyet üçgeni ve ortada kalite; başarılı proje ölçütleri (zamanında, bütçesinde, kapsamında, amacına ulaşmış).'],
+        ['20–35', 'Okulda proje türleri ve üçlü kısıt senaryosu', 'Öğrenci araştırma projesi, okul geliştirme projesi, öğretmen/öğrenci hareketliliği, eTwinning ortaklığı, sosyal sorumluluk projesi; gruplar “bütçe %30 kesildi” senaryosunu tartışır.'],
+        ['35–50', 'Grup proje fikri', 'YZ bölümündeki tema → 3 fikir → 1 seçim; proje fikri kartı Padlet’e.']
       ],
       adimlar: [
-        'Mentimeter’da çoktan seçmeli (Proje / Rutin iş) sorularla 10 örneği oylatın; tartışmalı olanları konuşun.',
-        'Üçlü kısıtı bir üçgenle çizin: “Bütçe azalırsa kapsam veya süre ne olur?” sorusunu tartışın.',
-        'Vaka metnini (eğitmen notlarında) dağıtın; gruplar sorunları yapışkan notlara yazıp 4 aşamalı tabloya yapıştırsın.',
-        '“Vakayı PDY’ye göre sınıflandır” istemiyle kendi analizlerini karşılaştırsınlar: YZ neyi farklı gördü?',
-        '“Tema → proje fikri” istemiyle 3 fikir üretip birini seçsinler; Padlet’e “çalışma başlığı + hedef kitle + sorun” yazsınlar.'
+        'Mentimeter’daki 10 işi “proje” veya “rutin iş” olarak oylayın; tartışmalı olanların gerekçesini söyleyin.',
+        'Projenin dört özelliğini (geçici, özgün, amaç odaklı, sınırlı kaynaklı) kendi okulunuzdan bir örnek üzerinde gösterin.',
+        '“Üçlü kısıt senaryosu” istemiyle bir vaka üretin ya da eğitmenin verdiği senaryoyu kullanın: Bütçe azalınca kapsam, süre ve kaliteye ne olur? Grubunuzun tercihini gerekçelendirin.',
+        '“Okulda proje türleri” istemiyle her proje türü için bir örnek inceleyin: amacı, süresi, kaynağı ve çıktısı ne?',
+        '“Tema → proje fikri” istemiyle 3 fikir üretin, birini seçin.',
+        'Proje fikri kartını (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) doldurup Padlet’e ekleyin. Bu fikir 4–5. gün boyunca tam bir proje teklifine dönüşecek.'
       ],
       istemler: [
-        { baslik: 'Vakayı PDY’ye göre sınıflandır', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki başarısız okul projesi vakasındaki sorunları Proje Döngüsü Yönetimi aşamalarına (Analiz, Planlama, Uygulama, Değerlendirme) göre sınıflandır. Her sorun için o aşamada alınabilecek önleyici bir tedbir yaz.\nTablo: Sorun | PDY aşaması | Önleyici tedbir.\nVaka: [VAKA METNİ]' },
-        { baslik: 'Tema → proje fikri', arac: 'ChatGPT / Gemini', metin: 'Grubumuzun teması "[Afet Bilinci]". Bir [ortaokulda] uygulanabilecek 6–12 ay süreli 3 proje fikri öner. Her biri için: çalışma başlığı, hedef kitle, çözülecek sorun, beklenen sonuç, YZ’nin projede nasıl kullanılabileceği ve uygun olabilecek fon türü (TÜBİTAK, kalkınma ajansı, Erasmus+, okul/belediye desteği). Fon uygunluğunu [DOĞRULANACAK] olarak işaretle.' },
-        { baslik: 'Üçlü kısıt senaryosu', arac: 'ChatGPT / Gemini', metin: 'Bir okul projesinde bütçe %30 kesildi ve süre değişmedi. Kapsam ve kalite açısından proje ekibinin seçeneklerini tartışan, öğretmenlere yönelik kısa bir vaka sorusu ve 3 farklı çözüm yaklaşımı yaz.' }
+        { baslik: 'Üçlü kısıt senaryosu', arac: 'ChatGPT / Gemini', metin: 'Bir okul projesinde bütçe %30 kesildi ve süre değişmedi. Kapsam ve kalite açısından proje ekibinin seçeneklerini tartışan, öğretmenlere yönelik kısa bir vaka sorusu ve 3 farklı çözüm yaklaşımı yaz. Gerçek kurum adı kullanma.' },
+        { baslik: 'Okulda proje türleri', arac: 'ChatGPT / Gemini', metin: 'Okullarda yürütülebilecek 5 proje türü için (öğrenci araştırma projesi, okul geliştirme projesi, öğretmen/öğrenci hareketliliği, okullar arası ortaklık, sosyal sorumluluk projesi) birer kısa örnek ver. Tablo: Proje türü | Örnek | Amaç | Tipik süre | Kaynak türü | Somut çıktı. Gerçek okul/kişi adı kullanma.' },
+        { baslik: 'Tema → proje fikri', arac: 'ChatGPT / Gemini', metin: 'Grubumuzun teması "[Afet Bilinci]". Bir [ortaokulda] uygulanabilecek 6–12 ay süreli 3 proje fikri öner. Her biri için: çalışma başlığı, hedef kitle, çözülecek sorun, beklenen sonuç ve YZ’nin projede nasıl kullanılabileceği.' }
       ],
-      urun: 'Vaka analiz tablosu (sorun–aşama–tedbir) ve grubun proje fikri kartı (çalışma başlığı, hedef kitle, sorun, olası fon).',
+      urun: 'Grubun proje fikri kartı (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) ve üçlü kısıt senaryosuna verilen gerekçeli yanıt.',
       notlar: [
-        '<strong>Vaka metni (dağıtın):</strong> “Bir ortaokul, ‘Akıllı Sera’ projesi için kalkınma ajansına başvurdu ve destek aldı. İhtiyaç analizi yapılmamış, öğrencilerin ilgisi ölçülmemişti. Bütçede sera bakımı ve elektrik giderleri yoktu. Faaliyetlerin sorumluları yazılmamıştı. Proje koordinatörü ikinci ayda başka okula atandı ve yerine kimse belirlenmedi. Sensörler üç ay geç geldi; takvimde hiç tampon süre yoktu. Göstergeler ‘farkındalık artacak’ gibi ölçülemez ifadelerdi. Ara rapor yazılmadı. Proje bitince sera kullanılmadı ve bir yıl sonra söküldü.”',
-        '<strong>Beklenen eşleştirme:</strong> ihtiyaç analizi yok → Analiz · bakım/elektrik bütçesi, sorumlular, tampon süre, ölçülemez göstergeler → Planlama · koordinatörün ayrılması ve tedarik gecikmesinin yönetilememesi → Uygulama (risk yönetimi) · ara rapor yok, sera kullanılmadı → Değerlendirme ve sürdürülebilirlik.',
+        '<strong>Tanım:</strong> Proje, belirli bir amaca ulaşmak için başlangıcı ve bitişi belli, sınırlı kaynaklarla yürütülen ve özgün bir ürün, hizmet ya da sonuç ortaya koyan geçici bir çabadır.',
         '<strong>Proje mi, rutin iş mi?</strong> Sera kurmak, 6 aylık okuma kampanyası, Erasmus+ hareketliliği, bilim fuarı düzenlemek → proje (başlangıcı/bitişi belli, özgün çıktı). Yoklama, nöbet, aylık zümre toplantısı, ders programı hazırlamak → rutin iş.',
-        'Avrupa Komisyonu’nun PDY rehberi döngüyü genellikle programlama, tanımlama, formülasyon, (finansman), uygulama ve değerlendirme-denetim olarak verir; kursun resmî programı bunu Analiz–Planlama–Uygulama–Değerlendirme olarak sadeleştirir. Sınav sorularında bu 4 aşamayı esas alın.',
+        '<strong>Üçlü kısıt:</strong> kapsam, zaman ve maliyet birbirine bağlıdır; biri değişince en az biri daha değişir ya da kalite etkilenir.',
+        'Bu ders yalnızca “Proje Kavramı” konusudur; PDY aşamaları bir sonraki derste, fon kuruluşları üçüncü derste işlenir.',
         'Bu andan itibaren her grup, Proje Şablonları.xlsx dosyasının kendi kopyasında çalışır (dosyadaki doldurulmuş örnek, beklenen düzeyi gösterir).'
       ],
       sorular: [
         ['Projeyi rutin işten ayıran iki temel özellik nedir?', 'Belirli bir başlangıç ve bitişinin olması (geçicilik) ve özgün bir amaç/çıktıya yönelmesi.'],
         ['Üçlü kısıtın ögeleri nelerdir?', 'Kapsam, zaman, maliyet (kalite bunların dengesine bağlıdır).'],
-        ['Ölçülemeyen göstergeler PDY’nin hangi aşamasındaki bir eksikliktir?', 'Planlama.']
+        ['Bütçe azalırsa projede hangi seçenekler vardır?', 'Kapsamı daraltmak, süreyi uzatmak veya kaliteden ödün vermek; ek kaynak bulmak.']
       ]
     },
 
     /* ---------------- 2. DERS ---------------- */
     {
-      id: 'g4s2', modul: 'M8', parca: '2/3', kisa: 'Ulusal ve uluslararası fonlar',
-      baslik: 'Ulusal ve Uluslararası Fon Kuruluşları: TÜBİTAK, TEKNOFEST, Kalkınma Ajansları, Erasmus+',
+      id: 'g4s2', modul: 'M8', parca: '2/3', kisa: 'PDY aşamaları',
+      baslik: 'Proje Döngüsü Yönetimi (PDY) Aşamaları: Analiz, Planlama, Uygulama, Değerlendirme',
+      ozet: 'PDY’nin dört aşaması; her aşamanın temel sorusu, araçları ve çıktıları işlenir. “Başarısız Okul Projesi” vakasındaki sorunlar aşamalara göre sınıflandırılır. Analiz aşamasının ilk aracı olarak gruplar kendi projelerinin paydaş analizini yapar.',
+      kazanimlar: [
+        'PDY’nin dört aşamasını (Analiz, Planlama, Uygulama, Değerlendirme) ve her aşamanın temel sorusunu, araçlarını ve çıktılarını açıklar.',
+        'Başarısız bir projedeki sorunları PDY aşamalarındaki eksikliklerle ilişkilendirir ve önleyici tedbir önerir.',
+        'Analiz aşamasının ilk adımı olarak paydaş analizi yapar ve paydaşları etki–ilgi matrisinde önceliklendirir.'
+      ],
+      araclar: ['padlet', 'chatgpt', 'gemini', 'sheets'],
+      materyal: ['PDY aşama tablosu (aşağıda)', 'Başarısız Okul Projesi vakası (aşağıda)', 'Proje Şablonları.xlsx → “1 Paydaş Analizi”', 'Yapışkan notlar (4 renk)'],
+      akis: [
+        ['0–12', 'PDY döngüsü', 'Aşama | Temel soru | Araçlar | Çıktı tablosu. Analiz → Planlama → Uygulama → Değerlendirme ve yeniden Analiz.'],
+        ['12–30', 'Vaka: Başarısız Okul Projesi', 'Gruplar sorunları dört aşamaya yerleştirir ve her biri için önleyici tedbir yazar.'],
+        ['30–45', 'Analiz aşaması: paydaş analizi', 'Kendi projeniz için paydaş listesi → paydaş analizi tablosu → etki–ilgi matrisi.'],
+        ['45–50', 'Yol haritası', 'Aşamaların kursun kalan dersleriyle eşleşmesi: Analiz (sorun ağacı), Planlama (MÇM, faaliyet, bütçe), Uygulama (ekip, iletişim, risk), Değerlendirme (izleme-değerlendirme, etki).']
+      ],
+      adimlar: [
+        'PDY aşama tablosunu inceleyin; her aşamanın temel sorusunu kendi cümlenizle söyleyin.',
+        'Vakayı okuyun. Sorunları yapışkan notlara yazıp Analiz – Planlama – Uygulama – Değerlendirme sütunlarına yapıştırın; her sorun için bir önleyici tedbir yazın.',
+        'Analizinizi “Vakayı PDY’ye göre sınıflandır” istemiyle karşılaştırın: YZ neyi farklı gördü?',
+        'Kendi projeniz için aklınıza gelen tüm paydaşları yazın; “Paydaş analizi” istemiyle eksikleri kontrol edin (okulunuzun gerçek bağlamını düşünün: kantin, servis, muhtarlık…).',
+        'Proje Şablonları.xlsx → “1 Paydaş Analizi” sayfasını doldurun: Paydaş | Tür | Beklenti | Etki | İlgi | Katılım stratejisi.',
+        'Paydaşları etki–ilgi matrisine yerleştirin: Yakından yönet · Memnun tut · Bilgilendir · İzle.',
+        '“PDY yol haritası” istemiyle projeniz için dört aşamada yapılacak başlıca işleri çıkarın ve Padlet’e ekleyin.'
+      ],
+      ek: '<div class="bilgi"><strong>PDY aşama tablosu</strong><div class="tablo-sar" style="margin-top:8px"><table><thead><tr><th>Aşama</th><th>Temel soru</th><th>Araçlar</th><th>Çıktı</th></tr></thead><tbody>' +
+        '<tr><td><strong>Analiz</strong></td><td>Sorun ne, kimin sorunu, neden?</td><td>Paydaş analizi, sorun ağacı, ihtiyaç analizi, amaç ağacı</td><td>Kanıtlanmış sorun ve proje fikri</td></tr>' +
+        '<tr><td><strong>Planlama</strong></td><td>Ne yapacağız, nasıl, ne zaman, kaça?</td><td>Mantıksal çerçeve matrisi, faaliyet planı (Gantt), bütçe, risk analizi</td><td>Proje teklifi</td></tr>' +
+        '<tr><td><strong>Uygulama</strong></td><td>Plana göre ilerliyor muyuz?</td><td>Ekip yönetimi (RACI), iletişim ve görünürlük, risk yönetimi, izleme</td><td>Faaliyet çıktıları, ara raporlar</td></tr>' +
+        '<tr><td><strong>Değerlendirme</strong></td><td>Amaca ulaştık mı, ne değişti?</td><td>Göstergeler, değerlendirme ölçütleri, etki analizi</td><td>Final raporu, öğrenilen dersler, sürdürülebilirlik</td></tr>' +
+        '</tbody></table></div></div>' +
+        '<div class="bilgi"><strong>Vaka: Başarısız Okul Projesi</strong><br>“Bir ortaokul, ‘Akıllı Sera’ projesi için kalkınma ajansına başvurdu ve destek aldı. İhtiyaç analizi yapılmamış, öğrencilerin ilgisi ölçülmemişti. Bütçede sera bakımı ve elektrik giderleri yoktu. Faaliyetlerin sorumluları yazılmamıştı. Proje koordinatörü ikinci ayda başka okula atandı ve yerine kimse belirlenmedi. Sensörler üç ay geç geldi; takvimde hiç tampon süre yoktu. Göstergeler ‘farkındalık artacak’ gibi ölçülemez ifadelerdi. Ara rapor yazılmadı. Proje bitince sera kullanılmadı ve bir yıl sonra söküldü.”</div>',
+      istemler: [
+        { baslik: 'Vakayı PDY’ye göre sınıflandır', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki başarısız okul projesi vakasındaki sorunları Proje Döngüsü Yönetimi aşamalarına (Analiz, Planlama, Uygulama, Değerlendirme) göre sınıflandır. Her sorun için o aşamada alınabilecek önleyici bir tedbir yaz.\nTablo: Sorun | PDY aşaması | Önleyici tedbir.\nVaka: [VAKA METNİ]' },
+        { baslik: 'Paydaş analizi', arac: 'ChatGPT / Gemini', metin: 'Proje fikrimiz: [FİKİR]. Bu proje için olası paydaşları listele ve tabloya koy: Paydaş | Tür (hedef grup / nihai yararlanıcı / ortak / karar verici / destekleyici / olası engelleyici) | Beklentisi | Projeye etkisi (Yüksek/Orta/Düşük) | İlgisi (Yüksek/Orta/Düşük) | Katılım stratejisi.\nBizim listemizde olmayanları özellikle belirt. Bizim listemiz: [LİSTE]' },
+        { baslik: 'PDY yol haritası', arac: 'ChatGPT / Gemini', metin: 'Proje fikrimiz: [FİKİR]. Bu proje için PDY’nin dört aşamasında (Analiz, Planlama, Uygulama, Değerlendirme) yapılacak başlıca işleri, kullanılacak araçları ve her aşamanın çıktısını tablo hâlinde ver. Tarih ve tutar yazma.' }
+      ],
+      urun: 'Vaka analiz tablosu (sorun–aşama–tedbir), grubun paydaş analizi ve etki–ilgi matrisi, projenin PDY yol haritası.',
+      notlar: [
+        'Programdaki aşamalar: <strong>Analiz, Planlama, Uygulama, Değerlendirme</strong>. Avrupa Komisyonu’nun PDY rehberi döngüyü daha ayrıntılı (programlama, tanımlama, formülasyon, finansman, uygulama, değerlendirme-denetim) verir; sınavda programdaki dört aşamayı esas alın.',
+        '<strong>Vaka beklenen eşleştirme:</strong> ihtiyaç analizi yok → Analiz · bakım/elektrik bütçesi yok, sorumlular yok, tampon süre yok, ölçülemez göstergeler → Planlama · koordinatörün ayrılması ve tedarik gecikmesinin yönetilememesi → Uygulama (risk yönetimi) · ara rapor yok, sera kullanılmadı → Değerlendirme ve sürdürülebilirlik.',
+        '<strong>Paydaş türleri:</strong> AB terminolojisinde hedef gruplar projeden doğrudan ve olumlu etkilenecek gruplar, nihai yararlanıcılar uzun vadede ve daha geniş ölçekte yararlanacak olanlardır. Etki–ilgi matrisi (Mendelow’un güç–ilgi matrisi uyarlaması) iletişim stratejisini belirler.',
+        'YZ genellikle “genel” paydaşlar önerir (ör. Bakanlık); grubu okulun gerçek bağlamına (kantin işletmecisi, servis şoförleri, mahalle muhtarı) yönlendirin.'
+      ],
+      sorular: [
+        ['PDY’nin dört aşaması nelerdir?', 'Analiz, Planlama, Uygulama, Değerlendirme.'],
+        ['Ölçülemeyen göstergeler PDY’nin hangi aşamasındaki bir eksikliktir?', 'Planlama.'],
+        ['Hedef grup ile nihai yararlanıcı arasındaki fark nedir?', 'Hedef grup projeden doğrudan etkilenir; nihai yararlanıcı uzun vadede/daha geniş ölçekte yararlanır.']
+      ]
+    },
+
+    /* ---------------- 3. DERS ---------------- */
+    {
+      id: 'g4s3', modul: 'M8', parca: '3/3', kisa: 'Ulusal ve uluslararası fon kuruluşları',
+      baslik: 'Ulusal ve Uluslararası Fon Kuruluşları (TÜBİTAK, Kalkınma Ajansları, Erasmus+)',
       ozet: 'Okulların ve öğretmenlerin başvurabileceği başlıca fon ve yarışma programları tanıtılır. Yapboz yöntemiyle dört uzman grubu güncel çağrı belgelerini NotebookLM ile kaynağa dayalı analiz eder ve “Çağrı Analiz Kartı”nı doldurur; her proje grubu kendine uygun fonu seçer.',
       kazanimlar: [
         'TÜBİTAK (2204-A/B, 4006, 4007, 4004, 4005), TEKNOFEST, kalkınma ajansları ve Erasmus+ (KA1, KA2) programlarının amaç ve hedef kitlelerini karşılaştırır.',
@@ -98,49 +152,6 @@ window.KURS.gunler.push({
         ['Okulların öğrenci projelerini sergilediği TÜBİTAK programı hangisidir?', '4006 TÜBİTAK Bilim Fuarları.'],
         ['Erasmus+’ta KA210 hangi proje türüdür?', 'KA2 kapsamında küçük ölçekli ortaklıklar.'],
         ['Kalkınma ajansı başvuruları hangi sistem üzerinden yapılır?', 'KAYS (Kalkınma Ajansları Yönetim Sistemi).']
-      ]
-    },
-
-    /* ---------------- 3. DERS ---------------- */
-    {
-      id: 'g4s3', modul: 'M8', parca: '3/3', kisa: 'Analiz: paydaş analizi',
-      baslik: 'PDY Analiz Aşaması: Paydaş Analizi ve Proje Ekibinin Kurulması',
-      ozet: 'Paydaş türleri tanımlanır, gruplar projelerinin paydaşlarını listeleyip etki–ilgi matrisinde önceliklendirir ve katılım stratejisi belirler. Grup içi proje rolleri dağıtılır.',
-      kazanimlar: [
-        'Paydaş türlerini (hedef grup, nihai yararlanıcı, ortak, karar verici, destekleyici/engelleyici) tanımlar.',
-        'Etki–ilgi matrisiyle paydaşları önceliklendirir ve her biri için katılım stratejisi belirler.',
-        'PDY aşamalarında (özellikle uygulama ve değerlendirme) paydaş katılımının rolünü açıklar.',
-        'Proje ekibinde rol ve sorumlulukları belirler.'
-      ],
-      araclar: ['miro', 'canva', 'chatgpt', 'gemini'],
-      materyal: ['Proje Şablonları.xlsx → “1 Paydaş Analizi” sayfası', 'Flipchart ve yapışkan notlar'],
-      akis: [
-        ['0–10', 'Paydaş kavramı', 'Hedef grup (projeden doğrudan etkilenen) ve nihai yararlanıcı (uzun vadede yararlanan) farkı; ortaklar, karar vericiler, olası engelleyiciler.'],
-        ['10–30', 'Paydaş listesi ve tablo', 'Beyin fırtınası (yapışkan not) → YZ ile eksik kontrolü → şablondaki tabloyu doldur.'],
-        ['30–42', 'Etki–ilgi matrisi', '2×2: Yakından yönet (yüksek etki–yüksek ilgi) · Memnun tut (yüksek etki–düşük ilgi) · Bilgilendir (düşük etki–yüksek ilgi) · İzle (düşük–düşük).'],
-        ['42–50', 'Ekip rolleri', 'Koordinatör, bütçe sorumlusu, iletişim-görünürlük, izleme-değerlendirme, içerik/YZ sorumlusu. (Günün sonunda RACI’ye dönüşecek.)']
-      ],
-      adimlar: [
-        'Yapışkan notlara (bir renk) aklınıza gelen tüm paydaşları yazın.',
-        '“Paydaş analizi” istemiyle listeyi YZ’ye kontrol ettirin; YZ’nin eklediği her paydaşı tartışın: gerçekten ilgili mi?',
-        'Şablonda “1 Paydaş Analizi” sayfasını doldurun: Paydaş | Tür | Beklenti | Etki | İlgi | Katılım stratejisi.',
-        'Flipchart’a 2×2 matrisi çizip notları yerleştirin; “Yakından yönet” bölgesindekiler için somut katılım planı yazın.',
-        'Rolleri dağıtın; her rol için bir “sorumlu” adı yazın (kursiyerlerin kendi adları).'
-      ],
-      istemler: [
-        { baslik: 'Paydaş analizi', arac: 'ChatGPT / Gemini', metin: 'Proje fikrimiz: [FİKİR]. Bu proje için olası paydaşları listele ve tabloya koy: Paydaş | Tür (hedef grup / nihai yararlanıcı / ortak / karar verici / destekleyici / olası engelleyici) | Beklentisi | Projeye etkisi (Yüksek/Orta/Düşük) | İlgisi (Yüksek/Orta/Düşük) | Katılım stratejisi.\nBizim listemizde olmayanları özellikle belirt. Bizim listemiz: [LİSTE]' },
-        { baslik: 'Dirençli paydaş', arac: 'ChatGPT / Gemini', metin: 'Projemizde "[okul aile birliği]" paydaşının etkisi yüksek ama ilgisi düşük. Bu paydaşı projeye kazandırmak için 4 somut iletişim/katılım adımı öner; her adım için zaman ve sorumlu rolü yaz.' }
-      ],
-      urun: 'Doldurulmuş paydaş analizi tablosu ve etki–ilgi matrisi (fotoğraf + şablon), grup rol listesi.',
-      notlar: [
-        'AB terminolojisinde <strong>hedef gruplar</strong> projeden doğrudan ve olumlu etkilenecek gruplar, <strong>nihai yararlanıcılar</strong> ise uzun vadede, daha geniş ölçekte yararlanacak olanlardır.',
-        'Etki–ilgi matrisi (Mendelow’un güç–ilgi matrisi uyarlaması) paydaş iletişim stratejisini belirlemenin pratik yoludur.',
-        'YZ genellikle “genel” paydaşlar önerir (ör. Bakanlık); grubu okulun gerçek bağlamına (ör. kantin işletmecisi, servis şoförleri, mahalle muhtarı) yönlendirin.',
-        'Şablondaki doldurulmuş örnek (Sıfır Atık projesi) beklenen ayrıntı düzeyini gösterir.'
-      ],
-      sorular: [
-        ['Hedef grup ile nihai yararlanıcı arasındaki fark nedir?', 'Hedef grup projeden doğrudan etkilenir; nihai yararlanıcı uzun vadede/daha geniş ölçekte yararlanır.'],
-        ['Etkisi yüksek ama ilgisi düşük paydaşa nasıl yaklaşılır?', '“Memnun tut”: düzenli bilgi verip ihtiyaçlarını gözeterek desteğini kazanmak.']
       ]
     },
 
@@ -193,8 +204,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 5. DERS ---------------- */
     {
-      id: 'g4s5', modul: 'M9', parca: '2/4', kisa: 'MÇM I: müdahale mantığı',
-      baslik: 'Mantıksal Çerçeve Matrisi I: Yapı ve Müdahale Mantığı',
+      id: 'g4s5', modul: 'M9', parca: '2/4', kisa: 'MÇM oluşturma (1/2)',
+      baslik: 'Mantıksal Çerçeve Matrisi (MÇM) Oluşturma (1/2): Yapı ve Müdahale Mantığı',
       ozet: 'MÇM’nin 4×4 yapısı ve dikey/yatay mantığı öğrenilir. Gruplar amaç ağacından genel amaç, proje amacı, beklenen sonuçlar ve faaliyetleri türetir; “eğer–o hâlde” testiyle müdahale mantığını sınar.',
       kazanimlar: [
         'MÇM’nin satır (genel amaç, proje amacı, sonuçlar, faaliyetler) ve sütun (müdahale mantığı, göstergeler, doğrulama kaynakları, varsayımlar) yapısını açıklar.',
@@ -235,8 +246,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 6. DERS ---------------- */
     {
-      id: 'g4s6', modul: 'M9', parca: '3/4', kisa: 'MÇM II: gösterge, kaynak, varsayım',
-      baslik: 'MÇM II: SMART Göstergeler, Doğrulama Kaynakları ve Varsayımlar',
+      id: 'g4s6', modul: 'M9', parca: '3/4', kisa: 'MÇM oluşturma (2/2)',
+      baslik: 'Mantıksal Çerçeve Matrisi (MÇM) Oluşturma (2/2): Göstergeler, Doğrulama Kaynakları ve Varsayımlar',
       ozet: 'Ölçülemez göstergeler SMART göstergelere dönüştürülür (başlangıç ve hedef değerle). Her gösterge için doğrulama kaynağı seçilir; varsayımlar ve ön koşullar yazılıp “varsayım algoritması” ile sınanır.',
       kazanimlar: [
         'SMART (Özgül, Ölçülebilir, Ulaşılabilir, İlgili, Zamanlı) göstergeler yazar; başlangıç ve hedef değer belirler.',
@@ -280,8 +291,8 @@ window.KURS.gunler.push({
 
     /* ---------------- 7. DERS ---------------- */
     {
-      id: 'g4s7', modul: 'M9', parca: '4/4', kisa: 'Faaliyet planı (Gantt) ve bütçe',
-      baslik: 'Faaliyet Planlaması (Gantt) ve Bütçe Analizi',
+      id: 'g4s7', modul: 'M9', parca: '4/4', kisa: 'Faaliyet planlaması ve bütçe analizi',
+      baslik: 'Faaliyet Planlaması ve Bütçe Analizi',
       ozet: 'MÇM faaliyetleri alt görev, sorumlu, süre ve bağımlılıklarla planlanır; şablonda Gantt şeması otomatik oluşur. Faaliyetlerden yola çıkarak formüllü, kalem kalem bütçe hazırlanır ve faaliyet–bütçe tutarlılığı denetlenir.',
       kazanimlar: [
         'Faaliyetleri alt görevlere ayırır; sorumlu, başlangıç, süre ve bağımlılıkları belirler.',
@@ -328,7 +339,7 @@ window.KURS.gunler.push({
 
     /* ---------------- 8. DERS ---------------- */
     {
-      id: 'g4s8', modul: 'M10', parca: '1/3', kisa: 'Ekip, iletişim ve görünürlük',
+      id: 'g4s8', modul: 'M10', parca: '1/3', kisa: 'Ekip yönetimi, iletişim ve görünürlük',
       baslik: 'Proje Ekip Yönetimi, İletişim ve Görünürlük',
       ozet: 'Ekip gelişim aşamaları (Tuckman) ve liderin rolü işlenir; gruplar RACI matrisiyle sorumlulukları netleştirir. İç ve dış iletişim, görünürlük kuralları ve sosyal medya içerik takvimi planlanır.',
       kazanimlar: [
@@ -341,12 +352,13 @@ window.KURS.gunler.push({
       materyal: ['Proje Şablonları.xlsx → “7 RACI” ve “9 İletişim-Görünürlük”', 'Fon kuruluşunun görünürlük rehberi (ör. Erasmus+ logo ve ibare kuralları)'],
       akis: [
         ['0–10', 'Ekip dinamiği', 'Tuckman’ın 5 aşaması; vaka: “Koordinatör her işi kendisi yapıyor, ekip pasifleşti.” Ne yapılmalı?'],
-        ['10–25', 'RACI', 'Grup, projesinin 6–8 ana faaliyeti için RACI matrisini doldurur; her faaliyette tek “A”.'],
+        ['10–25', 'Roller ve RACI', 'Grup önce rolleri dağıtır (koordinatör, bütçe, iletişim, izleme-değerlendirme, içerik/YZ), sonra 6–8 ana faaliyet için RACI matrisini doldurur; her faaliyette tek “A”.'],
         ['25–42', 'İletişim ve görünürlük', 'İç iletişim (toplantı ritmi, kanal, karar kaydı) ve dış iletişim (veli, paydaş, basın, sosyal medya). YZ ile 12 aylık plan + açılış duyurusu.'],
         ['42–50', 'Gün kapanışı', 'Proje dosyası kontrolü: paydaş, sorun/amaç ağacı, MÇM, Gantt, bütçe, RACI, iletişim planı tamam mı?']
       ],
       adimlar: [
         'Vakayı tartışın: koordinatör hangi Tuckman aşamasında nasıl davranmalıydı?',
+        'Grup içinde rolleri dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik/YZ sorumlusu.',
         '“7 RACI” sayfasına faaliyetleri ve ekip üyelerini yazın; her hücreye R, A, C veya I girin.',
         'Kontrol: Her satırda tam bir “A” var mı? Bir kişide çok fazla “R” birikmiş mi?',
         '“İletişim ve görünürlük planı” istemiyle taslak alın; “9 İletişim-Görünürlük” sayfasına uyarlayarak aktarın.',

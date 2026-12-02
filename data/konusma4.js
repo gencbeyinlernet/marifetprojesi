@@ -4,30 +4,52 @@ Object.assign(window.KURS.konusma, {
   g4s1: [
     [
       '▸ Mentimeter’da “Proje / Rutin iş” oylamasını açın; 10 örneği sırayla okuyun.',
-      'Günaydın. Bugün proje yönetimine geçiyoruz. Bir ısınmayla başlayalım: Okuyacağım her iş için oy verin, bu bir proje mi, yoksa rutin bir iş mi?',
+      'Günaydın. Bugün programımızın proje bölümüne geçiyoruz ve ilk konu: Proje kavramı. Bir ısınmayla başlayalım: Okuyacağım her iş için oy verin, bu bir proje mi, yoksa rutin bir iş mi?',
       'Okul bahçesine sera kurmak. Her sabah yoklama almak. Altı aylık bir okuma kampanyası. Haftalık nöbet listesi…',
-      '▸ Tartışmalı olanı konuşun.',
-      'Fark şurada: Projenin bir başlangıcı ve bitişi var, özgün bir sonuç üretiyor ve kaynakları sınırlı. Yoklama her gün tekrar ediyor; o bir rutin.'
+      '▸ Tartışmalı olanı konuşun.'
     ],
     [
+      'Proje, belirli bir amaca ulaşmak için başlangıcı ve bitişi belli, sınırlı kaynaklarla yürütülen ve özgün bir sonuç ortaya koyan geçici bir çabadır. Yoklama her gün tekrar ediyor; o bir rutin.',
       '▸ Üçlü kısıt üçgenini çizin.',
-      'Her projenin üç kısıtı var: kapsam, zaman ve maliyet. Ortada da kalite. Bütçeniz azalırsa ne olur? Ya kapsamı daraltırsınız ya süreyi uzatırsınız ya da kaliteden ödün verirsiniz.',
-      'Projeyi bir döngü olarak yönetiriz; buna Proje Döngüsü Yönetimi, kısaca PDY diyoruz. Avrupa Birliği yaklaşımında altı aşama sayılır ama programımızda dörde sadeleştirilmiş: analiz, planlama, uygulama, değerlendirme. Sınavda bu dört aşamayı esas alın.'
+      'Her projenin üç kısıtı var: kapsam, zaman ve maliyet. Ortada da kalite. Bunlardan biri değişince diğerleri de etkilenir.',
+      'Başarılı proje ne demek? Zamanında, bütçesinde, planlanan kapsamda bitmiş ve amacına ulaşmış proje.'
     ],
     [
-      '▸ “Başarısız Okul Projesi” vaka metnini dağıtın.',
-      'Bir okul, akıllı sera projesi için kalkınma ajansından destek alıyor ama proje bittikten bir yıl sonra sera sökülüyor. Vakayı okuyun.',
-      'Her sorunu bir yapışkan nota yazın ve dört aşamalı tablodaki yerine yapıştırın: Bu hata analizde mi, planlamada mı, uygulamada mı, değerlendirmede mi yapıldı? Her biri için bir önleyici tedbir yazın.',
-      '▸ 12. dakikada gruplara istemle karşılaştırmalarını söyleyin; sonra 2–3 grubun tablosunu dinleyin.',
-      'Dikkat edin: Sorunların çoğu planlamada. Bugün öğleden sonra yapacağımız her şey, işte bu planlama hatalarını önlemek için.'
+      'Okullarımızda hangi tür projeler var? Öğrenci araştırma projeleri, okul geliştirme projeleri, öğretmen ve öğrenci hareketliliği, okullar arası ortaklıklar, sosyal sorumluluk projeleri.',
+      'Şimdi bir senaryo: Projenizin bütçesi yüzde otuz kesildi, süre aynı kaldı. Ne yaparsınız? Kapsamı mı daraltırsınız, kaliteden mi ödün verirsiniz, yoksa yeni kaynak mı ararsınız? Grupça karar verin ve gerekçenizi söyleyin.',
+      '▸ 2–3 grubun kararını dinleyin.'
     ],
     [
-      'Şimdi kendi projenize dönün. İlk üç günde çalıştığınız temada bir proje fikri belirleyin: çalışma başlığı, hedef kitle, çözülecek sorun ve olası fon türü.',
-      'Padlet’e yazın. Bu fikir yarın akşama kadar tam bir proje teklifine dönüşecek.'
+      'Şimdi kendi projenize dönün. İlk üç günde çalıştığınız temada üç proje fikri üretin ve birini seçin.',
+      'Proje fikri kartını doldurun: çalışma başlığı, sorun, hedef kitle, beklenen sonuç ve süre. Padlet’e ekleyin. Bu fikir yarın akşama kadar tam bir proje teklifine dönüşecek.'
     ]
   ],
 
   g4s2: [
+    [
+      '▸ PDY aşama tablosunu yansıtın.',
+      'Projeyi bir döngü olarak yönetiriz; buna Proje Döngüsü Yönetimi, kısaca PDY diyoruz. Programımızdaki dört aşama: analiz, planlama, uygulama, değerlendirme.',
+      'Analizin sorusu: Sorun ne, kimin sorunu, neden? Planlamanın sorusu: Ne yapacağız, nasıl, ne zaman, kaça? Uygulamanın sorusu: Plana göre ilerliyor muyuz? Değerlendirmenin sorusu: Amaca ulaştık mı, ne değişti?',
+      'Değerlendirmeden öğrendiklerimiz bir sonraki projenin analizine girer; bu yüzden döngü diyoruz. Avrupa Birliği rehberleri aşamaları daha ayrıntılı sayar ama sınavda bu dört aşamayı esas alın.'
+    ],
+    [
+      'Bir okul, akıllı sera projesi için kalkınma ajansından destek alıyor ama proje bittikten bir yıl sonra sera sökülüyor. Vakayı okuyun.',
+      'Her sorunu bir yapışkan nota yazın ve dört sütundan birine yapıştırın: Bu hata analizde mi, planlamada mı, uygulamada mı, değerlendirmede mi yapıldı? Her biri için bir önleyici tedbir yazın.',
+      '▸ 2–3 grubun tablosunu dinleyin.',
+      'Dikkat edin: Sorunların çoğu planlamada. Bugünün kalan dersleri tam olarak bu planlama hatalarını önlemek için.'
+    ],
+    [
+      'Analiz aşaması paydaşlarla başlar: Projeden etkilenen ya da projeyi etkileyebilecek herkes. Hedef grup doğrudan etkilenenler; nihai yararlanıcılar uzun vadede yararlananlar.',
+      'Kendi projeniz için paydaşları yazın; sonra yapay zekâya eksikleri sorun. Ama okulunuzun gerçeğini düşünün: kantin işletmecisi, servis şoförü, mahalle muhtarı.',
+      'Paydaş analizi sayfasını doldurun ve paydaşları etki–ilgi matrisine yerleştirin: Etkisi ve ilgisi yüksek olanları yakından yönetiriz; etkisi yüksek, ilgisi düşük olanları memnun tutarız.'
+    ],
+    [
+      'Bugünün yol haritası bu dört aşama: Analizi sorun ağacıyla tamamlayacağız; planlamada mantıksal çerçeve matrisi, faaliyet planı ve bütçe; uygulama için ekip, iletişim ve risk; değerlendirme için izleme ve etki analizi.',
+      'Ama önce bir soru: Bu projeyi kim destekleyecek? Bir sonraki derste fon kuruluşlarına bakıyoruz.'
+    ]
+  ],
+
+  g4s3: [
     [
       '▸ Fon haritası slaytını yansıtın.',
       'Okullarımızın ve öğretmenlerimizin başvurabileceği başlıca kaynaklar: TÜBİTAK’ın bilim ve toplum programları, TEKNOFEST yarışmaları, il kalkınma ajansları ve Erasmus+.',
@@ -45,27 +67,6 @@ Object.assign(window.KURS.konusma, {
     [
       'Proje grupları, fikrinize en uygun fonu seçin. “Uygunluk kontrolü” istemiyle başvurabilir miyiz diye kontrol edin. Belirsiz noktaları da yazın.',
       'Kararınızı ve gerekçenizi Padlet’e ekleyin.'
-    ]
-  ],
-
-  g4s3: [
-    [
-      'Projeden etkilenen ya da projeyi etkileyebilecek herkes bir paydaştır.',
-      'İki terimi ayıralım: Hedef grup, projeden doğrudan etkilenenler; mesela atölyelere katılan 7. sınıflar. Nihai yararlanıcılar ise uzun vadede yararlanacak daha geniş kesim; mesela okulun tamamı ve diğer okullar.'
-    ],
-    [
-      'Önce yapışkan notlara aklınıza gelen tüm paydaşları yazın. Sonra listeyi yapay zekâya kontrol ettirin: Neyi unuttunuz?',
-      'Dikkat: Yapay zekâ genellikle “Bakanlık” gibi genel paydaşlar önerir. Siz okulunuzun gerçeğini düşünün: kantin işletmecisi, servis şoförü, mahalle muhtarı.',
-      'Sonra Proje Şablonları dosyasındaki paydaş analizi sayfasını doldurun: beklentisi, etkisi, ilgisi ve katılım stratejisi.'
-    ],
-    [
-      '▸ Flipchart’a 2×2 matrisi çizin.',
-      'Etkisi ve ilgisi yüksek olanları yakından yönetiriz. Etkisi yüksek, ilgisi düşük olanları memnun tutarız. Etkisi düşük ama ilgisi yüksek olanları bilgilendiririz. İkisi de düşükse izleriz.',
-      'Notlarınızı matrise yerleştirin. “Yakından yönet” bölgesindekiler için somut bir katılım planı yazın.'
-    ],
-    [
-      'Şimdi grup içinde rolleri dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik ve yapay zekâ sorumlusu.',
-      'Her rolün yanına bir isim yazın. Bugün son derste bu rolleri RACI matrisine dönüştüreceğiz.'
     ]
   ],
 
@@ -153,6 +154,7 @@ Object.assign(window.KURS.konusma, {
       'Tuckman’a göre ekipler beş aşamadan geçer: oluşma, çatışma, normlaşma, işlevsellik ve dağılma. Çatışma aşaması kötü değildir; doğru yönetilirse ekip normlaşır. Koordinatörün işi her aşamada farklıdır: önce yönlendirir, sonra arabuluculuk yapar, sonra yetki devreder.'
     ],
     [
+      'Önce grubunuzda rolleri dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik ve yapay zekâ sorumlusu.',
       'Rolleri netleştirmek için RACI matrisi kullanıyoruz. R işi yapan kişi. A sonuçtan hesap veren ve onaylayan kişi. C görüşü alınan. I bilgilendirilen.',
       'Altın kural: Her faaliyette tek bir A olur. Şablondaki son sütun bunu kontrol ediyor; A sayısı birden farklıysa kırmızı yanıyor.',
       'Bir kişide çok fazla R birikti mi? O kişi projenin darboğazıdır.'

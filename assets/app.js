@@ -116,6 +116,8 @@
   var PR = K.program || { kazanimDers: [], dersYontem: {}, yontemler: [] };
   var DERS_KAZANIM = {};
   (PR.kazanimDers || []).forEach(function (liste, i) { liste.forEach(function (id) { (DERS_KAZANIM[id] = DERS_KAZANIM[id] || []).push(i + 1); }); });
+  var DERS_ALTKONU = {};
+  Object.keys(PR.altKonular || {}).forEach(function (mid) { PR.altKonular[mid].forEach(function (a) { a[1].forEach(function (id) { DERS_ALTKONU[id] = { m: mid, ad: a[0] }; }); }); });
   function dersLink(id) { var s = saatBul(id); return s ? '<a href="#/gun/' + s.gun + '/' + s.id + '" title="' + esc(s.baslik) + '">G' + s.gun + '·' + dersNo(s) + '</a>' : ''; }
   var ARAC_KULLANIM = {};
   TUM_SAATLER.forEach(function (s) {
@@ -291,6 +293,8 @@
       '<svg class="saat-ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>' +
       '<label class="tamam"><input type="checkbox" data-tamam="' + s.id + '"' + (tamam ? ' checked' : '') + '> Tamamlandı</label></div>';
     h += '<div class="saat-govde" id="' + s.id + '-g"' + (acik ? '' : ' hidden') + '>';
+    var ak = DERS_ALTKONU[s.id];
+    if (ak && MOD[ak.m]) h += '<p class="resmi-konu">📌 <strong>Programdaki konu:</strong> ' + esc(MOD[ak.m].ad) + (MOD[ak.m].ad !== ak.ad ? ' → <strong>' + esc(ak.ad) + '</strong>' : '') + '</p>';
     h += '<p class="saat-ozet">' + s.ozet + '</p>';
     h += '<div class="saat-eylem">' + (KAT ? '' : '<button class="btn birincil kucuk" data-yansit-ders="' + s.id + '">📽️ Projeksiyonda göster</button>') + '<button class="btn kucuk" data-yazdir-ders="' + s.id + '">🖨️ Bu dersi yazdır</button></div>';
 
@@ -373,11 +377,14 @@
     h += '<h2>4. Etkinliğin hedef kitlesi</h2><p>' + esc(PR.hedefKitle) + '</p></div>';
     h += '<div class="kart"><h2>5. Uygulama ile ilgili açıklamalar</h2><ul>' + PR.uygulama.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
       (KAT ? '' : '<p>Bu koşulların her biri <a href="#/hazirlik">Kurs Öncesi Hazırlık</a> sayfasında kontrol maddesi olarak yer alır.</p>') + '</div>';
-    h += '<div class="kart"><h2>6. Etkinliğin içeriği – konuların dağılım tablosu</h2><div class="tablo-sar"><table><thead><tr><th>Konular</th><th>Süre</th><th>Rehberdeki dersler</th></tr></thead><tbody>';
+    h += '<div class="kart"><h2>6. Etkinliğin içeriği – konuların dağılım tablosu</h2><p>Her ana konu ve programda sayılan alt konuları; ' + (KAT ? 'her alt konunun işlendiği dersler.' : 'rehberdeki ders başlıkları bu alt konu adlarıyla aynıdır.') + '</p><div class="tablo-sar"><table><thead><tr><th>Konular (programdaki ifade)</th><th>Süre</th><th>Dersler</th></tr></thead><tbody>';
     K.moduller.forEach(function (md) {
-      var dersler = TUM_SAATLER.filter(function (s) { return s.modul === md.id; });
-      h += '<tr><td><strong>' + esc(md.ad) + '</strong>' + (md.alt ? '<br><small style="color:var(--muted)">' + esc(md.alt) + '</small>' : '') + '</td><td style="white-space:nowrap">' + md.saat + ' saat</td><td>' +
-        dersler.map(function (s) { return dersLink(s.id); }).join(', ') + '</td></tr>';
+      var alt = (PR.altKonular || {})[md.id] || [];
+      var tek = alt.length === 1 && alt[0][0] === md.ad;
+      h += '<tr class="modul-satir"><td><strong>' + esc(md.ad) + '</strong></td><td style="white-space:nowrap"><strong>' + md.saat + ' saat</strong></td><td>' + (tek ? alt[0][1].map(dersLink).join(', ') : '') + '</td></tr>';
+      if (!tek) alt.forEach(function (a) {
+        h += '<tr><td style="padding-left:1.6em">• ' + esc(a[0]) + '</td><td></td><td>' + a[1].map(dersLink).join(', ') + '</td></tr>';
+      });
     });
     h += '<tr><td><strong>Toplam</strong></td><td><strong>' + K.moduller.reduce(function (a, b) { return a + b.saat; }, 0) + ' saat</strong></td><td>' + TOPLAM_SAAT + ' ders saati planlandı</td></tr></tbody></table></div></div>';
     h += '<div class="kart"><h2>7. Öğretim yöntem, teknik ve stratejileri</h2><ul>' + PR.yontemMetni.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>';

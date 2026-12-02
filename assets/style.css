@@ -356,3 +356,7 @@ a.etiket:hover { border-color: var(--brand-2); text-decoration: none; }
 .yansitma-govde .y-url { text-align: center; font-family: var(--mono); font-size: .7em; word-break: break-all; color: #e2e8f0; }
 .ayar-form input[type="text"] { font: inherit; font-size: .82rem; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
 @media (max-width: 600px) { .baglanti-izgara { grid-template-columns: 1fr; } .qr-kutu { max-width: 200px; } }
+
+/* ===== Programdaki konu ===== */
+.resmi-konu { margin: 14px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--panel-2); border: 1px dashed var(--line); font-size: .86rem; color: var(--ink-2); }
+.modul-satir td { background: var(--panel-2); }
