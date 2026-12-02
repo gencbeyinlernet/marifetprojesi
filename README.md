@@ -32,17 +32,23 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 | `data/blokplan.js` | Her bloğa hangi iki dersin konacağı (konunun şubedeki blok sayısına göre) |
 | `data/ekdersler.js` | Çizelgeye özel 18 ders (yoğunlaştırılmış `y_…`, derinleştirme `x_…`) |
 | `data/konusma-ek.js` | Bu derslerin eğitmen konuşma metinleri |
-| `assets/sunum.js`, `assets/sunum.css` | Ders sunumu: slayt üretimi, tahta ve sunucu görünümü, eş zamanlama |
+| `assets/sunum.js`, `assets/sunum.css` | Canlı ders: deste üretimi; tahta, ders yönetimi (telefon) ve katılımcı görünümleri |
+| `assets/canli.js` | Cihazlar arası canlı bağlantı (MQTT/WebSocket, ntfy yedeği, aynı cihaz) |
 | `assets/logo/` | MARİFET ve MEB Din Öğretimi Genel Müdürlüğü logoları (şablondan, değiştirilmeden) |
 
-## Ders sunumları (tahta + sunucu görünümü)
+## Canlı ders: tahta + eğitmen telefonu + katılımcı ekranı
 
-- Her blok için MARİFET slayt şablonunun (lacivert/turkuaz, Montserrat/Inter, orijinal logolar) birebir HTML karşılığı olan bir sunum otomatik üretilir: kapak, katılımcı QR kodu, gündem, her ders için bölüm sayfası, kazanımlar, ders akışı, aşama slaytları (süre ve plan saatiyle), uygulama adımları, hazır istemler, ders sonu soruları ve kapanış.
-- **Sunucu görünümü** (`#/sunucu/<blok>`): eğitmenin ekranı – o anki ve sıradaki slayt, o aşamanın konuşma metni, eğitmen notları, ders sonu cevapları, plan saati ve süre sayacı.
-- **Tahta görünümü** (`#/sunum/<blok>`): akıllı tahta/projeksiyon için tam ekran; yalnız katılımcıya uygun içerik. Sunucu görünümündeki **📽️ Tahtayı aç** ikinci pencereyi açar; iki pencere aynı bilgisayarda eş zamanlı ilerler (ok tuşları, sunum kumandası, dokunma/kaydırma; F tam ekran, B siyah ekran).
-- Kursiyerler katılımcı sayfasında aynı sunumu açabilir (`katilimci.html#/sunum/<blok>`); istemleri oradan kopyalar.
-- Eğitmen profilinden erişim: Sıradaki bloğunuz kartı, Haftalık programınız tablosundaki **🎤 Sunum** sütunu ve her blok kartı.
-- 40 saatlik plandaki her dersin de tek başına sunumu vardır (`#/sunum/d/<ders>`).
+Her blok (ve 40 saatlik plandaki her ders) için MARİFET slayt şablonunda bir deste otomatik üretilir; aynı deste üç görünümde, aynı slayt numarasıyla açılır:
+
+| Görünüm | Adres | Kim | Ne görür |
+|---|---|---|---|
+| **Tahta** | `index.html#/sunum/<blok>` | Tahtadaki bilgisayar (eğitmen girişi) | Şablondaki slaytlar (1600×900, ekrana ölçeklenir); F tam ekran, B siyah ekran, kumanda/ok tuşları, dokunma/kaydırma |
+| **Ders yönetimi** | `index.html#/yonet/<blok>` | Eğitmenin telefonu (yalnız eğitmen) | Tahtadaki slayt, o an **söyleyeceği** ve **yapacağı**, eğitmen notları, ders sonu cevapları, plan saati (geride/zamanında), süre, sıradaki slayt, slayt listesi; büyük İleri/Geri |
+| **Canlı ders** | `katilimci.html#/canli/<blok>` | Kursiyerler (QR ile) | O anki slaytın telefona uygun hâli: **İstemi kopyala**, **kodu kopyala/indir**, **dosyaları indir**, araç bağlantıları; eğitmeni canlı izler, isterse kendi hızında gezip “Canlıya dön” der |
+
+Deste içeriği: kapak, katılımcı QR’ı, gündem, her ders için bölüm sayfası, kazanımlar, ders akışı, her aşama (süre ve saatiyle), araçlar ve dosyalar, uygulama adımları, çalışma metni, hazır istemler, kodlar, ders sonu soruları, kapanış.
+
+**Eşleme:** Cihazlar aynı bloğu açınca aynı “oda”da buluşur; ek bir kod gerekmez (`assets/canli.js`). Mesajlar hesapsız, herkese açık MQTT aracıları (WebSocket) üzerinden, bunlar engelliyse 443 portundan ntfy.sh üzerinden iletilir; aynı bilgisayardaki pencereler arasında ağ gerekmez. Yalnız slayt numarası, zaman ve imza gönderilir. Tahtayı yönetme komutları eğitmen girişinde üretilen anahtarla imzalanır; katılımcılar tahtayı yönetemez. Kurumun kendi aracısı kullanılacaksa adresler `window.MARIFET_CANLI = { mqtt: ['wss://…'], ntfy: 'https://…' }` ile değiştirilebilir. Ağ yoksa tahta kendi başına çalışır.
 
 ## GitHub Pages ile yayımlama
 

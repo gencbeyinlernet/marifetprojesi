@@ -230,7 +230,7 @@
     for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { var b = (hash[i] >> (j * 8)) & 255; out += (b < 16 ? '0' : '') + b.toString(16); }
     return out;
   }
-  function girisVar() { return KAT || depo.al('oturum', '') === GIRIS_OZET; }
+  function girisVar() { return KAT || (depo.al('oturum', '') === GIRIS_OZET && !!depo.al('kontrol', '')); }
   function girisEkrani() {
     document.body.classList.add('kilitli');
     $('#icerik').innerHTML = '<div class="giris-kapak"><div class="giris-sol"><div class="giris-no"><b>00</b><span>EĞİTMEN</span></div>' +
@@ -248,7 +248,7 @@
       e.preventDefault();
       var ka = f.kullanici.value.trim().toLocaleLowerCase('tr'), si = f.sifre.value.trim();
       if (sha256(ka + ':' + si) === GIRIS_OZET) {
-        depo.yaz('oturum', GIRIS_OZET); document.body.classList.remove('kilitli');
+        depo.yaz('oturum', GIRIS_OZET); depo.yaz('kontrol', sha256('kontrol|' + ka + '|' + si)); document.body.classList.remove('kilitli');
         location.hash = secEgitmen ? '#/benim' : '#/egitmen-sec'; yonlendir();
       } else { $('#girisHata').hidden = false; f.sifre.value = ''; f.sifre.focus(); }
     });
@@ -335,7 +335,7 @@
       h += '<div class="kart sube-kart"><h2>🏫 Şubenizin programı</h2><p>Kurs ' + esc(CZ.kurs.yer || '') + '’nde ' + esc(CZ.kurs.tarih || '') + ' tarihlerinde şubeler hâlinde yapılır. Şubenizi seçin; günlere göre dersleriniz, saatleri ve eğitmenleri açılsın.</p><div class="btn-satir">' +
         SUBELER.map(function (s) { return '<a class="btn' + (s === secSube ? ' birincil' : '') + '" href="#/sube/' + s + '">' + s + ' Şubesi' + (s === secSube ? ' (benim)' : '') + '</a>'; }).join('') + '</div>';
       var bl = secSube ? siradakiBlok(BLOKLAR.filter(function (b) { return b.sube === secSube; })) : null;
-      if (bl) h += '<p class="siradaki-zaman">Sıradaki dersiniz: <a href="#/sube/' + secSube + '/' + bl.id + '"><strong>' + esc(blokKisa(bl)) + '</strong></a> · ' + esc(blokEtiket(bl)) + ' · ' + esc(egtAd(bl.egitmen)) + '</p>';
+      if (bl) h += '<p class="siradaki-zaman">Sıradaki dersiniz: <a href="#/sube/' + secSube + '/' + bl.id + '"><strong>' + esc(blokKisa(bl)) + '</strong></a> · ' + esc(blokEtiket(bl)) + ' · ' + esc(egtAd(bl.egitmen)) + '</p><p><a class="btn birincil" href="#/canli/' + bl.id + '">🔴 Canlı derse katıl</a></p>';
       h += '<p class="ipucu">Aşağıdaki gün gün plan, kursun 40 saatlik genel içeriğidir; şubenizin dersleri çizelgeye göre bu içerikten seçilmiştir.</p></div>';
     }
     h += kaldigimYer(t) + gunKartlari();
@@ -463,8 +463,8 @@
     if (s.ekDers && !KAT && (s.kaynak || []).length) h += '<p class="resmi-konu">🔗 <strong>40 saatlik plandaki ilgili ders(ler):</strong> ' + s.kaynak.map(dersLink).join(', ') + '</p>';
     h += '<p class="saat-ozet">' + s.ozet + '</p>';
     var snYol = o && o.blok ? o.blok + '/' + s.id : 'd/' + s.id;
-    h += '<div class="saat-eylem">' + (KAT ? '<a class="btn birincil kucuk" href="#/sunum/' + snYol + '">📽️ Sunumu aç</a>'
-      : '<a class="btn birincil kucuk" href="#/sunucu/' + snYol + '">🎤 Sunumu başlat</a><a class="btn kucuk" href="#/sunum/' + snYol + '">📽️ Yalnız tahta</a>') +
+    h += '<div class="saat-eylem">' + (KAT ? '<a class="btn birincil kucuk" href="#/canli/' + snYol + '">🔴 Canlı sunumu aç</a>'
+      : '<a class="btn birincil kucuk" href="#/yonet/' + snYol + '">📱 Dersi yönet</a><a class="btn kucuk" href="#/sunum/' + snYol + '">📽️ Tahtada sun</a>') +
       '<button class="btn kucuk" data-yazdir-ders="' + dom + '">🖨️ Bu dersi yazdır</button></div>';
 
     h += '<section class="bolum"><h4><span class="b-ikon">🎯</span> ' + (KAT ? 'Bu derste neler öğreneceğiz?' : 'Kazanımlar') + '</h4>' + liste(s.kazanimlar, 'kazanim') +
@@ -537,8 +537,8 @@
       '<h3><a href="#/blok/' + b.id + '">' + esc(b.konu) + '</a></h3><small>👤 ' + esc(egtAd(b.egitmen)) + '</small></div>' +
       '<label class="tamam"><input type="checkbox" data-blok-tamam="' + b.id + '"' + (tamam ? ' checked' : '') + '> Tamamlandı</label></div>';
     if (!KAT) h += blokBaglam(b);
-    h += '<div class="saat-eylem blok-eylem">' + (KAT ? '<a class="btn birincil kucuk" href="#/sunum/' + b.id + '">📽️ Sunumu aç</a>'
-      : '<a class="btn birincil kucuk" href="#/sunucu/' + b.id + '">🎤 Sunumu başlat (sunucu görünümü)</a><a class="btn kucuk" href="#/sunum/' + b.id + '">📽️ Yalnız tahta</a>') +
+    h += '<div class="saat-eylem blok-eylem">' + (KAT ? '<a class="btn birincil kucuk" href="#/canli/' + b.id + '">🔴 Canlı derse katıl</a>'
+      : '<a class="btn birincil kucuk" href="#/yonet/' + b.id + '">📱 Dersi yönet (telefon)</a><a class="btn kucuk" href="#/sunum/' + b.id + '">📽️ Tahtada sun</a>') +
       '<button class="btn kucuk" data-yazdir-ders="blk-' + b.id + '">🖨️ Bloğu yazdır</button><button class="btn kucuk" data-blok-ac="' + b.id + '">Dersleri aç/kapat</button></div>';
     h += '<div class="blok-dersler">';
     b.dersler.forEach(function (id, i) {
@@ -593,18 +593,19 @@
     var sr = siradakiBlok(l);
     if (sr) h += '<div class="kart siradaki"><h2>Sıradaki bloğunuz</h2><p class="siradaki-zaman">' + esc(blokEtiket(sr)) + ' · <strong>' + esc(sr.sube) + ' Şubesi</strong></p><p><strong>' + esc(sr.konu) + '</strong>' + (sr.toplam > 1 ? ' (' + sr.sira + '. blok / ' + sr.toplam + ')' : '') + '</p>' +
       '<ol>' + sr.dersler.map(function (id, i) { var s = dersAl(id); return s ? '<li>' + blokDersSaat(sr, i) + ' · ' + esc(s.baslik) + '</li>' : ''; }).join('') + '</ol>' +
-      '<div class="btn-satir"><a class="btn birincil" href="#/sunucu/' + sr.id + '">🎤 Sunumu başlat</a><a class="btn" href="#/sunum/' + sr.id + '">📽️ Yalnız tahta</a><a class="btn" href="#/' + (slug === secEgitmen ? 'benim' : 'egitmen/' + slug) + '/' + sr.id + '">Kılavuza git →</a></div></div>';
+      '<div class="btn-satir"><a class="btn birincil" href="#/yonet/' + sr.id + '">📱 Dersi yönet</a><a class="btn" href="#/sunum/' + sr.id + '">📽️ Tahtada sun</a><a class="btn" href="#/' + (slug === secEgitmen ? 'benim' : 'egitmen/' + slug) + '/' + sr.id + '">Ayrıntılı kılavuz →</a></div></div>';
     else if (l.length) h += '<div class="kart siradaki"><h2>Tüm bloklarınız tamamlandı 🎉</h2></div>';
-    h += '<div class="kart sunum-bilgi"><h2>🎤 Ders sunumlarınız</h2><p>Her bloğun MARİFET şablonunda hazır bir sunumu vardır: kapak, katılımcı QR kodu, gündem, her dersin akışı ve aşamaları, uygulama adımları, hazır istemler, ders sonu soruları ve kapanış.</p>' +
-      '<ol><li><strong>Sunumu başlat</strong> ile kendi ekranınızda <em>sunucu görünümünü</em> açın: o anki slayt, sıradaki slayt, o aşamada söyleyeceğiniz konuşma metni, plan saati ve süre sayacı.</li>' +
-      '<li><strong>📽️ Tahtayı aç</strong> düğmesiyle sunum ikinci pencerede açılır; o pencereyi akıllı tahtaya/projeksiyona taşıyıp tam ekran yapın. İki pencere <strong>eş zamanlı</strong> ilerler (ok tuşları, sunum kumandası veya dokunma).</li>' +
-      '<li>Kursiyerler QR koduyla katılımcı sayfasında aynı bloğu açar; slaytlardaki istemleri oradan kopyalar ve aynı akışı izler.</li></ol></div>';
+    h += '<div class="kart sunum-bilgi"><h2>📱 Dersi telefonunuzdan yönetin</h2><p>Her bloğun MARİFET şablonunda hazır bir sunumu vardır: kapak, katılımcı QR kodu, gündem, ders akışı ve aşamalar, araçlar ve dosyalar, uygulama adımları, hazır istemler ve kodlar, ders sonu soruları, kapanış.</p>' +
+      '<ol><li><strong>Tahtadaki bilgisayarda</strong> giriş yapıp bloğun <strong>📽️ Tahtada sun</strong> düğmesine basın; sunum tam ekran açılır.</li>' +
+      '<li><strong>Telefonunuzda</strong> aynı bloğun <strong>📱 Dersi yönet</strong> düğmesine basın. İki cihaz kendiliğinden eşleşir (üstte <em>Tahta bağlı</em>). Telefonda <strong>İleri / Geri</strong>’ye bastıkça tahta ilerler; ekranınızda o an <strong>ne söyleyeceğiniz</strong>, <strong>ne yapacağınız</strong>, plan saati, sıradaki slayt ve cevaplar görünür. Kılavuzu yalnız siz görürsünüz.</li>' +
+      '<li><strong>Kursiyerler</strong> ilk slayttaki QR kodla katılımcı sayfasını açar; sayfaları tahtayı canlı izler ve her slaytta istemleri kopyalayabilir, dosyaları indirebilir, araçları açabilirler.</li></ol>' +
+      '<p class="ipucu">İnternet kesilirse tahta kendi başına da çalışır (sunum kumandası, ok tuşları, dokunma). Canlı eşleme için herkese açık ücretsiz mesaj aracıları kullanılır; yalnız slayt numarası gönderilir.</p></div>';
 
     h += '<div class="kart"><h2>Haftalık programınız</h2><div class="tablo-sar"><table class="haftalik egt"><thead><tr><th>Gün</th><th>Saat</th><th>Şube</th><th>Konu</th><th>Dersler</th><th>Sunum</th><th></th></tr></thead><tbody>' +
       l.map(function (b) {
         return '<tr class="' + (blokTamam[b.id] ? 'bitti' : '') + '"><td>' + esc(b.gun) + '<br><small>' + tarihYaz(b.tarih) + '</small></td><td>' + esc(b.bas) + '–' + esc(b.bit) + '</td><td><span class="etiket sube-etiket">' + esc(b.sube) + '</span></td>' +
           '<td><a href="#/' + (slug === secEgitmen ? 'benim' : 'egitmen/' + slug) + '/' + b.id + '">' + esc(blokKisa(b)) + '</a>' + (b.toplam > 1 ? ' <small>(' + b.sira + '/' + b.toplam + ')</small>' : '') + '</td>' +
-          '<td><small>' + b.dersler.map(function (id) { var s = dersAl(id); return s ? esc(s.kisa || s.baslik) : id; }).join(' · ') + '</small></td><td><a class="btn kucuk" href="#/sunucu/' + b.id + '" title="Sunumu başlat">🎤 Sunum</a></td><td>' + (blokTamam[b.id] ? '✓' : '') + '</td></tr>';
+          '<td><small>' + b.dersler.map(function (id) { var s = dersAl(id); return s ? esc(s.kisa || s.baslik) : id; }).join(' · ') + '</small></td><td class="sunum-hucre"><a class="btn kucuk birincil" href="#/yonet/' + b.id + '" title="Dersi telefondan yönet">📱 Yönet</a> <a class="btn kucuk" href="#/sunum/' + b.id + '" title="Tahtada sun">📽️ Tahta</a></td><td>' + (blokTamam[b.id] ? '✓' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
     h += '<div class="izgara iki"><div class="kart"><h2>Hazırlık: kullanacağınız araçlar</h2><p class="ipucu">Kurstan önce bu araçlarda oturum açıp birer deneme yapın.</p><div class="saat-araclar">' + aracCipleri(araclar) + '</div></div>' +
       '<div class="kart"><h2>Hazırlık: materyaller</h2>' + liste(materyal.length ? materyal : ['—']) + '<p class="ipucu">Genel hazırlık listesi: <a href="#/hazirlik">Kurs Öncesi Hazırlık</a>.</p></div></div>';
@@ -671,6 +672,10 @@
       '<div class="btn-satir sube-sec">' + SUBELER.map(function (s) { return '<a class="btn' + (s === sube ? ' birincil' : '') + '" href="#/sube/' + s + '">' + s + ' Şubesi</a>'; }).join('') + '</div></div>';
     if (!sube) return h;
     var l = BLOKLAR.filter(function (b) { return b.sube === sube; });
+    if (KAT) {
+      var cb = siradakiBlok(l);
+      if (cb) h += '<div class="kart canli-kart"><div><span class="canli-rozet">● CANLI DERS</span><h2>' + esc(blokKisa(cb)) + '</h2><p>' + esc(blokEtiket(cb)) + ' · ' + esc(egtAd(cb.egitmen)) + '</p></div><a class="btn birincil" href="#/canli/' + cb.id + '">🔴 Derse katıl</a></div>';
+    }
     if (!KAT) {
       var u = katilimciUrl(sube);
       h += '<div class="kart baglanti-kart"><h2>' + sube + ' şubesinin Katılımcı Sayfası</h2><div class="baglanti-izgara"><div><p>Bu bağlantı kursiyerleri doğrudan ' + sube + ' şubesinin programına götürür.</p><p class="baglanti-url"><code>' + esc(u) + '</code></p>' +
@@ -1003,8 +1008,8 @@
     var html, aktif = { sayfa: p[0] || 'ana' }, odak = null;
     $('#aramaSonuc').hidden = true;
     if (!girisVar()) { if (window.MarifetSunum) window.MarifetSunum.kapat(); girisEkrani(); return; }
-    if (p[0] === 'sunum' || p[0] === 'sunucu') {
-      if (window.MarifetSunum && window.MarifetSunum.ac(SUNUM_API, KAT && p[0] === 'sunucu' ? ['sunum'].concat(p.slice(1)) : p)) return;
+    if (p[0] === 'sunum' || p[0] === 'sunucu' || p[0] === 'yonet' || p[0] === 'canli') {
+      if (window.MarifetSunum && window.MarifetSunum.ac(SUNUM_API, p)) return;
       html = '<div class="kart"><h2>Sunum bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';
     } else if (window.MarifetSunum) window.MarifetSunum.kapat();
     document.body.classList.remove('kilitli');
@@ -1206,7 +1211,8 @@
     K: K, KAT: KAT, esc: esc, dersAl: dersAl, dersGun: dersGun, saatBul: saatBul, dersNo: dersNo, TUM_SAATLER: TUM_SAATLER,
     BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz,
     katilimciUrl: katilimciUrl, qrSvg: qrSvg, bildir: bildir, kopyala: kopyala, yerTutucu: yerTutucu,
-    egitmen: function () { return secEgitmen; }
+    egitmen: function () { return secEgitmen; },
+    sha256: sha256, kontrol: function () { return KAT ? '' : depo.al('kontrol', ''); }
   };
   window.addEventListener('hashchange', yonlendir);
   zGoster();
