@@ -85,6 +85,7 @@ window.KURS.hazirlik = [
       'Güncel Chrome veya Edge tarayıcısı; açılır pencere ve kamera/mikrofon izinleri açık.',
       '<strong>Orange Data Mining</strong> tüm bilgisayarlara kurulu (orangedatamining.com/download – yönetici yetkisi gerekir). Açılışta “Datasets” penceresinin çalıştığını deneyin.',
       'Video düzenleme: Windows 11’de yerleşik <strong>Clipchamp</strong> veya CapCut masaüstü uygulaması.',
+      '<strong>Google Antigravity</strong> tüm bilgisayarlara kurulu (antigravity.google/download – Windows, macOS, Linux; yönetici yetkisi gerekebilir). Ajanın tarayıcı aracı için <strong>Google Chrome</strong> kurulu. Bir kişisel hesapla açıp 3. günün Örnek 1’ini okul ağında baştan sona deneyin (giriş ve model bağlantıları engellenmemeli).',
       '<strong>Ağ testi:</strong> Araç Kütüphanesi’ndeki tüm adresleri laboratuvar bilgisayarından ve okul ağından açın. Engellenen siteler için il/ilçe BT birimiyle iletişime geçin; gerekirse mobil erişim noktası yedeği hazırlayın.',
       'Okul (Workspace for Education) hesaplarında Gemini, NotebookLM, AI Studio ve Apps Script yönetici tarafından kapatılmış olabilir; kursiyerlerin <strong>kişisel Google hesabı</strong> kullanmasını planlayın.'
     ]
@@ -93,7 +94,7 @@ window.KURS.hazirlik = [
     baslik: '2) Kurstan 1 hafta önce: kursiyer hesapları',
     aciklama: 'Hesap açmayı kursun ilk saatine bırakmayın. Aşağıdaki e-postayı kursiyerlere gönderin.',
     maddeler: [
-      '<strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar/Apps Script, Teachable Machine’i Drive’a kaydetme, Formlar, Sites).',
+      '<strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar/Apps Script, Teachable Machine’i Drive’a kaydetme, Formlar, Sites, <strong>Antigravity</strong>). Antigravity 18 yaş üstü <strong>kişisel</strong> hesap ister; mümkünse kursiyerler kurstan önce antigravity.google’dan uygulamayı açıp “hesap uygun değil” uyarısı almadıklarını denesin.',
       '<strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
       '<strong>Canva</strong> hesabı (öğretmenler Canva Eğitim için başvurabilir; doğrulama birkaç gün sürebilir).',
       'ChatGPT, Fikir Panosu, Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (isteğe bağlı) için ücretsiz hesap. Google ile giriş seçeneği olanlar hızlıdır.',
@@ -109,7 +110,8 @@ window.KURS.hazirlik = [
       'Fon rehberleri (güncel): TÜBİTAK 2204-A/B ve 4006 çağrıları, ilinizdeki kalkınma ajansının son program rehberi, Erasmus+ Program Rehberi (Türkiye Ulusal Ajansı).',
       'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her grup için birer set).',
       'Flipchart, yapışkan not (3 renk), kalın kalemler, bant; yazdırılmış kartlar (Dosyalar → Yazdırılabilir Kartlar ve Kanvaslar).',
-      'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, Proje Ajanı kodu → ortak Drive klasörüne.',
+      'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, marifet-ajan.zip (Antigravity örnek klasörü), B planı için Proje Ajanı kodu ve SKILL.md → ortak Drive klasörüne.',
+      '3. gün ajan vakaları: Claude vakalarının kaynak sayfaları (3. gün, 2. ders eğitmen notları) – gösterimden önce açıp rakamları kontrol edin.',
       'Katılımcı sayfası: Her bloğun sunumunda QR kodu hazırdır; oylama, kelime bulutu ve Fikir Panosu bu sayfada çalışır (ek hesap gerekmez).'
     ]
   },
@@ -121,7 +123,8 @@ window.KURS.hazirlik = [
       '60 saniyelik bir video ve 30 saniyelik avatar klibi; bir seslendirme ve bir şarkı (MP3)',
       'Eğitilmiş bir Teachable Machine modeli (paylaşılabilir bağlantısıyla) ve Drive’a kayıtlı proje dosyası',
       'Orange iş akışı dosyası (.ows) – öğrenci veri setiyle',
-      'Gemini’de bir “Proje Asistanı” becerisi (Özelleştir → Beceriler) ve kurulmuş, çalışan Proje Ajanı e-tablosu',
+      'Antigravity örnekleri: Örnek 1’in çıktıları (ozet.md, gorevler.csv) ve dört araçtan (A–D) en az birinin tamamlanmış klasörü',
+      'Antigravity hiç çalışmazsa: Gemini’de “Proje Asistanı” becerisi (Özelleştir → Beceriler) ve kurulmuş, çalışan Proje Ajanı e-tablosu',
       'Örnek grup projesi: Proje Şablonları.xlsx içindeki doldurulmuş örnek'
     ]
   },
@@ -148,8 +151,9 @@ window.KURS.dosyalar = [
   { ad: 'Proje Şablonları (Excel)', tur: 'XLSX · 10 sayfa', yol: 'dosyalar/marifet-proje-sablonlari.xlsx', aciklama: 'Paydaş analizi, sorun ağacı, MÇM, faaliyet planı (otomatik Gantt), bütçe (formüllü, dolaylı maliyet oranı ayarlanabilir), risk matrisi (otomatik skor ve renk), RACI, izleme-değerlendirme, iletişim-görünürlük planı ve <strong>proje teklif dosyası kontrol listesi</strong> (programdaki “örnek proje teklif dosyası hazırlar” kazanımı için). Doldurulmuş örnek içerir; Google E-Tablolar’da da açılır.', ilgili: ['g4s1', 'g4s2', 'g4s4', 'g4s5', 'g4s6', 'g4s7', 'g4s8', 'g5s1', 'g5s2', 'g5s4'] },
   { ad: 'Veri seti: Öğrenci çalışma alışkanlıkları (sentetik)', tur: 'CSV · 240 satır', yol: 'dosyalar/ogrenci_calisma_aliskanliklari.csv', aciklama: '<strong>Gerçek öğrenci verisi değildir</strong>; eğitim amacıyla üretilmiştir. Bilerek eksik değerler ve hatalı kayıtlar (ör. 25 saat uyku) içerir. E-Tablolar’da temel veri ön işleme, Orange’da görselleştirme ve karar ağacı için.', ilgili: ['g2s3', 'g2s6', 'g2s7'] },
   { ad: 'Veri seti: Piknik kararı', tur: 'CSV · 14 satır', yol: 'dosyalar/piknik.csv', aciklama: 'Karar ağacını elle ve Orange’da kurmak için klasik küçük veri seti (hava, sıcaklık, nem, rüzgâr → piknik).', ilgili: ['g2s7', 'g2s8'] },
-  { ad: 'Proje Ajanı (Apps Script kodu)', tur: 'Google Apps Script', yol: 'dosyalar/proje-ajani.gs', aciklama: 'Google E-Tablolar + Gemini API ile insan onaylı basit ajan: kişisel veri filtresi, plan + taslak üretimi, otomatik doğrulama, onay kutusu, Google Doküman oluşturma, günlük kaydı ve test senaryoları.', ilgili: ['g3s4', 'g3s5'] },
-  { ad: 'Gemini becerisi: Okul Proje Asistanı (SKILL.md)', tur: 'Markdown · beceri dosyası', yol: 'dosyalar/okul-proje-asistani/SKILL.md', aciklama: 'Gemini → Özelleştir → Beceriler bölümüne yüklenebilen hazır beceri: plan sunup onay bekleyen, kişisel veri ve yetki sınırlarına uyan proje asistanı. Köşeli parantezleri düzenleyip yükleyin.', ilgili: ['g3s3', 'g3s5'] },
+  { ad: 'Antigravity örnek klasörü: marifet-ajan (ZIP)', tur: 'ZIP · 5 dosya', yol: 'dosyalar/marifet-ajan.zip', aciklama: 'Google Antigravity ile yapılan ajan uygulamaları için çalışma klasörü: 3 kurgusal bilim fuarı toplantı notu (Örnek 1: özet ve görev listesi), istem enjeksiyonu test dosyası ve OKUBENI. Masaüstüne çıkarıp Antigravity’de <strong>Open Folder</strong> ile açın. Bütün içerik kurgusaldır.', ilgili: ['g3s2', 'g3s3', 'g3s4', 'g3s5'] },
+  { ad: 'Proje Ajanı (Apps Script kodu)', tur: 'Google Apps Script', yol: 'dosyalar/proje-ajani.gs', aciklama: '<strong>B planı</strong> (Antigravity çalışmazsa): Google E-Tablolar + Gemini API ile insan onaylı basit ajan: kişisel veri filtresi, plan + taslak üretimi, otomatik doğrulama, onay kutusu, Google Doküman oluşturma, günlük kaydı ve test senaryoları.', ilgili: ['g3s4', 'g3s5'] },
+  { ad: 'Gemini becerisi: Okul Proje Asistanı (SKILL.md)', tur: 'Markdown · beceri dosyası', yol: 'dosyalar/okul-proje-asistani/SKILL.md', aciklama: '<strong>B planı</strong> (Antigravity çalışmazsa): Gemini → Özelleştir → Beceriler bölümüne yüklenebilen hazır beceri: plan sunup onay bekleyen, kişisel veri ve yetki sınırlarına uyan proje asistanı. Köşeli parantezleri düzenleyip yükleyin.', ilgili: ['g3s3'] },
   { ad: 'Teachable Machine Model Test Sayfası', tur: 'Web sayfası', yol: 'araclar/tm-test.html', ac: true, aciklama: 'Teachable Machine’den “Upload my model” ile aldığınız paylaşılabilir bağlantıyı yapıştırın; web kamerasıyla canlı tahmin yapın. Dışa aktarımın nasıl kullanıldığını göstermek için.', ilgili: ['g2s5'] },
   { ad: 'Yazdırılabilir Kartlar ve Kanvaslar', tur: 'Web sayfası (yazdır)', yol: 'araclar/kartlar.html', ac: true, aciklama: 'ML senaryo kartları, ajan senaryo kartları, STEM vaka kartları, etik vaka kartları, ML Problem Kanvası, Ajan Tasarım Kanvası, sunum değerlendirme rubriği. Tarayıcıdan yazdırın.', ilgili: ['g2s3', 'g2s5', 'g3s1', 'g3s2', 'g3s3', 'g3s6', 'g5s5'] },
   { ad: 'Deneme Sınavı → Google Form oluşturucu', egitmen: true, tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }

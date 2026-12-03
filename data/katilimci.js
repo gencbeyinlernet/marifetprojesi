@@ -6,7 +6,7 @@ window.KURS = window.KURS || {};
 window.KURS.katilimci = {
   giris: 'Dersleri bu sayfadan canlı takip edersiniz. Eğitmeniniz dersi başlattığında sunum ekranınıza gelir ve tahtayla birlikte ilerler; uygulama adımları, kopyalanabilir istemler, indirilecek dosyalar ve oylamalar sunumun içindedir. Bir dersin içeriği, eğitmen dersi başlatmadan görünmez.',
   hazirlik: [
-    'Kişisel bir <strong>Google hesabı</strong> (Gemini ve Beceriler, NotebookLM, Google AI Studio, E-Tablolar, Formlar, Sites, Teachable Machine’i Drive’a kaydetme). Okul hesaplarında bazı özellikler kapalı olabilir.',
+    'Kişisel bir <strong>Google hesabı</strong> (Gemini, NotebookLM, Google AI Studio, E-Tablolar, Formlar, Sites, Teachable Machine’i Drive’a kaydetme ve 3. gündeki ajan uygulamaları için <strong>Google Antigravity</strong>; Antigravity 18 yaş üstü kişisel hesap ister). Okul hesaplarında bazı özellikler kapalı olabilir.',
     'Bir <strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
     '<strong>Canva</strong> hesabı (öğretmenseniz Canva Eğitim için önceden başvurun; doğrulama birkaç gün sürebilir).',
     '<strong>ChatGPT</strong> hesabı (oylama ve Fikir Panosu bu sayfadadır, hesap gerekmez); isteğe bağlı Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (çoğu “Google ile giriş” destekler).',
@@ -29,11 +29,12 @@ window.KURS.katilimci = {
     },
     g3s2: {
       adimlar: [
-        'Eğitmenin üç demosunu izleyin (sohbet botu, otomasyon, ajan benzeri araştırma). Her biri için not alın: Ne başlattı? Kararı kim verdi? Hangi araç kullanıldı?',
-        'İsterseniz “Ajan benzeri araştırma” istemini Gemini veya ChatGPT’nin Derin Araştırma özelliğiyle kendiniz deneyin.',
+        'Eğitmenin gösterdiği beş gerçek vakayı (Claude’un ücretli ajan araçları) izleyin; <strong>bu bölümde uygulama yok</strong>. Her vaka için üç not alın: Hedef ne? · Hangi araçları kullandı? · İnsan nerede devreye girdi?',
+        '“Ajan döngüsü” tablosunu birlikte doldururken son sütuna dikkat edin: Bir sonraki derste aynı işi Antigravity’de siz yapacaksınız.',
         '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört gruba ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
         '“Ajan” dediğiniz her kart için yazın: Hangi adımdan önce insan onayı şart?',
-        'Grubunuzun temasında bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın.'
+        'Grubunuzun temasında bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın.',
+        'Teneffüste: <strong>Antigravity</strong>’yi açıp kişisel Google hesabınızla giriş yapın ve <a href="dosyalar/marifet-ajan.zip" download>marifet-ajan.zip</a> dosyasını indirip masaüstüne çıkarın. “Hesap uygun değil” uyarısı alırsanız eğitmene söyleyin.'
       ]
     },
     g3s6: {

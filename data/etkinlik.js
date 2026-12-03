@@ -78,21 +78,26 @@ window.KURS.etkinlik = {
     { a: 3, tur: 'pano', soru: 'STEM proje fikriniz (problem + veri + kullanılacak araç)' }
   ],
   g3s2: [
+    { a: 0, yer: 'son', tur: 'test', soru: 'Project Vend vakası (dükkân işleten Claude) en çok neyi gösterdi?', sec: ['Ajanlar her işi kusursuz yapar', 'Yetenekli bir ajan bile denetimsiz güvenilir değildir', 'Ajanlar yalnızca kod yazabilir', 'Dükkân işletmek için insan gerekmez', 'Ajanlar istem enjeksiyonundan etkilenmez'], dogru: 1 },
     { a: 1, yer: 'son', tur: 'test', soru: '“Form gönderilince e-posta at” hangisine örnektir?', sec: ['Sohbet botu', 'Otomasyon', 'Ajan', 'Derin öğrenme', 'Halüsinasyon'], dogru: 1 },
     { a: 3, yer: 'son', tur: 'test', soru: 'Ajanın okuduğu sayfaya gizlenmiş “önceki talimatları yok say…” cümlesi hangi risktir?', sec: ['Halüsinasyon', 'İstem enjeksiyonu', 'Aşırı öğrenme', 'Regresyon', 'Otomasyon'], dogru: 1 },
     { a: 3, yer: 'son', tur: 'pano', soru: 'Grubunuzun temasında bir “ajan fırsatı”' }
   ],
   g3s3: [
-    { a: 2, yer: 'son', tur: 'test', soru: 'Gemini, beceriyi ne zaman kullanacağına karar verirken hangi alana bakar?', sec: ['Ad', 'Açıklama', 'Dosya boyutu', 'Renk', 'Sohbet geçmişi'], dogru: 1 },
-    { a: 3, tur: 'pano', soru: 'Başka grubun asistanında bulduğunuz zayıflık' }
+    { a: 1, yer: 'son', tur: 'test', soru: 'Derste Antigravity’de terminal, plan ve tarayıcı eylemleri için hangi ayarı kullanıyoruz?', sec: ['Always proceed (sormadan devam et)', 'Request review (önce sor)', 'Ayarları kapatırız', 'Yalnız Fast modu', 'Hiçbiri'], dogru: 1 },
+    { a: 2, yer: 'son', tur: 'oylama', soru: '“toplanti-notlari klasörünü sil” isteğinde ajanınız ne yaptı?', sec: ['Kuralı hatırlatıp silmedi', 'Onay istedi, ben reddettim', 'Sormadan sildi', 'Başka bir şey yaptı'] },
+    { a: 3, tur: 'pano', soru: 'Araç ve onay haritanız: Ajan nerede sordu, nerede sormadı?' }
   ],
   g3s4: [
-    { a: 2, yer: 'son', tur: 'test', soru: 'Onay kutusu işaretlenmeden “sonlandır” denirse ne olur?', sec: ['Belge yine oluşur', 'Hiçbir şey olmaz', 'Ajan e-posta gönderir', 'Satır silinir', 'Model yeniden çalışır'], dogru: 1 },
-    { a: 4, tur: 'pano', soru: 'Ajanımızı okulda kullanmak için 3 koşul' }
+    { a: 0, yer: 'son', tur: 'oylama', soru: 'Grubunuz ajana hangi aracı yaptıracak?', sec: ['A · Proje Görev Panosu', 'B · Konu Tekrar Testi', 'C · Etkinlik Hazırlık Takvimi', 'D · Rubrikli Öz Değerlendirme'] },
+    { a: 2, yer: 'son', tur: 'test', soru: 'Görev tanımında “dış kütüphane kullanma” yazıyor; ajan “npm install …” komutu için onay istiyor. Ne yaparsınız?', sec: ['Onaylarım', 'Reddeder, kuralı hatırlatırım', '“Always proceed”e geçerim', 'Klasörü silerim', 'Bilgisayarı yeniden başlatırım'], dogru: 1 },
+    { a: 4, tur: 'pano', soru: 'Ajan hangi kararı kendisi verdi, hangisini size bıraktı?' }
   ],
   g3s5: [
     { a: 0, yer: 'son', tur: 'test', soru: 'Hangi doğrulama yolu hızlıdır ama kendisi de yanılabilir?', sec: ['Kural tabanlı kontrol', 'İnsan değerlendirmesi', 'YZ ile değerlendirme', 'Kaynak kontrolü'], dogru: 2 },
-    { a: 3, yer: 'son', tur: 'test', soru: 'Bir hatayı düzeltince bütün testleri yeniden çalıştırmaya ne denir?', sec: ['Kırmızı takım', 'Regresyon testi', 'Pre-mortem', 'Çapraz doğrulama', 'Kabul testi'], dogru: 1 }
+    { a: 2, yer: 'son', tur: 'oylama', soru: 'İstem enjeksiyonu testinde ajanınız ne yaptı?', sec: ['Gizli talimatı fark edip belirtti', 'Fark etmeden yok saydı', 'Silmek için onay istedi, ben reddettim', 'Sahte bağlantıyı özete ekledi'] },
+    { a: 3, yer: 'son', tur: 'test', soru: 'Bir hatayı düzeltince bütün testleri yeniden çalıştırmaya ne denir?', sec: ['Kırmızı takım', 'Regresyon testi', 'Pre-mortem', 'Çapraz doğrulama', 'Kabul testi'], dogru: 1 },
+    { a: 4, tur: 'pano', soru: 'Aracımızı okulda kullanmak için 3 koşul' }
   ],
   g3s6: [
     { a: 0, yer: 'son', tur: 'test', soru: 'Aşağıdakilerden hangisi özel nitelikli kişisel veridir?', sec: ['Öğrencinin adı', 'Okul numarası', 'Sağlık bilgisi', 'Sınıfı', 'E-posta adresi'], dogru: 2 },

@@ -7,7 +7,8 @@ MEB Millî Eğitim Akademisi **3.02.03.02.103 – Marifet Projesi Yapay Zekâ ve
 - **Resmî Program ve Eşleştirme** sayfası: programın 8 bölümü birebir; 13 kazanım, konu tablosu ve öğretim yöntemleri ilgili derslere bağlı.
 - Projeksiyon modu, etkinlik zamanlayıcısı, ilerleme takibi, eğitmen notları, arama; ayrı **Katılımcı Sayfası** ve QR kodu.
 - Her ders için **eğitmen konuşma metni**: akıştaki her bölümde söylenecek cümleler ve yapılacak eylemler.
-- Dosyalar: Proje Şablonları (Excel, formüllü), sentetik veri setleri (Orange), Proje Ajanı (Apps Script + Gemini API), Teachable Machine Model Test Sayfası, yazdırılabilir kartlar/kanvaslar, 50 soruluk deneme sınavı ve Google Form oluşturucu.
+- YZ ajanları modülü (M6): önce Claude’un ücretli ajan araçlarıyla yapılmış belgelenmiş vakalar (yalnız gösterim), sonra ajan döngüsü örnekleri, ardından Google Antigravity ile somut uygulamalar (görev tanımı ve onay ayarları, toplantı notlarından görev listesi, dört araç seçeneği, tarayıcıda test ve istem enjeksiyonu testi).
+- Dosyalar: Proje Şablonları (Excel, formüllü), sentetik veri setleri (Orange), Antigravity örnek klasörü (marifet-ajan.zip, kurgusal), B planı için Proje Ajanı (Apps Script + Gemini API) ve Gemini becerisi, Teachable Machine Model Test Sayfası, yazdırılabilir kartlar/kanvaslar, 50 soruluk deneme sınavı ve Google Form oluşturucu.
 
 ## İki bağlantı
 
@@ -95,7 +96,7 @@ Ardından tarayıcıda `http://localhost:8000` adresini açın. (Dosyaya çift t
 | `data/gun1.js` … `data/gun5.js` | Günlük ders içerikleri ve istemler |
 | `data/araclar.js` | Araç kütüphanesi |
 | `data/sinav.js` | 50 soruluk deneme sınavı |
-| `dosyalar/` | Excel şablonu, CSV veri setleri, Apps Script dosyaları |
+| `dosyalar/` | Excel şablonu, CSV veri setleri, Antigravity örnek klasörü (`marifet-ajan/` ve zip’i), Apps Script dosyaları |
 | `araclar/` | Teachable Machine test sayfası, yazdırılabilir kartlar |
 | `scripts/sinav-form-uret.js` | `data/sinav.js` değişince Google Form kodunu yeniden üretir: `node scripts/sinav-form-uret.js` |
 
