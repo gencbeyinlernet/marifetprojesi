@@ -4,8 +4,8 @@ window.KURS.gunler.push({
   no: 2, renk: 'g2', kisa: 'Üretken YZ, Makine Öğrenmesi, YSA',
   baslik: 'Metinden Sese, İçerik İş Akışı ve Portfolyo · Makine Öğrenmesi, Veri Analitiği ve Uygulamaları · Yapay Sinir Ağları',
   ozet: 'Sabah üretken YZ modülü ses, müzik ve portfolyo ile tamamlanır. Ardından makine öğrenmesinin mantığı fişsiz etkinliklerle kurulur; kursiyerler Teachable Machine ile kendi sınıflandırma modelini eğitip dışa aktarır, Orange ile veri ön işleme, görselleştirme ve karar ağacı uygular. Gün, yapay sinir ağlarının yapısıyla biter.',
-  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Grup dijital portfolyosu (Fikir Panosu/Google Sites)', 'Veri temizleme günlüğü (ön işleme kararları)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): veri görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
-  hazirlik: ['Orange tüm bilgisayarlarda kurulu ve açılıyor', 'Veri setleri (ogrenci_calisma_aliskanliklari.csv, piknik.csv) ortak klasörde', 'Her grup için atık nesneleri seti (kâğıt, plastik şişe, metal kutu)', 'Web kameraları ve mikrofonlar test edildi', 'Yazdırılmış ML senaryo kartları (Dosyalar → Kartlar)'],
+  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Kişisel dijital portfolyo (Fikir Panosu/Google Sites)', 'Veri temizleme günlüğü (ön işleme kararları)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): veri görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
+  hazirlik: ['Orange tüm bilgisayarlarda kurulu ve açılıyor', 'Veri setleri (ogrenci_calisma_aliskanliklari.csv, piknik.csv) ortak klasörde', 'Atık nesneleri setleri (kâğıt, plastik şişe, metal kutu; herkesin ulaşabileceği kadar)', 'Web kameraları ve mikrofonlar test edildi', 'Yazdırılmış ML senaryo kartları (Dosyalar → Kartlar)'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
@@ -18,11 +18,11 @@ window.KURS.gunler.push({
         'YZ ile eğitim amaçlı şarkı/jingle üretir; şarkı sözlerinin doğruluğunu ve kullanım lisansını değerlendirir.'
       ],
       araclar: ['elevenlabs', 'clipchamp', 'notebooklm', 'suno', 'chatgpt'],
-      materyal: ['Kulaklıklar', 'Önceki günün video senaryosu', 'Grup temasıyla ilgili 2–3 güvenilir kaynak (PDF/web)'],
+      materyal: ['Kulaklıklar', 'Önceki günün video senaryosu', 'Kendi temanızla ilgili 2–3 güvenilir kaynak (PDF/web)'],
       akis: [
         ['0–5', 'Neden ses?', 'Erişilebilirlik (görme yetersizliği, okuma güçlüğü), dil öğrenimi, mobil öğrenme. 3 örnek dinletin.'],
         ['5–20', 'Metinden sese', 'Senaryoyu seslendirmeye hazırla → ElevenLabs veya Clipchamp → ses seçimi, hız → MP3 → dünkü videoya ekle.'],
-        ['20–32', 'Sesli özet', 'NotebookLM’e grup kaynaklarını yükle → Çıktı dili Türkçe → Sesli Özet’i özelleştir → dinle, kaynakla karşılaştır.'],
+        ['20–32', 'Sesli özet', 'NotebookLM’e kendi kaynaklarını yükle → Çıktı dili Türkçe → Sesli Özet’i özelleştir → dinle, kaynakla karşılaştır.'],
         ['32–45', 'Müzik', 'LLM ile şarkı sözü → doğruluk kontrolü → Suno’da özel (custom) modda söz + stil → 2 sürüm.'],
         ['45–50', 'Lisans tartışması', 'Ücretsiz planlarda ticari olmayan kullanım, atıf; ses klonlamanın biyometrik veri olması.']
       ],
@@ -42,7 +42,7 @@ window.KURS.gunler.push({
         { baslik: 'Suno stil alanı', arac: 'Suno (Custom → Style)', metin: 'neşeli çocuk şarkısı, ukulele ve el çırpma, 110 BPM, net Türkçe vokal, eğlenceli' },
         { baslik: 'Jingle (okul duyurusu)', arac: 'ChatGPT / Gemini → Suno', metin: 'Okulumuzun "[Sıfır Atık Haftası]" için 15 saniyelik, akılda kalıcı bir jingle sözü yaz: en fazla 4 dize, tekrar eden bir slogan, Türkçe ve kolay telaffuz edilir.' }
       ],
-      urun: 'Video için MP3 seslendirme, Türkçe sesli özet ve 1 eğitim şarkısı/jingle; hepsi kullanılan araç ve lisans notuyla grup Fikir Panosu’nda.',
+      urun: 'Video için MP3 seslendirme, Türkçe sesli özet ve 1 eğitim şarkısı/jingle; hepsi kullanılan araç ve lisans notuyla Fikir Panosu’nda.',
       notlar: [
         'ElevenLabs’ın ücretsiz planında aylık kredi sınırı ve atıf/ticari kullanım koşulları vardır; güncel koşulları kontrol edin. Clipchamp’ın metinden konuşma özelliği ücretsizdir ve Türkçe sesler içerir.',
         '<strong>Ses klonlama</strong> (kendi sesinizi kopyalamak) biyometrik veri işler; kursta yapılmaz. Öğrenci sesi asla klonlanmaz.',
@@ -60,7 +60,7 @@ window.KURS.gunler.push({
     {
       id: 'g2s2', modul: 'M3', parca: '6/6', kisa: 'YZ destekli içerik iş akışı ve portfolyo',
       baslik: 'Yapay Zekâ Destekli İçerik İş Akışı ve Portfolyo',
-      ozet: 'Farklı araçlardan gelen çıktılar tek bir öğrenme paketinde birleştirilir. “Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışı belgelenir; akran denetimi yapılır; grup ve kişisel dijital portfolyolar YZ kullanım beyanıyla tamamlanır.',
+      ozet: 'Farklı araçlardan gelen çıktılar tek bir öğrenme paketinde birleştirilir. “Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışı belgelenir; akran denetimi yapılır; kişisel dijital portfolyolar YZ kullanım beyanıyla tamamlanır.',
       kazanimlar: [
         'Farklı YZ araçlarının çıktılarını tutarlı bir öğrenme materyali paketinde birleştirir.',
         '“Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışını uygular ve belgeler.',
@@ -72,16 +72,16 @@ window.KURS.gunler.push({
       akis: [
         ['0–8', 'İş akışı modeli', 'İnsan döngüde (human-in-the-loop): her üretimden sonra insan doğrular ve düzenler. Kim, hangi aracı, hangi amaçla kullandı?'],
         ['8–30', 'Materyal paketi + portfolyo', 'Afiş, infografik, kartlar, video, avatar, ses ve şarkı tek bir Fikir Panosu’nda veya Google Sites sayfasında; her ürün için “Üretim süreci” kartı.'],
-        ['30–42', 'Akran denetimi', 'Gruplar başka bir grubun paketini kontrol listesiyle inceler, en az 3 somut geri bildirim yazar.'],
+        ['30–42', 'Akran denetimi', 'Herkes yanındaki arkadaşının paketini kontrol listesiyle kendi inceler, en az 3 somut geri bildirim yazar.'],
         ['42–50', 'Modül yansıtması', 'Üretken YZ modülü (6 saat) için 3-2-1; en çok işe yarayan araç oylaması.']
       ],
       adimlar: [
-        'Her ürünü katılımcı sayfasındaki Fikir Panosu’na grubunuzu seçerek ayrı paylaşım olarak ekleyin; ürünün Canva/Drive paylaşım bağlantısını da yazın (isterseniz paketi Google Sites’ta tek sayfada da toplayın: “[Tema] – YZ Destekli Öğrenme Paketi”).',
+        'Her ürünü katılımcı sayfasındaki Fikir Panosu’na ayrı paylaşım olarak ekleyin; ürünün Canva/Drive paylaşım bağlantısını da yazın (isterseniz paketi Google Sites’ta tek sayfada da toplayın: “[Tema] – YZ Destekli Öğrenme Paketi”).',
         'Her ürünü ayrı kart olarak yükleyin; başlık + 1 cümlelik kullanım önerisi yazın.',
         '“Üretim süreci belgesi” istemiyle her ürün için tablo oluşturup panoya ekleyin.',
         '“YZ kullanım beyanı” istemiyle panonun en üstüne şeffaflık notu ekleyin.',
         'Akran denetimi: aşağıdaki kontrol listesini kullanın – <strong>Doğruluk</strong> (resmî kaynakla karşılaştırıldı mı?), <strong>Düzey</strong> (yaşa uygun mu?), <strong>Kapsayıcılık</strong> (önyargı/kalıp yargı var mı?), <strong>Erişilebilirlik</strong> (altyazı, alt metin, kontrast), <strong>Telif/lisans</strong> (araç koşulları, kaynak gösterimi), <strong>Kişisel veri</strong> (yok mu?), <strong>YZ beyanı</strong> (var mı?).',
-        'Geri bildirimleri yorum olarak yazın; grup 1 düzeltmeyi hemen yapsın.',
+        'Geri bildirimleri yorum olarak yazın; herkes kendi paketinde 1 düzeltmeyi hemen yapsın.',
         'Kursiyerler kişisel portfolyolarına (Fikir Panosu/Sites) kendi ürünlerinin bağlantısını ekler.'
       ],
       istemler: [
@@ -90,7 +90,7 @@ window.KURS.gunler.push({
         { baslik: 'Uzman gözüyle doğrulama', arac: 'ChatGPT / Gemini', metin: 'Bu materyal metnini bir alan uzmanı ve bir ölçme-değerlendirme uzmanı gözüyle incele. Olgusal hataları, belirsiz ifadeleri, yaş düzeyine uygun olmayan kelimeleri ve kaynak gerektiren iddiaları tablo hâlinde listele: Sorunlu ifade | Sorun türü | Öneri. Metni yeniden yazma.\nMetin: [METİN]' },
         { baslik: 'Materyal paketi kullanım kılavuzu', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki materyallerden oluşan öğrenme paketinin bir derste nasıl kullanılacağını anlatan yarım sayfalık öğretmen kılavuzu yaz: hangi materyal dersin hangi aşamasında (giriş, keşif, açıklama, değerlendirme) ve kaç dakika kullanılır. Materyaller: [LİSTE]' }
       ],
-      urun: 'Grubun “YZ Destekli Öğrenme Paketi” portfolyosu (tüm ürünler + üretim süreci tablosu + YZ beyanı) ve kursiyerlerin kişisel portfolyo bağlantıları.',
+      urun: 'Her kursiyerin kendi “YZ Destekli Öğrenme Paketi” portfolyosu (tüm ürünler + üretim süreci tablosu + YZ beyanı) ve kursiyerlerin kişisel portfolyo bağlantıları.',
       notlar: [
         'Bu ders, üretken YZ modülünün resmî kazanımı olan “farklı araçlardan alınan çıktıları birleştirip düzenler” maddesini karşılar; akran denetimine yeterli süre ayırın.',
         'Fikir Panosu katılımcı sayfasının içindedir, hesap gerektirmez; görsel ve videolar için Canva/Drive paylaşım bağlantısı eklenir. Kalıcı portfolyo için Google Sites kullanılabilir.',
@@ -117,14 +117,14 @@ window.KURS.gunler.push({
       araclar: ['sheets', 'chatgpt'],
       materyal: ['12 ML senaryo kartı (Dosyalar → Kartlar)', 'ogrenci_calisma_aliskanliklari.csv – sentetik veri seti (Dosyalar)', 'Elma/armut resimleri (yeşil elma ve kırmızımsı armut dahil)'],
       akis: [
-        ['0–8', 'Fişsiz: Kural mı, örnek mi?', 'Gruplar elmayı armuttan ayıran kuralları yazar; yeşil elma ve kırmızımsı armut kuralları bozar. Çocuğa elmayı kural ezberleterek değil, örnek göstererek öğrettik; makine de öyle öğrenir.'],
+        ['0–8', 'Fişsiz: Kural mı, örnek mi?', 'Herkes elmayı armuttan ayıran kuralları kendi yazar; yeşil elma ve kırmızımsı armut kuralları bozar. Çocuğa elmayı kural ezberleterek değil, örnek göstererek öğrettik; makine de öyle öğrenir.'],
         ['8–18', 'Basit örneklerle türler ve basamaklar', 'Özellik = ipucu, etiket = doğru cevap, model = öğrenilmiş kural (karpuz örneği). Denetimli: cevap anahtarıyla çalışmak · Denetimsiz: çamaşırı renklerine göre ayırmak · Pekiştirmeli: bisikleti düşe kalka öğrenmek. Sınıflandırma “Hangisi?”, regresyon “Kaç?”, kümeleme “Kimler benzer?”. Basamaklar bir yemek tarifi gibi.'],
         ['18–28', 'Kart eşleştirme', '12 günlük hayat senaryosu dört sütuna yerleştirilir: Hangisi? (sınıflandırma) · Kaç? (regresyon) · Kimler benzer? (kümeleme) · Deneyerek öğrenme (pekiştirmeli). Tartışmalı kartlar konuşulur.'],
         ['28–46', 'Veriyi temizleme', 'Önce 5 satırlık mini tabloda 3 sorun bulunur; sonra kurgusal veri seti E-Tablolar’da: boş hücreler, mantıksız değerler (25 saat uyku), sınıf sayıları, eğitim/test ayrımı. Kararlar “veri temizleme günlüğü”ne tek cümleyle yazılır.'],
         ['46–50', 'Toparlama', '“Çöp girerse çöp çıkar”: Bozuk malzemeyle iyi yemek olmaz. Bu kararlar Orange dersinde uygulanacak.']
       ],
       adimlar: [
-        'Grubunuzla bir bilgisayara elmayı armuttan ayırmayı öğretecek kuralları yazın (ör. “Kırmızıysa elmadır.”). Sonra gösterilen resimlerle sınayın: Hangi resim kuralınızı bozdu?',
+        'Bir bilgisayara elmayı armuttan ayırmayı öğretecek kuralları yazın (ör. “Kırmızıysa elmadır.”). Sonra gösterilen resimlerle sınayın: Hangi resim kuralınızı bozdu?',
         '<a href="araclar/kartlar.html#ml" target="_blank" rel="noopener">ML senaryo kartlarını</a> dört sütuna yerleştirin. Her kartta sorun: Cevap bir <strong>ad</strong> mı (Hangisi? → sınıflandırma), bir <strong>sayı</strong> mı (Kaç? → regresyon), <strong>benzerleri gruplamak</strong> mı (kümeleme), yoksa <strong>deneyerek öğrenmek</strong> mi (pekiştirmeli)? Cevaplar baştan belli mi (denetimli), değil mi (denetimsiz)?',
         'Ekrandaki 5 satırlık <strong>mini tabloda</strong> 3 sorunu bulun: boş hücre, mantıksız değer, farklı yazım.',
         'Veri setini indirin: <a href="dosyalar/ogrenci_calisma_aliskanliklari.csv" download>ogrenci_calisma_aliskanliklari.csv</a> → <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> → <strong>Dosya → İçe aktar → Yükle</strong> → CSV dosyasını seçin.',
@@ -142,7 +142,7 @@ window.KURS.gunler.push({
         { baslik: 'Temada ML problemi', arac: 'ChatGPT / Gemini', metin: 'Temamız "[Sıfır Atık]". Bu temada makine öğrenmesiyle çözülebilecek, okulda uygulanabilir 3 problem öner. Tablo: Problem | Problem türü (sınıflandırma/regresyon/kümeleme) | Girdi verisi | Çıktı/etiket | Veriyi nasıl toplarız | Hangi ön işleme gerekebilir | Olası etik risk. Kişisel veri gerektirmeyen fikirleri önceliklendir.' },
         { baslik: 'Günlük hayattan 10 örnek', arac: 'ChatGPT / Gemini', metin: 'Makine öğrenmesini hiç bilmeyen öğretmenlere anlatacağım. Sınıflandırma ("Hangisi?"), regresyon ("Kaç?") ve kümeleme ("Kimler benzer?") için okul ve ev hayatından toplam 10 kısa örnek yaz. Her örnekte ipucunu (girdi) ve cevabı (çıktı) tek cümleyle belirt. Teknik terim kullanma.' }
       ],
-      urun: 'Eşleştirilmiş senaryo kartları ve grubun “veri temizleme günlüğü” (eksik/hatalı veri, sınıf dengesi ve eğitim/test ayrımı kararları gerekçeleriyle).',
+      urun: 'Eşleştirilmiş senaryo kartları ve kişisel “veri temizleme günlüğü” (eksik/hatalı veri, sınıf dengesi ve eğitim/test ayrımı kararları gerekçeleriyle).',
       notlar: [
         '<strong>Basit örnek bankası (anlatımda kullanın):</strong> <em>Örnekten öğrenme</em> – çocuğa elma kuralı ezberletilmez, birçok elma gösterilir. <em>Özellik / etiket / model</em> – ipucu / doğru cevap / öğrenilmiş kural: karpuzun ağırlığı, rengi, vurunca çıkan ses → “olgun mu?” <em>Denetimli</em> – cevap anahtarıyla test çözen öğrenci. <em>Denetimsiz</em> – çamaşırı renklerine göre ayırmak; grupların adı yoktur. <em>Pekiştirmeli</em> – bisiklet sürmeyi düşe kalka öğrenmek. <em>Sınıflandırma</em> = “Hangisi?” (spam mı?), <em>regresyon</em> = “Kaç?” (yarın kaç derece?), <em>kümeleme</em> = “Kimler benzer?” <em>Veri ön işleme</em> – yemekten önce sebze ayıklamak: çürüğü atarız (hatalı değer), eksiği tamamlarız (eksik veri). <em>Eğitim/test</em> – derste çözülen sorular / sınavdaki yeni sorular.',
         '<strong>Senaryo kartları cevap anahtarı:</strong> 1) Spam e-posta → sınıflandırma (denetimli) · 2) Ev fiyatı tahmini → regresyon · 3) Müşterileri alışkanlıklarına göre gruplama → kümeleme (denetimsiz) · 4) Yaprak fotoğrafından hastalık tespiti → sınıflandırma · 5) Yarınki sıcaklık → regresyon · 6) Robotun deneme-yanılmayla yürümeyi öğrenmesi → pekiştirmeli · 7) Kitapları etiketsiz konu gruplarına ayırma → kümeleme · 8) El yazısı rakam tanıma → sınıflandırma · 9) Okulun aylık elektrik tüketimi tahmini → regresyon · 10) Satranç/oyun oynayan YZ → pekiştirmeli · 11) Sensör verisinde olağandışı durum bulma → denetimsiz (anomali tespiti) · 12) Şarkının türünü belirleme → sınıflandırma.',
@@ -150,7 +150,7 @@ window.KURS.gunler.push({
         '<strong>Temel veri ön işleme kavramları:</strong> eksik veri (satırı çıkarma / doldurma), hatalı ve aykırı değer (düzeltme / çıkarma), tutarsız yazım (“evet/Evet”), kategorik veriyi sayıya çevirme, ölçekleme (farklı birimdeki sayıları aynı aralığa getirme), sınıf dengesizliği, eğitim/test ayrımı. Her karar yazılmalıdır; çünkü modelin sonucu bu kararlara bağlıdır.',
         'Sık yanılgı: “Sınıflandırma ile kümeleme aynı şey.” Fark: sınıflandırmada sınıflar (etiketler) önceden bellidir; kümelemede veri kendi benzerliğine göre gruplanır.',
         'Türkçe dil ayarlı E-Tablolar’da işlev adları Türkçedir (<code>EĞERSAY</code>) ve bağımsız değişken ayırıcısı noktalı virgüldür; İngilizce ayarda <code>COUNTIF</code> ve virgül kullanılır.',
-        'Kartlar için süre kısıtlıysa her gruba 6 kart verin; tamamı tahtada birlikte tamamlanır.'
+        'Kartlar için süre kısıtlıysa herkes ilk 6 kartı yapsın; tamamı tahtada birlikte tamamlanır.'
       ],
       sorular: [
         ['Sınıflandırma ile regresyonun farkı nedir?', 'Sınıflandırma “Hangisi?” sorusunu (spam mı, değil mi?), regresyon “Kaç?” sorusunu (yarın kaç derece?) cevaplar.'],
@@ -172,7 +172,7 @@ window.KURS.gunler.push({
         'Modeli canlı test eder; hatalı tahminlerin nedenlerini veri açısından yorumlar.'
       ],
       araclar: ['teachable', 'chatgpt'],
-      materyal: ['Web kameralı bilgisayarlar', 'Her grup için: kâğıt/karton, plastik şişe, metal kutu (temiz)', 'Düz renkli arka plan (A3 karton)'],
+      materyal: ['Web kameralı bilgisayarlar', 'Kâğıt/karton, plastik şişe, metal kutu (temiz; herkesin ulaşabileceği kadar)', 'Düz renkli arka plan (A3 karton)'],
       akis: [
         ['0–8', 'Canlı demo', 'Eğitmen 2 sınıflı model (“el açık / el kapalı”) eğitir; 2 dakikada çalışan model. Mesaj: Kural yazmadık, örnek gösterdik.'],
         ['8–30', 'Atık Ayrıştırıcı', '4 sınıf (4 kutu): Kâğıt, Plastik, Metal, Boş (yalnız arka plan). Her kutuya 150–300 görüntü; nesneyi çevir, yaklaştır, uzaklaştır. Eğit ve dene.'],
@@ -196,7 +196,7 @@ window.KURS.gunler.push({
         { baslik: 'Parametreleri benzetmeyle anlat', arac: 'ChatGPT / Gemini', metin: 'Epoch, batch size (yığın boyutu) ve learning rate (öğrenme oranı) kavramlarını öğretmenlere bir "yemek tarifi öğrenme" benzetmesiyle açıkla. Her biri artırılır veya azaltılırsa ne olur? Tablo olarak göster.' },
         { baslik: 'Öğrenci etkinliğine dönüştür', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle Teachable Machine kullanarak 40 dakikalık bir "[Atık Ayrıştırıcı]" etkinliği planla. Öğrenci yüzünün kameraya girmemesi için önlem, veri çeşitliliği deneyi ve "model neden yanıldı?" tartışma soruları içersin.' }
       ],
-      urun: 'Her grubun eğitilmiş Atık Ayrıştırıcı modeli (Drive’a kaydedilmiş) ve “deney notları”: veri sayısı, doğruluk, karışan sınıflar.',
+      urun: 'Her kursiyerin kendi eğittiği Atık Ayrıştırıcı modeli (Drive’a kaydedilmiş) ve “deney notları”: veri sayısı, doğruluk, karışan sınıflar.',
       notlar: [
         '<strong>Basit benzetmeler:</strong> <em>Sınıf</em> = kutu etiketi (Kâğıt, Plastik…); <em>örnek</em> = kutuya atılan fotoğraf. <em>Epoch</em> = ders kitabını baştan sona kaç kez okuduğu (az: öğrenemez, çok fazla: ezberleyebilir). <em>Batch size</em> = bir oturuşta kaç sayfa okuduğu. <em>Learning rate</em> = her hatadan sonra ne kadar büyük düzeltme yaptığı (çok büyük: savrulur, çok küçük: çok yavaş öğrenir). <em>Dengesiz veri</em> = çocuğa 100 kedi, 3 köpek resmi göstermek: her hayvana “kedi” der. <em>Boş sınıfı</em> = “burada bir şey yok” cevabını da öğretmek.',
         'Teachable Machine varsayılan eğitim ayarları: <strong>Epochs 50, Batch Size 16, Learning Rate 0.001</strong>. Eğitim tamamen tarayıcıda yapılır; görüntüler kaydetmedikçe sunucuya gitmez.',
@@ -261,7 +261,7 @@ window.KURS.gunler.push({
       ],
       sorular: [
         ['20 testten 17’si doğruysa doğruluk kaçtır?', '%85 (17 ÷ 20).'],
-        ['Karışıklık matrisinde çapraz çizginin dışındaki sayılar neyi gösterir?', 'Karışıklıkları: Modelin bir sınıfı başka bir sınıf sandığı denemeleri.'],
+        ['Karışıklık matrisinde çapraz çizginin dışındaki sayılar neyi gösterir?', 'Modelin bir sınıfı başka bir sınıf sandığı (karıştırdığı) örnekleri.'],
         ['Modeli iyileştirmek için veri açısından ne yapılabilir?', 'Karışan sınıflara farklı açı, ışık ve zeminde yeni örnekler eklemek ve sınıfları dengelemek.'],
         ['Teachable Machine modelini bir web sayfasında kullanmak için hangi dışa aktarım seçilir?', 'TensorFlow.js (Upload ile paylaşılabilir bağlantı).'],
         ['Modeli mikrodenetleyici/mobilde çalıştırmak için hangi biçim uygundur?', 'TensorFlow Lite.']
@@ -296,15 +296,15 @@ window.KURS.gunler.push({
         '<strong>Grafik 1</strong> – Impute → <strong>Distributions</strong>: değişken <code>calisma_saati</code>, <strong>Split by</strong> = <code>sonuc</code>. Soru: Başarılı grubun çalışma saatleri nerede toplanmış?',
         '<strong>Grafik 2</strong> – Impute → <strong>Box Plot</strong>: değişken <code>ekran_suresi</code>, <strong>Subgroups</strong> = <code>sonuc</code>. Soru: İki kutunun ortasındaki çizgi (medyan) farklı mı?',
         '<strong>Grafik 3</strong> – Impute → <strong>Scatter Plot</strong>: X = <code>calisma_saati</code>, Y = <code>odev_orani</code>, <strong>Color</strong> = <code>sonuc</code>. Soru: Noktalar sağa doğru yukarı mı çıkıyor? <strong>Find Informative Projections</strong> düğmesini deneyin.',
-        'Her grafik için grubunuzda bir bulgu cümlesi yazın; birini “Bu bir korelasyondur çünkü…” diye başlatın.',
-        'İş akışını kaydedin: <strong>File → Save As</strong> → <code>grup-adi.ows</code> (karar ağacı dersinde devam edilecek).'
+        'Her grafik için bir bulgu cümlesi yazın; birini “Bu bir korelasyondur çünkü…” diye başlatın.',
+        'İş akışını kaydedin: <strong>File → Save As</strong> → <code>adiniz.ows</code> (karar ağacı dersinde devam edilecek).'
       ],
       istemler: [
         { baslik: 'Grafiği yorumla', arac: 'ChatGPT / Gemini', metin: 'Orange’da çizdiğim grafiğin açıklaması: [ör. Box Plot – ekran_suresi, "Başarılı" grubunun medyanı yaklaşık 3, "Destek Gerekli" grubunun medyanı yaklaşık 4,5 saat]. Bu grafikten çıkarılabilecek 3 bulguyu ve çıkarılamayacak 2 yargıyı yaz; grafiği öğrencilere okuturken sorulacak 3 soru öner.' },
         { baslik: 'Korelasyon mu, nedensellik mi?', arac: 'ChatGPT / Gemini', metin: 'Box Plot’ta "Destek Gerekli" grubundaki öğrencilerin ekran süresi medyanı "Başarılı" gruptan daha yüksek çıktı. Bu bulgudan hangi sonuçları çıkarabilirim, hangilerini çıkaramam? Korelasyon ile nedensellik farkını ve olası karıştırıcı değişkenleri öğretmenlere örnekle açıkla.' },
         { baslik: 'Veri setini öğrencilerle kullan', arac: 'ChatGPT / Gemini', metin: '[Lise] öğrencileriyle Orange kullanarak 2 ders saatlik bir veri görselleştirme etkinliği planla. Kişisel veri içermeyen, açık bir veri seti öner (ör. hava durumu, enerji tüketimi, nüfus) ve öğrencilerin grafiklerle cevaplayacağı 5 araştırma sorusu yaz.' }
       ],
-      urun: 'Ön işlenmiş veri ve 3 grafik içeren Orange iş akışı (.ows) + grubun 3 bulgu cümlesi (biri “Bu bir korelasyondur çünkü…” ile başlayan).',
+      urun: 'Ön işlenmiş veri ve 3 grafik içeren Orange iş akışı (.ows) + kendi 3 bulgu cümleniz (biri “Bu bir korelasyondur çünkü…” ile başlayan).',
       notlar: [
         '<strong>Basit örnekler:</strong> <em>Dağılım (histogram)</em> – sınıftaki ayakkabı numaraları: çoğu 38–40 arasında toplanır. <em>Kutu grafiği</em> – iki sınıfın boy uzunluklarını karşılaştırmak; ortadaki çizgi, herkes boyuna göre dizilince tam ortadaki kişinin boyudur (medyan). <em>Saçılım grafiği</em> – her nokta bir gün: sıcaklık arttıkça dondurma satışı da artıyor mu? <em>Korelasyon ≠ nedensellik</em> – yazın hem dondurma hem güneş gözlüğü satışı artar; biri diğerine neden olmaz, ikisinin ortak nedeni sıcak havadır.',
         'Veri seti <strong>sentetiktir</strong>: bilerek eksik değerler (uyku_saati 8, odev_orani 10, ekran_suresi 6 hücre) ve 3 hatalı kayıt (uyku_saati = 25, 30, 0) içerir. <code>kayit_no</code> metin olduğu için Orange onu otomatik olarak <strong>meta</strong> rolüne atar; <code>sonuc</code> sütununu ise elle <strong>target</strong> yapmak gerekir (Orange hedefi kendiliğinden seçmez). Gerçek öğrenci verisiyle böyle bir analiz KVKK ve MEB etik düzenlemeleri açısından izin ve önlem gerektirir; 3. gün etik derste dönülecek.',
@@ -335,7 +335,7 @@ window.KURS.gunler.push({
       araclar: ['orange', 'chatgpt'],
       materyal: ['piknik.csv ve önceki dersin .ows dosyası', 'Piknik veri tablosunun çıktısı (kâğıt)'],
       akis: [
-        ['0–10', 'Fişsiz karar ağacı', '“Aklımdaki hayvanı bul” oyunu gibi: Piknik tablosu (14 gün). “Tek soru sorabilsek hangisini sorardık?” Gruplar kâğıda ağaç çizer.'],
+        ['0–10', 'Fişsiz karar ağacı', '“Aklımdaki hayvanı bul” oyunu gibi: Piknik tablosu (14 gün). “Tek soru sorabilsek hangisini sorardık?” Herkes kâğıda kendi ağacını çizer.'],
         ['10–22', 'Orange’da piknik ağacı', 'File (piknik.csv) → Tree → Tree Viewer. Orange’ın ağacı kâğıttakiyle aynı mı? Hangi sütun hiç kullanılmadı?'],
         ['22–38', 'Öğrenci verisi + değerlendirme', 'Impute → Tree (derinlik 3) → Tree Viewer; Test and Score (Tree + Logistic Regression, 10 katlı çapraz doğrulama) → Confusion Matrix. CA, Precision, Recall yangın alarmı örneğiyle okunur.'],
         ['38–45', 'Ezber (aşırı öğrenme) deneyi', 'Ağacın sınırını kaldır; “Test on train data” (çalıştığı sorular) ile “Cross validation” (yeni sorular) sonucunu karşılaştır.'],
@@ -388,13 +388,13 @@ window.KURS.gunler.push({
       araclar: ['tfplayground', 'chatgpt'],
       materyal: ['Nöron hesap kartları (girdi değerleri, ağırlıklar)', 'Playground görev kartı (aşağıdaki adımlar)'],
       akis: [
-        ['0–12', 'İnsan nöron', 'Piknik kararı: x1 güneşli (1/0), x2 rüzgârlı (1/0), x3 hafta sonu (1/0); ağırlıklar w1=+2, w2=−3, w3=+2; eşik 2. Toplam ≥ 2 → “Git”. Gruplar 4 durumu hesaplar; sonra ağırlıkları değiştirerek “öğrenme”yi simüle eder.'],
+        ['0–12', 'İnsan nöron', 'Piknik kararı: x1 güneşli (1/0), x2 rüzgârlı (1/0), x3 hafta sonu (1/0); ağırlıklar w1=+2, w2=−3, w3=+2; eşik 2. Toplam ≥ 2 → “Git”. Herkes 4 durumu kendi hesaplar; sonra ağırlıkları değiştirerek “öğrenme”yi simüle eder.'],
         ['12–20', 'Kavramlar', 'Katmanlar, aktivasyon (ReLU, sigmoid, tanh), ileri yayılım, kayıp, geri yayılım (sezgisel: hatayı geriye doğru dağıtıp ağırlıkları azar azar düzeltme), epoch.'],
         ['20–42', 'Playground görevleri', '5 görev: Gaussian → Circle → XOR → Spiral → Gürültü ve aşırı öğrenme.'],
         ['42–50', 'Toparlama', '“Derin” öğrenme = çok sayıda gizli katman. Yarın: CNN ve STEM uygulamaları.']
       ],
       adimlar: [
-        'Nöron hesabı: Güneşli + rüzgârsız + hafta sonu → 2 + 0 + 2 = 4 ≥ 2 → <strong>Git</strong>. Güneşli + rüzgârlı + hafta içi → 2 − 3 + 0 = −1 → <strong>Gitme</strong>. Diğer 2 durumu gruplar hesaplar.',
+        'Nöron hesabı: Güneşli + rüzgârsız + hafta sonu → 2 + 0 + 2 = 4 ≥ 2 → <strong>Git</strong>. Güneşli + rüzgârlı + hafta içi → 2 − 3 + 0 = −1 → <strong>Gitme</strong>. Diğer 2 durumu herkes kendi hesaplar.',
         '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> → Problem type: Classification.',
         '<strong>Görev 1:</strong> Veri = Gaussian (iki ayrık küme); tüm gizli katmanları silin (0 katman) → ▶. Çözülüyor mu? (Evet – doğrusal ayrılabilir.)',
         '<strong>Görev 2:</strong> Veri = Circle; 0 katmanla deneyin (çözülmez) → 1 gizli katman, 4 nöron ekleyin → ▶. Test loss ne oldu?',

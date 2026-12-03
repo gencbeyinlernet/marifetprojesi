@@ -9,14 +9,14 @@ Object.assign(window.KURS.konusma, {
       '▸ yazek.meb.gov.tr ve meb.gov.tr/yapay-zeka sayfalarını yansıtın.'
     ],
     [
-      'Şimdi gruplar kendi okulları için bir eylem planı yazacak. Tek kural: Her eylemin belgede bir karşılığı olmalı. Karşılığı yoksa “öneri” diye işaretleyeceğiz.',
+      'Şimdi her biriniz kendi okulunuz için bir eylem planı yazacaksınız. Tek kural: Her eylemin belgede bir karşılığı olmalı. Karşılığı yoksa “öneri” diye işaretleyeceğiz.',
       'NotebookLM’e dönün; belge orada kaynak olarak duruyor. İstemi okul türünüze göre değiştirin ve çalıştırın.',
-      '▸ Grupları dolaşın; atıf numaralarına tıklatıp gerçekten belgede o cümle var mı kontrol ettirin.',
+      '▸ Sırayla dolaşın; atıf numaralarına tıklatıp gerçekten belgede o cümle var mı kontrol ettirin.',
       'Göstergeye dikkat: “Öğretmenler bilinçlenecek” bir gösterge değil. “Haziran sonuna kadar öğretmenlerin yüzde yetmişi en az bir YZ atölyesine katılmış olacak” bir göstergedir.',
       'Son olarak her eylem için üç soruyu sorun: Öğrenci YZ ile doğrudan etkileşiyor mu? Öğrenci verisi YZ’ye veriliyor mu? Ölçmede YZ var mı? Cevaplardan biri evetse okulunuzun YZ etik ekibiyle görüşmeniz gerekir.'
     ],
     [
-      'İki gruptan dinleyelim; üçer dakika. Diğerleri şunu dinlesin: Bu plandaki en güçlü gösterge hangisi?',
+      'İki gönüllüden dinleyelim; üçer dakika. Diğerleri şunu dinlesin: Bu plandaki en güçlü gösterge hangisi?',
       '▸ Tüm planların Fikir Panosu’na yüklendiğini kontrol edin.',
       'Bugünkü çıkarımımız şu zincir: Belge, okul, sınıf. Bu planı 4. ve 5. günde proje fikrine dönüştürebilirsiniz.'
     ]
@@ -29,7 +29,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Tokenizer sayfasında bir Türkçe ve bir İngilizce cümleyi gösterin; token sayılarını karşılaştırın.'
     ],
     [
-      'Şimdi modelleri sınayacağız. Çiftler halinde, üç testi iki farklı araçta çalıştırın.',
+      'Şimdi modelleri sınayacağız. Her biriniz üç testi iki farklı araçta kendiniz çalıştırın.',
       'Kaynak testinde araç size makale ve DOI verecek. O DOI’leri doi.org’a yapıştırın. Açılmıyorsa, kaynak uydurma.',
       '▸ Mantık testinin cevabını şimdi söylemeyin: 12 kız, 16 erkek; 6 artı 4, 10 gözlüklü.',
       'Gözlem formuna üç şey yazın: Ne bekledim, ne oldu, buradan ne ders çıkarıyorum.'
@@ -52,11 +52,11 @@ Object.assign(window.KURS.konusma, {
       'Bir kural: Türkçe yazıyı görselin içine yazdırmayın. Harfler bozulur. Görseli üretin, yazıyı Canva’da ekleyin.'
     ],
     [
-      'Gruplara görev veriyorum. Birinci ve ikinci grup afiş, üçüncü grup infografik, dördüncü grup kavram kartı.',
-      'Afiş grupları önce içerik planını alsın, sonra görseli üretsin, sonra Canva’ya geçsin.',
-      'İnfografik grubu dikkat: Yapay zekâ istatistik uydurabilir. [KONTROL ET] işaretli her bilgiyi resmî kaynakta doğrulayın.',
-      'Kavram kartı grubu Frayer tablosunu CSV olarak alsın; tanım, özellikler, örnek, örnek olmayan.',
-      '▸ Ücretsiz kota için her grupta tek kişi görsel üretsin; diğerleri istem ve tasarıma odaklansın.'
+      'Herkes kendi temasında bir ürün seçecek: afiş, infografik ya da kavram kartı.',
+      'Afiş seçenler önce içerik planını alsın, sonra görseli üretsin, sonra Canva’ya geçsin.',
+      'İnfografik seçenler dikkat: Yapay zekâ istatistik uydurabilir. [KONTROL ET] işaretli her bilgiyi resmî kaynakta doğrulayın.',
+      'Kavram kartı seçenler Frayer tablosunu CSV olarak alsın; tanım, özellikler, örnek, örnek olmayan.',
+      '▸ Kotası dolan kursiyeri başka bir araca (Designer / Canva) ya da hazır görselle Canva’ya yönlendirin.'
     ],
     [
       'Son on dakika: Başlığı, kaynağı ve logoyu ekleyin. Görme engelli bir öğrenci bu görseli nasıl anlayacak? İki cümlelik alternatif metin yazın.',
@@ -70,17 +70,17 @@ Object.assign(window.KURS.konusma, {
       'Buna “insan döngüde” diyoruz: Yayımlanan her şeyin sorumluluğu öğretmendedir.'
     ],
     [
-      'İstasyonlar: Birinci grup senaryo ve Clipchamp’te altyazılı video. İkinci grup HeyGen’de avatar klibi. Üçüncü grup seslendirme ve Suno’da jingle. Dördüncü grup Adobe Express’te konuşan karakter animasyonu.',
-      'Avatar grubunda kesin kural: Kendi yüzünüzü, sesinizi klonlamıyoruz. Hazır avatar ve hazır ses kullanıyoruz. Öğrencinin yüzü ve sesi asla.',
-      '▸ Kota dolan gruba B planı örnek klibinizi verin; o grup düzenleme ve altyazıya geçsin.',
+      'Herkes en az iki ürün seçecek: senaryo ve Clipchamp’te altyazılı video, HeyGen’de avatar klibi, seslendirme ve Suno’da jingle ya da Adobe Express’te konuşan karakter animasyonu.',
+      'Avatar seçenler için kesin kural: Kendi yüzünüzü, sesinizi klonlamıyoruz. Hazır avatar ve hazır ses kullanıyoruz. Öğrencinin yüzü ve sesi asla.',
+      '▸ Kotası dolan kursiyere B planı örnek klibinizi verin; o kişi düzenleme ve altyazıya geçsin.',
       'Otomatik altyazıyı mutlaka düzeltin; özel isimler ve Türkçe karakterler bozuk çıkar.'
     ],
     [
-      'Ürünleri grup Fikir Panosu’nda toplayın. Yanına iki şey: Üretim süreci tablosu, yani hangi adımda hangi aracı kullandınız ve ne düzelttiniz; bir de YZ kullanım beyanı.',
+      'Ürünlerinizi Fikir Panosu’nda kendi kartınızda toplayın. Yanına iki şey: Üretim süreci tablosu, yani hangi adımda hangi aracı kullandınız ve ne düzelttiniz; bir de YZ kullanım beyanı.',
       'Portfolyo, ürünlerin bir araya gelmesi değil; sürecin görünür olmasıdır.'
     ],
     [
-      'Galeri yürüyüşü: Her grup bir başka grubun portfolyosuna gidip dört soruyla bakacak: Bilgi doğru mu, altyazı var mı, telif sorunu var mı, kişisel veri var mı?',
+      'Galeri yürüyüşü: Herkes bir başka kursiyerin portfolyosuna gidip dört soruyla bakacak: Bilgi doğru mu, altyazı var mı, telif sorunu var mı, kişisel veri var mı?',
       'Bir yorum yazın; övgü artı bir öneri.'
     ]
   ],
@@ -93,7 +93,7 @@ Object.assign(window.KURS.konusma, {
       'Audio Project’i açın. İlk sınıf hazır gelir: Background Noise. Önce bunu dolduracağız; en az yirmi örnek, sessiz ortamda.',
       'Neden? Ortamda ne alkış ne şıklatma varken model yine de bir şey tahmin etmek zorunda kalır. Arka plan sınıfı ona “hiçbiri” deme şansı verir.',
       'Şimdi iki sınıf ekleyin, alkış ve şıklatma; her birine en az sekiz örnek. Eğitin ve deneyin.',
-      '▸ Bir grubun arka plan sınıfını sildirip yeniden eğittirin; sonucu herkese gösterin.'
+      '▸ Bir gönüllünün arka plan sınıfını sildirip yeniden eğittirin; sonucu herkese gösterin.'
     ],
     [
       'Pose Project: dik oturuş ve kambur oturuş. Kamera ekranda sizin noktalarınızı çizecek. Farklı açılardan, farklı kişilerden örnek toplayın.',
@@ -135,17 +135,17 @@ Object.assign(window.KURS.konusma, {
       'İki örnek: Fen bilimlerinde öğrenciler yaprak fotoğraflarıyla bir sınıflandırma modeli eğitiyor. Türkçede bilgisayar bile kullanmadan, cümle kartlarını olumlu ve olumsuz diye ayırıp “model gibi” kural çıkarıyorlar.'
     ],
     [
-      'Çiftler halinde branşınızdan bir problem seçin. Önce ML Problem Kanvası: girdi ne, çıktı ne, veri nereden gelecek, nasıl temizlenecek, başarıyı nasıl ölçeceğiz, etik risk ne?',
+      'Herkes kendi branşından bir problem seçsin. Önce ML Problem Kanvası: girdi ne, çıktı ne, veri nereden gelecek, nasıl temizlenecek, başarıyı nasıl ölçeceğiz, etik risk ne?',
       'Sonra istemle kırk dakikalık bir taslak alın. Taslak sadece bir başlangıç; sınıfınızın gerçek koşullarına göre değiştirin.',
       '▸ Dolaşırken sorun: Test adımı nerede? Eğitimde kullanılmayan örnekle deniyorlar mı?'
     ],
     [
-      'Etkinliğinizi başka bir çiftle değiştirin. Kontrol listesinde altı madde var; her biri için evet ya da hayır, ve bir öneri.',
+      'Etkinliğinizi kontrol listesiyle kendiniz değerlendirin. Altı madde var; her biri için evet ya da hayır, ve bir öneri.',
       'En sık kaçırılan madde: kişisel veri. Öğrencinin yüzü, sesi, adı etkinlikte var mı?'
     ],
     [
       'Düzeltilmiş etkinlikleri Fikir Panosu’na yükleyin. İki örneği dinleyelim.',
-      '▸ Etkinliği en net olan iki çifti seçin.'
+      '▸ Etkinliği en net olan iki kursiyeri seçin.'
     ]
   ],
 
@@ -155,10 +155,10 @@ Object.assign(window.KURS.konusma, {
       'Birincisi: “Yapay zekâ gereksiz, işimizi elimizden alacak” diyen katılımcı. İkincisi: hiç konuşmayan katılımcı. Üçüncüsü: sözü bırakmayan katılımcı. Dördüncüsü: internet kesildi ve grup sabırsız.'
     ],
     [
-      'Üçlü gruplar: eğitici, katılımcı, gözlemci. Katılımcı rolündeki kişi kartı abartmadan canlandırsın.',
+      'Her kart için önce herkes kendi yanıtını yazsın: Eğitici olarak ne söylerdiniz? Üç dakika.',
       'Eğiticiden iki şey bekliyoruz: Etkin dinleme, yani “Şunu söylüyorsunuz…” diye yansıtmak. Ve ben dili: “Ben … gördüğümde … hissediyorum, çünkü …”.',
-      'Gözlemci SBI ile konuşacak: Hangi durumda, hangi davranışı gördüm, bunun etkisi ne oldu.',
-      '▸ Altı dakikada zamanlayıcıyı çaldırın, iki dakika geri bildirim, sonra roller dönsün.',
+      'Sonra ben zor katılımcıyı canlandıracağım; bir gönüllü yanıtını uygulasın. Diğerleri SBI ile tek cümle yazsın: Hangi durumda, hangi davranışı gördüm, bunun etkisi ne oldu.',
+      '▸ Zamanlayıcıyı 3 dakikaya kurun; her kartta yazma + canlandırma + geri bildirim yaklaşık 6 dakika.',
       'Dirençli katılımcıyla tartışmaya girmeyin. Endişeyi kabul edin, sonra küçük bir deneyim yaşatın: “Beş dakikada bir soru ürettirelim, sonra siz karar verin.”'
     ],
     [
@@ -169,13 +169,13 @@ Object.assign(window.KURS.konusma, {
 
   x_etik2: [
     [
-      'Önceki derste YZ entegreli bir ders tasarladınız. Şimdi onu deneyeceğiz. Dört-beş kişilik gruplar; her kişi beş dakika uygulama, iki dakika geri bildirim.',
+      'Önceki derste YZ entegreli bir ders tasarladınız. Şimdi onu deneyeceğiz. Herkes beş dakikalık bölümünü kendisi prova edecek; isteyen telefonuyla kaydetsin. Sonra üç dört gönüllü sınıfa uygulayacak.',
       '▸ Rubriği yansıtın ve zamanlayıcıyı 5 dakikaya kurun.'
     ],
     [
-      'Sadece yapay zekânın kullanıldığı bölümü uygulayın. Diğerleri öğrenci gibi davranacak.',
+      'Sadece yapay zekânın kullanıldığı bölümü uygulayın. Gönüllüler sunarken diğerleri öğrenci gibi davranacak.',
       'Başlamadan öğrencilere YZ kullanım kuralını tek cümleyle söyleyin. Mesela: “Bu görevde YZ’yi yalnızca fikir üretmek için kullanabilirsiniz; son metni kendiniz yazacaksınız.” Bu, AIAS’ta ikinci düzey.',
-      'Gözlemciler rubrikteki beş ölçüte göre puanlasın ve SBI ile konuşsun.'
+      'Herkes önce kendini rubrikteki beş ölçüte göre puanlasın; gönüllü sunumlarına SBI ile geri bildirim yazsın.'
     ],
     [
       'Geri bildirime göre planınızı düzeltin. Son kontrol: Öğrenci YZ ile doğrudan etkileşiyor mu? Öyleyse YAZEK değerlendirmesi gerekebilir; okulunuzun etik ekibiyle görüşün.',
@@ -201,7 +201,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Ayar adları değişebilir; kendi ekranınızdan gösterin.'
     ],
     [
-      'Gruplar sekiz maddelik bir okul veri güvenliği kontrol listesi yazacak. Her madde evet ya da hayır sorusu olsun; yarın okulunuzda bir öğretmen bunu doldurabilsin.',
+      'Herkes kendi okulu için sekiz maddelik bir veri güvenliği kontrol listesi yazacak. Her madde evet ya da hayır sorusu olsun; yarın okulunuzda bir öğretmen bunu doldurabilsin.',
       'Fikir Panosu’na yükleyin.'
     ]
   ],
@@ -218,8 +218,8 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Proje Döngüsü Yönetiminin dört aşaması var: Analiz, Planlama, Uygulama, Değerlendirme. Her aşamanın bir sorusu var: Sorun ne? Nasıl çözeceğiz? Plana göre gidiyor muyuz? Ne değişti?',
-      'Şimdi başarısız bir okul projesi vakası okuyacağız. Grup olarak sorunları dört aşamaya yerleştirin ve her biri için bir önleyici tedbir yazın.',
-      '▸ Beklenen eşleştirme eğitmen notlarında; grupların bulduğunu tamamlayın.',
+      'Şimdi başarısız bir okul projesi vakası okuyacağız. Her biriniz sorunları dört aşamaya yerleştirin ve her biri için bir önleyici tedbir yazın.',
+      '▸ Beklenen eşleştirme eğitmen notlarında; kursiyerlerin bulduğunu tamamlayın.',
       'Gördüğünüz gibi sorunların çoğu uygulamada patlıyor ama analiz ve planlamada doğuyor.'
     ],
     [
@@ -243,19 +243,19 @@ Object.assign(window.KURS.konusma, {
       'Tabloda en az beş faaliyet; her birine ölçülebilir bir gösterge. “Paylaşım yapılacak” değil, “ilçedeki 10 okula kılavuz gönderilecek ve 5’inde uygulanacak”.'
     ],
     [
-      'Tablonuzu yan gruba verin. Onlar tek bir cümle yazsın: Bu plandaki en zayıf halka hangisi?'
+      'Tablonuzu Fikir Panosu’na ekleyin ve bir başka kursiyerin planına tek bir cümle yazın: Bu plandaki en zayıf halka hangisi?'
     ]
   ],
 
   x_ekip2: [
     [
-      'Şimdi bir proje toplantısı yapacağız. Roller: koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi ve gözlemci.',
+      'Şimdi her biriniz kendi projeniz için bir yürütme toplantısını yazılı olarak simüle edeceksiniz. Koordinatör sizsiniz; diğer rolleri isimsiz düşünün: bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi.',
       'Tek kural: Her gündem maddesinin sonunda bir karar ve bir sorumlu olacak. Kararsız biten toplantı, toplantı değildir.'
     ],
     [
       '▸ Zamanlayıcıyı 15 dakikaya kurun.',
-      'Toplantınız başladı. Projenin üçüncü ayındasınız.',
-      '▸ Sekizinci dakikada her gruba farklı bir kriz kartı verin.',
+      'Toplantınız başladı. Projenin üçüncü ayındasınız. Her gündem maddesi için notunuzu ve kararınızı yazın.',
+      '▸ Sekizinci dakikada ekrana bir kriz kartı yansıtın.',
       'Kriz geldi; gündeme ekleyin. Kim ne yapacak, ne zamana kadar?'
     ],
     [
@@ -263,7 +263,7 @@ Object.assign(window.KURS.konusma, {
       'Krizi risk tablonuza işleyin: olasılık, etki, önlem, sorumlu.'
     ],
     [
-      'Gözlemciler, iki dakika: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi?'
+      'Kendi tutanağınıza bakın: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi? İki gönüllüden dinleyelim.'
     ]
   ],
 
@@ -283,7 +283,7 @@ Object.assign(window.KURS.konusma, {
       'Rapor geldiğinde ilk iş: İçindeki her sayıyı tabloyla karşılaştırın. Yapay zekâ bazen olmayan bir sayı ekler.'
     ],
     [
-      'İki gruptan dinleyelim: Kırmızı yanan gösterge hangisi ve ne yapacaksınız?'
+      'İki gönüllüden dinleyelim: Kırmızı yanan gösterge hangisi ve ne yapacaksınız?'
     ]
   ],
 
@@ -293,22 +293,22 @@ Object.assign(window.KURS.konusma, {
       '▸ Her teknik için kısa örneği yansıtın.'
     ],
     [
-      'Gruplar bir teknik ve bir konu seçsin: mini eğitim oturumu ya da proje teklif sunumu. Süre on dakika.',
+      'Herkes bir teknik ve bir konu seçsin: mini eğitim oturumu ya da proje teklif sunumu. Plan on dakikalık olacak; sunumda iki dakikalık kesitini göstereceksiniz.',
       'Katılımcı etkinliği oturumun en az yarısı olmalı. Siz anlatırsanız oturum başarısız sayılır.',
-      'Rolleri dağıtın: kolaylaştırıcı, zaman tutucu, teknik sorumlu, sunucu.',
-      '▸ Gruplara hangi istemi kullanacaklarını gösterin; slayt sayısını 5 ile sınırlayın.'
+      'Kolaylaştırıcı da, zaman tutucu da, sunucu da sizsiniz; süreyi kendiniz yönetin.',
+      '▸ Hangi istemi kullanacaklarını gösterin; slayt sayısını 5 ile sınırlayın.'
     ],
     [
-      'Açılışınızı bir dakikada yan gruba prova edin.',
-      'Dinleyen grup GROW sorularından birini sorsun: Hedefiniz ne? Şu an ne durumda? Başka ne yapabilirsiniz? İlk adımınız ne?'
+      'Açılışınızı bir dakikada yanınızdaki arkadaşınıza prova edin; sonra roller değişsin.',
+      'Dinleyen arkadaşınız GROW sorularından birini sorsun: Hedefiniz ne? Şu an ne durumda? Başka ne yapabilirsiniz? İlk adımınız ne?'
     ]
   ],
 
   y_sunum: [
     [
-      '▸ Zamanlayıcıyı 8 dakikaya kurun ve yansıtın.',
-      'Her grup sekiz dakika. Sürenin sonunda kibarca durduracağım; gerçek eğitimlerde de süre kutsaldır.',
-      'Dinleyen gruplar her sunumdan sonra bir dakikada formu doldursun.'
+      '▸ Zamanlayıcıyı 2 dakikaya kurun ve yansıtın.',
+      'Her biriniz iki dakika. Sürenin sonunda kibarca durduracağım; gerçek eğitimlerde de süre kutsaldır.',
+      'Dinleyenler her sunumdan sonra otuz saniyede formu doldursun.'
     ],
     [
       'Şimdi kendinize dönün: Bu kurstan sonra ilk eğitimi ne zaman, kime, hangi araçla vereceksiniz?',
@@ -333,9 +333,9 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Mentorluk görüşmesine geçiyoruz. GROW: Hedef, Gerçeklik, Seçenekler, İrade.',
-      'Danışan gerçek bir zorluk getirsin: Eylem planındaki bir engel. Mentor öneri vermeyecek, sadece soru soracak.',
-      '▸ 6 dakika görüşme, 1 dakika gözlemci notu; sonra roller dönsün.',
-      'Gözlemci şuna baksın: Mentor dört aşamanın hepsinden geçti mi? Kaç kez öneri vermeye kaydı?'
+      'Herkes kendi gerçek zorluğunu seçsin: Eylem planındaki bir engel. GROW kartındaki soruları kendinize sorun ve yazılı yanıtlayın; öneri değil, soru.',
+      '▸ 10 dakika yazılı öz-mentorluk; ardından bir gönüllüyle 5 dakikalık canlı GROW görüşmesi gösterin.',
+      'Canlı görüşmeyi izlerken şuna bakın: Mentor dört aşamanın hepsinden geçti mi? Kaç kez öneri vermeye kaydı?'
     ],
     [
       'En çok işe yarayan soruyu Fikir Panosu’na yazın. Bu soru bankası, kendi eğitimlerinizin en değerli malzemesi olacak.'
@@ -344,16 +344,16 @@ Object.assign(window.KURS.konusma, {
 
   x_egit2: [
     [
-      'Şimdi tarafı değiştiriyoruz: Siz hakemsiniz. Bir fon kuruluşunun hakem kurulu olarak başka bir grubun teklifini değerlendireceksiniz.',
+      'Şimdi tarafı değiştiriyoruz: Siz hakemsiniz. Bir fon kuruluşunun hakemi olarak başka bir kursiyerin teklifini tek başınıza değerlendireceksiniz.',
       'Beş ölçüt: ihtiyaç ve amaç uyumu, yöntem ve faaliyetler, ekip ve yönetim, yaygın etki ve sürdürülebilirlik, bütçe uygunluğu.'
     ],
     [
-      '▸ Teklif özetlerini gruplar arasında çapraz dağıtın.',
-      'Önce herkes tek başına puan versin, konuşmadan. Sonra grupça uzlaşın. Gerçek hakem süreçleri de böyle işler.',
+      '▸ Teklif özetlerini Fikir Panosu’ndan kursiyerler arasında çapraz dağıtın.',
+      'Herkes tek başına puan versin, konuşmadan. Gerçek hakem süreçleri de bağımsız puanlamayla başlar.',
       'Her ölçüt için bir güçlü yön ve bir somut öneri yazın. “Bütçe zayıf” bir öneri değil; “Eğitim materyali kalemi birim fiyatla gerekçelendirilmeli” bir öneridir.'
     ],
     [
-      'Kurul kararlarını dinleyelim: Desteklenir, revizyonla desteklenir veya desteklenmez. Bir dakikada gerekçesiyle.'
+      'Hakem kararlarından birkaçını dinleyelim: Desteklenir, revizyonla desteklenir veya desteklenmez. Bir dakikada gerekçesiyle.'
     ],
     [
       'Hakem raporunuzu alın ve teklifinizi düzeltin.',

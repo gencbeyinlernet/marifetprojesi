@@ -43,7 +43,7 @@ window.KURS.araclar = {
   sheets: { ad: 'Google E-Tablolar + Apps Script', url: 'https://sheets.google.com', kat: 'Ajan & Otomasyon', ucret: 'Ücretsiz', hesap: 'Google', tr: true, aciklama: 'Uzantılar → Apps Script ile e-tabloya kod ekleme. Proje Ajanı uygulaması burada çalışır.' },
 
   /* İş birliği & diyagram */
-  googlesites: { ad: 'Google Sites', url: 'https://sites.google.com', kat: 'İş Birliği & Portfolyo', ucret: 'Ücretsiz', hesap: 'Google', tr: true, aciklama: 'Kod bilmeden web sitesi; kişisel/grup dijital portfolyosu.' },
+  googlesites: { ad: 'Google Sites', url: 'https://sites.google.com', kat: 'İş Birliği & Portfolyo', ucret: 'Ücretsiz', hesap: 'Google', tr: true, aciklama: 'Kod bilmeden web sitesi; kişisel dijital portfolyo.' },
   miro: { ad: 'Miro', url: 'https://miro.com', kat: 'İş Birliği & Portfolyo', ucret: 'Ücretsiz plan + ücretli', hesap: 'E-posta/Google', tr: true, aciklama: 'Sonsuz beyaz tahta; sorun ağacı, paydaş haritası, yapışkan notlar.' },
   mermaid: { ad: 'Mermaid Live Editor', url: 'https://mermaid.live', kat: 'İş Birliği & Portfolyo', ucret: 'Ücretsiz', hesap: 'Gerekmez', tr: true, aciklama: 'Metin koduyla diyagram çizer. YZ’ye ürettirdiğiniz sorun ağacı/akış kodunu yapıştırıp PNG/SVG indirin.' },
   forms: { ad: 'Google Formlar', url: 'https://forms.google.com', kat: 'Ölçme & Oyunlaştırma', ucret: 'Ücretsiz', hesap: 'Google', tr: true, aciklama: 'İhtiyaç analizi anketi, ön-son test, akran değerlendirme ve otomatik puanlanan sınav (Test modu).' },

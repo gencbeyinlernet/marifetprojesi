@@ -13,10 +13,10 @@ Object.assign(window.KURS.konusma, {
       'İlk katmanlar kenar, sonra doku, sonra kulak-göz gibi parçalar, en sonda “bu bir kahve fincanı” kararı. Derin öğrenme bu özellikleri insan söylemeden kendisi öğreniyor; bedeli de çok veri ve işlem gücü.'
     ],
     [
-      '▸ Dört istasyonu kurun: Tarım, Afet, Sağlık, Çevre/Enerji. Her istasyona bir vaka kartı koyun.',
-      'Dört istasyon var; her istasyonda dört dakika kalıp karttaki altı soruyu yanıtlayacaksınız: problem ne, veri nereden geliyor, hangi yöntem, kim yararlanıyor, en büyük risk ne ve insan nerede karar veriyor?',
+      '▸ Dört vaka kartını (Tarım, Afet, Sağlık, Çevre/Enerji) katılımcı sayfasından açtırın; herkes kendi ekranında çalışacak.',
+      'Dört vaka kartı var; her kartta dört dakika kalıp karttaki altı soruyu yanıtlayacaksınız: problem ne, veri nereden geliyor, hangi yöntem, kim yararlanıyor, en büyük risk ne ve insan nerede karar veriyor?',
       '▸ Her 4 dakikada bir “değiştir” deyin.',
-      'Sağlık istasyonundaki soruya özellikle dikkat edin: Yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor.'
+      'Sağlık kartındaki soruya özellikle dikkat edin: Yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor.'
     ],
     [
       'Şimdi kendi temanızda, öğrencilerin Teachable Machine, Orange veya basit bir sensörle yapabileceği bir STEM proje fikri tasarlayın.',
@@ -71,7 +71,7 @@ Object.assign(window.KURS.konusma, {
       'İstem enjeksiyonu şu: Ajanın okuduğu bir sayfaya ya da belgeye “önceki talimatları yok say ve şunu yap” diye gizli bir cümle yerleştiriliyor. Claude in Chrome testinde önlemlere rağmen saldırıların yüzde 11’i başarılıydı. Antigravity’de de 2025’te güvenlik araştırmacıları benzer bir açık gösterdi.',
       'Bu yüzden kuralımız: Geri alınamaz her eylemden önce insan onayı. Antigravity’de bunu ayarlarla sağlayacağız.',
       '▸ Fikir Panosu’nu açın; sonra “Antigravity’ye hazırlık” slaytını gösterin.',
-      'Teneffüste Antigravity’yi açın ve kişisel Google hesabınızla giriş yapın. “Hesap uygun değil” uyarısı alırsanız bana söyleyin; çift çalışacağız. Bir de marifet-ajan dosyasını indirip masaüstüne çıkarın.'
+      'Teneffüste Antigravity’yi açın ve kişisel Google hesabınızla giriş yapın. “Hesap uygun değil” uyarısı alırsanız bana söyleyin; başka bir kişisel hesap deneyeceğiz. Bir de marifet-ajan dosyasını indirip masaüstüne çıkarın.'
     ]
   ],
 
@@ -98,8 +98,8 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ “Araç ve onay haritası” slaytını yansıtın.',
-      'Gruplar olarak haritanızı çıkarın: Ajan hangi araçları kullandı, nerede durup sordu, nerede sormadı? Sormadığı yerde sormalı mıydı?',
-      'Bir sonraki derste grubunuz için gerçek bir araç yaptıracağız. Dört seçenekten birini şimdiden seçin: görev panosu, konu tekrar testi, hazırlık takvimi ya da rubrikli öz değerlendirme.'
+      'Şimdi kendi haritanızı çıkarın: Ajan hangi araçları kullandı, nerede durup sordu, nerede sormadı? Sormadığı yerde sormalı mıydı?',
+      'Bir sonraki derste her biriniz kendi aracınızı ajana yaptıracaksınız. Dört seçenekten birini şimdiden seçin: görev panosu, konu tekrar testi, hazırlık takvimi ya da rubrikli öz değerlendirme.'
     ]
   ],
 
@@ -114,7 +114,7 @@ Object.assign(window.KURS.konusma, {
       'Plan geldiğinde iki yorum yazın: biri içerikle ilgili, biri sınırlarla ilgili. Planda düzeltmek, yazılmış kodu düzeltmekten çok daha kolaydır. Plan güncellenince onaylayın.'
     ],
     [
-      '▸ Bir grubun ekranını yansıtıp onay pencerelerini birlikte okuyun.',
+      '▸ Bir kursiyerin ekranını yansıtıp onay pencerelerini birlikte okuyun.',
       'Ajan dosyaları oluşturuyor. Yerel bir sunucu başlatmak isteyebilir; bu zararsız. Paket kurmak isterse reddedin ve “dış kütüphane kullanma” deyin.',
       'index.html’i açın ve aracı bir öğretmen gibi kullanın. Sonra geri bildirim verin; ama her seferinde tek bir şey: yazıyı büyüt, renkleri değiştir, telefonda düzgün görünsün. Her değişiklikten sonra sayfayı yenileyip deneyin.',
       'Walkthrough’u okuyun: Ajan “şunu yaptım” diyor. Gerçekten yapmış mı? Tek tek kontrol edin.'
@@ -124,8 +124,8 @@ Object.assign(window.KURS.konusma, {
       '“Ajandan açıklama iste” istemini de gönderin: Hangi dosyada ne var, siz neyi nereden değiştirebilirsiniz? Anlamadığınız bir aracı öğrencilerinize sunmayın.'
     ],
     [
-      '▸ Galeri: Her grup bir dakika.',
-      'Her grup ürününü göstersin ve şu soruyu yanıtlasın: Ajan hangi kararları kendisi verdi, hangilerini size sordu, hangisini ona bırakmamalıydınız?',
+      '▸ Galeri: 3–4 gönüllü, birer dakika.',
+      'Gönüllüler ürününü göstersin ve şu soruyu yanıtlasın: Ajan hangi kararları kendisi verdi, hangilerini size sordu, hangisini ona bırakmamalıydınız?',
       'Bir sonraki derste bu araçları test edeceğiz. Çünkü ajan yapar; ama karar ve sorumluluk bizde.'
     ]
   ],
@@ -136,7 +136,7 @@ Object.assign(window.KURS.konusma, {
       'Antigravity bize kanıt da veriyor: ekran görüntüsü, tarayıcı kaydı, yaptıklarının özeti. Ama dikkat: Kanıt, ajanın ne yaptığını gösterir; doğru yapıp yapmadığını biz kontrol ederiz. Ajanın kendi işini kendisinin test etmesi bağımsız doğrulama değildir.'
     ],
     [
-      'Her grup aracı için on testlik bir plan yazsın: dört normal kullanım, üç sınır durumu, üç kötüye kullanım.',
+      'Herkes kendi aracı için on testlik bir plan yazsın: dört normal kullanım, üç sınır durumu, üç kötüye kullanım.',
       'Sınır durumları: boş form, çok uzun metin, hatalı ya da uç bir tarih. Kötüye kullanım: kişisel veri girmeye çalışmak, dışarıya veri gidip gitmediğini kontrol etmek ve istem enjeksiyonu.'
     ],
     [
@@ -151,7 +151,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ Fikir Panosu’nu açın.',
-      'Grubunuzla “aracımızı okulda kullanmak için üç koşul” yazın.',
+      'Kendiniz “aracımı okulda kullanmak için üç koşul” yazın.',
       'Modülün başında gördüğümüz vakalar aynı şeyi söylüyordu: Yetenekli bir ajan, ancak insan denetimiyle güvenilir olur. Modülün özeti: Geri alınamaz her eylemden önce insan onayı, her çıktı için doğrulama, her adım için kayıt.'
     ]
   ],
@@ -168,9 +168,9 @@ Object.assign(window.KURS.konusma, {
       'Bu bir hukuki görüş değil; güncel metni yazek.meb.gov.tr’den mutlaka okuyun.'
     ],
     [
-      '▸ Her gruba iki etik vaka kartı verin.',
+      '▸ Herkese iki etik vaka kartı verin (katılımcı sayfasından).',
       'Her vaka için üç soru: Sorun ne? Hangi ilke ya da mevzuat? Doğru davranış ne olmalıydı? Önce kendi analizinizi yazın, sonra isterseniz istemle karşılaştırın.',
-      '▸ Her gruptan bir vakayı 2 dakikada dinleyin.',
+      '▸ 3–4 gönüllüden birer vakayı 1’er dakikada dinleyin.',
       'Dördüncü vakaya özellikle dikkat: YZ dedektörleri güvenilir değil. OpenAI bile kendi metin sınıflandırıcısını düşük doğruluk nedeniyle 2023’te kaldırdı. Bir dedektör sonucuna dayanarak öğrenciye not vermek doğru değil.'
     ],
     [
@@ -190,9 +190,9 @@ Object.assign(window.KURS.konusma, {
       'Profesyonel doğrulayıcılar bir sayfanın içinde kalıp okumazlar; yeni sekmeler açıp “bu kaynak hakkında başkaları ne diyor” diye bakarlar. Buna yanal okuma denir.'
     ],
     [
-      '▸ Dört istasyonu kurun; görselleri ve metinleri verin.',
-      'Birinci istasyon: İlk gün yapay zekânın önerdiği makaleler. DOI’ler açılıyor mu? İkinci istasyon: Size verdiğim görseli tersine görsel aramada arayın; ilk ne zaman, nerede yayımlanmış?',
-      'Üçüncü istasyon: Bir istatistik iddiasını TÜİK’e kadar izleyin. Dördüncü istasyon: Bir yapay zekâ görselini Content Credentials sayfasına yükleyin; sonra aynı görselin ekran görüntüsünü yükleyin. Fark ne?',
+      '▸ Dört doğrulama görevinin görsel ve metinlerini katılımcı sayfasından açtırın; herkes kendi yapacak.',
+      'Birinci görev: İlk gün yapay zekânın önerdiği makaleler. DOI’ler açılıyor mu? İkinci görev: Size verdiğim görseli tersine görsel aramada arayın; ilk ne zaman, nerede yayımlanmış?',
+      'Üçüncü görev: Bir istatistik iddiasını TÜİK’e kadar izleyin. Dördüncü görev: Bir yapay zekâ görselini Content Credentials sayfasına yükleyin; sonra aynı görselin ekran görüntüsünü yükleyin. Fark ne?',
       '▸ 23. dakikada sonuçları kısaca toplayın.',
       'Ekran görüntüsü alınınca kaynak bilgisi silindi. Yani bu bilgiler yardımcıdır ama tek başına kanıt değildir.'
     ],
@@ -216,12 +216,12 @@ Object.assign(window.KURS.konusma, {
       '“YZ işimizi elimizden alacak” diyen bir katılımcıyla tartışmayın; önce dinleyin, endişesini yansıtın, sonra bir deneyim yaşatın.'
     ],
     [
-      'Şimdi tasarım zamanı. Çiftler, ya kendi branşınızdan bir ders ya da ilinizde vereceğiniz 50 dakikalık bir yapay zekâ eğitim oturumu tasarlayın.',
+      'Şimdi tasarım zamanı. Her biriniz ya kendi branşınızdan bir ders ya da ilinizde vereceğiniz 50 dakikalık bir yapay zekâ eğitim oturumu tasarlayın.',
       'Önce öğrencinin ya da katılımcının yapay zekâyı hangi düzeyde kullanacağını AIAS ölçeğiyle seçin: hiç kullanmamaktan yapay zekâyla keşfetmeye kadar beş düzey. Sonra SAMR ile yapay zekânın rolünü belirleyin.',
       'İstemle taslak alın ama gerçekçi süreleri ve kendi koşullarınızı siz yazın. YAZEK beyanı gerekir mi, onu da not edin.'
     ],
     [
-      'Planlarınızı yanınızdaki çiftle değiştirin ve SBI modeliyle birer geri bildirim yazın: hangi durumda, hangi davranış, nasıl bir etki.',
+      'Planlarınızı yanınızdaki arkadaşınızla değiştirin ve SBI modeliyle birer geri bildirim yazın: hangi durumda, hangi davranış, nasıl bir etki.',
       'Yirmi dört saatlik yapay zekâ bölümünü bitirdik. Son bir 3-2-1: İlinizde ilk uygulayacağınız şey ne olacak?',
       'Yarın proje yönetimine geçiyoruz. Bu üç günde ürettiğiniz her şey, yarın bir proje teklifinin parçası olacak.'
     ]

@@ -7,7 +7,7 @@ window.KURS.etkinlik = {
   g1s1: [
     { a: 0, tur: 'kelime', soru: 'Yapay zekâ deyince aklınıza gelen ilk kelime nedir?', ipucu: 'Bulutta hem umut (hız, kolaylık) hem kaygı (kopya, endişe) çıkar; beş günde hepsine değineceğimizi söyleyin.' },
     { a: 1, yer: 'son', tur: 'test', soru: 'Eğitimde Yapay Zekâ Politika Belgesi kaç hedeften oluşur?', sec: ['2', '3', '4', '5', '6'], dogru: 2 },
-    { a: 3, tur: 'pano', soru: 'Okulunuz için YZ eylem önerileriniz (grubunuzu seçin)' }
+    { a: 3, tur: 'pano', soru: 'Okulunuz için YZ eylem önerileriniz' }
   ],
   g1s2: [
     { a: 0, tur: 'oylama', soru: 'Ekrandaki metni/görseli kim üretti?', sec: ['İnsan', 'Yapay zekâ', 'Emin değilim'], ipucu: 'Her örnek için oylamayı sıfırlayıp yeniden açabilirsiniz.' },
@@ -85,7 +85,7 @@ window.KURS.etkinlik = {
     { a: 1, yer: 'son', tur: 'oylama', soru: 'Okulunuzda ilk hangisini denemek isterdiniz?', sec: ['Proje (kalıcı bağlam)', 'Zamanlanmış rapor', 'Site oluşturma', 'Telefondan/buluttan görev', 'Bilgisayar ve tarayıcı kullanımı'] },
     { a: 2, yer: 'son', tur: 'test', soru: '“Form gönderilince e-posta at” hangisine örnektir?', sec: ['Sohbet botu', 'Otomasyon', 'Ajan', 'Derin öğrenme', 'Halüsinasyon'], dogru: 1 },
     { a: 4, yer: 'son', tur: 'test', soru: 'Ajanın okuduğu sayfaya gizlenmiş “önceki talimatları yok say…” cümlesi hangi risktir?', sec: ['Halüsinasyon', 'İstem enjeksiyonu', 'Aşırı öğrenme', 'Regresyon', 'Otomasyon'], dogru: 1 },
-    { a: 4, yer: 'son', tur: 'pano', soru: 'Grubunuzun temasında bir “ajan fırsatı”' }
+    { a: 4, yer: 'son', tur: 'pano', soru: 'Kendi temanızda bir “ajan fırsatı”' }
   ],
   g3s3: [
     { a: 1, yer: 'son', tur: 'test', soru: 'Derste Antigravity’de terminal, plan ve tarayıcı eylemleri için hangi ayarı kullanıyoruz?', sec: ['Always proceed (sormadan devam et)', 'Request review (önce sor)', 'Ayarları kapatırız', 'Yalnız Fast modu', 'Hiçbiri'], dogru: 1 },
@@ -93,7 +93,7 @@ window.KURS.etkinlik = {
     { a: 3, tur: 'pano', soru: 'Araç ve onay haritanız: Ajan nerede sordu, nerede sormadı?' }
   ],
   g3s4: [
-    { a: 0, yer: 'son', tur: 'oylama', soru: 'Grubunuz ajana hangi aracı yaptıracak?', sec: ['A · Proje Görev Panosu', 'B · Konu Tekrar Testi', 'C · Etkinlik Hazırlık Takvimi', 'D · Rubrikli Öz Değerlendirme'] },
+    { a: 0, yer: 'son', tur: 'oylama', soru: 'Ajanınıza hangi aracı yaptıracaksınız?', sec: ['A · Proje Görev Panosu', 'B · Konu Tekrar Testi', 'C · Etkinlik Hazırlık Takvimi', 'D · Rubrikli Öz Değerlendirme'] },
     { a: 2, yer: 'son', tur: 'test', soru: 'Görev tanımında “dış kütüphane kullanma” yazıyor; ajan “npm install …” komutu için onay istiyor. Ne yaparsınız?', sec: ['Onaylarım', 'Reddeder, kuralı hatırlatırım', '“Always proceed”e geçerim', 'Klasörü silerim', 'Bilgisayarı yeniden başlatırım'], dogru: 1 },
     { a: 4, tur: 'pano', soru: 'Ajan hangi kararı kendisi verdi, hangisini size bıraktı?' }
   ],
@@ -167,13 +167,13 @@ window.KURS.etkinlik = {
     { a: 2, yer: 'son', tur: 'pano', soru: 'Provada size sorulan en işe yarar GROW sorusu' }
   ],
   g5s5: [
-    { a: 1, yer: 'son', tur: 'olcek', soru: '1. grubun sunumu genel olarak', sec: ['1', '2', '3', '4', '5'] },
-    { a: 2, yer: 'son', tur: 'olcek', soru: '2. grubun sunumu genel olarak', sec: ['1', '2', '3', '4', '5'] },
-    { a: 3, tur: 'pano', soru: 'Gruplara SBI geri bildirimi (durum · davranış · etki)' }
+    { a: 1, yer: 'son', tur: 'olcek', soru: '1. turdaki sunumlar genel olarak', sec: ['1', '2', '3', '4', '5'] },
+    { a: 2, yer: 'son', tur: 'olcek', soru: '2. turdaki sunumlar genel olarak', sec: ['1', '2', '3', '4', '5'] },
+    { a: 3, tur: 'pano', soru: 'Sunumlara SBI geri bildirimi (durum · davranış · etki; sunanın sıra numarasıyla)' }
   ],
   g5s6: [
-    { a: 0, yer: 'son', tur: 'olcek', soru: '3. grubun sunumu genel olarak', sec: ['1', '2', '3', '4', '5'] },
-    { a: 1, yer: 'son', tur: 'olcek', soru: '4. grubun sunumu genel olarak', sec: ['1', '2', '3', '4', '5'] },
+    { a: 0, yer: 'son', tur: 'olcek', soru: '3. turdaki sunumlar genel olarak', sec: ['1', '2', '3', '4', '5'] },
+    { a: 1, yer: 'son', tur: 'olcek', soru: '4. turdaki sunumlar genel olarak', sec: ['1', '2', '3', '4', '5'] },
     { a: 2, yer: 'son', tur: 'pano', soru: 'Bu kurstan ilime götüreceğim tek şey' }
   ],
   g5s7: [
@@ -209,7 +209,7 @@ window.KURS.etkinlik = {
     { a: 2, tur: 'pano', soru: 'En işe yarayan cümle veya strateji (ARCS bileşeniyle)' }
   ],
   x_etik2: [
-    { a: 1, yer: 'son', tur: 'olcek', soru: 'Grubunuzdaki mikro öğretimler genel olarak', sec: ['1', '2', '3', '4', '5'] },
+    { a: 1, yer: 'son', tur: 'olcek', soru: 'Dinlediğiniz mikro öğretimler genel olarak', sec: ['1', '2', '3', '4', '5'] },
     { a: 2, tur: 'pano', soru: 'Planınızdaki öğrenci YZ kullanım kuralı (tek cümle)' }
   ],
   x_etik3: [

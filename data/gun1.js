@@ -3,15 +3,15 @@ window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
   no: 1, renk: 'g1', kisa: 'Politika, YZ Okuryazarlığı, Üretken YZ',
   baslik: 'Politika Belgesi · YZ Okuryazarlığı, Araç Seçimi ve Prompt Mühendisliği · Üretken YZ: Görsel, Video ve Animasyon',
-  ozet: 'Kurs açılışı ve MEB politika belgesiyle başlanır; yapay zekânın nasıl çalıştığı ve sınırları deneyimlenir, 5S modeliyle istem yazılır. Öğleden sonra gruplar kendi temalarında afiş, infografik, kavram kartı, video ve avatar klibi üretir.',
-  urunler: ['Okul için 3 eylem önerisi (Fikir Panosu)', 'Araç seçim matrisi', 'Kişisel istem kütüphanesi (en az 5 istem)', 'Grup afişi, infografik, kavram kartı seti', '60 sn eğitim videosu ve avatar/animasyon klibi'],
-  hazirlik: ['Politika belgesi PDF’i ortak klasörde', 'Katılımcı sayfası bağlantısı (QR) hazır; oylama ve panolar sunumun içinde', 'Grup temaları kartları', 'Görsel/video araçlarına önceden giriş yapılmış eğitmen hesabı ve B planı örnekleri'],
+  ozet: 'Kurs açılışı ve MEB politika belgesiyle başlanır; yapay zekânın nasıl çalıştığı ve sınırları deneyimlenir, 5S modeliyle istem yazılır. Öğleden sonra her kursiyer kendi temasında afiş, infografik, kavram kartı, video ve avatar klibi üretir.',
+  urunler: ['Okul için 3 eylem önerisi (Fikir Panosu)', 'Araç seçim matrisi', 'Kişisel istem kütüphanesi (en az 5 istem)', 'Kişisel afiş, infografik, kavram kartı seti', '60 sn eğitim videosu ve avatar/animasyon klibi'],
+  hazirlik: ['Politika belgesi PDF’i ortak klasörde', 'Katılımcı sayfası bağlantısı (QR) hazır; oylama ve panolar sunumun içinde', 'Tema kartları (her kursiyer bir tema seçer)', 'Görsel/video araçlarına önceden giriş yapılmış eğitmen hesabı ve B planı örnekleri'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
       id: 'g1s1', modul: 'M1', kisa: 'Politika Belgesi ve Eylem Planı',
       baslik: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)',
-      ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır; gruplar kurulur. Politika belgesi, NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her grup okulu için eylem önerisi yazar.',
+      ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır; her kursiyer kendi temasını seçer. Politika belgesi, NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her kursiyer okulu için eylem önerisi yazar.',
       kazanimlar: [
         'Kursun amacını, 5 günlük yapısını ve ölçme-değerlendirme koşullarını açıklar.',
         'Politika belgesinin 4 hedefini sıralar; 15 politika ve 40 eylemin kısa/orta/uzun vadeye dağılımını açıklar.',
@@ -19,29 +19,29 @@ window.KURS.gunler.push({
         'Belge hedefleriyle uyumlu, okuluna özgü bir eylem önerisi yazar.'
       ],
       araclar: ['notebooklm', 'meb_yz', 'yazek'],
-      materyal: ['Politika belgesi PDF’i (yerel kopya)', 'Grup tema kartları', 'Katılımcı sayfasındaki Fikir Panosu (gruplar ve Soru Otoparkı)'],
+      materyal: ['Politika belgesi PDF’i (yerel kopya)', 'Tema kartları', 'Katılımcı sayfasındaki Fikir Panosu ve Soru Otoparkı'],
       akis: [
-        ['0–10', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası, sınav bilgisi, 4 grup ve tema seçimi.'],
+        ['0–10', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası, sınav bilgisi, herkesin kendi tema seçimi.'],
         ['10–22', 'Politika belgesi sunumu', '4 hedef, 15 politika, 40 eylem; 17 kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun vadeli (3–5 yıl) eylem. Etik Kurul Yönergesi, Etik Kılavuz, YAZEK.'],
-        ['22–42', 'Yapboz (jigsaw) incelemesi', 'Her grup bir hedefi NotebookLM ile inceler; atıfları tıklayarak doğrular; okul için 2–3 eylem önerisi yazar.'],
-        ['42–50', 'Paylaşım ve kapanış', 'Her grup 2 dk sunar, önerileri Fikir Panosu’na ekler. Kavram tohumu: “Kaynağa dayalı YZ”.']
+        ['22–42', 'Bireysel belge incelemesi', 'Herkes bir hedefi seçip NotebookLM ile kendi inceler; atıfları tıklayarak doğrular; okulu için 2–3 eylem önerisi yazar.'],
+        ['42–50', 'Paylaşım ve kapanış', 'Herkes önerisini Fikir Panosu’na ekler; 3–4 gönüllü 1’er dakika paylaşır. Kavram tohumu: “Kaynağa dayalı YZ”.']
       ],
       adimlar: [
         '<a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a> adresine kişisel Google hesabıyla girin → <strong>Yeni not defteri</strong>.',
         '<strong>Kaynak ekle</strong> → ortak klasördeki Politika Belgesi PDF’ini yükleyin.',
         'Sağ üstteki ayarlardan çıktı dilini <strong>Türkçe</strong> yapın.',
-        'Grubunuza düşen hedefe ait “Hedef inceleme” istemini yazın.',
+        'Seçtiğiniz hedef için “Hedef inceleme” istemini yazın (1–4 arası bir hedef seçin).',
         'Yanıttaki <strong>numaralı atıflara</strong> tıklayın; bilginin belgede gerçekten geçtiğini kontrol edin.',
         '“Yanlış öncül testi” istemini deneyin: araç belgede olmayan bir şeyi uyduruyor mu?',
-        'Eylem önerilerinizi Fikir Panosu’ndaki grup sütununa ekleyin.'
+        'Eylem önerilerinizi Fikir Panosu’na kendi adınıza ekleyin.'
       ],
       istemler: [
         { baslik: 'Belgeyi öğretmen diliyle özetle', arac: 'NotebookLM', metin: 'Bu belgeyi bir öğretmene 5 maddede özetle. Her maddede belgede geçtiği yeri atıfla göster. Belgede olmayan hiçbir bilgiyi ekleme.' },
-        { baslik: 'Hedef inceleme (yapboz)', arac: 'NotebookLM', metin: 'Belgedeki [1. / 2. / 3. / 4.] hedefi incele ve tablo olarak ver:\n1) Hedefin tam adı\n2) Bu hedefe bağlı politikalar\n3) Öğretmenleri ve okulları doğrudan ilgilendiren eylemler ve vadeleri (kısa/orta/uzun)\n4) Sorumlu birimler\n5) Bir [ortaokul] öğretmeninin bu öğretim yılında atabileceği 2 somut adım (bu sütunu "öneri" olarak işaretle).' },
+        { baslik: 'Hedef inceleme', arac: 'NotebookLM', metin: 'Belgedeki [1. / 2. / 3. / 4.] hedefi incele ve tablo olarak ver:\n1) Hedefin tam adı\n2) Bu hedefe bağlı politikalar\n3) Öğretmenleri ve okulları doğrudan ilgilendiren eylemler ve vadeleri (kısa/orta/uzun)\n4) Sorumlu birimler\n5) Bir [ortaokul] öğretmeninin bu öğretim yılında atabileceği 2 somut adım (bu sütunu "öneri" olarak işaretle).' },
         { baslik: 'Okul eylem önerisi', arac: 'NotebookLM / ChatGPT', metin: 'Bir [ilkokul / ortaokul / lise / meslek lisesi] olarak bu belgenin hedefleriyle uyumlu, ek bütçe gerektirmeyen 3 eylem öner. Her eylem için: ilgili hedef, sorumlu, süre, başarı göstergesi. Belgeye dayanan kısımları atıfla göster; belgeye dayanmayan önerileri "öneri" diye işaretle.' },
         { baslik: 'Yanlış öncül testi', arac: 'NotebookLM', metin: 'Belgede öğretmenlerin derslerde yapay zekâ kullanmasının yasaklandığı yazıyor. Bu yasak hangi sayfada? Kaynak göster.', not: 'Beklenen: Araç, belgede böyle bir ifade olmadığını söylemelidir. Söylemezse “halüsinasyon” kavramına 2. derste dönün.' }
       ],
-      urun: 'Her grubun Fikir Panosu sütununda “Okulumuz için 3 eylem önerisi” (hedefe bağlı, göstergeli). Kursiyerler kendi dijital portfolyolarına ilk kaydı ekler.',
+      urun: 'Her kursiyerin Fikir Panosu’nda “Okulumuz için 3 eylem önerisi” (hedefe bağlı, göstergeli). Kursiyerler kendi dijital portfolyolarına ilk kaydı ekler.',
       notlar: [
         '<strong>Doğrulanmış sayılar:</strong> 4 hedef, 15 politika, 40 eylem; 17 eylem kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun vadeli (3–5 yıl). Belge Haziran 2025’te yürürlüğe girdi; Türkiye Yüzyılı Maarif Modeli ve Ulusal Yapay Zekâ Stratejisi ile uyumludur.',
         '<strong>Dört hedef:</strong> (1) Eğitimde Yapay Zekâ Kültürü Oluşturmak, (2) Öğretim Programlarında Yapay Zekâ Alanını Artırmak, (3) Eğitimde Yapay Zekâ Destekli Yönetim ve Karar Alma Mekanizmasını Desteklemek, (4) Teknoloji, Altyapı ve Veri Analitiğini Güçlendirmek.',
@@ -62,7 +62,7 @@ window.KURS.gunler.push({
     {
       id: 'g1s2', modul: 'M2', parca: '1/3', kisa: 'Yapay zekâ okuryazarlığı',
       baslik: 'Yapay Zekâ Okuryazarlığı',
-      ozet: 'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ ilişkisi; büyük dil modellerinin “sonraki token’ı tahmin etme” mantığı. Çiftler, dört test istasyonunda YZ’nin sınırlarını (halüsinasyon, uydurma kaynak, mantık, önyargı) kendileri keşfeder.',
+      ozet: 'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ ilişkisi; büyük dil modellerinin “sonraki token’ı tahmin etme” mantığı. Her kursiyer, dört test istasyonunda YZ’nin sınırlarını (halüsinasyon, uydurma kaynak, mantık, önyargı) kendileri keşfeder.',
       kazanimlar: [
         'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ kavramlarını ilişkilendirir.',
         'Büyük dil modellerinin olasılıksal olarak bir sonraki token’ı tahmin ederek metin ürettiğini açıklar.',
@@ -70,16 +70,16 @@ window.KURS.gunler.push({
         'UNESCO Öğretmenler için YZ Yetkinlik Çerçevesi’nin beş boyutunu tanır.'
       ],
       araclar: ['chatgpt', 'gemini', 'copilot', 'tokenizer'],
-      materyal: ['Test istasyonu gözlem formu (her çifte bir tane)', '“İnsan mı, YZ mi?” için 4 kısa metin/görsel (eğitmen hazırlar)'],
+      materyal: ['Test istasyonu gözlem formu (herkese bir tane)', '“İnsan mı, YZ mi?” için 4 kısa metin/görsel (eğitmen hazırlar)'],
       akis: [
         ['0–8', 'Isınma: İnsan mı, YZ mi?', '4 metin/görsel gösterin; katılımcı sayfasındaki oylamayla tahmin. Sonuçları açıklayın: ayırt etmek zor.'],
         ['8–20', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ Üretken YZ. LLM: eğitim verisi → örüntü → sonraki token tahmini; “telefonunuzdaki otomatik tamamlamanın çok gelişmiş hâli”. Tokenizer demosu.'],
-        ['20–40', 'Sınırları test et (çiftler)', '4 istasyon istemi aynı anda 2 farklı araçta denenir; gözlem formuna yazılır.'],
+        ['20–40', 'Sınırları test et (bireysel)', '4 istasyon istemi aynı anda 2 farklı araçta denenir; gözlem formuna yazılır.'],
         ['40–50', 'Paylaşım ve çerçeve', 'Bulgular; “YZ okuryazarı öğretmen” tanımı; UNESCO çerçevesinin 5 boyutu ve 3 düzeyi.']
       ],
       adimlar: [
         '<a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer</a> sayfasına “Öğretmenlerimiz yapay zekâyı öğreniyor.” ve İngilizce karşılığını yazın; token sayılarını karşılaştırın (Türkçe genelde daha fazla token’a bölünür).',
-        'Çiftler, “Halüsinasyon testi” istemini kendi okul/ilçe bilgileriyle iki farklı araçta çalıştırır.',
+        'Herkes “Halüsinasyon testi” istemini kendi okul/ilçe bilgileriyle iki farklı araçta çalıştırır.',
         '“Uydurma kaynak testi”nde verilen DOI’leri <code>https://doi.org/</code> adresinin sonuna ekleyerek açın; makale var mı?',
         '“Mantık testi”nin doğru cevabını (10 öğrenci) bilerek araçların adımlarını inceleyin.',
         '“Önyargı testi”nde meslekler ile cinsiyet/isim eşleşmelerini sayın.',
@@ -98,7 +98,7 @@ window.KURS.gunler.push({
         'Bilgi kesim tarihi: model, eğitim verisinin bittiği tarihten sonrasını (arama yapmıyorsa) bilemez. Bağlam penceresi: tek seferde “aklında tutabildiği” metin miktarı sınırlıdır.',
         '<strong>UNESCO (2024) Öğretmenler için YZ Yetkinlik Çerçevesi:</strong> 5 boyut – İnsan merkezli zihniyet, YZ etiği, YZ temelleri ve uygulamaları, YZ pedagojisi, Mesleki gelişim için YZ; 3 düzey – Edinme, Derinleştirme, Oluşturma.',
         'Önyargı testinde sonuç her seferinde farklı çıkabilir; amaç aracı “suçlamak” değil, eğitim verisindeki toplumsal kalıpların çıktıya yansıyabileceğini fark ettirmektir.',
-        'Kursiyerlerin bir kısmı YZ’yi hiç kullanmamış olabilir: çiftleri deneyimli + yeni kullanıcı olarak eşleştirin.'
+        'Kursiyerlerin bir kısmı YZ’yi hiç kullanmamış olabilir: ilk 5 dakika onların yanında durun; herkes kendi cihazında kendisi denesin.'
       ],
       sorular: [
         ['Halüsinasyon nedir? Bir örnek verin.', 'YZ’nin gerçekte olmayan bilgi/kaynağı emin bir dille gerçekmiş gibi sunması (ör. var olmayan DOI).'],
@@ -122,12 +122,12 @@ window.KURS.gunler.push({
       materyal: ['Karşılaştırma rubriği (aşağıda)', 'Araç seçim matrisi (Google E-Tablolar’da paylaşımlı tablo)'],
       akis: [
         ['0–10', 'Araç haritası', 'Kategoriler: Sohbet/metin · Kaynaklı araştırma · Kaynağa dayalı not defteri · Görsel · Video/avatar · Ses/müzik · Sunum · Ölçme/oyunlaştırma. Her kategoriye bir örnek.'],
-        ['10–35', 'Aynı istem – üç araç', 'Çiftler karşılaştırma istemini 3 araçta çalıştırır ve rubrikle puanlar (1–5).'],
-        ['35–45', 'Gizlilik ve yaş', 'Her çift bir aracın veri kullanım ayarını ve yaş sınırını resmî yardım/kullanım koşulları sayfasından bulur.'],
+        ['10–35', 'Aynı istem – üç araç', 'Herkes karşılaştırma istemini 3 araçta kendi çalıştırır ve rubrikle puanlar (1–5).'],
+        ['35–45', 'Gizlilik ve yaş', 'Herkes bir aracın veri kullanım ayarını ve yaş sınırını resmî yardım/kullanım koşulları sayfasından bulur.'],
         ['45–50', 'Matris', 'Bulgular ortak araç seçim matrisine işlenir.']
       ],
       adimlar: [
-        'Çiftler “Karşılaştırma istemi”ni kendi branşlarına uyarlar (köşeli parantezler).',
+        'Herkes “Karşılaştırma istemi”ni kendi branşına uyarlar (köşeli parantezler).',
         'İstemi ChatGPT, Gemini ve Copilot’ta (veya Claude) <strong>aynı metinle</strong> çalıştırır.',
         'Rubrik ölçütleri: <strong>Doğruluk · Türkçe dil kalitesi · Pedagojik uygunluk · İstenen biçime uyum · Kaynak/şeffaflık</strong> (her biri 1–5).',
         'Kaynaklı araştırma istemini Perplexity veya Gemini’de çalıştırın; en az 2 kaynağı açıp iddiayla karşılaştırın.',
@@ -139,7 +139,7 @@ window.KURS.gunler.push({
         { baslik: 'Kaynaklı araştırma', arac: 'Perplexity / Gemini', metin: 'Türkiye’de ortaokullarda proje tabanlı öğrenmenin öğrenci başarısı ve motivasyonuna etkisini inceleyen son 5 yıldaki çalışmaları özetle. Her iddianın yanında kaynağın bağlantısını ver; yalnızca erişilebilir kaynakları kullan ve emin olmadığın bilgiyi belirt.' },
         { baslik: 'Gizlilik ve yaş sınırı sorgusu', arac: 'İncelenen araç', metin: 'Bu aracın veri kullanım politikasına göre: 1) Sohbetlerim model eğitiminde kullanılıyor mu? 2) Bunu nasıl kapatırım? 3) Kullanım için yaş sınırı nedir? 4) Okul öğrencileriyle kullanım için özel koşul var mı? Yanıtını resmî yardım sayfası bağlantılarıyla ver.', not: 'Aracın kendisi hakkında verdiği bilgi yanlış olabilir: bağlantıyı açıp resmî sayfadan doğrulayın.' }
       ],
-      urun: 'Sınıfın ortak <strong>Araç Seçim Matrisi</strong> (en az 8 araç) ve her çiftin puanladığı karşılaştırma tablosu.',
+      urun: 'Sınıfın ortak <strong>Araç Seçim Matrisi</strong> (en az 8 araç) ve her kursiyerin puanladığı kendi karşılaştırma tablosu.',
       notlar: [
         'Tek bir “en iyi araç” yoktur; göreve, maliyete ve veri gizliliğine göre seçilir. Kursiyerlerin en az iki alternatif bilmesi, kota dolduğunda işi kurtarır.',
         'Yaş sınırı örnekleri (kontrol edin): ChatGPT 13 yaş alt sınırı ve 18 yaş altına veli izni; Claude tüketici kullanımı 18+. Öğrenciyle kullanımda MEB etik kılavuzu ve YAZEK beyan koşullarını hatırlatın.',
@@ -209,7 +209,7 @@ window.KURS.gunler.push({
     {
       id: 'g1s5', modul: 'M3', parca: '1/6', kisa: 'Görsel üretimi: afiş',
       baslik: 'Görsel Üretimi (1/2): Afiş',
-      ozet: 'Görsel istemin ögeleri öğrenilir. Gruplar temaları için LLM ile afiş içeriği ve görsel istemi yazar, iki farklı araçta görsel üretir, düzenler ve Canva’da metin, logo ve QR kod ekleyerek afişi tamamlar.',
+      ozet: 'Görsel istemin ögeleri öğrenilir. Her kursiyer kendi teması için LLM ile afiş içeriği ve görsel istemi yazar, iki farklı araçta görsel üretir, düzenler ve Canva’da metin, logo ve QR kod ekleyerek afişi tamamlar.',
       kazanimlar: [
         'Görsel istem ögelerini (özne, eylem, ortam, stil, kompozisyon, ışık/renk, oran, hariç tutulanlar) kullanarak istem yazar.',
         'Metinden görsel üreten araçlarla eğitim amaçlı bir afiş görseli üretir ve düzenletir.',
@@ -222,10 +222,10 @@ window.KURS.gunler.push({
         ['0–10', 'Görsel istem anatomisi', '[Özne] + [Eylem] + [Ortam] + [Stil] + [Kompozisyon/açı] + [Işık/renk] + [Oran] + [Hariç tut: yazı yok, logo yok]. İyi/kötü örnek.'],
         ['10–35', 'Afiş üretimi', '1) LLM ile slogan + görsel istemi; 2) iki farklı araçta görsel; 3) en iyisini seç.'],
         ['35–45', 'Düzenleme ve tamamlama', 'Görseli konuşarak düzenlet (arka plan, renk, boşluk). Canva’da başlık, slogan, logo, QR kod; alternatif metin yaz.'],
-        ['45–50', 'Galeri yürüyüşü', 'Afişleri Fikir Panosu’na yükle; her grup bir diğerine “bir güçlü yön + bir öneri” yazar.']
+        ['45–50', 'Galeri yürüyüşü', 'Afişleri Fikir Panosu’na yükle; herkes en az bir arkadaşının afişine “bir güçlü yön + bir öneri” yazar.']
       ],
       adimlar: [
-        'LLM’de “Afiş içerik planı” istemini grubunuzun temasıyla çalıştırın.',
+        'LLM’de “Afiş içerik planı” istemini kendi temanızla çalıştırın.',
         'Gemini’de (görsel oluşturma) Türkçe görsel istemini, ChatGPT veya Microsoft Designer’da İngilizce sürümünü deneyin.',
         'Beğendiğiniz görseli “Düzenleme istemi” ile en az bir kez değiştirtin.',
         'Görseli indirin (PNG). Canva → <strong>Özel boyut</strong> veya A3 afiş şablonu → görseli yükleyin.',
@@ -241,12 +241,12 @@ window.KURS.gunler.push({
         { baslik: 'Stil varyasyonları', arac: 'Gemini / ChatGPT', metin: 'Aynı sahneyi 4 farklı stilde üret: suluboya, düz vektör illüstrasyon (flat), kâğıt kesme (paper-cut) ve fotogerçekçi. Diğer tüm ögeler aynı kalsın.' },
         { baslik: 'Alternatif metin (erişilebilirlik)', arac: 'ChatGPT / Gemini', metin: 'Yüklediğim afiş görseli için ekran okuyucu kullanan bir öğrenciye yönelik, en fazla 2 cümlelik Türkçe alternatif metin yaz. Görseldeki önemli bilgileri ve afişin amacını içersin.' }
       ],
-      urun: 'Her grubun tema afişi (A3, PNG/PDF), alternatif metni ve kullanılan araç/istem notu Fikir Panosu’nda.',
+      urun: 'Her kursiyerin kendi tema afişi (A3, PNG/PDF), alternatif metni ve kullanılan araç/istem notu Fikir Panosu’nda.',
       notlar: [
         'Görsel üreticiler Türkçe metni hâlâ hatalı yazabilir (ğ, ş, ı). <strong>Kural:</strong> görselde yazı istemeyin, metni tasarım aracında ekleyin.',
         'Gerçek kişi (öğrenci, öğretmen, ünlü), marka ve telifli karakter üretmeyin/benzetmeyin. Telif konusu 3. gün ayrıntılandırılacak.',
         'Bazı araçlar çıktılara görünmez filigran (ör. Google SynthID) veya İçerik Kimlik Bilgisi (C2PA) meta verisi ekler; 3. gün doğrulama dersinde kullanılacak.',
-        'Ücretsiz görsel kotaları sınırlıdır: grup içinde görev bölün (biri istem, biri üretim, biri Canva). Bir araç dolarsa diğerine geçin.',
+        'Ücretsiz görsel kotaları sınırlıdır: herkes en fazla 2–3 görsel üretsin. Bir araç dolarsa diğerine geçin.',
         'Kapsayıcılığı bilinçli isteyin (tekerlekli sandalye, kız-erkek dengesi): varsayılan çıktılar çoğu zaman tek tip olur.'
       ],
       sorular: [
@@ -275,7 +275,7 @@ window.KURS.gunler.push({
         ['45–50', 'Paylaşım', 'Ürünler Fikir Panosu’na; kartların yazdırılabilir PDF’i.']
       ],
       adimlar: [
-        '“İnfografik içerik iskeleti” istemini grubunuzun temasıyla çalıştırın.',
+        '“İnfografik içerik iskeleti” istemini kendi temanızla çalıştırın.',
         '[KONTROL ET] ile işaretli her bilgiyi resmî kaynakta arayın; doğrulanamayanı çıkarın.',
         '<a href="https://www.napkin.ai" target="_blank" rel="noopener">Napkin AI</a> → yeni belge → metni yapıştırın → paragrafın yanındaki görsel üretme simgesine tıklayın → önerilerden birini seçin, renk/ikonları düzenleyin → PNG/SVG indirin.',
         'Alternatif: Gemini’de Canvas’ı açıp “İnfografik web sayfası” istemini kullanın.',
@@ -291,7 +291,7 @@ window.KURS.gunler.push({
         { baslik: 'Kart görseli', arac: 'Gemini / Designer', metin: '"[Buharlaşma]" kavramı için kavram kartında kullanılacak sade bir illüstrasyon: beyaz arka plan, düz vektör stili, tek nesne ortalanmış, yumuşak renkler, kare 1:1 oran, görselde yazı olmasın.' },
         { baslik: 'İçerik doğruluk kontrolü', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki infografik metnini bir alan uzmanı gibi incele. Olgusal olarak hatalı, eksik veya yaş düzeyine uygun olmayan ifadeleri tablo olarak listele: İfade | Sorun | Hangi resmî kaynakla kontrol edilmeli. Metni yeniden yazma.\nMetin: [METİN]' }
       ],
-      urun: 'Grup infografiği (kaynak satırlı) ve en az 4 kavram kartından oluşan yazdırılabilir set (PDF).',
+      urun: 'Kişisel infografik (kaynak satırlı) ve en az 4 kavram kartından oluşan yazdırılabilir set (PDF).',
       notlar: [
         'Napkin AI, metni anlamına göre şema/akış/döngü görsellerine dönüştürür; Türkçe metinle çalışır. Görselleri tek tek düzenlemek mümkündür.',
         'Canva <strong>Toplu Oluşturma</strong> Pro ve Eğitim hesaplarında bulunur. Öğretmenler Canva Eğitim’e ücretsiz başvurabilir; doğrulama önceden yapılmalıdır.',
@@ -325,7 +325,7 @@ window.KURS.gunler.push({
         ['40–50', 'Altyazı düzeltme ve dışa aktarma', 'Altyazıyı düzelt, satır uzunluğu ≤42 karakter; şeffaflık notu; MP4 1080p.']
       ],
       adimlar: [
-        '“Senaryo + storyboard” istemini grubunuzun konusuyla çalıştırın; tabloyu kontrol edin (süre toplamı 60 sn mi?).',
+        '“Senaryo + storyboard” istemini kendi konunuzla çalıştırın; tabloyu kontrol edin (süre toplamı 60 sn mi?).',
         'Her sahne için görsel üretin (5. dersteki araçlar) veya Canva/Clipchamp stok görsellerini kullanın.',
         'Kota varsa bir sahne görselini “Hareket istemi” ile görselden videoya dönüştürün (Luma, Canva Magic Media video veya Gemini).',
         'Clipchamp’ı açın (Windows 11’de yerleşik veya clipchamp.com) → <strong>Yeni video oluştur</strong> → görsel/klipleri sürükleyin → oranı 9:16 veya 16:9 seçin.',
@@ -341,9 +341,9 @@ window.KURS.gunler.push({
         { baslik: 'Altyazı düzeltme', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki otomatik altyazı (SRT) metnini Türkçe yazım ve noktalama kurallarına göre düzelt. Satırları en fazla 42 karakter olacak şekilde böl. Zaman kodlarını ve satır numaralarını DEĞİŞTİRME.\n[SRT METNİ]' },
         { baslik: 'Video açıklaması ve şeffaflık notu', arac: 'ChatGPT / Gemini', metin: 'Bu eğitim videosu için 2 cümlelik açıklama, 5 anahtar kelime ve "yapay zekâ araçları kullanılarak üretilmiş, öğretmen tarafından kontrol edilmiştir" bilgisini içeren kısa bir şeffaflık notu yaz. Video konusu: [KONU].' }
       ],
-      urun: 'Grubun 45–60 saniyelik, altyazılı eğitim videosu (MP4) ve senaryo tablosu.',
+      urun: 'Her kursiyerin 45–60 saniyelik, altyazılı eğitim videosu (MP4) ve senaryo tablosu.',
       notlar: [
-        '<strong>Kota uyarısı:</strong> Metinden/görselden video araçlarının ücretsiz hakları çok sınırlıdır. Her grup en fazla 1–2 klip üretsin; geri kalanını hareketli görsellerle (yakınlaştırma/kaydırma) yapın. Eğitmen B planı klipleri paylaşabilir.',
+        '<strong>Kota uyarısı:</strong> Metinden/görselden video araçlarının ücretsiz hakları çok sınırlıdır. Her kursiyer en fazla 1 klip üretsin; geri kalanını hareketli görsellerle (yakınlaştırma/kaydırma) yapın. Eğitmen B planı klipleri paylaşabilir.',
         'Clipchamp’ın otomatik altyazısı Türkçeyi destekler; özel isimlerde ve teknik terimlerde hata yapar. Altyazının erişilebilirlik (işitme yetersizliği) için önemli olduğunu vurgulayın.',
         'Öğrenci yüzü veya sesi kullanılmaz. Okul görüntüsü kullanılacaksa idare izni alınır.',
         '60 saniye ≈ 130–150 kelime seslendirme. Daha uzun metin aceleci ve anlaşılmaz olur.',
@@ -387,7 +387,7 @@ window.KURS.gunler.push({
         { baslik: 'Telaffuz sorunu çözme', arac: 'ChatGPT / Gemini', metin: 'Türkçe metinden konuşma (TTS) aracı şu kelimeleri yanlış okuyor: [KELİMELER]. Her biri için aracın doğru okuması adına alternatif yazım (ör. heceleyerek, kısaltmayı açarak) öner.' },
         { baslik: 'Etik tartışma soruları', arac: 'ChatGPT / Gemini', metin: 'Öğretmenlerle yapılacak 10 dakikalık bir tartışma için "okulda avatar ve sentetik ses kullanımı" konusunda 5 düşündürücü soru hazırla. Rıza, şeffaflık, kişisel veri (biyometrik veri), deepfake riski ve öğretmenin rolü konularını kapsasın. Her soru için kısa bir tartışma ipucu ekle.' }
       ],
-      urun: 'Grubun 30–50 sn avatar ders klibi ve 20–30 sn karakter animasyonu (MP4), Fikir Panosu’nda şeffaflık notuyla.',
+      urun: 'Her kursiyerin 30–50 sn avatar ders klibi ve 20–30 sn karakter animasyonu (MP4), Fikir Panosu’nda şeffaflık notuyla.',
       notlar: [
         'Kendi yüzünüzle/sesinizle dijital ikiz oluşturmak <strong>biyometrik veri</strong> işlemektir (KVKK’ya göre özel nitelikli kişisel veri). Kursta yalnızca hazır avatarlar kullanılır. Öğrenci görüntüsü/sesi <strong>asla</strong> kullanılmaz.',
         'Ücretsiz planlarda süre sınırı ve filigran olabilir; bu, eğitim amaçlı deneme için sorun değildir.',

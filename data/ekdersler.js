@@ -9,7 +9,7 @@ window.KURS.ekDersler = [
     id: 'x_m1', modul: 'M1', dk: 45, kaynak: ['g1s1'], altKonu: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)',
     kisa: 'Politika belgesinden okul eylem planına',
     baslik: 'Politika Belgesinden Okul Uygulamasına: Eylemler, Etik Düzenlemeler ve Okul YZ Eylem Planı',
-    ozet: 'Belgenin öğretmen ve okulları ilgilendiren eylemleri vadeleriyle incelenir; MEB’in YZ etik düzenlemeleri (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK) belgenin hedefleriyle ilişkilendirilir. Gruplar okulları için belgeye dayalı, göstergeli bir YZ eylem planı taslağı hazırlar.',
+    ozet: 'Belgenin öğretmen ve okulları ilgilendiren eylemleri vadeleriyle incelenir; MEB’in YZ etik düzenlemeleri (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK) belgenin hedefleriyle ilişkilendirilir. Her kursiyer kendi okulu için belgeye dayalı, göstergeli bir YZ eylem planı taslağı hazırlar.',
     kazanimlar: [
       'Politika belgesinin öğretmen ve okulları ilgilendiren eylemlerini hedef ve vadeleriyle analiz eder.',
       'MEB’in YZ etik düzenlemelerini (Etik Kurul Yönergesi, Eğitimde YZ Uygulamaları Etik Kılavuzu, YAZEK) belgenin hedefleriyle ilişkilendirir.',
@@ -19,22 +19,22 @@ window.KURS.ekDersler = [
     materyal: ['Politika belgesi PDF’i (önceki derste NotebookLM’e yüklendi)', 'Okul YZ eylem planı tablosu (aşağıdaki istemle)'],
     akis: [
       ['0–10', 'Belgeden okula', '1. hedef (YZ kültürü) ve öğretmenlere yönelik eylemler; etik düzenlemeler: Etik Kurul Yönergesi (okul YZ etik ekipleri), Etik Kılavuz, YAZEK beyanı.'],
-      ['10–35', 'Okul YZ eylem planı atölyesi', 'Gruplar NotebookLM’deki belgeye dayanarak 1 öğretim yılı için 4–5 eylemlik plan tablosu hazırlar; her eylem için YAZEK sorusunu yanıtlar.'],
-      ['35–45', 'Paylaşım', 'İki grup planını sunar; tüm planlar Fikir Panosu’na. Ortak çıkarım: “Belge → okul → sınıf” zinciri.']
+      ['10–35', 'Okul YZ eylem planı atölyesi', 'Her kursiyer NotebookLM’deki belgeye dayanarak 1 öğretim yılı için 4–5 eylemlik plan tablosu hazırlar; her eylem için YAZEK sorusunu yanıtlar.'],
+      ['35–45', 'Paylaşım', '2 gönüllü planını sunar; tüm planlar Fikir Panosu’na. Ortak çıkarım: “Belge → okul → sınıf” zinciri.']
     ],
     adimlar: [
       'Önceki derste açtığınız NotebookLM not defterine dönün (belge kaynak olarak yüklü olmalı).',
       '“Okul YZ eylem planı” istemini kendi okul türünüze göre çalıştırın.',
       'Her eylemin yanındaki atfa tıklayıp belgede gerçekten karşılığı olup olmadığını kontrol edin; karşılığı olmayanlar “öneri” olarak kalsın.',
       '“Etik düzenlemelerle ilişkilendir” istemiyle her eylem için YAZEK etik beyanı gerekip gerekmeyeceğini değerlendirecek soruları yazın.',
-      'Planı Fikir Panosu’ndaki grup sütununa ekleyin; 2 grup 3’er dakikada sunar.'
+      'Planınızı Fikir Panosu’na ekleyin; 2 gönüllü 3’er dakikada sunar.'
     ],
     istemler: [
       { baslik: 'Okul YZ eylem planı (belgeye dayalı)', arac: 'NotebookLM', metin: 'Bu belgenin hedef ve eylemlerine dayanarak bir [ortaokul] için bir öğretim yılını kapsayan YZ eylem planı hazırla.\nTablo: Belgedeki hedef | Okulda yapılacak eylem | Sorumlu | Zaman | Başarı göstergesi | Belgedeki atıf.\n4–5 eylem yeterli. Belgeye dayanmayan önerileri "öneri" diye işaretle.' },
       { baslik: 'Etik düzenlemelerle ilişkilendir', arac: 'ChatGPT / Gemini', metin: 'Okul YZ eylem planımızdaki her eylem için, MEB YAZEK etik beyanı gerekip gerekmeyeceğini değerlendirmek üzere şu üç soruyu yanıtlayan bir tablo hazırla: (1) Öğrenci YZ aracıyla doğrudan etkileşiyor mu? (2) Öğrenci verisi veya ürünü YZ’ye veriliyor mu? (3) Ölçme-değerlendirmede YZ kullanılıyor mu? Kesin hukuki hüküm verme; "okul YZ etik ekibine danışılmalı" notunu ekle.\nEylemler: [EYLEMLER]' },
       { ref: ['g1s1', 1] }
     ],
-    urun: 'Grubun belgeye dayalı “Okul YZ Eylem Planı” taslağı (4–5 eylem, gösterge ve YAZEK değerlendirmesiyle).',
+    urun: 'Kursiyerin kendi okulu için belgeye dayalı “Okul YZ Eylem Planı” taslağı (4–5 eylem, gösterge ve YAZEK değerlendirmesiyle).',
     notlar: [
       'Çizelgede bu konuya 2 ders saati verilmiştir (programda 1). İlk ders ana plandaki “Politika Belgesi” dersi, bu ders onun uygulamasıdır.',
       'Doğrulanmış bilgiler: 4 hedef, 15 politika, 40 eylem; 17 kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun vadeli (3–5 yıl). Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi (Ekim 2025), Eğitimde YZ Uygulamaları Etik Kılavuzu (Ocak 2026), YAZEK (yazek.meb.gov.tr). Güncel metinleri kurs öncesi kontrol edin.',
@@ -61,13 +61,13 @@ window.KURS.ekDersler = [
     materyal: ['YZ sınırları gözlem formu (Dosyalar → Kartlar)', 'Paylaşımlı araç seçim matrisi (E-Tablolar)'],
     akis: [
       ['0–8', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ üretken YZ; dil modeli = sonraki token tahmini (Tokenizer demosu); halüsinasyon.'],
-      ['8–25', 'Sınır testleri (çiftler)', 'Halüsinasyon, uydurma kaynak ve mantık testi iki farklı araçta; gözlem formuna kayıt.'],
+      ['8–25', 'Sınır testleri (bireysel)', 'Halüsinasyon, uydurma kaynak ve mantık testi iki farklı araçta; gözlem formuna kayıt.'],
       ['25–38', 'Araç seçimi', 'Aynı öğretim istemi iki araçta + 5 ölçütlü rubrik; bir aracın veri kullanım ayarı ve yaş sınırı resmî sayfadan bulunur.'],
       ['38–45', 'Araç seçim matrisi', 'Bulgular ortak matrise; “YZ’ye ne zaman güvenmemeliyim?” listesi.']
     ],
     adimlar: [
       'Tokenizer sayfasına bir Türkçe ve bir İngilizce cümle yazın; token sayılarını karşılaştırın.',
-      'Çiftinizle “Halüsinasyon testi”, “Uydurma kaynak testi” ve “Mantık testi”ni iki farklı araçta çalıştırın; DOI’leri doi.org’da açın.',
+      '“Halüsinasyon testi”, “Uydurma kaynak testi” ve “Mantık testi”ni iki farklı araçta çalıştırın; DOI’leri doi.org’da açın.',
       'Gözlem formuna her test için “Ne bekledim / Ne oldu / Ders” yazın.',
       '“Karşılaştırma istemi”ni kendi branşınıza uyarlayıp iki araçta çalıştırın; doğruluk, Türkçe, pedagojik uygunluk, biçim ve kaynak ölçütleriyle 1–5 puan verin.',
       'Kullandığınız bir aracın veri kullanım ayarını ve yaş sınırını resmî yardım sayfasından bulun.',
@@ -92,21 +92,21 @@ window.KURS.ekDersler = [
     id: 'y_m3a', modul: 'M3', dk: 45, kaynak: ['g1s5', 'g1s6'], altKonu: 'Görsel Üretimi (Afiş, İnfografik, Kavram Kartı)',
     kisa: 'Görsel üretimi: afiş, infografik, kavram kartı',
     baslik: 'Üretken YZ ile Görsel Üretimi: Afiş, İnfografik ve Kavram Kartı (yoğunlaştırılmış)',
-    ozet: 'Görsel istem anatomisi öğrenilir; gruplar istasyon yöntemiyle aynı temada afiş, infografik ve kavram kartı üretir, Canva’da tamamlayıp Fikir Panosu’na yükler.',
+    ozet: 'Görsel istem anatomisi öğrenilir; her kursiyer kendi temasında afiş, infografik veya kavram kartından birini seçip üretir, Canva’da tamamlayıp Fikir Panosu’na yükler.',
     kazanimlar: [
       'Görsel istem ögelerini (özne, eylem, ortam, stil, kompozisyon, ışık/renk, oran, hariç tutulanlar) kullanarak istem yazar.',
-      'Grup temasında afiş, infografik veya kavram kartı üretir; metinleri tasarım aracında ekler ve bilgileri resmî kaynaktan doğrular.',
+      'Kendi temasında afiş, infografik veya kavram kartı üretir; metinleri tasarım aracında ekler ve bilgileri resmî kaynaktan doğrular.',
       'Görsel tasarım ve erişilebilirlik ilkelerini (okunabilirlik, kontrast, alternatif metin) uygular.'
     ],
     araclar: ['gemini', 'chatgpt', 'designer', 'canva', 'napkin'],
-    materyal: ['Görsel istem anatomisi kartı (Dosyalar → Kartlar)', 'Grup temaları'],
+    materyal: ['Görsel istem anatomisi kartı (Dosyalar → Kartlar)', 'Kursiyerin kendi teması'],
     akis: [
       ['0–8', 'Görsel istem anatomisi', 'İyi/kötü istem karşılaştırması; “görselde yazı olmasın, metni Canva’da ekleyin” kuralı.'],
-      ['8–35', 'Ürün istasyonları', 'Gruplar: 1–2 afiş (Gemini/Designer + Canva), 3 infografik (LLM iskeleti → doğrulama → Napkin), 4 kavram kartı (Frayer tablosu → Canva).'],
+      ['8–35', 'Bireysel ürün üretimi', 'Herkes bir ürün türü seçer: afiş (Gemini/Designer + Canva), infografik (LLM iskeleti → doğrulama → Napkin) veya kavram kartı (Frayer tablosu → Canva).'],
       ['35–45', 'Tamamla ve paylaş', 'Canva’da başlık/logo/kaynak; alternatif metin; Fikir Panosu’na “YZ ile üretildi” notuyla yükleme.']
     ],
     adimlar: [
-      'Görsel istem anatomisi kartını inceleyin; grubunuzun ürün türünü öğrenin (afiş, infografik veya kavram kartı).',
+      'Görsel istem anatomisi kartını inceleyin; üreteceğiniz ürün türünü seçin (afiş, infografik veya kavram kartı).',
       '<strong>Afiş:</strong> “Afiş içerik planı” istemiyle slogan ve görsel istem alın → Gemini veya Designer’da görsel üretin → Canva’da başlık, slogan ve logo ekleyin.',
       '<strong>İnfografik:</strong> “İnfografik içerik iskeleti” istemini çalıştırın → [KONTROL ET] işaretli bilgileri resmî kaynakta doğrulayın → metni Napkin’e yapıştırıp görsel üretin.',
       '<strong>Kavram kartı:</strong> “Frayer kavram tablosu (CSV)” istemiyle tabloyu alın → Canva’da 4 kart tasarlayın.',
@@ -114,10 +114,10 @@ window.KURS.ekDersler = [
       'Ürünü Fikir Panosu’na kullandığınız araç ve “YZ ile üretildi” notuyla yükleyin.'
     ],
     istemler: [{ ref: ['g1s5', 0] }, { ref: ['g1s5', 1] }, { ref: ['g1s6', 0] }, { ref: ['g1s6', 2] }, { ref: ['g1s5', 5] }],
-    urun: 'Grup temasında bir afiş, bir infografik veya kavram kartı seti (Fikir Panosu’nda, alternatif metinli).',
+    urun: 'Kursiyerin kendi temasında bir afiş, bir infografik veya kavram kartı seti (Fikir Panosu’nda, alternatif metinli).',
     notlar: [
-      'Çizelgede “Üretken YZ ile Eğitim Materyalleri ve İçerik Üretimi” konusuna 2 ders saati verilmiştir (programda 6). Bu iki ders, programdaki dört alt konunun hepsine istasyon yöntemiyle değinir; ayrıntılı dersler ana planda 1. gün 5–8 ve 2. gün 1–2. derslerdir.',
-      'Ücretsiz görsel kotaları sınırlıdır; her grupta tek kişi üretim yapsın, diğerleri istem ve Canva’ya odaklansın.',
+      'Çizelgede “Üretken YZ ile Eğitim Materyalleri ve İçerik Üretimi” konusuna 2 ders saati verilmiştir (programda 6). Bu iki ders, programdaki dört alt konunun hepsine seçmeli bireysel ürünlerle değinir; ayrıntılı dersler ana planda 1. gün 5–8 ve 2. gün 1–2. derslerdir.',
+      'Ücretsiz görsel kotaları sınırlıdır; kotası dolan kursiyer başka bir araca (Designer / Canva) geçsin ya da eğitmenin hazır görseliyle Canva’da devam etsin.',
       'Türkçe metni görselin içine yazdırmayın; tasarım aracında ekleyin.'
     ],
     sorular: [
@@ -129,30 +129,30 @@ window.KURS.ekDersler = [
     id: 'y_m3b', modul: 'M3', dk: 45, kaynak: ['g1s7', 'g1s8', 'g2s1', 'g2s2'], altKonu: 'Metin/Görselden Video ve Animasyon Hazırlama (Avatar, Altyazı, Senaryo) · Metinden Sese Dönüştürme/Müzik Üretimi · Yapay Zekâ Destekli İçerik İş Akışı ve Portfolyo',
     kisa: 'Video, animasyon, ses ve portfolyo',
     baslik: 'Üretken YZ ile Video, Animasyon, Ses ve Portfolyo (yoğunlaştırılmış)',
-    ozet: 'Gruplar istasyonlarda senaryo ve altyazılı kısa video, avatar klibi, seslendirme/müzik ve kısa animasyon üretir; ürünler “Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışıyla grup portfolyosunda birleştirilir.',
+    ozet: 'Her kursiyer senaryo ve altyazılı kısa video, avatar klibi, seslendirme/müzik veya kısa animasyondan en az ikisini üretir; ürünler “Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışıyla kişisel portfolyoda birleştirilir.',
     kazanimlar: [
       'YZ ile senaryo yazar; metin/görselden kısa video, avatar klibi veya animasyon hazırlar ve altyazıyı düzeltir.',
       'Metinden sese dönüştürme ve müzik üretimi araçlarını kullanım koşullarını gözeterek uygular.',
-      'Farklı araçların çıktılarını iş akışıyla birleştirir; YZ kullanım beyanı içeren grup portfolyosu oluşturur.'
+      'Farklı araçların çıktılarını iş akışıyla birleştirir; YZ kullanım beyanı içeren kişisel portfolyo oluşturur.'
     ],
     araclar: ['clipchamp', 'heygen', 'adobeexpress', 'elevenlabs', 'suno', 'chatgpt'],
     materyal: ['Önceki dersin görselleri', 'Kulaklıklar', 'Eğitmenin B planı örnek klipleri'],
     akis: [
       ['0–5', 'İş akışı', '“Planla → Üret → Doğrula → Düzenle → Paylaş”; insan döngüde ilkesi.'],
-      ['5–30', 'Üretim istasyonları', 'Grup 1: senaryo + Clipchamp video + otomatik altyazı · Grup 2: avatar klibi (HeyGen) · Grup 3: seslendirme (ElevenLabs/Clipchamp) + jingle (Suno) · Grup 4: Adobe Express “Sesten animasyon”.'],
-      ['30–40', 'Portfolyo', 'Grup Fikir Panosu’nda ürünler + “Üretim süreci” tablosu + YZ kullanım beyanı.'],
-      ['40–45', 'Galeri yürüyüşü', 'Her grup bir başka grubun portfolyosuna doğrulama kontrol listesiyle bir geri bildirim yazar.']
+      ['5–30', 'Bireysel üretim', 'Herkes en az iki ürün seçer: senaryo + Clipchamp video + otomatik altyazı · avatar klibi (HeyGen) · seslendirme (ElevenLabs/Clipchamp) + jingle (Suno) · Adobe Express “Sesten animasyon”.'],
+      ['30–40', 'Portfolyo', 'Kişisel Fikir Panosu kartında ürünler + “Üretim süreci” tablosu + YZ kullanım beyanı.'],
+      ['40–45', 'Galeri yürüyüşü', 'Herkes bir başka kursiyerin portfolyosuna doğrulama kontrol listesiyle bir geri bildirim yazar.']
     ],
     adimlar: [
       '<strong>Video:</strong> “Senaryo + storyboard” istemiyle 45–60 sn senaryo yazın → Clipchamp’ta görselleri dizip metinden konuşma ekleyin → otomatik altyazıyı Türkçe açıp düzeltin.',
       '<strong>Avatar:</strong> “Avatar metni” istemiyle metni hazırlayın → HeyGen’de hazır bir avatar ve Türkçe ses seçin (kendi yüzünüzü kullanmayın).',
       '<strong>Ses ve müzik:</strong> Senaryoyu ElevenLabs veya Clipchamp ile seslendirin; “Jingle” istemiyle söz yazıp Suno’da 15 sn’lik jingle üretin.',
       '<strong>Animasyon:</strong> “Karakter monoloğu” istemiyle metin yazın → Adobe Express “Sesten animasyon” ile karakteri konuşturun.',
-      'Ürünleri grup Fikir Panosu’na yükleyin; “Üretim süreci belgesi” ve “YZ kullanım beyanı” istemleriyle portfolyoyu tamamlayın.',
-      'Başka bir grubun portfolyosunu doğruluk, erişilebilirlik (altyazı), telif ve kişisel veri açısından kontrol edip bir yorum yazın.'
+      'Ürünlerinizi Fikir Panosu’na yükleyin; “Üretim süreci belgesi” ve “YZ kullanım beyanı” istemleriyle portfolyoyu tamamlayın.',
+      'Başka bir kursiyerin portfolyosunu doğruluk, erişilebilirlik (altyazı), telif ve kişisel veri açısından kontrol edip bir yorum yazın.'
     ],
     istemler: [{ ref: ['g1s7', 0] }, { ref: ['g1s8', 0] }, { ref: ['g1s8', 1] }, { ref: ['g2s1', 4] }, { ref: ['g2s2', 0] }, { ref: ['g2s2', 1] }],
-    urun: 'Grup portfolyosu: en az bir video/avatar/animasyon ürünü, bir ses ürünü, üretim süreci tablosu ve YZ kullanım beyanı.',
+    urun: 'Kişisel portfolyo: en az bir video/avatar/animasyon ürünü, bir ses ürünü, üretim süreci tablosu ve YZ kullanım beyanı.',
     notlar: [
       'Video ve avatar araçlarının ücretsiz kotaları çok sınırlıdır; B planı örnek kliplerinizi hazır tutun.',
       'Ses klonlama ve kendi yüzüyle avatar biyometrik veri işler; kursta yapılmaz. Öğrenci görüntüsü/sesi asla kullanılmaz.',
@@ -265,7 +265,7 @@ window.KURS.ekDersler = [
     materyal: ['ML Problem Kanvası (Dosyalar → Kartlar)', 'Etkinlik kontrol listesi (aşağıda)'],
     akis: [
       ['0–5', 'Örnek etkinlik', 'Bir branş örneği: fen – yaprak türü sınıflandırma; Türkçe – duygu (olumlu/olumsuz) cümle sınıflandırma (fişsiz).'],
-      ['5–25', 'Etkinlik tasarımı (çiftler)', 'ML Problem Kanvası + 40 dk’lık etkinlik akışı; istemle taslak, insan düzenlemesi.'],
+      ['5–25', 'Etkinlik tasarımı (bireysel)', 'ML Problem Kanvası + 40 dk’lık etkinlik akışı; istemle taslak, insan düzenlemesi.'],
       ['25–38', 'Akran değerlendirmesi', 'Kontrol listesi: problem türü doğru mu, veri nasıl toplanıyor, test var mı, kişisel veri yok mu, öğrenci neyi öğreniyor?'],
       ['38–45', 'Paylaşım', 'Etkinlikler Fikir Panosu’na; 2 örnek sınıfa sunulur.']
     ],
@@ -273,7 +273,7 @@ window.KURS.ekDersler = [
       'Branşınızda makine öğrenmesiyle gösterilebilecek bir problem seçin (sınıflandırma, regresyon veya kümeleme).',
       'ML Problem Kanvası’nı doldurun: girdi, çıktı/etiket, veri kaynağı, ön işleme, başarı ölçütü, etik risk.',
       '“Branşta ML etkinliği” istemiyle 40 dakikalık etkinlik taslağı alın; süreleri ve sınıf koşullarını kendinize göre düzenleyin.',
-      'Etkinliğinizi başka bir çiftle değiştirin ve kontrol listesiyle değerlendirin: problem türü doğru mu, test adımı var mı, kişisel veri kullanılmıyor mu?',
+      'Etkinliğinizi kontrol listesiyle kendiniz değerlendirin (isterseniz yanınızdakinden ikinci göz isteyin): problem türü doğru mu, test adımı var mı, kişisel veri kullanılmıyor mu?',
       'Geri bildirime göre düzenleyip Fikir Panosu’na ekleyin.'
     ],
     istemler: [
@@ -296,24 +296,24 @@ window.KURS.ekDersler = [
     id: 'x_etik1', modul: 'M7', dk: 45, kaynak: ['g3s8'], altKonu: 'Yetişkinlerde Öğrenme İlkeleri, İletişim, Motivasyon ve YZ Entegreli Yenilikçi Ders Tasarımı',
     kisa: 'Yetişkinlerle iletişim ve motivasyon uygulaması',
     baslik: 'Yetişkinlerle İletişim ve Motivasyon Uygulamaları: Zor Durumlar ve Geri Bildirim',
-    ozet: 'Eğitim oturumlarında sık karşılaşılan zor durumlar (dirençli, sessiz, baskın katılımcı; teknik aksaklık) üçlü rol oyunlarıyla çalışılır; etkin dinleme, ben dili, ARCS ve SBI geri bildirimi uygulanır.',
+    ozet: 'Eğitim oturumlarında sık karşılaşılan zor durumlar (dirençli, sessiz, baskın katılımcı; teknik aksaklık) bireysel yanıt kartları ve eğitmenle yapılan canlı canlandırmalarla çalışılır; etkin dinleme, ben dili, ARCS ve SBI geri bildirimi uygulanır.',
     kazanimlar: [
       'Eğitim oturumundaki zor durumlara etkin dinleme ve ben diliyle yanıt verir.',
       'ARCS modeline göre katılımcı motivasyonunu artıracak bir strateji seçer.',
-      'Gözlemci olarak SBI (Durum – Davranış – Etki) modeliyle yapıcı geri bildirim verir.'
+      'SBI (Durum – Davranış – Etki) modeliyle yapıcı geri bildirim verir.'
     ],
     araclar: ['chatgpt'],
-    materyal: ['4 zor durum kartı (istemle üretilebilir veya aşağıdaki örnekler)', 'Gözlemci formu: Dinledi mi? Ben dili? Çözüm? SBI notu'],
+    materyal: ['4 zor durum kartı (istemle üretilebilir veya aşağıdaki örnekler)', 'Kendi yanıt formu: Dinledim mi? Ben dili? Çözüm? SBI notu'],
     akis: [
       ['0–8', 'Zor durumlar', '4 kart: “YZ gereksiz” diyen dirençli katılımcı, hiç konuşmayan katılımcı, sözü bırakmayan katılımcı, internet kesintisi.'],
-      ['8–33', 'Üçlü rol oyunları', 'Eğitici – katılımcı – gözlemci; her tur 6 dk canlandırma + 2 dk SBI geri bildirimi; 3 tur, roller döner.'],
-      ['33–45', 'Eğiticinin zor durum rehberi', 'Gruplar en etkili cümleleri ve stratejileri Fikir Panosu’nda ortak rehbere yazar; ARCS ile ilişkilendirir.']
+      ['8–33', 'Bireysel yanıt turları', 'Her kart için herkes 3 dk kendi yanıtını yazar (etkin dinleme + ben dili); ardından eğitmen zor katılımcıyı canlandırır, bir gönüllü yanıtını uygular, sınıf SBI ile geri bildirim verir.'],
+      ['33–45', 'Eğiticinin zor durum rehberi', 'Herkes en etkili cümlesini Fikir Panosu’ndaki ortak rehbere yazar; ARCS ile ilişkilendirir.']
     ],
     adimlar: [
-      'Üçlü gruplar oluşturun: eğitici, katılımcı, gözlemci.',
-      'Bir zor durum kartı seçin; “katılımcı” kartta yazan davranışı canlandırsın, “eğitici” etkin dinleme ve ben diliyle yanıt versin (6 dk).',
-      'Gözlemci, SBI modeliyle 2 dakikalık geri bildirim versin: hangi durumda, hangi davranış, nasıl bir etki.',
-      'Rolleri değiştirip iki tur daha yapın.',
+      'Zor durum kartını okuyun; eğitici olarak söyleyeceğiniz yanıtı etkin dinleme ve ben diliyle kendiniz yazın (3 dk).',
+      'Yanıtınızı “Zor durum kartları” istemindeki beklenen davranışlarla karşılaştırıp düzeltin.',
+      'Eğitmenin canlandırmasını izleyin; gönüllünün yanıtına SBI modeliyle tek cümlelik geri bildirim yazın: hangi durumda, hangi davranış, nasıl bir etki.',
+      'Diğer kartlar için aynı adımları tekrarlayın.',
       'En işe yarayan 3 cümleyi ve stratejiyi Fikir Panosu’ndaki “Eğiticinin zor durum rehberi”ne yazın; her birinin ARCS’in hangi bileşenine (Dikkat, Uygunluk, Güven, Doyum) hizmet ettiğini belirtin.'
     ],
     istemler: [
@@ -345,15 +345,15 @@ window.KURS.ekDersler = [
     araclar: ['chatgpt', 'gemini'],
     materyal: ['Önceki derste hazırlanan YZ entegreli ders/oturum planı', 'Mikro öğretim rubriği (aşağıdaki istemle)'],
     akis: [
-      ['0–5', 'Yönerge', 'Gruplar 4–5 kişi; her kişi 5 dk mikro öğretim + 2 dk geri bildirim; rubrik.'],
-      ['5–35', 'Mikro öğretim turları', 'Her kursiyer dersinin YZ’nin kullanıldığı bölümünü uygular; diğerleri öğrenci rolünde.'],
+      ['0–5', 'Yönerge', 'Herkes 5 dk’lık mikro öğretimini kendi hazırlar ve kendi kendine prova eder; rubrik ile öz değerlendirme.'],
+      ['5–35', 'Mikro öğretim', 'Her kursiyer dersinin YZ’nin kullanıldığı bölümünü telefonuyla kaydederek ya da sesli prova eder; 3–4 gönüllü sınıfa uygular, diğerleri öğrenci rolünde.'],
       ['35–45', 'Revizyon ve kontrol', 'Geri bildirime göre plan düzenlenir; YAZEK etik beyanı gerekip gerekmediği kontrol edilir; Fikir Panosu’na yükleme.']
     ],
     adimlar: [
       'Önceki derste hazırladığınız ders planından YZ’nin kullanıldığı 5 dakikalık bölümü seçin.',
       'Öğrencilere söyleyeceğiniz YZ kullanım kuralını tek cümleyle yazın (ör. “Bu görevde YZ’yi yalnızca fikir üretmek için kullanabilirsiniz; son metni kendiniz yazacaksınız.”).',
-      'Grubunuzda 5 dakikalık mikro öğretiminizi yapın; diğerleri öğrenci rolünde olsun.',
-      'Arkadaşlarınız “Mikro öğretim rubriği”yle değerlendirip SBI ile 2 dakikalık geri bildirim versin.',
+      '5 dakikalık mikro öğretiminizi kendiniz prova edin (isterseniz telefonunuzla kaydedin); gönüllüyseniz sınıfa uygulayın.',
+      '“Mikro öğretim rubriği”yle kendinizi değerlendirin; gönüllü sunumlarına SBI ile geri bildirim yazın.',
       'Planınızı düzenleyin; YAZEK etik beyanı gerekip gerekmediğini not edip Fikir Panosu’na yükleyin.'
     ],
     istemler: [
@@ -387,7 +387,7 @@ window.KURS.ekDersler = [
       ['0–8', 'Veri güvenliğinin temelleri', 'Gizlilik, bütünlük, erişilebilirlik; oltalama; iki adımlı doğrulama; anonimleştirme ≠ takma ad.'],
       ['8–25', 'Anonimleştirme alıştırması', 'Kurgusal metindeki kişisel verileri bulun, çıkarın ya da genelleştirin; sonra “Bu metin artık YZ’ye verilebilir mi?”'],
       ['25–38', 'Araç ayarları turu', 'ChatGPT: Veri kontrolleri ve geçici sohbet; Gemini: Uygulama etkinliği; paylaşılan sohbet bağlantılarının yönetimi.'],
-      ['38–45', 'Okul kontrol listesi', 'Gruplar 8 maddelik “Okulumuzda veri güvenliği” listesini Fikir Panosu’na yazar.']
+      ['38–45', 'Okul kontrol listesi', 'Herkes kendi okulu için 8 maddelik “Okulumuzda veri güvenliği” listesini Fikir Panosu’na yazar.']
     ],
     adimlar: [
       'Aşağıdaki kurgusal metni okuyun ve içindeki tüm kişisel verileri işaretleyin (ad, okul numarası, telefon, sağlık bilgisi…).',
@@ -420,19 +420,19 @@ window.KURS.ekDersler = [
     id: 'y_m8a', modul: 'M8', dk: 45, kaynak: ['g4s1', 'g4s2'], altKonu: 'Proje Kavramı · Proje Döngüsü Yönetimi (PDY) Aşamaları (Analiz, Planlama, Uygulama, Değerlendirme)',
     kisa: 'Proje kavramı ve PDY aşamaları',
     baslik: 'Proje Kavramı ve Proje Döngüsü Yönetimi (PDY) Aşamaları (yoğunlaştırılmış)',
-    ozet: 'Proje kavramı, rutin işten farkı ve üçlü kısıt işlenir; PDY’nin dört aşaması “Başarısız Okul Projesi” vakasıyla çalışılır ve gruplar kurs boyunca geliştirecekleri proje fikrini belirler.',
+    ozet: 'Proje kavramı, rutin işten farkı ve üçlü kısıt işlenir; PDY’nin dört aşaması “Başarısız Okul Projesi” vakasıyla çalışılır ve her kursiyer kurs boyunca geliştireceği kendi proje fikrini belirler.',
     kazanimlar: [
       'Proje kavramını tanımlar; projeyi rutin işten ayıran özellikleri ve üçlü kısıtı açıklar.',
       'PDY’nin dört aşamasını (Analiz, Planlama, Uygulama, Değerlendirme) ve her aşamanın çıktısını açıklar.',
-      'Başarısız bir projedeki sorunları PDY aşamalarıyla ilişkilendirir ve grup proje fikrini tanımlar.'
+      'Başarısız bir projedeki sorunları PDY aşamalarıyla ilişkilendirir ve kendi proje fikrini tanımlar.'
     ],
     araclar: ['chatgpt'],
     materyal: ['“Proje mi, rutin iş mi?” örnekleri', 'Başarısız Okul Projesi vakası ve PDY aşama tablosu (aşağıda)'],
     akis: [
       ['0–8', 'Proje mi, rutin iş mi?', 'katılımcı sayfasındaki oylamayla 6–8 örnek; proje tanımı ve özellikleri.'],
       ['8–15', 'Üçlü kısıt', 'Kapsam–zaman–maliyet ve kalite; başarılı proje ölçütleri.'],
-      ['15–33', 'PDY aşamaları ve vaka', 'Aşama tablosu; gruplar vakadaki sorunları dört aşamaya yerleştirir.'],
-      ['33–45', 'Grup proje fikri', 'Tema → fikir; proje fikri kartı Fikir Panosu’na.']
+      ['15–33', 'PDY aşamaları ve vaka', 'Aşama tablosu; herkes vakadaki sorunları dört aşamaya yerleştirir.'],
+      ['33–45', 'Kişisel proje fikri', 'Tema → fikir; proje fikri kartı Fikir Panosu’na.']
     ],
     adimlar: [
       'Katılımcı sayfasındaki örnekleri “proje” veya “rutin iş” olarak oylayın.',
@@ -443,7 +443,7 @@ window.KURS.ekDersler = [
     ],
     ekRef: 'g4s2',
     istemler: [{ ref: ['g4s2', 0] }, { ref: ['g4s1', 2] }, { ref: ['g4s1', 0] }],
-    urun: 'Vaka analiz tablosu ve grubun proje fikri kartı.',
+    urun: 'Vaka analiz tablosu ve kursiyerin kendi proje fikri kartı.',
     notlar: [
       'Çizelgede “Proje Temelleri ve PDY Aşamaları” konusuna 2 ders saati verilmiştir (programda 3). Bu ders “Proje Kavramı” ve “PDY Aşamaları” alt konularını birleştirir; ikinci ders ana plandaki “Ulusal ve Uluslararası Fon Kuruluşları” dersidir.',
       'Paydaş analizi bu yoğunlaştırılmış planda Mantıksal Çerçeve bloğunun başında (sorun ağacıyla birlikte) kısaca yapılabilir.',
@@ -460,22 +460,22 @@ window.KURS.ekDersler = [
     id: 'x_ekip1', modul: 'M10', dk: 45, kaynak: ['g5s2'], altKonu: 'İzleme-Değerlendirme ve Etki Analizi',
     kisa: 'Sürdürülebilirlik ve yaygınlaştırma',
     baslik: 'Sürdürülebilirlik ve Yaygınlaştırma Planı: Proje Bittikten Sonra Ne Olacak?',
-    ozet: 'Grup projesinin destek bittikten sonra nasıl süreceği (kurumsal, mali, insan kaynağı) ve sonuçlarının kimlerle, hangi araçlarla paylaşılacağı planlanır; etki göstergeleriyle ilişkilendirilir.',
+    ozet: 'Kursiyerin kendi projesinin destek bittikten sonra nasıl süreceği (kurumsal, mali, insan kaynağı) ve sonuçlarının kimlerle, hangi araçlarla paylaşılacağı planlanır; etki göstergeleriyle ilişkilendirilir.',
     kazanimlar: [
       'Projenin kurumsal, mali ve insan kaynağı boyutlarında sürdürülebilirliğini planlar.',
       'Yaygınlaştırma faaliyetlerini hedef kitle, araç, zaman ve gösterge ile tablolaştırır.',
       'Sürdürülebilirlik ve yaygınlaştırma faaliyetlerini etki göstergeleriyle ilişkilendirir.'
     ],
     araclar: ['chatgpt', 'sheets'],
-    materyal: ['Proje şablonları çalışma kitabı (Dosyalar)', 'Grubun mantıksal çerçeve ve izleme-değerlendirme planı'],
+    materyal: ['Proje şablonları çalışma kitabı (Dosyalar)', 'Kendi mantıksal çerçeve ve izleme-değerlendirme planı'],
     akis: [
       ['0–7', 'Neden biter?', 'Projelerin destek bitince sönmesinin 4 nedeni: sahiplik yok, bütçe yok, kişiye bağlı, belgelenmemiş.'],
-      ['7–27', 'Sürdürülebilirlik planı', 'Gruplar kurumsal / mali / insan kaynağı / çıktı boyutlarında “Proje bitince kim, neyle, nasıl sürdürür?” tablosunu doldurur.'],
+      ['7–27', 'Sürdürülebilirlik planı', 'Herkes kurumsal / mali / insan kaynağı / çıktı boyutlarında “Proje bitince kim, neyle, nasıl sürdürür?” tablosunu doldurur.'],
       ['27–40', 'Yaygınlaştırma tablosu', 'Hedef kitle – faaliyet – araç – zaman – gösterge; okul, ilçe, il ve dijital kanallar.'],
-      ['40–45', 'Hızlı geri bildirim', 'Bir grup başka bir grubun planına “En zayıf halka hangisi?” sorusuyla tek cümle yazar.']
+      ['40–45', 'Hızlı geri bildirim', 'Herkes Fikir Panosu’nda bir başka kursiyerin planına “En zayıf halka hangisi?” sorusuyla tek cümle yazar.']
     ],
     adimlar: [
-      'Grubunuzun proje özetini, mantıksal çerçevesini ve izleme-değerlendirme planını açın.',
+      'Kendi proje özetinizi, mantıksal çerçevesini ve izleme-değerlendirme planını açın.',
       '“Sürdürülebilirlik planı” istemini proje bilgilerinizle çalıştırın; tabloyu kendi okulunuzun koşullarına göre düzeltin.',
       'Her boyut için “Bu gerçekçi mi? Kim sorumlu?” sorusunu yanıtlayın; gerçekçi olmayanları çıkarın.',
       '“Yaygınlaştırma tablosu” istemiyle en az 5 faaliyetlik tablo oluşturun; her faaliyete ölçülebilir bir gösterge yazın.',
@@ -486,7 +486,7 @@ window.KURS.ekDersler = [
       { baslik: 'Yaygınlaştırma tablosu', arac: 'ChatGPT / Gemini', metin: 'Projemizin sonuçlarını yaygınlaştırmak için 5–7 faaliyetlik bir tablo hazırla: Hedef kitle | Faaliyet | Araç/kanal | Zaman | Gösterge (ölçülebilir). Okul içi, ilçe/il, diğer okullar ve dijital kanalları dengeli dağıt. Öğrenci fotoğrafı/kişisel veri paylaşımında veli izni notunu ekle.\nProje: [PROJE ÖZETİ]' },
       { ref: ['g5s2', 2] }
     ],
-    urun: 'Grubun sürdürülebilirlik planı ve yaygınlaştırma tablosu (çalışma kitabında ve Fikir Panosu’nda).',
+    urun: 'Kursiyerin kendi sürdürülebilirlik planı ve yaygınlaştırma tablosu (çalışma kitabında ve Fikir Panosu’nda).',
     notlar: [
       'Sürdürülebilirlik, fon veren kurumların (TÜBİTAK, Kalkınma Ajansları, Erasmus+) değerlendirme ölçütlerinde ayrı bir başlıktır.',
       'Yaygınlaştırma ≠ görünürlük: görünürlük projenin ve destekçinin tanınması, yaygınlaştırma sonuçların başkalarınca kullanılmasıdır.',
@@ -501,27 +501,27 @@ window.KURS.ekDersler = [
     id: 'x_ekip2', modul: 'M10', dk: 45, kaynak: ['g4s8', 'g5s1'], altKonu: 'Proje Ekip Yönetimi, İletişim ve Görünürlük · Risk Yönetimi',
     kisa: 'Proje toplantısı simülasyonu',
     baslik: 'Proje Ekip Toplantısı Simülasyonu: Gündem, Karar ve Kriz Yönetimi',
-    ozet: 'Gruplar rol kartlarıyla bir proje yürütme toplantısı yapar; toplantının ortasında “kriz kartı” gelir. Gündem yönetimi, karar alma, risk tablosunun güncellenmesi ve toplantı tutanağı uygulanır.',
+    ozet: 'Her kursiyer kendi projesi için bir yürütme toplantısını planlar ve yazılı olarak simüle eder; ortasında “kriz kartı” gelir. Gündem yönetimi, karar alma, risk tablosunun güncellenmesi ve toplantı tutanağı uygulanır.',
     kazanimlar: [
       'Proje toplantısı için gündem hazırlar ve toplantıyı süreye uygun yönetir.',
       'Toplantı sırasında ortaya çıkan bir riski risk tablosuna işler ve önlem kararı alır.',
       'YZ desteğiyle karar ve sorumlu içeren toplantı tutanağı hazırlar ve doğrular.'
     ],
     araclar: ['chatgpt', 'gemini'],
-    materyal: ['Rol kartları (koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi, gözlemci)', 'Kriz kartları', 'Grubun RACI matrisi ve risk tablosu'],
+    materyal: ['Rol listesi (koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi; isim yok)', 'Kriz kartları', 'Kendi RACI matrisi ve risk tablosu'],
     akis: [
-      ['0–7', 'Toplantı hazırlığı', 'Gündem (3 madde), roller, süre; “her maddenin sonunda karar ve sorumlu” kuralı.'],
-      ['7–27', 'Simülasyon', '15 dk toplantı; 8. dakikada eğitmen kriz kartı verir (ör. tedarikçi gecikti, bir ekip üyesi ayrılıyor, veli şikâyeti).'],
+      ['0–7', 'Toplantı hazırlığı', 'Herkes kendi projesi için gündem (3 madde), roller, süre; “her maddenin sonunda karar ve sorumlu” kuralı.'],
+      ['7–27', 'Simülasyon', 'Herkes 15 dk’da toplantı notlarını rolleri düşünerek yazar; 8. dakikada eğitmen herkese bir kriz kartı yansıtır (ör. tedarikçi gecikti, bir ekip üyesi ayrılıyor, veli şikâyeti).'],
       ['27–37', 'Tutanak', 'Notlar YZ ile tutanağa dönüştürülür; kararlar ve sorumlular kontrol edilir; risk tablosu güncellenir.'],
-      ['37–45', 'Gözlemci raporu', 'Gözlemciler: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi?']
+      ['37–45', 'Öz değerlendirme', 'Herkes kendi tutanağına bakar: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi? 2 gönüllü paylaşır.']
     ],
     adimlar: [
-      'Grubunuzda rolleri dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi, gözlemci.',
-      'Koordinatör “Toplantı gündemi” istemiyle 3 maddelik gündem hazırlasın; gündemi paylaşın.',
-      '15 dakikalık toplantıyı yapın; bir kişi kısa not tutsun. Kriz kartı geldiğinde gündeme ekleyip karar verin.',
+      'Projenizdeki rolleri isim vermeden listeleyin: koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi.',
+      'Koordinatör siz olun: “Toplantı gündemi” istemiyle 3 maddelik gündem hazırlayın.',
+      '15 dakikada her gündem maddesi için kısa notları ve kararı yazın. Kriz kartı geldiğinde gündeme ekleyip karar verin.',
       'Notları “Tutanağa dönüştür” istemiyle tutanağa çevirin; her kararın sorumlusu ve tarihi var mı kontrol edin.',
       'Krizi risk tablonuza işleyin (olasılık, etki, önlem, sorumlu).',
-      'Gözlemci 2 dakikada raporunu sunsun; tutanağı Fikir Panosu’na ekleyin.'
+      'Tutanağınızı öz değerlendirme sorularıyla kontrol edip Fikir Panosu’na ekleyin.'
     ],
     istemler: [
       { baslik: 'Toplantı gündemi', arac: 'ChatGPT / Gemini', metin: 'Projemizin [3.] ayındayız. 15 dakikalık bir yürütme toplantısı için 3 maddelik gündem hazırla; her madde için süre, beklenen karar ve hazırlıklı gelmesi gereken kişi yaz.\nProje durumu: [DURUM]' },
@@ -531,7 +531,7 @@ window.KURS.ekDersler = [
     ],
     urun: 'Toplantı tutanağı (kararlar ve sorumlularla) ve güncellenmiş risk tablosu.',
     notlar: [
-      'Kriz kartlarını önceden basın ya da yukarıdaki istemle üretin; her gruba farklı bir kart verin.',
+      'Kriz kartlarını yukarıdaki istemle üretip ekrana yansıtın; herkes aynı kartla ya da kendi seçtiği kartla çalışabilir.',
       'YZ ile tutanak hazırlanırken gerçek toplantılarda kişisel veri ve kurum içi bilgi girilmemelidir; kursta isimsiz rollerle çalışılır.',
       'Bu ders yalnızca çizelgede bu konuya 3 blok verilen şubede yer alır.'
     ],
@@ -543,19 +543,19 @@ window.KURS.ekDersler = [
     id: 'x_ekip3', modul: 'M10', dk: 45, kaynak: ['g5s2'], altKonu: 'İzleme-Değerlendirme ve Etki Analizi',
     kisa: 'İzleme tablosu ve ara rapor',
     baslik: 'İzleme Tablosu ve Ara Rapor: Göstergeden Rapora',
-    ozet: 'Grup projesinin göstergeleri için E-Tablolar’da izleme tablosu kurulur (hedef, gerçekleşen, oran, durum); kurgusal ara dönem verileriyle tablo doldurulur, sapmalar yorumlanır ve YZ desteğiyle kısa ara rapor yazılır.',
+    ozet: 'Kursiyerin kendi projesinin göstergeleri için E-Tablolar’da izleme tablosu kurulur (hedef, gerçekleşen, oran, durum); kurgusal ara dönem verileriyle tablo doldurulur, sapmalar yorumlanır ve YZ desteğiyle kısa ara rapor yazılır.',
     kazanimlar: [
       'Göstergeleri hedef, gerçekleşen ve gerçekleşme oranıyla izleyen bir tablo kurar.',
       'Sapmaları yorumlar ve düzeltici önlem önerir.',
       'YZ desteğiyle verilere dayalı kısa bir ara rapor yazar ve sayıları doğrular.'
     ],
     araclar: ['sheets', 'chatgpt'],
-    materyal: ['Grubun izleme-değerlendirme planı', 'Proje şablonları çalışma kitabı'],
+    materyal: ['Kendi izleme-değerlendirme planı', 'Proje şablonları çalışma kitabı'],
     akis: [
       ['0–7', 'İzleme neden?', 'Gösterge – hedef – gerçekleşen – oran; trafik ışığı (yeşil ≥%90, sarı %60–89, kırmızı <%60).'],
       ['7–25', 'İzleme tablosu', 'E-Tablolar’da 4–5 gösterge; oran formülü ve koşullu biçimlendirme.'],
       ['25–38', 'Ara rapor', 'Tablo YZ’ye verilir; 1 sayfalık ara rapor; sayılar tabloyla karşılaştırılır.'],
-      ['38–45', 'Paylaşım', 'İki grup kırmızı göstergeleri ve düzeltici önlemlerini anlatır.']
+      ['38–45', 'Paylaşım', '2 gönüllü kırmızı göstergelerini ve düzeltici önlemlerini anlatır.']
     ],
     adimlar: [
       'Yeni bir E-Tablolar dosyası açın; sütunlar: Gösterge | Hedef | Gerçekleşen | Oran | Durum | Açıklama.',
@@ -586,32 +586,32 @@ window.KURS.ekDersler = [
     id: 'y_egit', modul: 'M11', dk: 45, kaynak: ['g5s3', 'g5s4'], altKonu: 'Katılımcı Merkezli Proje Eğitimi Teknikleri (Vaka, Senaryo, Simülasyon, Oyunlaştırma) · Örnek Proje Teklifi / Mini Eğitim Oturumu Hazırlama',
     kisa: 'Eğitim teknikleri ve mini oturum hazırlığı',
     baslik: 'Katılımcı Merkezli Teknikler ve Mini Eğitim Oturumu Hazırlığı (yoğunlaştırılmış)',
-    ozet: 'Vaka, senaryo, simülasyon ve oyunlaştırma teknikleri kısa örneklerle tanıtılır; gruplar bir teknik seçip 10 dakikalık mini eğitim oturumunu veya proje teklif sunumunu hazırlar, kolaylaştırıcılık ve mentorluk ilkelerine göre rol dağıtır.',
+    ozet: 'Vaka, senaryo, simülasyon ve oyunlaştırma teknikleri kısa örneklerle tanıtılır; her kursiyer bir teknik seçip kendi 10 dakikalık mini eğitim oturumunu veya proje teklif sunumunu hazırlar; kolaylaştırıcılık ve mentorluk ilkelerini planına yansıtır.',
     kazanimlar: [
       'Vaka, senaryo, simülasyon ve oyunlaştırma tekniklerini ayırt eder ve oturumu için birini seçer.',
       'YZ desteğiyle 10 dakikalık mini eğitim oturumu veya proje teklif sunumu hazırlar.',
-      'Kolaylaştırıcılık ve mentorluk ilkelerine göre grupta görev dağılımı yapar.'
+      'Kolaylaştırıcılık ve mentorluk ilkelerine göre oturumunun akışını ve süre yönetimini planlar.'
     ],
     araclar: ['chatgpt', 'gemini', 'kahoot', 'wordwall', 'canva', 'gamma'],
     materyal: ['Teknik kartları (dört teknik, kısa örnek)', 'Mini oturum planı şablonu (istemle)'],
     akis: [
       ['0–10', 'Dört teknik', 'Vaka (gerçek durum analizi), senaryo (dallanan karar), simülasyon (rol kartları), oyunlaştırma (quiz/kaçış odası); 1’er örnek.'],
-      ['10–38', 'Hazırlık', 'Gruplar teknik seçer; YZ ile oturum planı + materyal (quiz/vaka/rol kartı) + 3–5 slayt; roller: kolaylaştırıcı, zaman tutucu, teknik sorumlu, sunucu.'],
-      ['38–45', 'Prova', 'Gruplar açılışlarını (1 dk) birbirine prova eder; GROW sorusuyla kısa mentorluk.']
+      ['10–38', 'Hazırlık', 'Herkes teknik seçer; YZ ile oturum planı + materyal (quiz/vaka/rol kartı) + 3–5 slayt; kolaylaştırıcı, zaman tutucu ve sunucu kendisidir.'],
+      ['38–45', 'Prova', 'Herkes açılışını (1 dk) yanındaki arkadaşına prova eder; GROW sorusuyla kısa mentorluk, sonra roller değişir.']
     ],
     adimlar: [
-      'Dört tekniği inceleyin; grubunuz bir teknik ve sunacağı konuyu seçsin (mini eğitim oturumu veya proje teklif sunumu).',
+      'Dört tekniği inceleyin; bir teknik ve sunacağınız konuyu seçin (mini eğitim oturumu veya proje teklif sunumu).',
       '“Mini oturum planı” istemiyle 10 dakikalık planı alın; katılımcı etkinliği oturumun en az yarısını kapsasın.',
       'Tekniğinize uygun istemi çalıştırın (vaka, dallanan senaryo, simülasyon rol kartları veya quiz) ve materyali hazırlayın.',
       'Gamma veya Canva ile en fazla 5 slayt hazırlayın.',
-      'Rolleri dağıtın: kolaylaştırıcı, zaman tutucu, teknik sorumlu, sunucu.',
-      'Açılışınızı başka bir gruba 1 dakikada prova edin; GROW sorularıyla geri bildirim alın.'
+      'Zamanlayıcıyı ve bağlantıları kendiniz hazırlayın; sunum sırasında süreyi kendiniz takip edin.',
+      'Açılışınızı yanınızdaki arkadaşınıza 1 dakikada prova edin; GROW sorularıyla geri bildirim alın.'
     ],
     istemler: [{ ref: ['g5s4', 3] }, { ref: ['g5s3', 0] }, { ref: ['g5s3', 1] }, { ref: ['g5s3', 2] }, { ref: ['g5s3', 3] }, { ref: ['g5s4', 4] }],
-    urun: 'Grubun 10 dakikalık mini oturum planı, materyali ve slaytları.',
+    urun: 'Kursiyerin kendi 10 dakikalık mini oturum planı, materyali ve slaytları.',
     notlar: [
       'Çizelgede bu konuya 2 ders saati verilen şubede yoğunlaştırılmış plan uygulanır: bu ders hazırlık, sonraki ders sunumlardır. Ayrıntılı dersler ana planda 5. gün 3–6. derslerdir.',
-      'Sunum süresini 10 dakikayla sınırlayın; 4 grup × (10 dk sunum + 2–3 dk geri bildirim) ikinci derse sığar.',
+      'İkinci derste her kursiyere yaklaşık 2 dakikalık sunum düşer (20 kişilik sınıfta 20 × 2 dk ≈ 40 dk); planın tamamı Fikir Panosu’nda paylaşılır.',
       'Kurs Belgesi ve sınav bilgisi için ana plandaki 5. gün 7–8. derse bakın.'
     ],
     sorular: [
@@ -622,7 +622,7 @@ window.KURS.ekDersler = [
     id: 'y_sunum', modul: 'M11', dk: 45, kaynak: ['g5s5', 'g5s6'], altKonu: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Sunumu',
     kisa: 'Mini oturum sunumları',
     baslik: 'Mini Eğitim Oturumu / Proje Teklifi Sunumları ve Eğitici Eylem Planı (yoğunlaştırılmış)',
-    ozet: 'Dört grup 8 dakikalık oturumunu uygular; diğer gruplar akran değerlendirme formuyla puanlar ve SBI ile geri bildirim verir. Ders kişisel eğitici eylem planıyla kapanır.',
+    ozet: 'Her kursiyer oturumunun açılışını ve ana etkinliğini 2 dakikada sunar; diğer kursiyerler akran değerlendirme formuyla puanlar ve SBI ile geri bildirim verir. Ders kişisel eğitici eylem planıyla kapanır.',
     kazanimlar: [
       'Hazırladığı mini eğitim oturumunu veya proje teklif sunumunu süreye uygun uygular.',
       'Akranlarının oturumunu formla değerlendirir ve SBI ile yapıcı geri bildirim verir.',
@@ -631,14 +631,14 @@ window.KURS.ekDersler = [
     araclar: ['forms', 'chatgpt'],
     materyal: ['Akran değerlendirme formu (Google Formlar)', 'Zamanlayıcı (bu sitedeki zamanlayıcı)'],
     akis: [
-      ['0–36', 'Sunumlar', '4 grup × (8 dk oturum + 1 dk geri bildirim); diğer gruplar formu doldurur.'],
+      ['0–36', 'Sunumlar', 'Her kursiyer 2 dk (kalabalık sınıfta 1,5 dk); diğer kursiyerler formu doldurur.'],
       ['36–42', 'Eğitici eylem planı', 'Kişisel plan: ilk eğitimi ne zaman, kime, hangi araçla vereceğim?'],
       ['42–45', 'Kapanış', 'Kurs Belgesi ve sınav bilgisi; tek cümlelik söz.']
     ],
     adimlar: [
-      'Sunum sıranızı öğrenin; teknik sorumlunuz bağlantıları hazır tutsun.',
+      'Sunum sıranızı öğrenin; bağlantılarınızı hazır tutun.',
       'Her sunumdan sonra akran değerlendirme formunu doldurun (1 dk).',
-      'Grubunuzun sunumunu 8 dakikada tamamlayın; zaman tutucu süreyi göstersin.',
+      'Sunumunuzu 2 dakikada tamamlayın; zamanlayıcı ekranda görünsün.',
       'Aldığınız geri bildirimleri “SBI geri bildirime dönüştür” istemiyle düzenleyip not alın.',
       '“Eğitici eylem planı” istemiyle kişisel planınızı yazın ve Fikir Panosu’na ekleyin.'
     ],
@@ -656,32 +656,32 @@ window.KURS.ekDersler = [
     id: 'x_egit1', modul: 'M11', dk: 45, kaynak: ['g5s4'], altKonu: 'Katılımcı Merkezli Proje Eğitimi Teknikleri · Kolaylaştırıcılık ve Mentorluk',
     kisa: 'Kolaylaştırıcılık ve mentorluk atölyesi',
     baslik: 'Kolaylaştırıcılık ve Mentorluk Atölyesi: Soru Sorma, Süreç Yönetimi ve GROW',
-    ozet: 'Eğiticinin anlatan değil kolaylaştıran rolü; açık uçlu soru sorma, grup sürecini yönetme ve GROW modeliyle mentorluk görüşmesi üçlü uygulamalarla çalışılır.',
+    ozet: 'Eğiticinin anlatan değil kolaylaştıran rolü; açık uçlu soru sorma, grup sürecini yönetme ve GROW modeliyle mentorluk görüşmesi bireysel uygulamalarla çalışılır.',
     kazanimlar: [
       'Kolaylaştırıcı eğiticinin rolünü anlatıcı eğiticiden ayırt eder.',
       'Grup çalışmasını yönlendiren açık uçlu ve derinleştirici sorular sorar.',
-      'GROW modeliyle 6 dakikalık bir mentorluk görüşmesi yürütür.'
+      'GROW modeliyle bir mentorluk görüşmesinin sorularını planlar ve uygular.'
     ],
     araclar: ['chatgpt'],
     materyal: ['GROW soru kartı (Hedef – Gerçeklik – Seçenekler – İrade)', 'Kolaylaştırıcı soru bankası (istemle)'],
     akis: [
       ['0–8', 'Anlatan mı, kolaylaştıran mı?', 'Oylama: “Eğitimde en çok kim konuşmalı?”; kolaylaştırıcının 5 davranışı.'],
       ['8–20', 'Soru sorma alıştırması', 'Kapalı soruları açık uçlu/derinleştirici sorulara çevirme; soru bankası.'],
-      ['20–40', 'GROW mentorluk üçlüleri', 'Mentor – danışan – gözlemci; danışan kendi eğitici eylem planındaki gerçek bir zorluğu getirir; 6 dk görüşme + 1 dk gözlem; roller döner.'],
+      ['20–40', 'GROW öz-mentorluk', 'Herkes kendi eğitici eylem planındaki gerçek bir zorluğu GROW kartıyla yazılı olarak çalışır; ardından eğitmen bir gönüllüyle 5 dk’lık canlı GROW görüşmesi gösterir, sınıf hangi aşamaların kullanıldığını not eder.'],
       ['40–45', 'Kapanış', 'Her kursiyer en çok işe yarayan soruyu Fikir Panosu’na yazar.']
     ],
     adimlar: [
       'Katılımcı sayfasındaki oylamayı yanıtlayın; kolaylaştırıcının 5 davranışını not alın.',
       'Verilen 5 kapalı soruyu açık uçlu ve derinleştirici sorulara dönüştürün (ör. “Anladınız mı?” → “Bu tekniği kendi sınıfınızda nasıl uygularsınız?”).',
       '“Kolaylaştırıcı soru bankası” istemiyle kendi oturumunuz için soru bankası alın; en iyi 5 soruyu seçin.',
-      'Üçlü olun: mentor GROW kartındaki sorularla 6 dakikalık görüşme yapsın; danışan gerçek bir eğitici zorluğunu anlatsın; gözlemci hangi aşamaların kullanıldığını not etsin.',
-      'Rolleri değiştirip iki tur daha yapın; en işe yarayan soruyu Fikir Panosu’na yazın.'
+      'Kendi gerçek eğitici zorluğunuzu seçin; GROW kartındaki soruları kendinize sorarak her aşamaya kısa yanıt yazın.',
+      'Eğitmenin canlı GROW gösterimini izleyin, kullanılan aşamaları not edin; en işe yarayan soruyu Fikir Panosu’na yazın.'
     ],
     istemler: [
       { baslik: 'Kolaylaştırıcı soru bankası', arac: 'ChatGPT / Gemini', metin: 'Öğretmenlere [YZ ile ölçme-değerlendirme] konusunda vereceğim bir atölye için kolaylaştırıcı soru bankası hazırla: açılış (deneyimi yoklama), keşif (derinleştirme), sessiz katılımcıyı dahil etme, tartışmayı toparlama ve yansıtma soruları; her kategoride 3 açık uçlu soru. "Evet/hayır" ile yanıtlanabilen soru yazma.' },
       { ref: ['g5s4', 4] }
     ],
-    urun: 'Kişisel kolaylaştırıcı soru bankası (5 soru) ve GROW görüşmesi gözlem notları.',
+    urun: 'Kişisel kolaylaştırıcı soru bankası (5 soru) ve yazılı GROW öz-mentorluk notları.',
     notlar: [
       'GROW: Goal (Hedef) – Reality (Gerçeklik) – Options (Seçenekler) – Will/Way forward (İrade/Eylem). Mentor öneri vermek yerine soru sorar.',
       'Kolaylaştırıcının 5 davranışı: soru sorar, dinler, süreci yönetir (zaman, kurallar), katılımı dengeler, sonuçları katılımcılara toparlatır.',
@@ -695,37 +695,37 @@ window.KURS.ekDersler = [
     id: 'x_egit2', modul: 'M11', dk: 45, kaynak: ['g5s4'], altKonu: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Hazırlama · Simülasyon',
     kisa: 'Hakem kurulu simülasyonu',
     baslik: 'Hakem Kurulu Simülasyonu: Proje Teklifini Değerlendirme ve İyileştirme',
-    ozet: 'Gruplar fon kuruluşu hakemi rolünde başka bir grubun proje teklif özetini resmî değerlendirme ölçütlerine benzer bir formla puanlar; aldıkları geri bildirimle kendi tekliflerini iyileştirir.',
+    ozet: 'Her kursiyer fon kuruluşu hakemi rolünde başka bir kursiyerin proje teklif özetini resmî değerlendirme ölçütlerine benzer bir formla puanlar; aldıkları geri bildirimle kendi tekliflerini iyileştirir.',
     kazanimlar: [
       'Proje teklifini amaç–ihtiyaç uyumu, yöntem, yaygın etki ve bütçe ölçütleriyle değerlendirir.',
       'Hakem gözüyle güçlü yönler ve iyileştirme önerileri yazar.',
       'Aldığı hakem geri bildirimine göre kendi teklif özetini iyileştirir.'
     ],
     araclar: ['chatgpt', 'sheets'],
-    materyal: ['Grupların proje teklif özetleri (5. gün çalışması)', 'Hakem değerlendirme formu (istemle)'],
+    materyal: ['Kursiyerlerin kendi proje teklif özetleri (5. gün çalışması)', 'Hakem değerlendirme formu (istemle)'],
     akis: [
       ['0–7', 'Hakem gibi düşünmek', 'Değerlendirme ölçütleri: ihtiyaç ve amaç uyumu, yöntem ve faaliyetler, ekip ve yönetim, yaygın etki ve sürdürülebilirlik, bütçe uygunluğu.'],
-      ['7–25', 'Hakem kurulu', 'Gruplar teklifleri değiştirir; her ölçüte puan + gerekçe + öneri; bağımsız puanlama sonra uzlaşma.'],
-      ['25–30', 'Kurul kararı', 'Her kurul “desteklenir / revizyonla desteklenir / desteklenmez” kararını gerekçesiyle açıklar.'],
-      ['30–45', 'İyileştirme', 'Gruplar hakem raporuna göre teklif özetlerini düzeltir; YZ’den ikinci görüş alınır ama karar grubundur.']
+      ['7–25', 'Bağımsız hakemlik', 'Teklifler Fikir Panosu’ndan çapraz dağıtılır; herkes bir teklifi tek başına puanlar: her ölçüte puan + gerekçe + öneri.'],
+      ['25–30', 'Hakem kararı', 'Herkes “desteklenir / revizyonla desteklenir / desteklenmez” kararını gerekçesiyle yazar; 2–3 gönüllü açıklar.'],
+      ['30–45', 'İyileştirme', 'Herkes kendine gelen hakem raporuna göre teklif özetini düzeltir; YZ’den ikinci görüş alınır ama karar kursiyerindir.']
     ],
     adimlar: [
       '“Hakem değerlendirme formu” istemiyle formu oluşturun ya da eğitmenin verdiği formu kullanın.',
-      'Başka bir grubun teklif özetini okuyun; önce her üye ölçütlere tek başına puan versin, sonra grupça uzlaşın.',
+      'Size düşen kursiyerin teklif özetini okuyun; ölçütlere tek başınıza puan verin.',
       'Her ölçüt için en az bir güçlü yön ve bir somut öneri yazın.',
-      'Kurul kararınızı (desteklenir / revizyonla / desteklenmez) gerekçesiyle 1 dakikada açıklayın.',
+      'Hakem kararınızı (desteklenir / revizyonla / desteklenmez) gerekçesiyle yazın.',
       'Kendi teklifinize gelen hakem raporunu okuyun ve teklif özetinizi düzeltin.',
-      'Düzeltilmiş özeti “İkinci görüş” istemiyle kontrol edin; önerileri kabul edip etmemeye grupça karar verin.'
+      'Düzeltilmiş özeti “İkinci görüş” istemiyle kontrol edin; önerileri kabul edip etmemeye kendiniz karar verin.'
     ],
     istemler: [
       { baslik: 'Hakem değerlendirme formu', arac: 'ChatGPT / Gemini', metin: 'Okul düzeyinde bir proje teklifi için hakem değerlendirme formu hazırla. Ölçütler: ihtiyaç ve amaç uyumu (25), yöntem ve faaliyetler (25), ekip ve proje yönetimi (15), yaygın etki ve sürdürülebilirlik (20), bütçe uygunluğu (15). Her ölçüt için 3 düzeyli puan açıklaması ve "güçlü yön / öneri" alanı olsun. Not: Gerçek çağrılarda kurumun güncel değerlendirme ölçütleri esas alınır.' },
       { baslik: 'İkinci görüş', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki proje teklif özetini bir hakem gözüyle değerlendir. Hakemlerin büyük olasılıkla soracağı 5 soruyu ve özette en zayıf kalan iki bölümü yaz. Metni yeniden yazma; yalnızca öneri ver.\nÖzet: [ÖZET]' },
       { ref: ['g5s4', 0] }
     ],
-    urun: 'Bir grubun teklifi için hakem raporu ve kendi grubunun hakem geri bildirimiyle düzeltilmiş teklif özeti.',
+    urun: 'Bir kursiyerin teklifi için hakem raporu ve aldığı hakem geri bildirimiyle düzeltilmiş kendi teklif özeti.',
     notlar: [
       'Puan ağırlıkları eğitim amaçlı örnektir; TÜBİTAK, Kalkınma Ajansları ve Erasmus+ çağrılarının güncel değerlendirme ölçütleri farklıdır, kurs öncesi ilgili çağrı rehberinden kontrol edin.',
-      'Hakemlerin önce bağımsız puanlayıp sonra uzlaşması gerçek değerlendirme süreçlerine benzer ve önyargıyı azaltır.',
+      'Gerçek değerlendirme süreçlerinde hakemler önce bağımsız puanlar, sonra uzlaşır; bu derste bağımsız puanlama aşaması uygulanır.',
       'Bu ders yalnızca çizelgede bu konuya 3 blok verilen şubede yer alır ve programdaki “Simülasyon” tekniğini proje teklifi üzerinde uygular.'
     ],
     sorular: [

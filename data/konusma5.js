@@ -5,7 +5,7 @@ Object.assign(window.KURS.konusma, {
     [
       'Günaydın, son günümüz. Bir hayal kuralım: Projeniz bitti ve tamamen başarısız oldu. Neden?',
       'Üç dakika, herkes sessizce kendi başına en az üç neden yazsın.',
-      '▸ Zamanlayıcıyı 3 dakikaya kurun; sonra grupta birleştirtin.',
+      '▸ Zamanlayıcıyı 3 dakikaya kurun; sonra birkaç nedeni tahtada toplayın.',
       'Buna “pre-mortem”, yani ölüm öncesi analiz diyoruz. Projeye başlarken hepimiz iyimseriz; bu teknik o iyimserliği kırıp gerçek riskleri görmemizi sağlar.'
     ],
     [
@@ -48,7 +48,7 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ Hazırladığınız 8–10 soruluk tekrar quiz’ini (Kahoot/Wordwall) başlatın.',
       'Şimdi siz katılımcısınız. Telefonlarınızı alın, ekrandaki kodla girin. Beş günün konularından küçük bir yarışma yapıyoruz.',
-      '▸ Quiz bitince:',
+      '▸ Quiz bitince sorun.',
       'Sizi ne motive etti? Puan mı, takım mı, anlık geri bildirim mi? İşte oyunlaştırma: oyun ögelerini öğrenmenin içine katmak.'
     ],
     [
@@ -58,70 +58,70 @@ Object.assign(window.KURS.konusma, {
       'Programımız bir beceri daha istiyor: mentorluk. Mentor, deneyimini paylaşır ama çözümü hazır vermez; soru sorarak karşısındakinin kendi çözümünü bulmasını sağlar. Bunu bugün hazırlık dersindeki provada uygulayacağız.'
     ],
     [
-      'Grupların görevi: Öğleden sonraki mini eğitim oturumunuz için bir etkinlik tasarlamak. Bir teknik seçin ve ekrandaki istemlerden uygun olanıyla taslak alın.',
-      'Quiz seçen gruplar tabloyu Kahoot veya Wordwall’a aktarsın. Etkinliğin yanında kolaylaştırma planınızı da yazın: hangi soruları soracaksınız, sessiz katılımcıyı nasıl dahil edeceksiniz?',
+      'Her birinizin görevi: Öğleden sonraki mini eğitim oturumunuz için bir etkinlik tasarlamak. Bir teknik seçin ve ekrandaki istemlerden uygun olanıyla taslak alın.',
+      'Quiz seçenler tabloyu Kahoot veya Wordwall’a aktarsın. Etkinliğin yanında kolaylaştırma planınızı da yazın: hangi soruları soracaksınız, sessiz katılımcıyı nasıl dahil edeceksiniz?',
       'Rekabet bazı yetişkinleri kaygılandırabilir; takım modunu düşünün.'
     ],
     [
-      'Her grup iki dakikada anlatsın: Hangi tekniği seçtiniz, amacı ne, nasıl yürüteceksiniz?'
+      'Etkinliğinizi Fikir Panosu’na ekleyin. Üç dört gönüllü birer dakikada anlatsın: Hangi tekniği seçtiniz, amacı ne, nasıl yürüteceksiniz?'
     ]
   ],
 
   g5s4: [
     [
       '▸ Sunum formatını ve rubriği yansıtın.',
-      'Sunum formatı şöyle: Her grubun yirmi dakikası var. Sekiz dakika proje teklifi, on dakika mini eğitim oturumu, iki dakika soru. Mini oturumda diğer gruplar sizin katılımcınız olacak.',
+      'Sunum formatı şöyle: Herkes kendi sunumunu yapacak ve her birinizin dört dakikası var. İki dakika proje teklifi, iki dakika mini eğitim oturumunuzdan canlı bir kesit. Kesitte diğer kursiyerler sizin katılımcınız olacak.',
       'Değerlendirme rubriğinde on ölçüt var; beşi teklif, beşi mini oturum için. Şimdi bir göz atın.'
     ],
     [
-      'Önerilen görev dağılımı: İki kişi teklif dosyası, iki kişi mini oturum, bir kişi sunum tasarımı.',
+      'Her şeyi kendiniz hazırlayacaksınız: teklif özeti, dört slaytlık kısa sunum ve mini oturum planı.',
       'Teklif dosyası için ekrandaki istem on dört bölümlük bir taslak verecek; [EKSİK] yazan her yeri siz dolduracaksınız. Proje Şablonları’ndaki “Teklif Dosyası” sayfası hangi bölümün hazır, hangisinin eksik olduğunu gösteriyor.',
       'Mini oturum, kursta öğrendiğiniz bir konuyu öğretmek için: 5S istem, Teachable Machine, sorun ağacı gibi. Proje sunumunun tekrarı değil.',
       'Sunumda slayt kalabalığından kaçının: her slaytta en fazla üç madde. Görselleri ilk günkü ürünlerinizden kullanın.',
       '▸ 30. dakikada teknik kontrol hatırlatması: videolar, bağlantılar, QR kodlar laboratuvar bilgisayarında açılıyor mu?'
     ],
     [
-      '▸ Grupları eşleştirin, zamanlayıcıyı 8 dakikaya kurun.',
-      'Şimdi prova ve akran mentorluğu. Bir grup sekiz dakikalık sunumunu prova ediyor; eşleştiği grup mentor olarak dinliyor.',
+      '▸ Herkes yanındaki arkadaşıyla prova yapsın; zamanlayıcıyı 4 dakikaya kurun.',
+      'Şimdi prova ve akran mentorluğu. Biriniz dört dakikalık sunumunu prova ediyor; yanındaki arkadaşı mentor olarak dinliyor.',
       'Mentorlar, prova bitince iki dakikalık bir mentorluk görüşmesi yapın. GROW sorularını kullanın: Hedefiniz neydi? Şu an ne oldu? Hangi seçenekleriniz var? İlk adımınız ne olacak? Dikkat: Çözümü siz söylemiyorsunuz, soru soruyorsunuz.',
-      'Sonra roller değişiyor. Sekiz dakikayı aşan grup, sunumda da aşar.'
+      'Sonra roller değişiyor. Dört dakikayı provada aşan, sunumda da aşar.'
     ]
   ],
 
   g5s5: [
     [
       '▸ Akran değerlendirme formunun QR kodunu yansıtın.',
-      'Sunum sırası kurayla belirlendi. Her sunumdan sonra QR koddaki formu doldurun. Süreye sıkı uyacağız; zamanlayıcıyı herkes görecek.',
+      'Sunum sırası kurayla belirlendi. Her sunumdan sonra QR koddaki formu otuz saniyede doldurun. Süreye sıkı uyacağız; zamanlayıcıyı herkes görecek.',
       'Fotoğraf veya video çekecek olanlar önce arkadaşlarının iznini alsın.'
     ],
     [
-      '▸ Grup 1’i davet edin; 8 dakikalık zamanlayıcıyı başlatın. Proje sunumundan sonra 10 dakikaya kurun.',
-      'Birinci grup, sahne sizin. Sekiz dakikanız başladı.',
-      '▸ Mini oturumda katılımcı olun; kolaylaştırıcıyı kurtarmayın, gözlem formuna not alın.',
-      'Şimdi iki dakika soru alalım.'
+      '▸ 1. turdaki ilk kursiyeri davet edin; 4 dakikalık zamanlayıcıyı başlatın. Sırayla devam edin.',
+      'İlk arkadaşımız, sahne sizin. Dört dakikanız başladı.',
+      '▸ Mini oturum kesitinde katılımcı olun; kolaylaştırıcıyı kurtarmayın, gözlem formuna not alın.',
+      'Tur bitince iki dakika soru alalım.'
     ],
     [
-      '▸ Aynı akışla Grup 2.',
-      'İkinci grup, buyurun. Sekiz dakikanız başladı.'
+      '▸ Aynı akışla 2. tur.',
+      'İkinci turun ilk arkadaşı, buyurun. Dört dakikanız başladı.'
     ],
     [
-      'Formları doldurun. Şimdi iki gruba da sözlü birer geri bildirim verelim; SBI modeliyle: hangi durumda, hangi davranış, nasıl bir etki.',
+      'Formları doldurun. Şimdi birkaç sunuma sözlü birer geri bildirim verelim; SBI modeliyle: hangi durumda, hangi davranış, nasıl bir etki.',
       'Örnek: “Mini oturumun başında herkese görev kartı dağıttığınızda, sessiz katılımcılar da hemen işe dahil oldu.” Önce güçlü yönler; sonra bir gelişim önerisi.'
     ]
   ],
 
   g5s6: [
     [
-      '▸ Grup 3: 8 + 10 + 2 dakika.',
-      'Üçüncü grup, sahne sizin. Sekiz dakikanız başladı.'
+      '▸ 3. tur: her kursiyere 4 dakika (2 + 2).',
+      'Üçüncü turun ilk arkadaşı, sahne sizin. Dört dakikanız başladı.'
     ],
     [
-      '▸ Grup 4: aynı akış.',
-      'Ve son grubumuz. Buyurun.'
+      '▸ 4. tur: aynı akış.',
+      'Ve son turumuz. Buyurun.'
     ],
     [
-      '▸ Akran değerlendirme sonuçlarını grup ortalamalarıyla yansıtın.',
-      'Hepinizi tebrik ederim. Beş gün önce boş bir Fikir Panosu’le başladık; bugün dört proje teklifi ve dört mini eğitim oturumu var.',
+      '▸ Akran değerlendirme sonuçlarını sınıf ortalaması olarak yansıtın.',
+      'Hepinizi tebrik ederim. Beş gün önce boş bir Fikir Panosu’le başladık; bugün her birinizin kendi proje teklifi ve mini eğitim oturumu var.',
       'Son görev: İlinizde önümüzdeki üç ayda vereceğiniz eğitimler için bir eylem planı hazırlayın. Ekrandaki istemi kullanabilirsiniz. İlk eğitiminiz kısa ve uygulamalı olsun.',
       'Fikir Panosu’na tek cümle yazın: “Bu kurstan ilime götüreceğim tek şey…”',
       '▸ Sınav kurallarını hatırlatın ve 10 dakika ara verin.'

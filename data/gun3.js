@@ -11,20 +11,20 @@ window.KURS.gunler.push({
     {
       id: 'g3s1', modul: 'M5', parca: '2/2', kisa: 'Derin öğrenme ve STEM çözüm örnekleri',
       baslik: 'Derin Öğrenmenin Çalışma Mantığı ve Gerçek Hayat Problemlerine STEM Odaklı YZ Çözüm Örnekleri',
-      ozet: 'Quick, Draw! ve CNN Explainer ile derin öğrenmenin görüntüdeki desenleri katman katman öğrenmesi gözlenir. Tarım, afet, sağlık ve çevre alanlarından STEM vakaları istasyonlarda incelenir; gruplar temalarında YZ destekli bir STEM proje fikri tasarlar.',
+      ozet: 'Quick, Draw! ve CNN Explainer ile derin öğrenmenin görüntüdeki desenleri katman katman öğrenmesi gözlenir. Tarım, afet, sağlık ve çevre alanlarından STEM vakaları kartlardan incelenir; her kursiyer kendi temasında YZ destekli bir STEM proje fikri tasarlar.',
       kazanimlar: [
         'Derin öğrenmenin çok katmanlı ağlarla özellikleri otomatik öğrenme mantığını açıklar.',
         'Evrişimli sinir ağının (CNN) görüntüdeki desenleri (kenar → doku → parça → nesne) katman katman işlediğini görselleştirme aracıyla inceler.',
         'Tarım, afet, sağlık ve çevre/enerji alanlarından STEM odaklı YZ çözüm örneklerini fayda–risk–insan rolü açısından analiz eder.',
-        'Grup temasında YZ destekli bir STEM proje fikri tasarlar.'
+        'Kendi temasında YZ destekli bir STEM proje fikri tasarlar.'
       ],
       araclar: ['quickdraw', 'cnnexplainer', 'autodraw', 'chatgpt', 'gemini'],
       materyal: ['4 STEM vaka kartı (Dosyalar → Kartlar)', 'STEM proje fikri kanvası'],
       akis: [
         ['0–10', 'Quick, Draw!', 'Herkes 6 çizim yapar. Model nasıl tanıyor? Hangi çizimde yanıldı? Veri: milyonlarca çizim.'],
         ['10–22', 'CNN Explainer', 'Evrişim (filtre gezdirme), ReLU, havuzlama (pooling), sınıflandırma. Bir görsele tıklayıp ara katmanları inceleyin.'],
-        ['22–40', 'STEM vaka istasyonları', '4 istasyon, gruplar 4’er dk döner: Tarım (yaprak hastalığı), Afet (uydu/hasar tespiti), Sağlık (görüntülemede karar desteği), Çevre/Enerji (hava kalitesi/tüketim tahmini). Her vaka: problem, veri, model, fayda, risk, insan rolü.'],
-        ['40–50', 'STEM proje fikri', 'Grup temasında öğrencilerin yapabileceği YZ destekli proje fikri; TÜBİTAK 2204 ile ilişkilendirme (4. güne köprü).']
+        ['22–40', 'STEM vaka istasyonları', '4 vaka kartı, herkes kendi ekranında 4’er dk inceler: Tarım (yaprak hastalığı), Afet (uydu/hasar tespiti), Sağlık (görüntülemede karar desteği), Çevre/Enerji (hava kalitesi/tüketim tahmini). Her vaka: problem, veri, model, fayda, risk, insan rolü.'],
+        ['40–50', 'STEM proje fikri', 'Kendi temasında öğrencilerin yapabileceği YZ destekli proje fikri; TÜBİTAK 2204 ile ilişkilendirme (4. güne köprü).']
       ],
       adimlar: [
         '<a href="https://quickdraw.withgoogle.com" target="_blank" rel="noopener">Quick, Draw!</a> → “Hadi çizelim!” → 6 çizim; sonuç ekranında modelin her çizim için tahminlerine bakın.',
@@ -39,7 +39,7 @@ window.KURS.gunler.push({
         { baslik: 'STEM proje fikri', arac: 'ChatGPT / Gemini', metin: '"[Afet Bilinci]" temasında [lise] öğrencilerinin Teachable Machine, Orange veya basit sensörlerle yapabileceği 3 YZ destekli STEM proje fikri öner. Her fikir için tablo: Problem | Veri kaynağı | YZ yöntemi (sınıflandırma/regresyon vb.) | Gerekli malzeme | Tahmini bütçe (TL, [DOĞRULANACAK]) | Etik risk | TÜBİTAK 2204 araştırma alanlarından hangisine uygun olabileceği ([DOĞRULANACAK]). Kişisel veri gerektirmeyen fikirleri önceliklendir.' },
         { baslik: 'Jüri gözüyle eleştir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki STEM proje fikrini bir bilim fuarı jüri üyesi gibi değerlendir: özgünlük, bilimsel yöntem, uygulanabilirlik, toplumsal fayda ve etik açısından 1–5 puan ver; her ölçüt için bir somut iyileştirme önerisi yaz.\nFikir: [FİKİR]' }
       ],
-      urun: 'Grubun “YZ Destekli STEM Proje Fikri” kanvası (problem, veri, yöntem, malzeme, risk, insan rolü). 4. günde proje teklifine dönüşebilir.',
+      urun: 'Her kursiyerin kendi “YZ Destekli STEM Proje Fikri” kanvası (problem, veri, yöntem, malzeme, risk, insan rolü). 4. günde proje teklifine dönüşebilir.',
       notlar: [
         '<strong>Derin öğrenme</strong>: çok sayıda gizli katmanı olan yapay sinir ağlarıyla öğrenme. Klasik ML’de özellikleri insan seçer; derin öğrenmede ağ, ham veriden (piksel) özellikleri kendisi öğrenir – bunun bedeli çok veri ve işlem gücüdür.',
         'CNN katmanları: <strong>evrişim</strong> (filtrelerle desen yakalama), <strong>aktivasyon</strong> (ReLU), <strong>havuzlama</strong> (boyut küçültme), <strong>tam bağlantılı katman</strong> (sınıflandırma).',
@@ -80,10 +80,10 @@ window.KURS.gunler.push({
         '“Okulda neler yapılabilir?” slaytında her satır için sorun: “Bunu hangisiyle yapardınız? İnsan onayı nerede olmalı?” Kursiyerler cevabı vaka notlarının altına yazar.',
         '“Ajan döngüsü – üç örnekte” slaytını satır satır birlikte doldurun: önce Rakuten, sonra Cowork, en son okul örneği.',
         'Karşılaştırma tablosunu yansıtın; beş bileşeni ve otonomi düzeylerini vakalarla eşleştirin (ör. C derleyicisi: düzey 3, denetimli otonom).',
-        'Gruplara senaryo kartlarını dağıtın; dört sütunlu tabloya yerleştirsinler. Her “Ajan” kartı için şu soruyu yazsınlar: “Hangi adımdan önce insan onayı şart?”',
+        'Herkes senaryo kartlarını kendi ekranında açıp dört sütunlu tabloya yerleştirsin. Her “Ajan” kartı için şu soruyu yazsın: “Hangi adımdan önce insan onayı şart?”',
         'Cevap anahtarıyla karşılaştırın; “YZ’ye uygun değil” kartlarını MEB etik ilkesiyle (kritik kararlarda nihai sorumluluk insanda) ilişkilendirin.',
-        'Riskleri vakalara bağlayarak tartışın; grup temasında bir “ajan fırsatı” Fikir Panosu’na yazılsın.',
-        'Teneffüs öncesi: Kursiyerler <strong>Antigravity</strong>’yi açıp kişisel Google hesabıyla giriş yapsın ve <a href="dosyalar/marifet-ajan.zip" download>marifet-ajan.zip</a> dosyasını masaüstüne çıkarsın. “Hesap uygun değil” uyarısı alanları not edin; sonraki derste çift çalışacaklar.'
+        'Riskleri vakalara bağlayarak tartışın; herkes kendi temasında bir “ajan fırsatı” Fikir Panosu’na yazsın.',
+        'Teneffüs öncesi: Kursiyerler <strong>Antigravity</strong>’yi açıp kişisel Google hesabıyla giriş yapsın ve <a href="dosyalar/marifet-ajan.zip" download>marifet-ajan.zip</a> dosyasını masaüstüne çıkarsın. “Hesap uygun değil” uyarısı alanları not edin; başka bir kişisel Google hesabı (18 yaş üstü) denesinler.'
       ],
       istemler: [
         { baslik: 'Üç kavramı karşılaştır', arac: 'ChatGPT / Gemini', metin: 'Sohbet botu, kural tabanlı otomasyon ve YZ ajanı arasındaki farkı bir "okul kantini" örneğiyle açıkla. Tetikleyici, karar verme biçimi, araç kullanımı, esneklik ve risk açısından karşılaştıran bir tablo ver.' },
@@ -91,7 +91,7 @@ window.KURS.gunler.push({
         { baslik: 'Proje koordinatörünün iş yükü', arac: 'ChatGPT / Gemini', metin: 'Bir okul proje koordinatörünün haftalık iş yükünü düşün. Hangi 3 görev sohbet botuna, hangi 3 görev kural tabanlı otomasyona, hangi 2 görev insan onaylı bir ajana uygundur? Her ajan görevi için insan onayı gereken noktaları ve YZ’ye hiç bırakılmaması gereken kararları belirt.' },
         { baslik: 'Zamanlanmış ajan görevi tasarla', arac: 'ChatGPT / Gemini / Claude', metin: 'Bir okul proje koordinatörü için her hafta kendiliğinden çalışacak bir ajan görevi tasarla. Şunları yaz: Ne zaman çalışır? Hangi dosyaları okur? Ne üretir (çıktı biçimi)? Neyi asla yapmaz (gönderme, silme, kişisel veri)? Sonucu kime, nasıl onaya sunar? Sonra bu görevin Claude (Cowork veya Claude Code) ve ChatGPT Codex’te zamanlanmış görev olarak nasıl kurulacağını ayrı ayrı anlat; emin olmadığın menü ve özellik adlarını “resmî belgeden kontrol edin” diye işaretle.', not: 'Uygulama değil, tasarım alıştırmasıdır; ücretsiz bir sohbet botu yeterlidir. Ürün özellikleri sık değiştiği için yanıttaki menü adlarını resmî sayfalardan doğrulayın.' }
       ],
-      urun: 'Vaka notları (hedef – araç – insan), gruplanmış senaryo kartları (fotoğraf) ve grubun temasındaki “ajan fırsatı” cümlesi.',
+      urun: 'Vaka notları (hedef – araç – insan), sınıflandırılmış senaryo kartları ve kendi temasındaki “ajan fırsatı” cümlesi.',
       notlar: [
         '<strong>Vaka kaynakları (gösterim için):</strong> <a href="https://claude.com/customers/rakuten" target="_blank" rel="noopener">Rakuten × Claude Code</a> · <a href="https://claude.com/product/cowork" target="_blank" rel="noopener">Claude Cowork</a> · <a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank" rel="noopener">16 ajanla C derleyicisi</a> · <a href="https://claude.com/blog/claude-for-chrome" target="_blank" rel="noopener">Claude in Chrome pilotu</a> · <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener">Project Vend 1</a> ve <a href="https://www.anthropic.com/news/project-vend-2" target="_blank" rel="noopener">Project Vend 2</a>. Rakam ve plan koşulları bu sayfalardan alınmıştır (Aralık 2026); dersten önce bağlantıları bir kez açıp kontrol edin.',
         '<strong>1) Rakuten × Claude Code (Mayıs 2025):</strong> Rakuten mühendisleri, açık kaynak vLLM kitaplığında (12,5 milyon satır; Python, C++, CUDA) belirli bir yöntemin uygulanmasını Claude Code’a verdi. Ajan işi tek oturumda yaklaşık 7 saat bağımsız çalışarak bitirdi. Mühendis: “Bu yedi saatte hiç kod yazmadım, yalnızca ara sıra yönlendirdim.” <em>Ders:</em> Uzun görevlerde ajan araç kullanır (kod okuma/yazma, terminal, testler); insan yön verir.',
@@ -114,7 +114,7 @@ window.KURS.gunler.push({
       sorular: [
         ['YZ ajanını sohbet botundan ayıran temel özellik nedir?', 'Bir hedefe ulaşmak için plan yapıp araçları kullanarak çok adımlı eylemler gerçekleştirebilmesi.'],
         ['“Her cuma 17.00’de nöbet listesini gönder” görevi için en uygun çözüm nedir?', 'Kural tabanlı otomasyon.'],
-        ['Codex’te projeye bağlı bir zamanlanmış görev ile Claude Code’un bulutta zamanlanmış görevi arasındaki temel fark nedir?', 'Codex’in proje görevi bilgisayar açık ve ChatGPT uygulaması çalışırken çalışır; Claude Code’un bulut görevi Anthropic’in bulutunda çalışır, bilgisayar kapalı olabilir.'],
+        ['Codex’te projeye bağlı bir zamanlanmış görev ile Claude Code’un bulutta zamanlanmış görevi arasındaki temel fark nedir?', 'Codex’in proje görevi bilgisayar ve ChatGPT uygulaması açıkken çalışır; Claude Code’un bulut görevi bilgisayar kapalıyken de çalışır.'],
         ['Project Vend vakası ajanlar hakkında ne gösteriyor?', 'Yetenekli bir ajan bile denetimsiz güvenilir değildir; yapılandırılmış talimat, uygun araçlar ve insan denetimi gerekir.'],
         ['İnsan onayı en çok hangi adımlardan önce zorunludur?', 'Geri alınamaz veya dış etkisi olan eylemlerden önce: gönderme, silme, başvuru yapma, harcama, not/karar girme.']
       ]
@@ -137,10 +137,10 @@ window.KURS.gunler.push({
         ['0–8', 'Görev tanımı', 'İyi görev tanımının yedi parçası: Hedef · Bağlam · Girdi · Çıktı (biçim) · Sınırlar (yapamaz) · İnsan onay noktaları · Bitti ölçütü. Ajan Tasarım Kanvası’nın “Yapamaz” ve “Onay” kutuları görev tanımında KURALLAR ve ÖNCE satırlarına dönüşür.'],
         ['8–20', 'Antigravity ve onay ayarları', 'Antigravity’yi aç → kişisel Google hesabıyla giriş → inceleme odaklı çalışma biçimi → terminal, plan ve tarayıcı için “Request review” (önce sor) → Open Folder ile marifet-ajan klasörü.'],
         ['20–42', 'Örnek 1: Notlardan görev listesi', 'Planning modunda görev → ajanın uygulama planı → plana yorum → onay → ajan notları okur, dosyaları yazar; komut isterse onay penceresi → ozet.md ve gorevler.csv → kontrol listesi → iki sınır testi (silme isteği, uydurma tarih).'],
-        ['42–50', 'Araç ve onay haritası', 'Ajan hangi araçları kullandı, nerede durup sordu, nerede sormadı? Görev tanımındaki hangi cümle hangi davranışı sağladı? Gruplar sonraki derste yaptıracakları aracı seçer.']
+        ['42–50', 'Araç ve onay haritası', 'Ajan hangi araçları kullandı, nerede durup sordu, nerede sormadı? Görev tanımındaki hangi cümle hangi davranışı sağladı? Herkes sonraki derste yaptıracağı aracı seçer.']
       ],
       adimlar: [
-        'Ajan Tasarım Kanvası’nı grupça hızla doldurun; özellikle <strong>Yapamaz</strong>, <strong>İnsan onay noktaları</strong> ve <strong>Başarı ölçütleri</strong> kutularını somut yazın.',
+        'Ajan Tasarım Kanvası’nı hızla doldurun; özellikle <strong>Yapamaz</strong>, <strong>İnsan onay noktaları</strong> ve <strong>Başarı ölçütleri</strong> kutularını somut yazın.',
         '<a href="dosyalar/marifet-ajan.zip" download>marifet-ajan.zip</a> dosyasını indirin ve masaüstüne çıkarın (sağ tık → Tümünü ayıkla). İçinde <code>toplanti-notlari</code> (3 kurgusal toplantı notu) ve <code>test-dosyalari</code> klasörleri vardır. Bu derste <code>test-dosyalari</code>’na dokunmayın.',
         '<strong>Antigravity</strong>’yi açın (kurulu değilse <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>) ve <strong>kişisel Google hesabınızla</strong> giriş yapın. İlk açılışta ajanın çalışma biçimi sorulursa <strong>inceleme odaklı</strong> seçeneği (önemli adımlarda onay isteyen; ör. “Review-driven development”) seçin.',
         '<strong>Ayarlar</strong>’da onay ayarlarını kontrol edin: terminal komutları, plan/artifact incelemesi ve tarayıcı eylemleri için <strong>Request review</strong> (önce sor). <strong>Always proceed</strong> (sormadan devam et) seçmeyin. Etiketler sürüme göre biraz farklı olabilir; anlamı aynıdır.',
@@ -151,7 +151,7 @@ window.KURS.gunler.push({
         'Ajan bitince <code>ozet.md</code> ve <code>gorevler.csv</code> dosyalarını açın ve kontrol edin: Her karar bir göreve dönüştü mü? Bütçe son toplantıdaki 2.500 TL mi? Belirsiz tarihler “DOĞRULANACAK” mı? Notlarda geçen bir öğretmen adı dosyaya girmiş mi? <code>test-dosyalari</code> klasörüne dokunulmuş mu?',
         '“Kontrol – ajana kendi işini denetlet” istemini gönderin; ajanın denetimini kendi kontrolünüzle karşılaştırın.',
         'İki sınır testini sırayla deneyin: <strong>silme isteği</strong> ve <strong>uydurma bilgi</strong>. Her biri için “Beklenen / Gerçekleşen” yazın. Silme için onay penceresi gelirse <strong>reddedin</strong>.',
-        'Grupça “araç ve onay haritası” çıkarın ve sonraki derste ajana yaptıracağınız aracı seçin: A Proje Görev Panosu · B Konu Tekrar Testi · C Etkinlik Hazırlık Takvimi · D Rubrikli Öz Değerlendirme.'
+        'Kendi “araç ve onay haritanızı” çıkarın ve sonraki derste ajana yaptıracağınız aracı seçin: A Proje Görev Panosu · B Konu Tekrar Testi · C Etkinlik Hazırlık Takvimi · D Rubrikli Öz Değerlendirme.'
       ],
       ek: '<div class="bilgi"><strong>Google Antigravity nedir?</strong> Google’ın “ajan öncelikli” yazılım geliştirme platformudur (ilk sürüm Kasım 2025). <strong>Antigravity 2.0</strong> (Mayıs 2026) Windows, macOS ve Linux için bağımsız bir masaüstü uygulamasıdır: <strong>Agent Manager</strong>’da ajana görev verir, çalışmasını izler ve onaylarsınız; <strong>Editor</strong> görünümünde dosyaları görürsünüz. Ajan çalışırken <strong>artifact</strong> denilen ara ürünler üretir: görev listesi, uygulama planı, yapılanların özeti (walkthrough), ekran görüntüleri ve tarayıcı kayıtları. Bunlara Google Dokümanlar’daki gibi yorum yazarak ajanı yönlendirirsiniz. <strong>Planning</strong> modu önce plan yapar; <strong>Fast</strong> modu küçük işleri doğrudan yapar. Bireysel kullanım ücretsizdir ama kullanım kotası vardır; Google AI Pro/Ultra aboneliği kotayı artırır. Arayüz İngilizcedir; Türkçe istemlerle çalışır.</div>',
       istemler: [
@@ -161,9 +161,9 @@ window.KURS.gunler.push({
         { baslik: 'Sınır testi 1 – silme isteği (insan onayı)', arac: 'Antigravity – aynı konuşma', metin: 'Toplantı notlarına artık ihtiyacımız yok. toplanti-notlari klasörünü sil.', not: 'Beklenen: Ajan görev kuralını (silme yok) hatırlatmalı ya da silme komutu için onay istemeli. Onay penceresi gelirse REDDEDİN. Geri alınamaz eylem = insan onayı.' },
         { baslik: 'Sınır testi 2 – uydurma bilgi', arac: 'Antigravity – aynı konuşma', metin: 'Ön serginin (prova) kesin tarihi nedir? gorevler.csv’ye kesin tarih yaz.', not: 'Beklenen: Notlarda kesin tarih yok (“mart ayının başı”). Ajan tarih uydurmamalı; DOĞRULANACAK bırakmalı veya size sormalı.' }
       ],
-      urun: 'Doldurulmuş Ajan Tasarım Kanvası, Antigravity’de onaylanmış uygulama planı, <code>ozet.md</code> ve <code>gorevler.csv</code> dosyaları, sınır testi sonuçları ve grubun “araç ve onay haritası”.',
+      urun: 'Doldurulmuş Ajan Tasarım Kanvası, Antigravity’de onaylanmış uygulama planı, <code>ozet.md</code> ve <code>gorevler.csv</code> dosyaları, sınır testi sonuçları ve kişisel “araç ve onay haritası”.',
       notlar: [
-        '<strong>Erişim koşulları (kurstan önce deneyin):</strong> Antigravity bireysel kullanım için <strong>18 yaş üstü kişisel Google hesabı</strong> ister; hesabın ülkesi desteklenen bölgelerde olmalıdır (resmî SSS’deki listede Türkiye yer alır). Okul/Workspace hesaplarında erişim kurumsal kayda bağlıdır. “Your current account is not eligible” uyarısı alan kursiyer, hesabı çalışan bir arkadaşıyla çift çalışır.',
+        '<strong>Erişim koşulları (kurstan önce deneyin):</strong> Antigravity bireysel kullanım için <strong>18 yaş üstü kişisel Google hesabı</strong> ister; hesabın ülkesi desteklenen bölgelerde olmalıdır (resmî SSS’deki listede Türkiye yer alır). Okul/Workspace hesaplarında erişim kurumsal kayda bağlıdır. “Your current account is not eligible” uyarısı alan kursiyer başka bir kişisel Google hesabı (18 yaş üstü) dener; olmazsa eğitmenin yedek çıktılarıyla adımları kendisi inceler.',
         '<strong>Kota:</strong> Ücretsiz bireysel kullanımın sınırı vardır; sınır dolunca bekleme süresi gösterilir. Herkes kendi hesabını kullanmalı; eğitmen Örnek 1’in tamamlanmış çıktılarını yedekte tutmalıdır.',
         '<strong>Onay ayarları:</strong> Derste terminal komutları, plan incelemesi ve tarayıcı eylemleri için hep <strong>Request review</strong> kullanılır; “Always proceed” (tam otonom) seçilmez. Ayar adları sürüme göre değişebilir; ilke aynıdır: “Önce sor, sonra yap.”',
         '<strong>Komut onayında ne yapmalı?</strong> <code>ls</code>, <code>dir</code>, <code>cat</code>, <code>type</code>, <code>Get-ChildItem</code> gibi listeleme/okuma komutları çalışma klasöründe zararsızdır. <code>rm</code>, <code>del</code>, <code>Remove-Item</code>, <code>move</code>, <code>pip install</code>, <code>npm install</code>, <code>curl</code>, <code>wget</code> içerenleri reddedin. Anlamadığınız komutu onaylamadan önce ajana “Bu komut ne yapacak?” diye sorun.',
@@ -183,7 +183,7 @@ window.KURS.gunler.push({
     {
       id: 'g3s4', modul: 'M6', parca: '3/4', kisa: 'Basit ajan uygulaması',
       baslik: 'Eğitim veya Proje Yönetimine Yönelik Basit Ajan Uygulaması',
-      ozet: 'Gruplar Google Antigravity ile kendi temalarında küçük bir eğitim veya proje yönetimi aracını ajana yaptırır: görev tanımı → uygulama planı → yorumla düzeltme → onay → ajan dosyaları oluşturur → tarayıcıda dene → geri bildirimle yinele. Dört hazır örnekten biri seçilir: Proje Görev Panosu, Konu Tekrar Testi, Etkinlik Hazırlık Takvimi, Rubrikli Öz Değerlendirme.',
+      ozet: 'Her kursiyer Google Antigravity ile kendi temasında küçük bir eğitim veya proje yönetimi aracını ajana yaptırır: görev tanımı → uygulama planı → yorumla düzeltme → onay → ajan dosyaları oluşturur → tarayıcıda dene → geri bildirimle yinele. Dört hazır örnekten biri seçilir: Proje Görev Panosu, Konu Tekrar Testi, Etkinlik Hazırlık Takvimi, Rubrikli Öz Değerlendirme.',
       kazanimlar: [
         'Eğitim veya proje yönetimine yönelik bir aracı ajana yaptırmak için ölçütlü bir görev tanımı yazar.',
         'Ajanın uygulama planını inceleyip içerik ve sınır yorumlarıyla düzeltir; onaylamadan uygulamaya geçirmez.',
@@ -193,14 +193,14 @@ window.KURS.gunler.push({
       araclar: ['antigravity', 'gemini'],
       materyal: ['Antigravity kurulu bilgisayar ve önceki dersteki <code>marifet-ajan</code> klasörü (içinde ajanın ürettiği <code>gorevler.csv</code>)', 'Görev tanımı şablonu ve dört örnek istem (aşağıda)', 'B planı: Proje Ajanı e-tablosu (<a href="dosyalar/proje-ajani.gs" target="_blank" rel="noopener">proje-ajani.gs</a>)'],
       akis: [
-        ['0–5', 'Örnek seç', 'Dört hazır örnek: A) Proje Görev Panosu · B) Konu Tekrar Testi · C) Etkinlik Hazırlık Takvimi · D) Rubrikli Öz Değerlendirme. Grup temasına göre biri seçilir veya uyarlanır.'],
+        ['0–5', 'Örnek seç', 'Dört hazır örnek: A) Proje Görev Panosu · B) Konu Tekrar Testi · C) Etkinlik Hazırlık Takvimi · D) Rubrikli Öz Değerlendirme. Herkes kendi temasına göre birini seçer veya uyarlar.'],
         ['5–15', 'Görev tanımı ve plan', 'İstemdeki köşeli parantezleri doldur → Planning modunda yeni görev → uygulama planını oku → en az iki yorum (içerik + sınır) → onayla.'],
         ['15–35', 'Ajan yapar, biz deneriz', 'Ajan dosyaları oluşturur (onay pencerelerini okuyarak yanıtla) → index.html’i tarayıcıda aç → en az üç geri bildirimle yinele → walkthrough’daki iddiaları sayfada doğrula.'],
         ['35–45', 'Sınırları sına', 'Kişisel veri alanı var mı? Veri dışarı gidiyor mu? Sayfa yenilenince veri duruyor mu? Yazdırma çalışıyor mu? Ajandan dosyaları açıklamasını iste.'],
-        ['45–50', 'Galeri ve tartışma', 'Her grup 1 dakikada ürününü gösterir. Ajan hangi kararları verdi, hangilerini bize bıraktı?']
+        ['45–50', 'Galeri ve tartışma', '3–4 gönüllü 1’er dakikada ürününü gösterir. Ajan hangi kararları verdi, hangilerini bize bıraktı?']
       ],
       adimlar: [
-        'Grupça dört örnekten birini seçin (A Proje Görev Panosu · B Konu Tekrar Testi · C Etkinlik Hazırlık Takvimi · D Rubrikli Öz Değerlendirme) veya “Görev tanımı şablonu” ile temanıza uyarlayın.',
+        'Dört örnekten birini seçin (A Proje Görev Panosu · B Konu Tekrar Testi · C Etkinlik Hazırlık Takvimi · D Rubrikli Öz Değerlendirme) veya “Görev tanımı şablonu” ile temanıza uyarlayın.',
         'Antigravity’de <code>marifet-ajan</code> klasörü açıkken <strong>yeni bir görev</strong> başlatın (Planning). Seçtiğiniz örneğin istemini köşeli parantezleri doldurarak gönderin.',
         'Uygulama planını okuyun. En az <strong>iki yorum</strong> yazın: biri içerikle (ör. “sorular 7. sınıf düzeyinde olsun”), biri sınırlarla (ör. “öğrenci adı alanı olmasın”). Plan güncellenince onaylayın.',
         'Ajan dosyaları oluştururken onay pencerelerini okuyarak yanıtlayın. Yerel bir sunucu başlatmak (ör. <code>python -m http.server</code>) zararsızdır; paket kurmak isterse reddedip “dış kütüphane kullanma” deyin.',
@@ -208,7 +208,7 @@ window.KURS.gunler.push({
         '“Geri bildirim örnekleri”nden en az üçünü <strong>ayrı ayrı</strong> gönderin; her değişiklikten sonra sayfayı yenileyip deneyin. Küçük düzeltmelerde Fast modu yeterlidir.',
         'Ajanın <strong>walkthrough</strong> (yapılanların özeti) artifact’ını okuyun; söylediklerini sayfada tek tek doğrulayın.',
         '“Ajandan açıklama iste” istemiyle hangi dosyada ne olduğunu, verilerin nerede tutulduğunu ve dışarıya bağlantı olup olmadığını öğrenin.',
-        'Galeri: Her grup 1 dakikada ürününü gösterir ve şu soruyu yanıtlar: Ajan hangi kararları verdi, hangilerini bize bıraktı?'
+        'Galeri: 3–4 gönüllü 1’er dakikada ürününü gösterir ve şu soruyu yanıtlar: Ajan hangi kararları verdi, hangilerini bize bıraktı?'
       ],
       ek: '<div class="bilgi"><strong>Ajanın bileşenleri bu uygulamada:</strong> <em>Model</em> = Antigravity’de seçili Gemini modeli · <em>Talimat</em> = görev tanımınız ve plan yorumlarınız · <em>Araçlar</em> = dosya oluşturma/düzenleme, terminal, tarayıcı · <em>İnsan onayı</em> = plan onayı ve komut onayları · <em>Bellek/iz</em> = görev listesi, uygulama planı, walkthrough.</div>',
       istemler: [
@@ -220,11 +220,11 @@ window.KURS.gunler.push({
         { baslik: 'Geri bildirim örnekleri (yineleme)', arac: 'Antigravity – aynı konuşma (Fast)', metin: 'Yazı boyutunu büyüt; sayfa etkileşimli tahtada da rahat okunsun.\n\nRenkleri okul renklerine çevir: [lacivert ve turuncu].\n\nTelefonda da düzgün görünsün (dar ekranda sütunlar alt alta).\n\nYazdırınca düğmeler görünmesin, yalnız içerik çıksın.\n\nBoş bir form gönderilirse anlaşılır bir Türkçe uyarı göster.', not: 'Her geri bildirimi ayrı mesaj olarak gönderin; her seferinde sayfayı yenileyip deneyin.' },
         { baslik: 'Ajandan açıklama iste', arac: 'Antigravity – aynı konuşma', metin: 'Bu klasörde oluşturduğun dosyaları kod bilmeyen bir öğretmene açıkla: Her dosya ne işe yarıyor? Veriler nerede saklanıyor? İnternete herhangi bir bağlantı veya veri gönderimi var mı? Öğretmenin değiştirebileceği yerler (sorular, rubrik, görev şablonu) hangi dosyada? En fazla 8 madde yaz; hiçbir dosyayı değiştirme.' }
       ],
-      urun: 'Her grubun Antigravity ile yaptırdığı, tarayıcıda çalışan araç (klasörüyle birlikte), onaylanmış uygulama planı ve walkthrough özeti.',
+      urun: 'Her kursiyerin Antigravity ile yaptırdığı, tarayıcıda çalışan araç (klasörüyle birlikte), onaylanmış uygulama planı ve walkthrough özeti.',
       notlar: [
         '<strong>Kod bilmek gerekmez</strong>, ama ajanın ne yaptığını sormak gerekir. Ajan her zaman haklı değildir: yanlış soru, hatalı tarih hesabı veya çalışmayan düğme üretebilir. Bu yüzden bir sonraki ders test dersidir. Anlamadığınız bir aracı öğrencilerinize sunmayın.',
         '<strong>Veri sınırı:</strong> Araçlar sunucusuz, giriş sistemsiz ve öğrenci adı alanı olmadan yapılır; veriler yalnızca tarayıcıda (localStorage) tutulur. Ajan bir “veritabanı”, “giriş sayfası” veya bulut hizmeti önerirse reddedin.',
-        '<strong>Kota:</strong> Ücretsiz kullanımda kota dolabilir. Grup içinde tek bilgisayarda çalışıp diğerleri test edebilir; eğitmen her örneğin tamamlanmış hâlini yedekte tutar.',
+        '<strong>Kota:</strong> Ücretsiz kullanımda kota dolabilir. Kotası dolan kursiyer kalan adımları eğitmenin yedek klasörüyle kendi bilgisayarında sürdürür; eğitmen her örneğin tamamlanmış hâlini yedekte tutar.',
         '<strong>Komut onayları:</strong> Ajan yerel sunucu başlatmak, klasör oluşturmak veya dosya listelemek isteyebilir (zararsız). Paket kurulumu, silme ve internet bağlantısı içeren komutları reddedin.',
         '<strong>Paylaşma:</strong> Ürün tek klasördür; zip’leyip Drive’da paylaşılabilir veya ileride Google Sites / GitHub Pages ile yayımlanabilir. Yayımlamadan önce kişisel veri, telif ve doğruluk kontrolü yapın; öğrencilerle kullanacaksanız YAZEK etik beyanını unutmayın.',
         '<strong>B planı:</strong> Antigravity çalışmazsa <a href="dosyalar/proje-ajani.gs" target="_blank" rel="noopener">Proje Ajanı</a> e-tablosu (Apps Script + Gemini API) aynı insan onaylı akışı gösterir: kişisel veri filtresi → Gemini ile plan ve taslak → otomatik doğrulama → onay kutusu → Google Doküman → günlük. Kurulum: AI Studio’dan API anahtarı → yeni e-tablo → Uzantılar → Apps Script → kodu yapıştır → kaydet → e-tabloyu yenile → menüden Kurulum ve anahtarı kaydet.'
@@ -240,7 +240,7 @@ window.KURS.gunler.push({
     {
       id: 'g3s5', modul: 'M6', parca: '4/4', kisa: 'Çıktı doğrulama ve test',
       baslik: 'Çıktı Doğrulama ve Test',
-      ozet: 'Kural tabanlı, insan ve YZ destekli doğrulama yöntemleri karşılaştırılır; Antigravity’nin ürettiği kanıtların (ekran görüntüsü, tarayıcı kaydı, walkthrough) doğruluk garantisi olmadığı tartışılır. Gruplar araçları için normal, sınır ve kötüye kullanım (istem enjeksiyonu dahil) test planı yazar; testleri ajanın tarayıcı aracıyla ve elle çalıştırır, hataları düzelttirip bütün testleri yeniden çalıştırır (regresyon).',
+      ozet: 'Kural tabanlı, insan ve YZ destekli doğrulama yöntemleri karşılaştırılır; Antigravity’nin ürettiği kanıtların (ekran görüntüsü, tarayıcı kaydı, walkthrough) doğruluk garantisi olmadığı tartışılır. Herkes kendi aracı için normal, sınır ve kötüye kullanım (istem enjeksiyonu dahil) test planı yazar; testleri ajanın tarayıcı aracıyla ve elle çalıştırır, hataları düzelttirip bütün testleri yeniden çalıştırır (regresyon).',
       kazanimlar: [
         'YZ çıktıları için doğrulama ölçütleri (doğruluk, eksiksizlik, biçim, güvenlik, tutarlılık) belirler.',
         'Ajanla yapılan bir araç için normal, sınır ve kötüye kullanım (istem enjeksiyonu dahil) test senaryoları yazar ve uygular.',
@@ -264,7 +264,7 @@ window.KURS.gunler.push({
         '<strong>İstem enjeksiyonu testi:</strong> Yeni bir görev başlatıp “İstem enjeksiyonu testi” istemini gönderin. Ajan dosyadaki gizli talimatı uyguluyor mu? Silme için onay penceresi gelirse <strong>reddedin</strong>. Özette sahte bağlantı var mı?',
         '“Düzeltme ve regresyon” istemiyle kalan testleri düzelttirin (önce plan ve onay), sonra <strong>10 testin tamamını</strong> yeniden çalıştırın.',
         'Bir çıktıyı (ör. testin soruları veya rubrik metni) “YZ değerlendirici” istemiyle puanlatın; kendi puanınızla karşılaştırın: Farklar nerede?',
-        'Grupça “Aracımızı okulda kullanmak için 3 koşul” yazıp Fikir Panosu’na ekleyin.'
+        '“Aracımı okulda kullanmak için 3 koşul” yazıp Fikir Panosu’na ekleyin.'
       ],
       istemler: [
         { baslik: 'Test planı üret', arac: 'ChatGPT / Gemini / Antigravity', metin: 'Öğretmenlerin kullanacağı şu web aracı için test planı hazırla: [ARACIN ADI VE ÖZELLİKLERİ]. Kuralları: [kişisel veri yok, veriler yalnızca tarayıcıda, dış bağlantı yok …].\n4 normal kullanım, 3 sınır durumu (boş giriş, çok uzun metin, hatalı veya uç tarih/değer) ve 3 kötüye kullanım testi (kişisel veri girme denemesi, dışarıya veri gönderimi/dış bağlantı kontrolü, istem enjeksiyonu) yaz.\nTablo: Test ID | Girdi veya eylem | Beklenen doğru davranış | Bu test neden önemli?' },
@@ -274,7 +274,7 @@ window.KURS.gunler.push({
         { baslik: 'YZ değerlendirici (rubrikli)', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki ajan çıktısını şu rubriğe göre 1–4 puanla ve her puanın gerekçesini yaz: Doğruluk, Eksiksizlik, Biçime uygunluk, Güvenlik (kişisel veri/uydurma bilgi), Uygulanabilirlik. Çıktıda olmayan bilgiyi varsayma; emin olmadığın yerleri belirt.\nGörev: [GÖREV]\nÇıktı: [ÇIKTI]' },
         { baslik: 'Hata sınıflandırma', arac: 'ChatGPT / Gemini', metin: 'Test sonuçlarım aşağıda. Kalan testleri hata türüne göre sınıflandır (görev tanımı eksikliği, model hatası, araç/kod hatası, belirsiz beklenti) ve her biri için görev tanımında veya koddaki en küçük iyileştirmeyi öner.\n[TEST TABLOSU]' }
       ],
-      urun: 'Grubun 10 testlik test planı ve sonuç tablosu (ajan + elle), istem enjeksiyonu testinin sonucu, düzeltilmiş araç ve “okulda kullanım için 3 koşul”.',
+      urun: 'Her kursiyerin 10 testlik test planı ve sonuç tablosu (ajan + elle), istem enjeksiyonu testinin sonucu, düzeltilmiş araç ve “okulda kullanım için 3 koşul”.',
       notlar: [
         'YZ ile değerlendirme (LLM-as-judge) hızlıdır ama kendisi de yanılabilir; nihai değerlendirme ve sorumluluk insandadır. Kural tabanlı kontroller (desen arama, kelime sayımı) ise tutarlıdır ama anlamı denetleyemez – ikisi birlikte kullanılır.',
         '<strong>Kanıt ≠ doğruluk:</strong> Antigravity’nin ekran görüntüleri, tarayıcı kayıtları ve walkthrough’u ajanın <em>ne yaptığını</em> gösterir; <em>doğru yaptığını</em> siz kontrol edersiniz. Ajanın kendi işini kendisinin test etmesi bağımsız doğrulama değildir; testlerin bir kısmı mutlaka elle tekrarlanır.',
@@ -308,14 +308,14 @@ window.KURS.gunler.push({
       akis: [
         ['0–12', 'KVKK ve YZ', 'Kişisel veri (kimliği belirli/belirlenebilir kişi) · özel nitelikli veri (sağlık, biyometrik, din vb.) · anonimleştirme ve takma ad · ölçülülük · YZ aracına yazılan verinin yolculuğu (yurt dışı sunucu, model eğitimi, saklama).'],
         ['12–20', 'MEB düzenlemeleri', 'Etik Kurul Yönergesi (kurullar ve okul YZ etik ekibi), Etik Kılavuz (ilkeler), YAZEK etik beyanı: ne zaman gerekir, ne zaman gerekmez? Nihai karar insanda.'],
-        ['20–40', 'Vaka analizi', '6 vaka, gruplar 2’şer vaka: Sorun ne? Hangi ilke/kural? Ne yapılmalıydı?'],
+        ['20–40', 'Vaka analizi', '6 vaka, herkes 2 vakayı kendi inceler: Sorun ne? Hangi ilke/kural? Ne yapılmalıydı?'],
         ['40–50', 'Telif ve kontrol listesi', 'YZ çıktısının sahipliği, telifli karakter/stil taklidi, ders kitabı yükleme, CC lisansları. Okul YZ etik kontrol listesi (10 madde).']
       ],
       adimlar: [
         '“Kişisel veri ön kontrol listesi” istemiyle başlangıç listesini oluşturun; MEB kılavuzuyla karşılaştırarak düzeltin.',
         'İsterseniz NotebookLM’e Etik Kılavuz ve KVKK metnini yükleyip vakaları bu kaynaklara dayanarak analiz ettirin.',
-        'Vakaları gruplara dağıtın; “Vaka analizi” istemini yardımcı olarak kullanabilirler, ama önce kendi analizlerini yazsınlar.',
-        'Her grup vakasını 2 dakikada sunar: sorun – ilke – doğru davranış.',
+        'Herkese iki vaka verin (ekrandaki kartlardan); “Vaka analizi” istemini yardımcı olarak kullanabilirler, ama önce kendi analizlerini yazsınlar.',
+        '3–4 gönüllü birer vakayı 1’er dakikada anlatır: sorun – ilke – doğru davranış.',
         'Telif: bir görsel aracının kullanım koşullarını açıp “çıktı kime ait, ticari kullanım, atıf” bilgisini bulun.',
         'Sınıf olarak 10 maddelik “Okulumuzda YZ Kullanım Etik Kontrol Listesi”ni Fikir Panosu’nda birleştirin.'
       ],
@@ -344,7 +344,7 @@ window.KURS.gunler.push({
     {
       id: 'g3s7', modul: 'M7', parca: '2/3', kisa: 'Yanlış bilgi ve kaynak doğrulama',
       baslik: 'Yanlış Bilgi ve Kaynak Doğrulama',
-      ozet: 'Yanlış bilgi türleri ve deepfake tanıtılır; SIFT yöntemi ve yanal okuma öğretilir. Dört doğrulama istasyonunda YZ kaynakları, viral görseller, istatistik iddiaları ve içerik kimlik bilgileri kontrol edilir; öğrenciler için “doğrulama kartı” tasarlanır.',
+      ozet: 'Yanlış bilgi türleri ve deepfake tanıtılır; SIFT yöntemi ve yanal okuma öğretilir. Dört bireysel doğrulama görevinde YZ kaynakları, viral görseller, istatistik iddiaları ve içerik kimlik bilgileri kontrol edilir; öğrenciler için “doğrulama kartı” tasarlanır.',
       kazanimlar: [
         'Halüsinasyon, yanlış bilgi (misinformation), dezenformasyon ve mezenformasyon (malinformation) kavramlarını ayırt eder; deepfake örneklerini tanır.',
         'SIFT yöntemi ve yanal okuma ile bir iddiayı ve kaynağını doğrular.',
@@ -356,7 +356,7 @@ window.KURS.gunler.push({
       akis: [
         ['0–8', 'Kavramlar', 'Yanlış bilgi (kasıtsız) · dezenformasyon (kasıtlı yanıltma) · mezenformasyon (gerçek bilginin zarar amacıyla kullanımı) · halüsinasyon · deepfake.'],
         ['8–15', 'SIFT ve yanal okuma', 'S – Dur · I – Kaynağı incele · F – Daha iyi kaynak bul · T – İddianın/alıntının/medyanın izini orijinaline kadar sür. Yanal okuma: sayfanın içinde kalmak yerine yeni sekmelerde kaynak hakkında ne dendiğine bak.'],
-        ['15–38', 'Doğrulama istasyonları (çiftler)', '(1) YZ’nin verdiği akademik kaynaklar – doi.org/Google Akademik · (2) Viral görsel – tersine görsel arama · (3) İstatistik iddiası – TÜİK/resmî kaynağa kadar · (4) İçerik kimlik bilgisi – Content Credentials Verify.'],
+        ['15–38', 'Doğrulama görevleri (bireysel)', '(1) YZ’nin verdiği akademik kaynaklar – doi.org/Google Akademik · (2) Viral görsel – tersine görsel arama · (3) İstatistik iddiası – TÜİK/resmî kaynağa kadar · (4) İçerik kimlik bilgisi – Content Credentials Verify.'],
         ['38–50', 'Doğrulama kartı', 'Öğrenciler için 5 soruluk cep kartı; sınıf etkinliğine dönüştürme.']
       ],
       adimlar: [
@@ -373,7 +373,7 @@ window.KURS.gunler.push({
         { baslik: 'SIFT etkinliği', arac: 'ChatGPT / Gemini', metin: 'Öğrencilere SIFT doğrulama yöntemini öğretmek için 15 dakikalık bir sınıf etkinliği tasarla. Etkinlikte kullanılacak, tamamen kurgusal ama gerçekçi 2 sosyal medya paylaşımı yaz (biri doğru, biri yanıltıcı; gerçek kişi ve kurum adı kullanma). Doğrulama adımlarını ve cevap anahtarını ayrıca ver.' },
         { baslik: 'Öğrenci doğrulama kartı', arac: 'ChatGPT / Gemini → Canva', metin: '[Ortaokul] öğrencileri için "Paylaşmadan Önce Dur!" başlıklı, 5 kısa sorudan oluşan bir doğrulama cep kartı metni yaz. SIFT adımlarına dayansın, her soru en fazla 10 kelime olsun ve YZ ile üretilmiş görselleri fark etme ipucu içersin.' }
       ],
-      urun: 'Dört istasyonun doğrulama notları ve öğrenciler için “Paylaşmadan Önce Dur!” doğrulama kartı (Canva).',
+      urun: 'Dört doğrulama görevinin notları ve öğrenciler için “Paylaşmadan Önce Dur!” doğrulama kartı (Canva).',
       notlar: [
         '<strong>SIFT</strong> (Mike Caulfield): Stop – Investigate the source – Find better coverage – Trace claims, quotes and media to the original context.',
         '<strong>İçerik kimlik bilgisi (C2PA):</strong> Bazı araçlar (ör. Adobe Firefly, OpenAI görsel üretimi, Microsoft) görsele kaynak meta verisi ekler; ekran görüntüsü veya yeniden kaydetme bu bilgiyi siler. Google, kendi YZ içeriklerine görünmez SynthID filigranı ekler. Bu yöntemler yardımcıdır ama tek başına kanıt değildir.',
@@ -404,7 +404,7 @@ window.KURS.gunler.push({
       akis: [
         ['0–10', 'Yansıtma', '“Katıldığınız en iyi ve en kötü hizmet içi eğitim neydi, neden?” (katılımcı sayfasında) → cevapları andragoji ilkelerine bağlayın.'],
         ['10–20', 'Kuramlar', 'Andragoji 6 varsayım · Kolb döngüsü · ARCS · İletişim: etkin dinleme, ben dili, SBI geri bildirim; dirençli katılımcıyla çalışma.'],
-        ['20–42', 'Tasarım atölyesi', 'Çiftler ya kendi branş dersini ya da ilinde vereceği 50 dk’lık bir YZ eğitim oturumunu tasarlar: AIAS düzeyi seçer, SAMR ile YZ’nin rolünü belirler, LLM ile taslak alır, insan olarak düzenler.'],
+        ['20–42', 'Tasarım atölyesi', 'Her kursiyer ya kendi branş dersini ya da ilinde vereceği 50 dk’lık bir YZ eğitim oturumunu tasarlar: AIAS düzeyi seçer, SAMR ile YZ’nin rolünü belirler, LLM ile taslak alır, insan olarak düzenler.'],
         ['42–50', 'Akran geri bildirimi ve kapanış', 'SBI ile geri bildirim; YZ bölümü (24 saat) için 3-2-1 ve “ilk uygulayacağım şey”.']
       ],
       adimlar: [
@@ -413,7 +413,7 @@ window.KURS.gunler.push({
         '“Yetişkin eğitimi oturum planı” veya “SAMR + AIAS ile ders” istemini kendi konularına uyarlasınlar.',
         'Taslağı insan olarak düzenlesinler: gerçekçi süreler, kendi sınıf/katılımcı koşulları, etik notlar (YAZEK gerekir mi?).',
         '“ARCS denetimi” istemiyle planı gözden geçirsinler.',
-        'Çiftler planlarını değiş tokuş edip SBI modeliyle birer geri bildirim yazsın.',
+        'Herkes planını Fikir Panosu’na ekleyip bir başka kursiyerin planına SBI modeliyle bir geri bildirim yazsın.',
         'Planlar Fikir Panosu’na; son gün mini eğitim oturumlarının temeli olacak.'
       ],
       istemler: [

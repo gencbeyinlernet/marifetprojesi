@@ -13,7 +13,7 @@ Object.assign(window.KURS.konusma, {
       'Bir uyarı: Kendi sesinizi klonlamak biyometrik veri işlemek demek; bunu kursta yapmıyoruz. Öğrenci sesi ise asla.'
     ],
     [
-      'NotebookLM’de grubunuzun temasıyla ilgili iki-üç güvenilir kaynağı yükleyin. Ayarlardan çıktı dilini Türkçe yapın ve “Sesli Özet”i özelleştirin.',
+      'NotebookLM’de kendi temanızla ilgili iki-üç güvenilir kaynağı yükleyin. Ayarlardan çıktı dilini Türkçe yapın ve “Sesli Özet”i özelleştirin.',
       'Özelleştirme kutusuna ekrandaki istemi yapıştırın: sekizinci sınıfa göre, günlük hayattan bir örnekle başlasın, sonunda bir soru sorsun.',
       'Üretilmesi birkaç dakika sürüyor; bu arada müziğe geçiyoruz. Dinlerken şuna dikkat edin: Kaynakta olmayan bir şey söylüyor mu?'
     ],
@@ -34,13 +34,13 @@ Object.assign(window.KURS.konusma, {
       'Temel ilke “insan döngüde”: Yapay zekâ üretir ama doğrulayan, düzenleyen ve sorumluluğu alan biziz.'
     ],
     [
-      'Her grup Fikir Panosu’nda ya da Google Sites’ta “YZ Destekli Öğrenme Paketi” sayfası açsın. Her ürünü ayrı kart olarak yükleyin ve bir cümleyle derste nasıl kullanılacağını yazın.',
+      'Herkes Fikir Panosu’nda ya da Google Sites’ta kendi “YZ Destekli Öğrenme Paketi” sayfasını açsın. Her ürünü ayrı kart olarak yükleyin ve bir cümleyle derste nasıl kullanılacağını yazın.',
       'Sonra her ürün için “Üretim süreci” tablosunu ekleyin: hangi araç, hangi istem, siz neyi değiştirdiniz, nasıl doğruladınız, lisansı ne?',
       'Panonun en üstüne de kısa bir yapay zekâ kullanım beyanı koyun.'
     ],
     [
-      '▸ Grupları eşleştirin (1↔2, 3↔4).',
-      'Şimdi gruplar paketleri değiştiriyor. Ekrandaki kontrol listesiyle karşı grubun paketini denetleyin: doğruluk, yaş düzeyi, kapsayıcılık, erişilebilirlik, telif, kişisel veri ve yapay zekâ beyanı.',
+      '▸ Herkesin yanındaki arkadaşıyla paketlerini değiştirmesini isteyin (inceleme bireysel).',
+      'Şimdi yanınızdaki arkadaşınızın paketini açın. Ekrandaki kontrol listesiyle kendiniz denetleyin: doğruluk, yaş düzeyi, kapsayıcılık, erişilebilirlik, telif, kişisel veri ve yapay zekâ beyanı.',
       'En az üç somut geri bildirim yazın. “Güzel olmuş” geri bildirim değildir; “infografikteki istatistiğin kaynağı yok” geri bildirimdir.'
     ],
     [
@@ -53,7 +53,7 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ Elma ve armut resimlerini gösterin.',
       'Küçük bir çocuğa elmayı nasıl öğrettik? “Kırmızı, yuvarlak, saplı meyveye elma denir” diye kural mı ezberlettik? Hayır; ona bir sürü elma gösterdik.',
-      'Şimdi tersini deneyelim. Gruplar, bir bilgisayara elmayı armuttan ayırmasını öğretecek kuralları yazın. İki dakikanız var.',
+      'Şimdi tersini deneyelim. Her biriniz bir bilgisayara elmayı armuttan ayırmasını öğretecek kuralları yazın. İki dakikanız var.',
       '▸ Kuralları okutun, sonra yeşil elma ve kırmızımsı armut resmini gösterin.',
       'Kural “kırmızıysa elmadır” diyordu. Peki bu yeşil elma? Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralı biz yazmıyoruz; makineye örnek gösteriyoruz, kuralı o çıkarıyor. Tıpkı çocuk gibi.'
     ],
@@ -95,7 +95,7 @@ Object.assign(window.KURS.konusma, {
       'Hiç kural yazmadım; yalnızca örnek gösterdim. Kod yok, sunucu yok; eğitim bu tarayıcıda yapıldı.'
     ],
     [
-      '▸ Her gruba atık nesneleri setini verin.',
+      '▸ Atık nesnelerini masalara dağıtın; herkes kendi modelini eğitecek.',
       'Sizin göreviniz bir “Atık Ayrıştırıcı” eğitmek. Dört kutu: Kâğıt, Plastik, Metal ve Boş. Boş kutusuna yalnızca arka planı gösterin; “burada bir şey yok” cevabını da öğretmemiz gerekiyor.',
       'Her kutuya 150 ile 300 arası fotoğraf. Nesneyi döndürün, yaklaştırın, uzaklaştırın. Çocuğa yalnız tek bir elmayı gösterseydik başka elmaları tanıyamazdı; çeşitlilik bu yüzden önemli.',
       'Kameraya yüzünüzün girmemesine dikkat edin. Eğitirken tarayıcı sekmesini değiştirmeyin.'
@@ -156,7 +156,7 @@ Object.assign(window.KURS.konusma, {
       'Birinci grafik, Distributions. Sınıftaki ayakkabı numaralarını düşünün: Çoğu 38 ile 40 arasında toplanır. Burada da soruyoruz: Başarılı grubun çalışma saatleri nerede toplanmış?',
       'İkinci grafik, Box Plot. İki sınıfın boylarını karşılaştırmak gibi. Ortadaki çizgi medyan: Herkesi boyuna göre dizince tam ortadaki kişi. İki grubun ekran süresi medyanı farklı mı?',
       'Üçüncü grafik, Scatter Plot. Her nokta bir kayıt. Sıcaklık arttıkça dondurma satışı artıyor mu diye bakmak gibi; burada çalışma saati arttıkça ödev oranı da artıyor mu? “Find Informative Projections” düğmesine basın: Orange en çok bilgi veren ikiliyi sizin için arıyor.',
-      '▸ Grupları dolaşın; her grafikte bir bulgu cümlesi yazdırın.'
+      '▸ Sırayla dolaşın; herkese her grafikte bir bulgu cümlesi yazdırın.'
     ],
     [
       'Yazın hem dondurma satışı artar hem güneş gözlüğü satışı. Dondurma güneş gözlüğü mü sattırıyor?',
@@ -214,7 +214,7 @@ Object.assign(window.KURS.konusma, {
       'İkinci görevde daire şeklinde veri var. Gizli katmansız denediğinizde ne oluyor? Bir gizli katman ve dört nöron ekleyin.',
       'Üçüncü görev XOR, dördüncü görev sarmal. Sarmalda öğrenme oranını 3 yapın; ne oluyor? Sonra 0,003 yapın.',
       'Beşinci görevde gürültüyü artırın ve test verisini gösterin. Eğitim kaybı düşerken test kaybı yükseliyor mu? Bunu nerede görmüştük?',
-      '▸ Her görevin sonunda bir grubun bulgusunu alın.'
+      '▸ Her görevin sonunda bir gönüllünün bulgusunu alın.'
     ],
     [
       'Derin öğrenmedeki “derin” kelimesi, çok sayıda gizli katman demek. Yarın sabah bu derin ağların bir fotoğrafı nasıl tanıdığını göreceğiz.',

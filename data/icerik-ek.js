@@ -116,7 +116,7 @@ Object.assign(window.KURS.icerik, {
   x_egit2: [
     { a: 0, e: 'HAKEM GİBİ DÜŞÜNMEK', b: 'Hakem değerlendirme formu (örnek)', t: [['Ölçüt', 'Puan', 'Neye bakılır?'], ['İhtiyaç ve amaç uyumu', '25', 'Sorun kanıtlı mı, amaç soruna cevap veriyor mu?'], ['Yöntem ve faaliyetler', '25', 'Faaliyetler sonuçlara götürüyor mu?'], ['Ekip ve proje yönetimi', '15', 'Roller ve takvim gerçekçi mi?'], ['Yaygın etki ve sürdürülebilirlik', '20', 'Proje bitince ne kalacak?'], ['Bütçe uygunluğu', '15', 'Her kalem bir faaliyete bağlı ve gerekçeli mi?']],
       n: 'Puan ağırlıkları eğitim amaçlı örnektir; gerçek çağrılarda kurumun güncel değerlendirme ölçütleri esas alınır.' },
-    { a: 1, e: 'HAKEM KURULU', b: 'Hakemler nasıl çalışır?', m: ['Her hakem önce <strong>tek başına ve konuşmadan</strong> puanlar.', 'Sonra kurul olarak <strong>uzlaşılır</strong>; büyük farklar tartışılır.', 'Her ölçüt için bir <strong>güçlü yön</strong> ve bir <strong>somut öneri</strong> yazılır.', 'Karar: desteklenir / revizyonla desteklenir / desteklenmez.'],
+    { a: 1, e: 'HAKEM KURULU', b: 'Hakemler nasıl çalışır?', m: ['Her hakem önce <strong>tek başına ve konuşmadan</strong> puanlar (bu derste herkes bağımsız hakemdir).', 'Gerçek kurullarda sonra <strong>uzlaşılır</strong>; büyük farklar tartışılır.', 'Her ölçüt için bir <strong>güçlü yön</strong> ve bir <strong>somut öneri</strong> yazılır.', 'Karar: desteklenir / revizyonla desteklenir / desteklenmez.'],
       k: ['SOMUT ÖNERİ', '“Bütçe zayıf” değil; “Eğitim materyali kalemi birim fiyatla gerekçelendirilmeli.”'] }
   ]
 });

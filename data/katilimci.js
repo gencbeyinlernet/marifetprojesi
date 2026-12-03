@@ -32,16 +32,16 @@ window.KURS.katilimci = {
         'Eğitmenin gösterdiği beş gerçek vakayı (Claude’un ücretli ajan araçları) izleyin; <strong>bu bölümde uygulama yok</strong>. Her vaka için üç not alın: Hedef ne? · Hangi araçları kullandı? · İnsan nerede devreye girdi?',
         'Claude Code + Cowork ile ChatGPT Codex karşılaştırmasını izleyin (<strong>uygulama yok</strong>). Projeler, zamanlanmış görevler, site oluşturma ve buluttan çalışma satırlarının her biri için not alın: “Okulda bunu ne için kullanırdım? İnsan onayı nerede olmalı?”',
         '“Ajan döngüsü” tablosunu birlikte doldururken son sütuna dikkat edin: Bir sonraki derste aynı işi Antigravity’de siz yapacaksınız.',
-        '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört gruba ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
+        '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört kümeye ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
         '“Ajan” dediğiniz her kart için yazın: Hangi adımdan önce insan onayı şart?',
-        'Grubunuzun temasında bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın.',
+        'Kendi temanızda bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın.',
         'Teneffüste: <strong>Antigravity</strong>’yi açıp kişisel Google hesabınızla giriş yapın ve <a href="dosyalar/marifet-ajan.zip" download>marifet-ajan.zip</a> dosyasını indirip masaüstüne çıkarın. “Hesap uygun değil” uyarısı alırsanız eğitmene söyleyin.'
       ]
     },
     g3s6: {
       adimlar: [
         '“Kişisel veri ön kontrol listesi” istemiyle başlangıç listenizi oluşturun.',
-        'Grubunuza verilen iki <a href="araclar/kartlar.html#etik" target="_blank" rel="noopener">etik vaka kartını</a> okuyun. Her vaka için yazın: Sorun ne? Hangi ilke veya mevzuat (KVKK, MEB YZ etik ilkeleri, FSEK)? Doğru davranış ne olmalıydı?',
+        'Size verilen iki <a href="araclar/kartlar.html#etik" target="_blank" rel="noopener">etik vaka kartını</a> okuyun. Her vaka için yazın: Sorun ne? Hangi ilke veya mevzuat (KVKK, MEB YZ etik ilkeleri, FSEK)? Doğru davranış ne olmalıydı?',
         'Önce kendi analizinizi yazın; sonra isterseniz “Vaka analizi” istemiyle karşılaştırın.',
         'Vakanızı 2 dakikada sınıfa anlatın.',
         'Kullandığınız bir görsel aracının resmî kullanım koşullarını açın: Çıktı kime ait, ticari kullanım ve atıf koşulları ne?',
@@ -51,21 +51,20 @@ window.KURS.katilimci = {
     g3s8: {
       adimlar: [
         'Bu sayfadaki Fikir Panosu sorusunu yanıtlayın: Katıldığınız en iyi ve en kötü hizmet içi eğitim neydi, neden?',
-        'Çiftinizle bir konu seçin: kendi branşınızdan bir ders veya ilinizde vereceğiniz 50 dakikalık bir YZ eğitim oturumu.',
+        'Kendinize bir konu seçin: kendi branşınızdan bir ders veya ilinizde vereceğiniz 50 dakikalık bir YZ eğitim oturumu.',
         'Öğrencinin/katılımcının YZ kullanım düzeyini AIAS ölçeğinden seçin (1 YZ yok · 2 YZ ile planlama · 3 YZ ile iş birliği · 4 Tam YZ · 5 YZ ile keşif).',
         'Uygun istemle (“Yetişkin eğitimi oturum planı” veya “SAMR + AIAS ile ders”) taslak alın; süreleri ve koşulları kendinize göre düzenleyin. YAZEK etik beyanı gerekir mi, not edin.',
         '“ARCS denetimi” istemiyle planınızı gözden geçirin.',
-        'Planınızı başka bir çiftle değiştirip SBI modeliyle (Durum – Davranış – Etki) bir geri bildirim yazın.',
+        'Planınızı yanınızdaki arkadaşınızın planıyla değiştirip SBI modeliyle (Durum – Davranış – Etki) bir geri bildirim yazın.',
         'Planınızı Fikir Panosu’na ekleyin; son gün mini eğitim oturumunuzun temeli olabilir.'
       ]
     },
     g4s3: {
       adimlar: [
-        'Eğitmenin yönlendirdiği uzman grubuna geçin: TÜBİTAK · TEKNOFEST · Kalkınma Ajansı · Erasmus+.',
+        'Kendi projenize en uygun görünen bir fon kuruluşu seçin: TÜBİTAK · TEKNOFEST · Kalkınma Ajansı · Erasmus+.',
         'Kurumunuzun güncel çağrı/rehber PDF’ini NotebookLM’e yükleyin ve “Çağrı analiz kartı” istemini çalıştırın.',
         'Atıflara tıklayarak her bilgiyi belgede doğrulayın ve kartı doldurun: program adı/kodu, amaç, kim başvurabilir, ortaklık şartı, destek türü ve üst limit, süre, son başvuru, değerlendirme ölçütleri, belgeler, başvuru kanalı.',
-        'Ana proje grubunuza dönüp kendi fonunuzu 3 dakikada anlatın.',
-        'Proje grubu olarak en uygun fonu seçin; “Uygunluk kontrolü” istemiyle kontrol edip kararınızı gerekçesiyle Fikir Panosu’na yazın.'
+                'Projeniz için fonu kesinleştirin; “Uygunluk kontrolü” istemiyle kontrol edip kararınızı gerekçesiyle Fikir Panosu’na yazın.'
       ]
     },
     g5s3: {
@@ -75,13 +74,13 @@ window.KURS.katilimci = {
         'Uygun istemi çalıştırıp taslağı kendi konunuza göre düzenleyin.',
         'Quiz seçtiyseniz tabloyu Kahoot (elektronik tablodan içe aktarma) veya Wordwall’a aktarın.',
         'Kolaylaştırma planınızı yazın: Hangi soruları soracaksınız, süreyi nasıl yöneteceksiniz, sessiz katılımcıyı nasıl dahil edeceksiniz?',
-        'Grubunuzun etkinliğini 2 dakikada sınıfa anlatın.'
+        'Etkinliğinizi Fikir Panosu’na ekleyin; eğitmen 2–3 gönüllüyü dinler.'
       ]
     },
     g5s5: {
       adimlar: [
-        'Sunum sırasını ve süreleri kontrol edin: 8 dk proje teklifi + 10 dk mini eğitim oturumu + 2 dk soru.',
-        'Diğer grupların mini eğitim oturumlarına katılımcı olarak katılın.',
+        'Sunum sıranızı ve sürenizi kontrol edin: 2 dk proje teklifi + 2 dk mini eğitim oturumunuzdan canlı kesit.',
+        'Diğer kursiyerlerin mini oturum kesitlerine katılımcı olarak katılın.',
         'Her sunumdan sonra QR koddaki akran değerlendirme formunu doldurun.',
         'Gözlem notlarınızı “SBI geri bildirime dönüştür” istemiyle yapıcı bir geri bildirime çevirin.'
       ],
@@ -89,7 +88,7 @@ window.KURS.katilimci = {
     },
     g5s6: {
       adimlar: [
-        'Grup 3 ve Grup 4’ün sunumlarını dinleyin; akran değerlendirme formunu doldurun.',
+        '3. ve 4. turdaki sunumları dinleyin; akran değerlendirme formunu doldurun.',
         '“Eğitici eylem planı” istemiyle ilinizde önümüzdeki 3 ayda vereceğiniz eğitimleri planlayın ve portfolyonuza ekleyin.',
         'Fikir Panosu’na “Bu kurstan ilime götüreceğim tek şey…” cümlesini yazın.'
       ]

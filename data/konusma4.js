@@ -16,8 +16,8 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Okullarımızda hangi tür projeler var? Öğrenci araştırma projeleri, okul geliştirme projeleri, öğretmen ve öğrenci hareketliliği, okullar arası ortaklıklar, sosyal sorumluluk projeleri.',
-      'Şimdi bir senaryo: Projenizin bütçesi yüzde otuz kesildi, süre aynı kaldı. Ne yaparsınız? Kapsamı mı daraltırsınız, kaliteden mi ödün verirsiniz, yoksa yeni kaynak mı ararsınız? Grupça karar verin ve gerekçenizi söyleyin.',
-      '▸ 2–3 grubun kararını dinleyin.'
+      'Şimdi bir senaryo: Projenizin bütçesi yüzde otuz kesildi, süre aynı kaldı. Ne yaparsınız? Kapsamı mı daraltırsınız, kaliteden mi ödün verirsiniz, yoksa yeni kaynak mı ararsınız? Kararınızı kendiniz yazın ve gerekçelendirin.',
+      '▸ 2–3 gönüllünün kararını dinleyin.'
     ],
     [
       'Şimdi kendi projenize dönün. İlk üç günde çalıştığınız temada üç proje fikri üretin ve birini seçin.',
@@ -35,7 +35,7 @@ Object.assign(window.KURS.konusma, {
     [
       'Bir okul, akıllı sera projesi için kalkınma ajansından destek alıyor ama proje bittikten bir yıl sonra sera sökülüyor. Vakayı okuyun.',
       'Her sorunu bir yapışkan nota yazın ve dört sütundan birine yapıştırın: Bu hata analizde mi, planlamada mı, uygulamada mı, değerlendirmede mi yapıldı? Her biri için bir önleyici tedbir yazın.',
-      '▸ 2–3 grubun tablosunu dinleyin.',
+      '▸ 2–3 gönüllünün tablosunu dinleyin.',
       'Dikkat edin: Sorunların çoğu planlamada. Bugünün kalan dersleri tam olarak bu planlama hatalarını önlemek için.'
     ],
     [
@@ -58,14 +58,14 @@ Object.assign(window.KURS.konusma, {
       'Bir uyarı: Tarihleri ve tutarları asla benden, bu siteden ya da yapay zekâdan almayın. Her yıl değişiyor; her zaman güncel çağrıya bakılır.'
     ],
     [
-      '▸ Kursiyerleri dört uzman grubuna ayırın: her proje grubundan bir kişi her uzman grubuna.',
-      'Şimdi yapboz yapıyoruz. Dört uzman grubu var: TÜBİTAK, TEKNOFEST, kalkınma ajansı ve Erasmus+. Her uzman grubu kendi kurumunun güncel çağrı belgesini NotebookLM’e yükleyecek ve Çağrı Analiz Kartı’nı dolduracak.',
+      '▸ Herkes projesine uygun bir kurum seçsin; dört kurumun da seçildiğini kontrol edin.',
+      'Dört kurum var: TÜBİTAK, TEKNOFEST, kalkınma ajansı ve Erasmus+. Her biriniz projenize en uygun görünen kurumu seçin, güncel çağrı belgesini NotebookLM’e yükleyin ve Çağrı Analiz Kartı’nı kendiniz doldurun.',
       'Kim başvurabilir, ortak gerekiyor mu, destek üst limiti ne, süre ne, son başvuru tarihi ne, nasıl puanlanıyor? Her bilgiyi atıfa tıklayarak belgeden doğrulayın.',
-      '▸ 15 dakika sonra:',
-      'Şimdi herkes kendi proje grubuna dönsün ve kendi fonunu üç dakikada arkadaşlarına anlatsın.'
+      '▸ 15 dakika sonra herkesin kartını tamamladığını kontrol edin.',
+      'Kartınızı Fikir Panosu’na ekleyin; diğer kurumların kartlarını panodan okuyun.'
     ],
     [
-      'Proje grupları, fikrinize en uygun fonu seçin. “Uygunluk kontrolü” istemiyle başvurabilir miyiz diye kontrol edin. Belirsiz noktaları da yazın.',
+      'Şimdi kendi fikrinize en uygun fonu seçin. “Uygunluk kontrolü” istemiyle başvurabilir miyiz diye kontrol edin. Belirsiz noktaları da yazın.',
       'Kararınızı ve gerekçenizi Fikir Panosu’na ekleyin.'
     ]
   ],
@@ -77,7 +77,7 @@ Object.assign(window.KURS.konusma, {
       'İki kural: Her kartta tek bir sorun olacak. Ve sorunu “çözüm yokluğu” olarak yazmayacağız. “Okulda bilgisayar yok” yazarsak projeyi baştan bilgisayar almaya kilitleriz. Doğrusu: “Öğrencilerin dijital araçlara erişimi sınırlı.”'
     ],
     [
-      'Grup olarak önce ana sorunda uzlaşın ve tek cümleyle flipchart’ın ortasına yazın. Ana sorun projenin yönetebileceği büyüklükte olsun: “Türkiye’de afet bilinci düşük” çok geniş; “okulumuzdaki 7. sınıfların afet anında doğru davranış bilgisi yetersiz” uygun.',
+      'Önce ana sorununuzu netleştirin ve tek cümleyle kâğıdınızın ortasına yazın. Ana sorun projenin yönetebileceği büyüklükte olsun: “Türkiye’de afet bilinci düşük” çok geniş; “okulumuzdaki 7. sınıfların afet anında doğru davranış bilgisi yetersiz” uygun.',
       'Sonra nedenleri aşağıya, etkileri yukarıya yapıştırın. Her nedene en az iki kez “neden?” diye sorun; kök nedene inin.'
     ],
     [
@@ -102,7 +102,7 @@ Object.assign(window.KURS.konusma, {
       'En sık hata şu: Faaliyeti sonuç gibi yazmak. “Atölye düzenlendi” bir faaliyettir. “Öğrencilerin atık ayrıştırma becerisi geliştirildi” bir sonuçtur.'
     ],
     [
-      'Gruplar eşleşsin. Karşı grubun matrisini aşağıdan yukarı okuyun: “Eğer bu üç faaliyet yapılırsa, o hâlde bu sonuç gerçekten elde edilir mi?”',
+      'Kendi matrisinizi aşağıdan yukarı okuyun: “Eğer bu üç faaliyet yapılırsa, o hâlde bu sonuç gerçekten elde edilir mi?”',
       'Eksik bir halka bulursanız söyleyin. Sonra yapay zekâya da aynı denetimi yaptırın ve düzeltmeleri şablona işleyin.'
     ]
   ],
@@ -119,11 +119,11 @@ Object.assign(window.KURS.konusma, {
       'Son sütun varsayımlar: Projenin kontrolünüz dışında olan ama başarı için gerçekleşmesi gereken koşullar. “Okul yönetimi faaliyet saatlerini programa yerleştirir”, “veliler izin verir” gibi.'
     ],
     [
-      'Göstergelerinizi yapay zekâya SMART açısından denetletin. Önerdiği sayıları olduğu gibi almayın; gerçekçi mi, grupça tartışın.',
+      'Göstergelerinizi yapay zekâya SMART açısından denetletin. Önerdiği sayıları olduğu gibi almayın; gerçekçi mi, kendiniz karar verin.',
       'Varsayımlar için bir soru: Bu koşulun gerçekleşme ihtimali düşükse ne yaparsınız? Ya projeyi yeniden tasarlarsınız ya da bunu bir risk olarak yönetirsiniz. Riskleri yarın sabah konuşacağız.'
     ],
     [
-      'Galeri yürüyüşü: Her grup, başka bir grubun bir göstergesine yapışkan notla yorum yazsın. “Ölçülebilir mi, tarihi var mı?”'
+      'Galeri: Herkes Fikir Panosu’ndaki en az bir arkadaşının göstergesine yorum yazsın. “Ölçülebilir mi, tarihi var mı?”'
     ]
   ],
 
@@ -154,7 +154,7 @@ Object.assign(window.KURS.konusma, {
       'Tuckman’a göre ekipler beş aşamadan geçer: oluşma, çatışma, normlaşma, işlevsellik ve dağılma. Çatışma aşaması kötü değildir; doğru yönetilirse ekip normlaşır. Koordinatörün işi her aşamada farklıdır: önce yönlendirir, sonra arabuluculuk yapar, sonra yetki devreder.'
     ],
     [
-      'Önce grubunuzda rolleri dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik ve yapay zekâ sorumlusu.',
+      'Önce kendi okul projenizde rolleri okulunuzdaki kişilere unvanla dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik ve yapay zekâ sorumlusu.',
       'Rolleri netleştirmek için RACI matrisi kullanıyoruz. R işi yapan kişi. A sonuçtan hesap veren ve onaylayan kişi. C görüşü alınan. I bilgilendirilen.',
       'Altın kural: Her faaliyette tek bir A olur. Şablondaki son sütun bunu kontrol ediyor; A sayısı birden farklıysa kırmızı yanıyor.',
       'Bir kişide çok fazla R birikti mi? O kişi projenin darboğazıdır.'

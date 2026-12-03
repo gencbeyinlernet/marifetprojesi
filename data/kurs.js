@@ -23,15 +23,15 @@ window.KURS.meta = {
     'Yetişkin eğitimi ilkelerini, katılımcı merkezli öğretim tekniklerini (vaka, senaryo, simülasyon), kolaylaştırıcılık/mentorluk becerilerini ve yetişkinlerle etkili iletişim yöntemlerini eğitim oturumlarında uygular.'
   ],
   grupProjesi:
-    '<p>İlk derste kursiyerler <strong>4 gruba (5’er kişi)</strong> ayrılır ve her grup bir tema seçer. Kurs boyunca tüm ürünler bu tema üzerinde üretilir; son gün proje teklifi ve mini eğitim oturumu olarak sunulur.</p>' +
-    '<p><strong>Önerilen temalar:</strong> Sıfır Atık ve Geri Dönüşüm · Afet Bilinci · Dijital Vatandaşlık ve Güvenli İnternet · Okuma Kültürü (veya kursiyerlerin önerdiği tema).</p>' +
+    '<p><strong>Gruplara ayrılma yoktur; bütün uygulamalar bireyseldir.</strong> İlk derste her kursiyer kendine bir tema seçer. Kurs boyunca tüm ürünlerini bu tema üzerinde kendisi üretir; son gün kendi proje teklifini ve kısa mini eğitim oturumunu sunar.</p>' +
+    '<p><strong>Önerilen temalar:</strong> Sıfır Atık ve Geri Dönüşüm · Afet Bilinci · Dijital Vatandaşlık ve Güvenli İnternet · Okuma Kültürü (veya kursiyerin branşından kendi önerdiği tema).</p>' +
     '<p><strong>Ürün zinciri:</strong> eylem önerisi → istem kütüphanesi → afiş, infografik, kavram kartları → video, avatar klibi, seslendirme, şarkı → dijital portfolyo → Teachable Machine modeli → Orange analizi → STEM proje fikri → proje asistanı ajanı → YZ entegreli ders tasarımı → sorun ağacı, MÇM, Gantt, bütçe → ekip/iletişim/risk/İ-D planları → proje teklifi + mini eğitim oturumu.</p>',
   kullanim:
     '<ul>' +
     '<li><strong>Gün sayfası:</strong> saat çizelgesi + 8 ders kartı. Kartı açınca akış, adımlar ve istemler görünür.</li>' +
     '<li><strong>📽️ Projeksiyonda göster:</strong> dersin kazanımları, akışı, adımları ve istemleri slayt gibi tam ekranda açılır (←/→ geçiş, A+/A− yazı boyutu, Esc çıkış). Eğitmen notları yansıtılmaz.</li>' +
     '<li><strong>Kopyala / Yansıt:</strong> her istemi tek tıkla panoya alın veya büyük ekranda gösterin. <span class="etiket">[köşeli parantez]</span> kısımlarını değiştirin.</li>' +
-    '<li><strong>⏱ Zamanlayıcı:</strong> grup çalışmaları için sağ üstte; “Büyük göster” ile projeksiyona yansıtılır.</li>' +
+    '<li><strong>⏱ Zamanlayıcı:</strong> bireysel uygulamalar için sağ üstte; “Büyük göster” ile projeksiyona yansıtılır.</li>' +
     '<li><strong>Tamamlandı + Notlarım:</strong> ilerleme ve notlar bu tarayıcıda saklanır; Ayarlar’dan notlarınızı indirebilirsiniz.</li>' +
     '<li><strong>🎤 Konuşma metni:</strong> her dersin akışındaki her bölüm için söylenecek cümleler ve ▸ ile yapılacak eylemler (yalnızca bu kılavuzda).</li>' +
     '<li><strong>👥 Katılımcı Sayfası:</strong> kursiyerlerin takip edeceği ayrı bağlantı (yukarıdaki Bağlantılar kartı): akış, istemler, dosyalar ve kendi notları; eğitmen notları, cevaplar ve sınav yoktur.</li>' +
@@ -72,7 +72,7 @@ window.KURS.hazirlik = [
       'Eğitim görevlisi: “Eğitimde Yapay Zekâ Kullanımı veya Proje Yönetimi” konusunda uzman akademisyen ya da bu alanda hizmet içi eğitim veren öğretmen/uzman.',
       'Kursiyer sayısı bu eğitim ortamında <strong>20 kişiyi geçmiyor</strong>.',
       'Bilgisayar laboratuvarında <strong>kursiyer sayısı kadar internet bağlantılı bilgisayar</strong> ve projeksiyon cihazı ya da etkileşimli tahta var.',
-      'Oturma düzeni <strong>etkin iletişime</strong> uygun (U düzeni veya 4 grup masası; herkes ekranı ve birbirini görebiliyor).',
+      'Oturma düzeni <strong>etkin iletişime</strong> uygun (U düzeni; herkesin kendi bilgisayarı var, ekranı ve birbirini görebiliyor).',
       'Kursiyer sayısına uygun <strong>ışık ve ses düzeni</strong> (hoparlör, gerekirse mikrofon; projeksiyon için ışık ayarı) sağlandı.',
       'Eğitim içerikleri <strong>uygun materyallerle</strong> destekleniyor (bu sitedeki dosyalar, yazdırılmış kartlar, örnek ürünler).',
       'Eğitim yüz yüze yapılacak; ölçme için 50 soruluk, 5 seçenekli test hazır (5. gün, son 2 ders saati).'
@@ -81,7 +81,7 @@ window.KURS.hazirlik = [
   {
     baslik: '1) Kurstan 2–3 hafta önce: laboratuvar ve ağ',
     maddeler: [
-      '20 bilgisayar, projeksiyon/etkileşimli tahta, hoparlör; mümkünse her bilgisayarda <strong>web kamerası ve mikrofon</strong> (Teachable Machine, ses kaydı). Yoksa 4 grup için en az 4 kameralı bilgisayar.',
+      '20 bilgisayar, projeksiyon/etkileşimli tahta, hoparlör; mümkünse her bilgisayarda <strong>web kamerası ve mikrofon</strong> (Teachable Machine, ses kaydı). Kamera yoksa kursiyer telefonunun kamerasıyla çalışır (Teachable Machine telefonda da açılır).',
       'Güncel Chrome veya Edge tarayıcısı; açılır pencere ve kamera/mikrofon izinleri açık.',
       '<strong>Orange Data Mining</strong> tüm bilgisayarlara kurulu (orangedatamining.com/download – yönetici yetkisi gerekir). Açılışta “Datasets” penceresinin çalıştığını deneyin.',
       'Video düzenleme: Windows 11’de yerleşik <strong>Clipchamp</strong> veya CapCut masaüstü uygulaması.',
@@ -108,7 +108,7 @@ window.KURS.hazirlik = [
       'Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029) PDF’i (YEĞİTEK) – yerel kopyası ortak klasörde.',
       'MEB YZ etik belgeleri: Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi, Eğitimde YZ Uygulamaları Etik Kılavuzu, YAZEK bilgilendirmesi (yazek.meb.gov.tr) – güncel sürümler.',
       'Fon rehberleri (güncel): TÜBİTAK 2204-A/B ve 4006 çağrıları, ilinizdeki kalkınma ajansının son program rehberi, Erasmus+ Program Rehberi (Türkiye Ulusal Ajansı).',
-      'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her grup için birer set).',
+      'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her kursiyere yetecek kadar; 2–3 kişi bir seti sırayla kullanabilir).',
       'Flipchart, yapışkan not (3 renk), kalın kalemler, bant; yazdırılmış kartlar (Dosyalar → Yazdırılabilir Kartlar ve Kanvaslar).',
       'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, marifet-ajan.zip (Antigravity örnek klasörü), B planı için Proje Ajanı kodu ve SKILL.md → ortak Drive klasörüne.',
       '3. gün ajan vakaları: Claude vakalarının ve Claude Code + Cowork / ChatGPT Codex karşılaştırmasının kaynak sayfaları (3. gün, 2. ders eğitmen notları) – gösterimden önce açıp rakamları, plan ve özellik adlarını kontrol edin.',
@@ -125,7 +125,7 @@ window.KURS.hazirlik = [
       'Orange iş akışı dosyası (.ows) – öğrenci veri setiyle',
       'Antigravity örnekleri: Örnek 1’in çıktıları (ozet.md, gorevler.csv) ve dört araçtan (A–D) en az birinin tamamlanmış klasörü',
       'Antigravity hiç çalışmazsa: Gemini’de “Proje Asistanı” becerisi (Özelleştir → Beceriler) ve kurulmuş, çalışan Proje Ajanı e-tablosu',
-      'Örnek grup projesi: Proje Şablonları.xlsx içindeki doldurulmuş örnek'
+      'Örnek proje: Proje Şablonları.xlsx içindeki doldurulmuş örnek'
     ]
   },
   {

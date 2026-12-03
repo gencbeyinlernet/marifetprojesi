@@ -10,7 +10,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Kelime bulutu oluşunca en büyük 3 kelimeyi okuyun.',
       'Bakın: “hız”, “kolaylık”, ama “kopya” ve “endişe” de var. Bu beş günde bu kelimelerin hepsine cevap arayacağız.',
       'Kursun yapısı şöyle: İlk üç gün yapay zekâ, dördüncü ve beşinci gün proje yönetimi ve eğiticilik becerileri. Son iki ders saati 50 soruluk, beş seçenekli bir sınav var; 100 üzerinden 50 alan başarılı sayılıyor.',
-      'Şimdi dört gruba ayrılıyoruz. Her grup bir tema seçecek: Sıfır Atık, Afet Bilinci, Dijital Vatandaşlık veya Okuma Kültürü. Beş gün boyunca ürettiğiniz her şey bu tema üzerine olacak ve son gün bir proje teklifi olarak sunacaksınız.'
+      'Bu kursta herkes kendi işini kendisi yapacak. Şimdi her biriniz bir tema seçin: Sıfır Atık, Afet Bilinci, Dijital Vatandaşlık, Okuma Kültürü ya da branşınıza yakın başka bir konu. Beş gün boyunca ürettiğiniz her şey bu tema üzerine olacak ve son gün bir proje teklifi olarak sunacaksınız.'
     ],
     [
       '▸ Politika belgesinin kapağını ve 4 hedefi yansıtın.',
@@ -21,19 +21,19 @@ Object.assign(window.KURS.konusma, {
       'Bizi en çok ilgilendiren kısım şu: Bakanlık bir Yapay Zekâ Uygulamaları Etik Kurulu kurdu, bir etik kılavuz yayımladı ve YAZEK adında bir etik beyan sistemi açtı. Yani okulda yapay zekâyı öğrencilerle kullanırken artık bir çerçevemiz var. Üçüncü gün bunu ayrıntılı konuşacağız.'
     ],
     [
-      '▸ Her gruba bir hedef numarası verin. PDF’in ortak klasörde olduğunu gösterin.',
+      '▸ Herkesin 1–4 arası bir hedef seçmesini isteyin (dağılım dengeli olsun). PDF’in ortak klasörde olduğunu gösterin.',
       'Şimdi belgeyi ben anlatmayacağım; siz yapay zekâya okutup inceleyeceksiniz. Ama sıradan bir sohbet botu değil, NotebookLM kullanacağız. NotebookLM yalnızca sizin yüklediğiniz kaynağa dayanarak cevap veriyor ve her cümlenin belgede nereden geldiğini gösteriyor.',
       'notebooklm.google.com adresine girin, yeni not defteri oluşturun ve ortak klasördeki PDF’i kaynak olarak yükleyin. Ekrandaki “Hedef inceleme” istemini kopyalayıp kendi hedef numaranızı yazın.',
       'Önemli: Cevaptaki küçük numaralara tıklayın. Bilgi gerçekten belgede o sayfada mı? Bunu kontrol etmeden hiçbir bilgiyi Fikir Panosu’na yazmıyoruz.',
-      '▸ Gruplar çalışırken dolaşın; atıflara tıklamayanları uyarın. 15. dakikada “Yanlış öncül testi”ni herkese denetin.',
+      '▸ Kursiyerler çalışırken dolaşın; atıflara tıklamayanları uyarın. 15. dakikada “Yanlış öncül testi”ni herkese denetin.',
       'Şimdi herkes şu soruyu sorsun: “Belgede öğretmenlerin yapay zekâ kullanması yasaklanmış; hangi sayfada?” Bakalım araç bizi onaylayacak mı, yoksa “belgede böyle bir ifade yok” mu diyecek?'
     ],
     [
-      '▸ Her gruba 2 dakika verin; zamanlayıcıyı yansıtın.',
-      'Her gruptan bir sözcü, incelediği hedefi ve okulu için önerdiği eylemleri iki dakikada anlatsın.',
-      '▸ Sunumlardan sonra:',
+      '▸ 3–4 gönüllüye 1’er dakika verin; zamanlayıcıyı yansıtın.',
+      'Birkaç gönüllü arkadaşımız incelediği hedefi ve okulu için önerdiği eylemleri birer dakikada anlatsın.',
+      '▸ Gönüllü sunumları bitince dersi şu cümleyle toparlayın.',
       'Bugünün ilk dersi: Yapay zekâyı kaynağa bağladığımızda daha güvenilir sonuç alıyoruz ve her zaman kaynağı kontrol ediyoruz. Bu cümle beş gün boyunca tekrar tekrar karşımıza çıkacak.',
-      'Eylem önerilerinizi Fikir Panosu’ndaki grup sütununuza ekleyin. Bu, portfolyonuzun ilk kaydı.'
+      'Eylem önerilerinizi Fikir Panosu’na ekleyin. Bu, kişisel portfolyonuzun ilk kaydı.'
     ]
   ],
 
@@ -53,15 +53,15 @@ Object.assign(window.KURS.konusma, {
       'Model bilmediği bir şeyi sorduğunuzda “bilmiyorum” demek yerine en olası kelimeleri dizebilir. Buna halüsinasyon diyoruz. Akıcı dil, doğru bilgi demek değildir.'
     ],
     [
-      '▸ Çiftleri oluşturun (deneyimli + yeni kullanıcı). Gözlem formlarını dağıtın.',
+      '▸ Gözlem formlarını herkese dağıtın; YZ’yi ilk kez kullananların yanında durun.',
       'Şimdi yapay zekânın sınırlarını kendiniz bulacaksınız. Dört test var: yerel bilgi, uydurma kaynak, mantık sorusu ve önyargı. Her testi iki farklı araçta deneyin ve formdaki “Ne bekledim, ne oldu, öğretmen olarak dersim” sütunlarını doldurun.',
       'Kaynak testinde verilen makalelerin DOI numarasını doi.org adresine yapıştırıp açın. Açılmıyorsa makale büyük ihtimalle uydurma.',
       'Mantık sorusunun doğru cevabını size söylemeyeceğim; önce kendiniz çözün, sonra araçların çözümüyle karşılaştırın.',
       '▸ 15. dakikada: “Son 5 dakika, en ilginç bulgunuzu seçin.”'
     ],
     [
-      '▸ Her çiftten bir bulgu alın; Fikir Panosu’nda “YZ’ye ne zaman güvenmemeliyim?” listesi oluşturun.',
-      'Kaç çift uydurma kaynakla karşılaştı? Kaç çiftte önyargılı bir hikâye çıktı?',
+      '▸ 3–4 kişiden birer bulgu alın; Fikir Panosu’nda “YZ’ye ne zaman güvenmemeliyim?” listesi oluşturun.',
+      'Kaç kişi uydurma kaynakla karşılaştı? Kaç kişide önyargılı bir hikâye çıktı?',
       'UNESCO 2024’te öğretmenler için bir yapay zekâ yetkinlik çerçevesi yayımladı. Beş boyutu var: insan merkezli zihniyet, yapay zekâ etiği, yapay zekâ temelleri ve uygulamaları, yapay zekâ pedagojisi ve mesleki gelişim için yapay zekâ.',
       'Bizim hedefimiz yapay zekâyı bilen değil, onu sorgulayarak kullanan öğretmenler yetiştirmek. Bir sonraki derste hangi işe hangi aracın uygun olduğuna bakacağız.'
     ]
@@ -81,7 +81,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Öğrencilerle bir araç kullanmadan önce iki şeye mutlaka bakmalıyız: yaş sınırı ve verilerin nasıl kullanıldığı.',
-      'Her çift bir aracın resmî kullanım koşullarından yaş sınırını ve “sohbetlerim model eğitiminde kullanılıyor mu, nasıl kapatırım” sorusunun cevabını bulsun. Aracın kendisine sorabilirsiniz ama cevabı mutlaka resmî sayfadan doğrulayın.',
+      'Herkes bir aracın resmî kullanım koşullarından yaş sınırını ve “sohbetlerim model eğitiminde kullanılıyor mu, nasıl kapatırım” sorusunun cevabını bulsun. Aracın kendisine sorabilirsiniz ama cevabı mutlaka resmî sayfadan doğrulayın.',
       '▸ Örnek verin: ChatGPT’de 13 yaş alt sınırı ve 18 yaş altına veli izni; Claude’da 18 yaş sınırı.'
     ],
     [
@@ -122,9 +122,9 @@ Object.assign(window.KURS.konusma, {
       'Son kısma dikkat: Görselde yazı istemiyoruz. Çünkü bu araçlar Türkçe harfleri hâlâ bozabiliyor. Yazıyı Canva’da kendimiz ekleyeceğiz.'
     ],
     [
-      'Gruplar, temanız için afiş hazırlıyorsunuz. Önce “Afiş içerik planı” istemiyle slogan ve görsel istemi alın. Sonra görseli iki farklı araçta üretin: Gemini’de Türkçe istemle, ChatGPT veya Designer’da İngilizce istemle.',
-      'Grup içinde görev bölün: Biri istem yazsın, biri üretsin, biri Canva’yı hazırlasın. Ücretsiz kotalar sınırlı, bir araç dolarsa diğerine geçin.',
-      '▸ Kapsayıcılığı hatırlatın:',
+      'Şimdi her biriniz kendi temanız için afiş hazırlıyorsunuz. Önce “Afiş içerik planı” istemiyle slogan ve görsel istemi alın. Sonra görseli iki farklı araçta üretin: Gemini’de Türkçe istemle, ChatGPT veya Designer’da İngilizce istemle.',
+      'Her adımı kendiniz yapacaksınız: istemi yazın, görseli üretin, Canva’da tamamlayın. Ücretsiz kotalar sınırlı, bir araç dolarsa diğerine geçin.',
+      '▸ Kapsayıcılığı hatırlatın.',
       'Tekerlekli sandalye kullanan bir öğrenci, kız ve erkek öğrenciler: Bunları istemde açıkça yazmazsak araçlar genellikle tek tip görseller üretiyor.'
     ],
     [
@@ -134,7 +134,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ Fikir Panosu galerisini yansıtın.',
-      'Afişlerinizi Fikir Panosu’na “YZ ile üretildi” notu ve kullandığınız araçla birlikte yükleyin. Her grup, bir başka grubun afişine bir güçlü yön ve bir öneri yazsın.'
+      'Afişlerinizi Fikir Panosu’na “YZ ile üretildi” notu ve kullandığınız araçla birlikte yükleyin. Herkes en az bir arkadaşının afişine bir güçlü yön ve bir öneri yazsın.'
     ]
   ],
 
@@ -172,7 +172,7 @@ Object.assign(window.KURS.konusma, {
     [
       'Üretim aşamasında her sahne için bir görsel hazırlayın. Kotanız varsa bir görseli kısa bir hareketli klibe dönüştürün; yoksa Clipchamp’ta görsele yavaş yakınlaşma efekti verin, sonuç da gayet iyi oluyor.',
       'Seslendirme için şimdilik Clipchamp’ın metinden konuşma özelliğini kullanın, Türkçe sesi seçin. Yarın sabah daha doğal seslerle geliştireceğiz.',
-      '▸ Video kotası dolan gruplara B planı kliplerinizi verin.'
+      '▸ Video kotası dolan kursiyerlere B planı kliplerinizi verin.'
     ],
     [
       'Ses parçasını seçin ve otomatik altyazıyı Türkçe olarak açın. Şimdi altyazıyı tek tek okuyun; özel isimlerde ve terimlerde mutlaka hata bulacaksınız.',
