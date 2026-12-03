@@ -52,6 +52,49 @@
   /* =====================================================================
      DESTE (her slayt bir veri nesnesi; tahta, telefon ve kılavuz aynı desteyi kullanır)
      ===================================================================== */
+  /* Kılavuz: aşamanın konuşma metnini o aşamanın slaytlarına sırası bozulmadan dağıtır (tekrar yok). */
+  function kokler(t) { return (duz(t).toLocaleLowerCase('tr').match(/[a-zçğıöşüâîû0-9]{4,}/g) || []).map(function (w) { return w.slice(0, 5); }); }
+  function dagit(satir, hedef) {
+    var m = satir.length, T = hedef.length;
+    if (!m || !T) return [];
+    if (T === 1) return satir.map(function () { return 0; });
+    var hk = hedef.map(function (h) { var o = {}; kokler(h).slice(0, 60).forEach(function (w) { o[w] = 1; }); return o; });
+    var puan = satir.map(function (l, j) {
+      var w = kokler(l), n = Math.sqrt(w.length || 1);
+      return hk.map(function (o, k) {
+        var es = 0, gor = {}; w.forEach(function (x) { if (o[x] && !gor[x]) { gor[x] = 1; es++; } });
+        return es / n - 0.9 * Math.abs((j + 0.5) / m - (k + 0.5) / T);
+      });
+    });
+    var D = [], P = [];
+    for (var j = 0; j < m; j++) {
+      D[j] = []; P[j] = [];
+      for (var k = 0; k < T; k++) {
+        if (!j) { D[j][k] = puan[0][k]; P[j][k] = -1; continue; }
+        var en = -1e9, ek = 0;
+        for (var q = 0; q <= k; q++) if (D[j - 1][q] > en) { en = D[j - 1][q]; ek = q; }
+        D[j][k] = en + puan[j][k]; P[j][k] = ek;
+      }
+    }
+    var kk = 0, eb = -1e9, sonuc = [];
+    for (var k2 = 0; k2 < T; k2++) if (D[m - 1][k2] > eb) { eb = D[m - 1][k2]; kk = k2; }
+    for (var j2 = m - 1; j2 >= 0; j2--) { sonuc[j2] = kk; kk = P[j2][kk]; }
+    return sonuc;
+  }
+  function hedefMetni(x) {
+    if (x.tur === 'icerik') return [x.etiket, x.baslik, (x.m || []).join(' '), x.k ? x.k.join(' ') : '', (x.t || []).map(function (r) { return r.join(' '); }).join(' '), x.n].join(' ');
+    if (x.tur === 'etkinlik') return x.baslik + ' ' + ((x.et && x.et.sec) || []).join(' ') + ' ' + ETK_AD[x.et && x.et.tur];
+    if (x.tur === 'uygulama') return x.baslik + ' ' + x.adimlar.join(' ');
+    return x.baslik + ' ' + String(x.metin || '').slice(0, 300);
+  }
+  function icerikYedek(x) {
+    var n = [], ana = duz(x.n || (x.k ? x.k[1] : ''));
+    if (x.t) n.push('▸ Tabloyu satır satır okuyun; her satıra okulunuzdan kısa bir örnek verin.');
+    else if ((x.m || []).length) n.push('▸ Maddeleri sırayla okuyun; her birine kısa bir örnek verin.');
+    if (ana) n.push(kisalt(ana, 220));
+    n.push('Buraya kadar sorusu olan var mı?');
+    return n;
+  }
   function dersDestesi(s, c) {
     var sl = [], olc = c.olcek || 1, sure = c.sure, ab = c.altBilgi;
     var konus = (A.K.konusma || {})[s.id] || [];
@@ -61,16 +104,19 @@
     asamalar.forEach(function (x) { x.saat = saat(x.a, x.b); });
     var uyg = 0, enUzun = -1;
     asamalar.forEach(function (x, i) { var d = x.b - x.a; if (i > 0 && d > enUzun) { enUzun = d; uyg = i; } });
-    var notlar = (s.notlar || []).map(function (n) { return '▸ ' + duz(n); });
+    var notlar = (s.notlar || []).map(function (n) { return '📌 ' + duz(n); });
     var aracAd = dersAraclari(s).map(function (a) { return a.ad; });
-    var ortak = { altBilgi: ab };
+    var ortak = { altBilgi: ab }, urunM = duz(urun(s));
 
     sl.push(Object.assign({ tur: 'bolum', baslik: s.baslik, no: c.no, alt: (c.basDk != null ? saat(0, sure) + ' · ' : '') + sure + ' dakika', plan: plan(0, sure), dersBas: s.id,
-      not: ['ℹ ' + duz(s.ozet)].concat(notlar.length ? ['— Eğitmen notları —'].concat(notlar) : []) }, ortak));
-    sl.push(Object.assign({ tur: 'kazanim', etiket: 'BU DERSTE', baslik: 'Neler öğreneceğiz?', alt: s.baslik, liste: s.kazanimlar || [], urun: duz(urun(s)),
-      plan: plan(0, asamalar[0] ? asamalar[0].b : sure), not: ['▸ Kazanımları kısaca okuyun; dersin sonunda ortaya çıkacak ürünü gösterin.'] }, ortak));
+      ozet: kisalt(s.ozet || '', 230), amac: 'Derse geçiş: konuyu ve dersin süresini duyurmak.',
+      not: ['Şimdi “' + s.baslik + '” dersine geçiyoruz; yaklaşık ' + sure + ' dakika sürecek.', 'ℹ Ders özeti: ' + duz(s.ozet)].concat(notlar) }, ortak));
+    sl.push(Object.assign({ tur: 'kazanim', etiket: 'BU DERSTE', baslik: 'Neler öğreneceğiz?', alt: s.baslik, liste: s.kazanimlar || [], urun: urunM,
+      plan: plan(0, asamalar[0] ? asamalar[0].b : sure), amac: 'Katılımcılar dersin sonunda neyi yapabileceğini ve hangi ürünü çıkaracağını baştan bilsin.',
+      not: ['Bu dersin sonunda tahtadaki şu becerileri kazanmış olacaksınız.', '▸ Kazanımları tahtadan tek tek, kısaca okuyun.'].concat(urunM ? ['Dersin sonunda elimizde şu ürün olacak: ' + kisalt(urunM, 200)] : []) }, ortak));
     if (asamalar.length) sl.push(Object.assign({ tur: 'akis', etiket: 'DERS AKIŞI · ' + sure + ' DAKİKA', baslik: s.baslik, asamalar: asamalar, plan: plan(0, sure),
-      not: asamalar.map(function (x, i) { return '▸ ' + (i + 1) + '. ' + x.ad + ' (' + x.a + '–' + x.b + '. dk): ' + duz(x.metin); }) }, ortak));
+      amac: 'Dersin yol haritasını göstermek: hangi bölümde ne yapacağımız ve ne kadar süreceği.',
+      not: ['Dersimiz ' + asamalar.length + ' bölümden oluşuyor: ' + asamalar.map(function (x) { return x.ad; }).join(', ').replace(/, ([^,]*)$/, ' ve $1') + '.', '▸ Bölümleri ve sürelerini tahtadan gösterin; ayrıntıya girmeyin.'] }, ortak));
     var icerik = konuIcerigi(s), etkL = dersEtkinlikleri(s);
     function etkEkle(i, yer, pl) {
       etkL.filter(function (e) { return Math.min(e.a || 0, asamalar.length - 1) === i && (e.yer === 'son') === (yer === 'son'); }).forEach(function (e) {
@@ -78,41 +124,70 @@
       });
     }
     asamalar.forEach(function (x, i) {
-      var buUyg = i === uyg;
+      var buUyg = i === uyg, ia = sl.length, dk = x.b - x.a, cip = 'Bölüm ' + (i + 1) + '/' + asamalar.length + ' · ' + x.ad + ' · ' + dk + ' dk';
       sl.push(Object.assign({ tur: 'asama', etiket: 'AŞAMA ' + (i + 1) + ' / ' + asamalar.length + ' · ' + x.a + '–' + x.b + '. DAKİKA', baslik: x.ad, no: i + 1, metin: x.metin,
-        sure: (x.b - x.a) + ' dk', saat: x.saat, arac: buUyg ? aracAd.slice(0, 3).join(' · ') : '', uyg: buUyg && (adimlar(s).length + istemler(s).length) > 0, plan: plan(x.a, x.b),
-        not: konus[i] && konus[i].length ? konus[i] : ['ℹ Bu aşama için konuşma metni yok: ' + duz(x.metin)] }, ortak));
+        sure: dk + ' dk', saat: x.saat, arac: buUyg ? aracAd.slice(0, 3).join(' · ') : '', uyg: buUyg && (adimlar(s).length + istemler(s).length) > 0, plan: plan(x.a, x.b),
+        tumAsama: asamalar.map(function (y) { return y.ad; }), amac: duz(x.metin) }, ortak));
       etkEkle(i, 'bas', plan(x.a, x.b));
       icerik.filter(function (c) { return (c.a || 0) === i || (i === asamalar.length - 1 && (c.a || 0) >= asamalar.length); }).forEach(function (c) {
+        var ana = duz(c.n || (c.k ? c.k[1] : ''));
         sl.push(Object.assign({ tur: 'icerik', etiket: c.e || 'KONU', baslik: c.b, m: c.m || null, k: c.k || null, t: c.t || null, n: c.n || '', plan: plan(x.a, x.b),
-          not: ['ℹ Konu anlatımı: ' + c.b + ' (' + x.ad + ' aşaması)'].concat(konus[i] && konus[i].length ? ['— Bu aşamanın konuşma metni —'].concat(konus[i]) : []) }, ortak));
+          amac: '“' + c.b + '” konusunu tahtadaki ' + (c.t ? 'tablo' : 'maddeler') + ' üzerinden anlatmak.', mesaj: ana ? kisalt(ana, 150) : '', not: [] }, ortak));
       });
-      if (!buUyg) { etkEkle(i, 'son', plan(x.a, x.b)); return; }
-      var pl = plan(x.a, x.b), dosyalar = dersDosyalari(s), araclar = dersAraclari(s);
-      if (araclar.length || dosyalar.length) sl.push(Object.assign({ tur: 'araclar', etiket: 'ARAÇLAR VE DOSYALAR', baslik: 'Bu derste kullanacaklarımız', araclar: araclar,
-        dosyalar: dosyalar.map(function (d) { return { ad: d.ad, yol: d.yol, ac: !!d.ac, aciklama: kisalt(d.aciklama || '', 90) }; }), plan: pl,
-        not: ['▸ Kursiyerlerin araçlarda oturum açtığını ve dosyaları katılımcı sayfasından indirdiğini kontrol edin.'] }, ortak));
-      var adm = adimlar(s), sayfaS = Math.ceil(adm.length / 5), boy = Math.ceil(adm.length / Math.max(1, sayfaS));
-      for (var k = 0; k < adm.length; k += boy) {
-        sl.push(Object.assign({ tur: 'uygulama', etiket: 'UYGULAMA' + (sayfaS > 1 ? ' · ' + (k / boy + 1) + '/' + sayfaS : ''), baslik: 'Yapacaklarımız', adimlar: adm.slice(k, k + boy), bas: k,
-          arac: aracAd.slice(0, 3).join(' · '), sure: (x.b - x.a) + ' dk', cikti: kisalt(urun(s), 140), plan: pl,
-          not: ['▸ Adımları birlikte okuyun, ilk adımı ekranda gösterin; sonra dolaşarak destek verin.'].concat(s.adimlar && s.adimlar !== adm && k === 0 ? ['— Kılavuzdaki eğitmen adımları —'].concat(s.adimlar.map(function (a) { return '▸ ' + duz(a); })) : []) }, ortak));
+      if (!buUyg) etkEkle(i, 'son', plan(x.a, x.b));
+      else {
+        var pl = plan(x.a, x.b), dosyalar = dersDosyalari(s), araclar = dersAraclari(s);
+        if (araclar.length || dosyalar.length) sl.push(Object.assign({ tur: 'araclar', etiket: 'ARAÇLAR VE DOSYALAR', baslik: 'Bu derste kullanacaklarımız', araclar: araclar,
+          dosyalar: dosyalar.map(function (d) { return { ad: d.ad, yol: d.yol, ac: !!d.ac, aciklama: kisalt(d.aciklama || '', 90) }; }), plan: pl,
+          amac: 'Uygulamadan önce herkesin araçlara girmesi ve dosyaları indirmesi.',
+          not: ['Şimdi uygulamaya geçiyoruz. Bu araçlarda oturumunuzu açın; dosyaları katılımcı sayfanızdan indirin.', '▸ Herkesin oturum açtığını ve dosyaları indirdiğini dolaşarak kontrol edin.'] }, ortak));
+        var adm = adimlar(s), sayfaS = Math.ceil(adm.length / 5), boy = Math.ceil(adm.length / Math.max(1, sayfaS));
+        for (var k = 0; k < adm.length; k += boy) {
+          sl.push(Object.assign({ tur: 'uygulama', etiket: 'UYGULAMA' + (sayfaS > 1 ? ' · ' + (k / boy + 1) + '/' + sayfaS : ''), baslik: 'Yapacaklarımız', adimlar: adm.slice(k, k + boy), bas: k,
+            arac: aracAd.slice(0, 3).join(' · '), sure: dk + ' dk', cikti: kisalt(urun(s), 140), plan: pl,
+            amac: k === 0 ? 'Kursiyerlerin ürünü kendi elleriyle üretmesi' + (urunM ? ': ' + kisalt(urunM, 150) : '.') : 'Uygulamanın devamı: ' + (k + 1) + '. adımdan itibaren.',
+            not: (k === 0 ? ['Şimdi sıra sizde. Adımları birlikte okuyalım; ilkini ben ekranda göstereceğim. Süreniz ' + dk + ' dakika.', '▸ Adımları okuyun, ilk adımı ekranda gösterin; sonra dolaşarak destek verin.'] : ['Devam ediyoruz: ' + (k + 1) + '. adımdan itibaren.', '▸ Takılan gruplara yardım edin; erken bitenlerden çıktılarını göstermelerini isteyin.'])
+              .concat(s.adimlar && s.adimlar !== adm && k === 0 ? ['— Kılavuzdaki eğitmen adımları —'].concat(s.adimlar.map(function (a) { return '▸ ' + duz(a); })) : []) }, ortak));
+        }
+        if (ekMetin(s)) sl.push(Object.assign({ tur: 'materyal', etiket: 'MATERYAL', baslik: 'Çalışma metni', html: ekMetin(s), plan: pl, amac: 'Uygulamada kullanılacak çalışma metnini birlikte okumak.',
+          not: ['Metni katılımcı sayfanızdan da okuyabilirsiniz.', '▸ Önemli yerleri birlikte okuyun; soruları uygulamaya bağlayın.'] }, ortak));
+        var ist = istemler(s);
+        ist.forEach(function (p, j) {
+          var kod = !!(p.kod || p.dosya);
+          sl.push(Object.assign({ tur: kod ? 'kod' : 'istem', etiket: (kod ? 'KOD / DOSYA' : 'HAZIR İSTEM') + (ist.length > 1 ? ' · ' + (j + 1) + '/' + ist.length : ''), baslik: p.baslik,
+            arac: p.arac || '', metin: p.metin, dosya: p.dosya || '', plan: pl,
+            amac: kod ? 'Kodu katılımcı sayfasından alıp çalıştırmak; tahtadan yazmamak.' : 'Hazır istemi kendi branşına uyarlayıp ' + (p.arac ? p.arac + ' ile ' : '') + 'çalıştırmak.',
+            not: [kod ? 'Kodu tahtadan yazmayın; katılımcı sayfanızdan Kopyala ya da İndir ile alın.' : 'Bu istemi katılımcı sayfanızdan kopyalayın; köşeli parantezleri kendi branşınıza göre doldurup çalıştırın.']
+              .concat(p.not ? ['▸ ' + duz(p.not)] : [kod ? '▸ Kodun tamamını katılımcı sayfasından kopyalatın veya indirtin.' : '▸ İstemi yüksek sesle okuyun; köşeli parantezleri birlikte doldurun.']) }, ortak));
+        });
+        etkEkle(i, 'son', pl);
       }
-      if (ekMetin(s)) sl.push(Object.assign({ tur: 'materyal', etiket: 'MATERYAL', baslik: 'Çalışma metni', html: ekMetin(s), plan: pl, not: ['▸ Metin katılımcı sayfasında da var; kursiyerler kendi ekranlarından okuyabilir.'] }, ortak));
-      var ist = istemler(s);
-      ist.forEach(function (p, j) {
-        var kod = !!(p.kod || p.dosya);
-        sl.push(Object.assign({ tur: kod ? 'kod' : 'istem', etiket: (kod ? 'KOD / DOSYA' : 'HAZIR İSTEM') + (ist.length > 1 ? ' · ' + (j + 1) + '/' + ist.length : ''), baslik: p.baslik,
-          arac: p.arac || '', metin: p.metin, dosya: p.dosya || '', plan: pl,
-          not: p.not ? ['▸ ' + duz(p.not)] : [kod ? '▸ Kodun tamamını katılımcı sayfasından kopyalatın veya indirtin; tahtadan yazdırmayın.' : '▸ İstemi yüksek sesle okuyun; köşeli parantezleri birlikte doldurun.'] }, ortak));
-      });
-      etkEkle(i, 'son', pl);
+      // Bu aşamanın slaytları: kılavuz çipi, tahtadaki "bu bölümde" listesi ve konuşma metninin dağıtımı
+      var grup = sl.slice(ia + 1), asl = sl[ia];
+      sl.slice(ia).forEach(function (y) { y.bolumCip = cip; });
+      asl.icinde = grup.map(function (y) { return y.tur === 'etkinlik' ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
+        .filter(function (t, j, d) { return t && d.indexOf(t) === j; }).slice(0, 6);
+      var satir = (konus[i] || []).slice(), hedef = grup.filter(function (y) { return y.tur === 'icerik' || (y.tur === 'etkinlik' && y.et.tur !== 'olcek') || (y.tur === 'uygulama' && !y.bas) || y.tur === 'istem'; });
+      var gecis = (i ? 'Şimdi ' + (i + 1) + '. bölüme geçiyoruz: ' : 'İlk bölümle başlıyoruz: ') + x.ad + '. Yaklaşık ' + dk + ' dakika sürecek.';
+      if (!hedef.length) { asl.not = [gecis].concat(satir.length ? satir : ['▸ ' + duz(x.metin)]); }
+      else {
+        var on = 0; while (on < satir.length && /^▸/.test(satir[on])) on++;
+        if (on === satir.length) on = 0;
+        asl.not = [gecis].concat(satir.slice(0, on)).concat(on ? [] : ['▸ Bölümün amacını bir cümleyle söyleyip sonraki slayta geçin.']);
+        var kalan = satir.slice(on), yer = dagit(kalan, hedef.map(hedefMetni)), pay = hedef.map(function () { return []; });
+        kalan.forEach(function (l, j) { pay[yer[j]].push(l); });
+        hedef.forEach(function (y, k) {
+          if (y.tur === 'icerik') y.not = pay[k].length ? pay[k] : icerikYedek(y);
+          else if (pay[k].length) y.not = y.tur === 'etkinlik' ? pay[k].concat(y.not) : pay[k].concat(y.not.filter(function (n) { return /^(▸|ℹ|—)/.test(n); }));
+        });
+      }
+      grup.forEach(function (y) { if (y.tur === 'icerik' && !y.not.length) y.not = icerikYedek(y); });
     });
     // Ders sonu: anlaşılırlık ölçeği (her derste)
     sl.push(Object.assign(etkSlayti({ id: s.id + '-anl', tur: 'olcek', soru: 'Bu dersi ne kadar anladınız?', sec: ['1 · Hiç', '2', '3', '4', '5 · Tamamen'] }), { plan: plan(asamalar.length ? asamalar[asamalar.length - 1].a : 0, sure) }, ortak));
     if ((s.sorular || []).length) sl.push(Object.assign({ tur: 'sorular', etiket: 'KENDİNİZİ YOKLAYIN', baslik: 'Ders sonu soruları', sorular: s.sorular.map(function (q) { return duz(q[0]); }),
-      plan: plan(asamalar.length ? asamalar[asamalar.length - 1].a : 0, sure),
-      not: ['▸ Soruları tek tek sorun; cevapları kursiyerlerden alın, sonra doğrusunu söyleyin.'].concat(s.sorular.map(function (q) { return '❓' + duz(q[0]) + '⟶' + duz(q[1] || ''); })) }, ortak));
+      plan: plan(asamalar.length ? asamalar[asamalar.length - 1].a : 0, sure), amac: 'Dersin kazanımlarını kısa sorularla yoklamak; eksik kalan noktayı hemen tamamlamak.',
+      not: ['▸ Soruları tek tek sorun; önce kursiyerlerden cevap alın, sonra doğrusunu söyleyin.'].concat(s.sorular.map(function (q) { return '❓' + duz(q[0]) + '⟶' + duz(q[1] || ''); })) }, ortak));
     return sl;
   }
   /* Etkinlikler: data/etkinlik.js (oylama, bilgi yoklaması, kelime bulutu, fikir panosu, ölçek) */
@@ -125,15 +200,23 @@
       return Object.assign({}, x, { a: e.a != null ? e.a : x.a, yer: e.yer || x.yer, id: s.id + '-' + j });
     }).filter(Boolean);
   }
+  var ETK_KISA = { oylama: '📊 Oylama', test: '✅ Bilgi yoklaması', kelime: '☁️ Kelime bulutu', pano: '📌 Fikir panosu' };
+  var ETK_AMAC = { test: 'Konunun anlaşılıp anlaşılmadığını anında yoklamak; yanlışı hemen düzeltmek.', oylama: 'Katılımcıların görüşünü hızla almak ve tartışmayı başlatmak.',
+    kelime: 'Sınıfın ön bilgisini ve çağrışımlarını görünür kılmak.', pano: 'Herkesin fikrini veya ürününü ortak panoda paylaşmak; birbirinden öğrenmek.',
+    olcek: 'Dersin ne kadar anlaşıldığını ölçmek; ortalama 3’ün altındaysa kısa bir tekrar yapın.' };
+  var ETK_SOZ = { test: 'Telefonunuzdan cevabınızı işaretleyin. Herkes cevaplayınca doğrusunu birlikte göreceğiz.', oylama: 'Sayfanızdan bir seçenek seçin; sonucu birlikte yorumlayacağız.',
+    kelime: 'Aklınıza gelen en fazla üç kelimeyi sayfanızdan gönderin; kelimeler tahtada buluta dönüşecek.', pano: 'Fikrinizi ya da ürününüzü katılımcı sayfanızdaki panoya gönderin.',
+    olcek: 'Bu dersi ne kadar anladığınızı 1 ile 5 arasında işaretleyin; içtenlikle, isim görünmüyor.' };
   function etkSlayti(e) {
-    var not = [];
-    if (e.tur === 'pano') not.push('▸ Katılımcılardan fikir/ürünlerini katılımcı sayfasındaki panoya göndermelerini isteyin; gelenleri tahtada birlikte okuyun.');
-    else if (e.tur === 'kelime') not.push('▸ Katılımcılar sayfalarından en fazla üç kelime gönderir; bulut büyüdükçe öne çıkan kelimeleri yorumlayın.');
+    var not = [ETK_SOZ[e.tur] || ETK_SOZ.oylama];
+    if (e.tur === 'pano') not.push('▸ Gelen paylaşımları tahtada birlikte okuyun; uygunsuz olanı kılavuzdan gizleyin.');
+    else if (e.tur === 'kelime') not.push('▸ Bulut büyüdükçe öne çıkan kelimeleri yorumlayın.');
     else if (e.tur === 'test') not.push('▸ Herkes yanıtlayana kadar bekleyin; sonra “Doğru cevabı göster” ile açıklayın.');
-    else not.push('▸ Katılımcılardan sayfalarından seçim yapmalarını isteyin; sonuçları birlikte yorumlayın.');
+    else if (e.tur === 'olcek') not.push('▸ Sonuç düşükse en çok zorlanılan noktayı bir örnekle tekrar anlatın.');
+    else not.push('▸ Sonuçları birlikte yorumlayın; farklı seçenekteki birine nedenini sorun.');
     if (e.ipucu) not.push('ℹ ' + e.ipucu);
     if (e.tur === 'test' && e.sec) not.push('ℹ Doğru cevap: ' + String.fromCharCode(65 + e.dogru) + ') ' + e.sec[e.dogru]);
-    return { tur: 'etkinlik', eid: e.id, et: e, etiket: ETK_AD[e.tur] || 'ETKİNLİK', baslik: e.soru, not: not };
+    return { tur: 'etkinlik', eid: e.id, et: e, etiket: ETK_AD[e.tur] || 'ETKİNLİK', baslik: e.soru, amac: ETK_AMAC[e.tur] || ETK_AMAC.oylama, not: not };
   }
   /* Konu anlatımı: data/icerik*.js; { ref: ['g1s2', 0] } başka dersin içerik slaytını kullanır */
   function konuIcerigi(s) {
@@ -164,12 +247,14 @@
     var bas = A.sDk(b.bas), dersler = b.dersler.map(A.dersAl).filter(Boolean);
     sl.push({ tur: 'kapak', baslik: b.konu, no: modNo(b.modul === 'M4O' ? 'M4' : b.modul), kategori: b.sube + ' ŞUBESİ',
       alt: '2 ders saati · 90 dakika' + (b.toplam > 1 ? ' · ' + b.sira + '. blok / ' + b.toplam : ''), egitmen: A.egtAd(b.egitmen), bilgi: A.blokEtiket(b),
-      plan: { bas: bas, bit: bas + 5 }, not: kapakNotu(b), altBilgi: ab });
+      plan: { bas: bas, bit: bas + 5 }, amac: b.ilk ? 'Kendinizi ve kursu tanıtmak; katılımcıları derse hazırlamak.' : 'Kendinizi tanıtmak; bugünkü konuyu önceki derslerle bağlamak.', not: kapakNotu(b), altBilgi: ab });
     sl.push({ tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl(b.id, b.sube), plan: { bas: bas, bit: bas + 3 }, altBilgi: ab,
-      not: ['▸ Herkes sayfayı açana kadar bekleyin (1–2 dk). Sayfa, tahtadaki slaytı kendiliğinden izler; istemler ve dosyalar oradadır.'] });
+      amac: 'Herkesin katılımcı sayfasını telefonundan açması: sayfa tahtayı canlı izler; istemler ve dosyalar oradadır.',
+      not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun. Sayfa sunumu kendiliğinden izleyecek; istemleri ve dosyaları oradan alacaksınız.', '▸ Herkes sayfayı açana kadar bekleyin (1–2 dk); açamayana yanındaki yardım etsin.'] });
     sl.push({ tur: 'gundem', etiket: 'KONU BAŞLIKLARI', baslik: 'Bu blokta neler var?', altBilgi: ab, plan: { bas: bas, bit: A.sDk(b.bit) },
       satirlar: dersler.map(function (s, i) { return [s.baslik, (s.akis || []).map(function (r) { return duz(r[1]); }).join(' · '), A.dkYaz(bas + i * 45) + '–' + A.dkYaz(bas + (i + 1) * 45)]; })
         .concat([['Kapanış ve sonraki adım', 'Ürünlerin paylaşımı, sorular', '']]),
+      amac: 'Bu bloktaki iki dersi ve zaman planını baştan göstermek.',
       not: ['Bugün iki dersimiz var: ' + dersler.map(function (s) { return s.baslik; }).join(' ve ') + '.', '▸ Her ders 45 dakika; aralarda kısa toparlama yapın.'] });
     dersler.forEach(function (s, i) { sl = sl.concat(dersDestesi(s, { no: iki(i), olcek: 45 / (s.dk || 50), sure: 45, basDk: bas + i * 45, altBilgi: ab }).map(function (x) { x.ders = i + 1; return x; })); });
     var sn = b.subeSonraki;
@@ -177,19 +262,21 @@
       gorev: kisalt(urun(dersler[dersler.length - 1] || {}) || 'Ürünlerinizi Fikir Panosu’na yükleyin.', 190),
       sonrakiEtiket: sn ? 'SONRAKİ DERS' : 'SONRAKİ ADIM',
       sonraki: sn ? A.blokKisa(sn) + ' · ' + A.egtAd(sn.egitmen) + ' · ' + A.blokEtiket(sn) : 'Ölçme-değerlendirme sınavı ve Kurs Belgesi (tarih kurs yönetimince duyurulur)',
-      plan: { bas: A.sDk(b.bit) - 5, bit: A.sDk(b.bit) },
-      not: ['▸ Ürünlerin Fikir Panosu’na yüklendiğini kontrol edin.', sn ? 'Sonraki ders: ' + A.blokKisa(sn) + ' – ' + A.egtAd(sn.egitmen) + ' (' + A.blokEtiket(sn) + ').' : 'Bu, şubenin son dersi: eylem planlarını toplayın, sınav ve Kurs Belgesi bilgisini verin.', '▸ Bloğu kılavuzda “Tamamlandı” olarak işaretleyin.'] });
+      plan: { bas: A.sDk(b.bit) - 5, bit: A.sDk(b.bit) }, amac: 'Ürünleri toplamak, sonraki adımı duyurmak ve bloğu tamamlandı olarak işaretlemek.',
+      not: ['Teşekkür ederim. Bugünkü ürünlerinizi Fikir Panosu’na yüklemeyi unutmayın.', '▸ Ürünlerin Fikir Panosu’na yüklendiğini kontrol edin.', sn ? 'Sonraki ders: ' + A.blokKisa(sn) + ' – ' + A.egtAd(sn.egitmen) + ' (' + A.blokEtiket(sn) + ').' : 'Bu, şubenin son dersi: eylem planlarını toplayın, sınav ve Kurs Belgesi bilgisini verin.', '▸ Bloğu kılavuzda “Tamamlandı” olarak işaretleyin.'] });
     return sl;
   }
   function tekDersDestesi(s) {
     var md = A.MOD[s.modul] || { id: s.modul, kisa: '' }, ab = md.id + ' · ' + md.kisa, sure = s.dk || (s.sure || 1) * 50;
     var sl = [{ tur: 'kapak', baslik: s.baslik, no: modNo(s.modul), kategori: s.gun ? s.gun + '. GÜN · ' + A.dersNo(s) + '. DERS' : md.id + ' · ÇİZELGEYE ÖZEL DERS',
-      alt: md.kisa + ' · ' + sure + ' dakika', egitmen: '', bilgi: '', altBilgi: ab, not: ['ℹ ' + duz(s.ozet)] },
-      { tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl('d/' + s.id, '', odaEk()), altBilgi: ab, not: ['▸ Herkes sayfayı açana kadar bekleyin.'] }];
+      alt: md.kisa + ' · ' + sure + ' dakika', egitmen: '', bilgi: '', altBilgi: ab, amac: 'Kendinizi tanıtmak ve dersin konusunu duyurmak.', not: ['Hoş geldiniz. Bugün “' + s.baslik + '” konusunda birlikteyiz.', 'ℹ ' + duz(s.ozet)] },
+      { tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl('d/' + s.id, '', odaEk()), altBilgi: ab, amac: 'Herkesin katılımcı sayfasını telefonundan açması.',
+        not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun; sayfa sunumu kendiliğinden izleyecek.', '▸ Herkes sayfayı açana kadar bekleyin.'] }];
     sl = sl.concat(dersDestesi(s, { no: '01', olcek: 1, sure: sure, basDk: null, altBilgi: ab }).slice(1));
     var son = null; if (s.gun) { var t = A.TUM_SAATLER; son = t[t.indexOf(s) + 1] || null; }
     sl.push({ tur: 'kapanis', baslik: 'Kapanış', etiket: 'DERS TAMAMLANDI', gorev: kisalt(urun(s) || 'Ürünlerinizi Fikir Panosu’na yükleyin.', 190), sonrakiEtiket: 'SONRAKİ DERS',
-      sonraki: son ? son.gun + '. Gün · ' + A.dersNo(son) + '. ders · ' + son.baslik : '—', altBilgi: ab, not: ['▸ Ürünlerin Fikir Panosu’na yüklendiğini kontrol edin.'] });
+      sonraki: son ? son.gun + '. Gün · ' + A.dersNo(son) + '. ders · ' + son.baslik : '—', altBilgi: ab, amac: 'Ürünleri toplamak ve sonraki dersi duyurmak.',
+      not: ['Teşekkür ederim. Ürünlerinizi Fikir Panosu’na yüklemeyi unutmayın.', '▸ Ürünlerin Fikir Panosu’na yüklendiğini kontrol edin.'] });
     return sl;
   }
 
@@ -210,6 +297,10 @@
     return '<div class="sl-satirlar" data-sigdir="16">' + liste.map(function (r, i) {
       return '<div class="sl-satir"><b>' + iki(i) + '</b><div><strong>' + esc(r[0]) + '</strong>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</div>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>';
     }).join('') + '</div>';
+  }
+  function asamaYolu(sl, sinif) {
+    var t = sl.tumAsama || [];
+    return t.length > 1 ? '<div class="' + sinif + '">' + t.map(function (a, k) { return '<span class="' + (k + 1 === sl.no ? 'simdi' : k + 1 < sl.no ? 'bitti' : '') + '"><b>' + (k + 1 < sl.no ? '✓' : k + 1) + '</b><em>' + esc(a) + '</em></span>'; }).join('') + '</div>' : '';
   }
   function panelT(alanlar) {
     return '<aside class="sl-panel sl-kol">' + alanlar.filter(function (a) { return a[1]; }).map(function (a) {
@@ -247,7 +338,7 @@
           (sl.egitmen ? '<div class="slk-etiket">EĞİTMEN</div><div class="slk-ad">' + esc(sl.egitmen) + '</div>' : '') + (sl.bilgi ? '<div class="slk-bilgi">' + esc(sl.bilgi) + '</div>' : '') +
           '</div><div class="slk-sag">' + logolar(false) + '</div></div>';
       case 'bolum':
-        return '<div class="sl sl-koyu sl-bolum"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slb-ic"><b class="slb-no">' + esc(sl.no) + '</b><h1 data-sigdir="48">' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p></div>' +
+        return '<div class="sl sl-koyu sl-bolum"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slb-ic"><b class="slb-no">' + esc(sl.no) + '</b><h1 data-sigdir="48">' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="slb-ozet">' + esc(sl.ozet) + '</p>' : '') + '</div>' +
           '<div class="sl-koyu-alt">' + logolar(true) + '</div><i class="sl-serit-alt"></i></div>';
       case 'kapanis':
         return '<div class="sl sl-koyu sl-kapanis"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slc-ic"><div class="sl-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1><div class="slc-kutular">' +
@@ -266,8 +357,9 @@
         }).join('') + '</div>', sl, 'sl-akis', i, n);
       case 'asama':
         return acik('<div class="sl-iki"><div class="sl-asama sl-kol"><b class="sl-asama-no">' + sl.no + '</b><div class="sl-asama-ic"><p data-sigdir="18">' + sl.metin + '</p>' +
-          (sl.uyg ? '<div class="sl-asama-sonra">▶ Araçlar, uygulama adımları ve hazır istemler sonraki slaytlarda · katılımcı sayfanızda da var</div>' : '') + '</div></div>' +
-          panelT([['SÜRE', sl.sure, 'buyuk'], ['SAAT', sl.saat], ['ARAÇ', sl.arac]]) + '</div>', sl, '', i, n);
+          ((sl.icinde || []).length ? '<div class="sl-asama-icinde"><div class="sl-etiket">BU BÖLÜMDE</div><ul>' + sl.icinde.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
+          (sl.uyg ? '<div class="sl-asama-sonra">▶ Araçlar, uygulama adımları ve hazır istemler katılımcı sayfanızda da var</div>' : '') + '</div></div>' +
+          panelT([['SÜRE', sl.sure, 'buyuk'], ['SAAT', sl.saat], ['ARAÇ', sl.arac]]) + '</div>' + asamaYolu(sl, 'sl-asama-yol'), sl, 'sl-asama-sl', i, n);
       case 'araclar':
         return acik('<div class="sl-iki"><div class="sl-kol sl-arac-liste" data-sigdir="13">' +
           sl.araclar.map(function (a) { return '<div class="sl-arac"><strong>' + esc(a.ad) + '</strong><span>' + esc(a.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span></div>'; }).join('') +
@@ -302,7 +394,7 @@
           (sl.egitmen ? '<div class="mk-etiket">EĞİTMEN</div><strong class="mk-ad">' + esc(sl.egitmen) + '</strong>' : '') + (sl.bilgi ? '<p class="mk-soluk">' + esc(sl.bilgi) + '</p>' : '') +
           '<div class="mk-logolar"><img src="assets/logo/marifet-koyu.png" alt="MARİFET"><img src="assets/logo/meb-dogm-koyu.png" alt="MEB"></div></article>';
       case 'bolum':
-        return '<article class="mk mk-koyu mk-bolum"><b class="mk-buyuk-no">' + esc(sl.no) + '</b><h1>' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p></article>';
+        return '<article class="mk mk-koyu mk-bolum"><b class="mk-buyuk-no">' + esc(sl.no) + '</b><h1>' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="mk-soluk">' + esc(sl.ozet) + '</p>' : '') + '</article>';
       case 'kapanis':
         return '<article class="mk mk-koyu mk-kapanis"><div class="mk-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1>' +
           '<div class="mk-kutu"><div class="mk-etiket">GÖREV</div><p>' + esc(sl.gorev) + '</p></div><div class="mk-kutu"><div class="mk-etiket">' + esc(sl.sonrakiEtiket) + '</div><p>' + esc(sl.sonraki) + '</p></div></article>';
@@ -320,7 +412,8 @@
         h = '<ol class="mk-akis">' + sl.asamalar.map(function (x, k) { return '<li><b class="' + (k % 2 ? 'teal' : '') + '">' + (k + 1) + '</b><div><strong>' + esc(x.ad) + '</strong><small>' + x.a + '–' + x.b + '. dk' + (x.saat ? ' · ' + x.saat : '') + '</small></div></li>'; }).join('') + '</ol>';
         break;
       case 'asama':
-        h = '<div class="mk-asama"><b>' + sl.no + '</b><p>' + sl.metin + '</p></div><div class="mk-cipler"><span>⏱ ' + esc(sl.sure) + '</span>' + (sl.saat ? '<span>🕘 ' + esc(sl.saat) + '</span>' : '') + (sl.arac ? '<span>🧰 ' + esc(sl.arac) + '</span>' : '') + '</div>';
+        h = '<div class="mk-asama"><b>' + sl.no + '</b><p>' + sl.metin + '</p></div><div class="mk-cipler"><span>⏱ ' + esc(sl.sure) + '</span>' + (sl.saat ? '<span>🕘 ' + esc(sl.saat) + '</span>' : '') + (sl.arac ? '<span>🧰 ' + esc(sl.arac) + '</span>' : '') + '</div>' +
+          ((sl.icinde || []).length ? '<div class="mk-panel"><div class="mk-etiket">BU BÖLÜMDE</div><ul class="mk-madde">' + sl.icinde.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') + asamaYolu(sl, 'mk-asama-yol');
         break;
       case 'araclar':
         h = (sl.araclar.length ? '<div class="mk-alt-baslik">Araçlar</div><div class="mk-baglantilar">' + sl.araclar.map(function (a) { return '<a class="mk-baglanti" href="' + esc(a.url) + '" target="_blank" rel="noopener"><strong>' + esc(a.ad) + ' ↗</strong><small>' + esc(a.aciklama) + '</small></a>'; }).join('') + '</div>' : '') +
@@ -711,20 +804,24 @@
     var bt = $('#snAcikBtn', KOK);
     if (bt) { bt.hidden = false; bt.textContent = ac ? '🟢 Katılımcılara açık' : '🔒 Katılımcılara aç'; bt.setAttribute('data-sn', ac ? 'bilgi-acik' : 'ders-ac'); bt.classList.toggle('birincil', !ac); }
   }
+  /* Kılavuz kartı (yalnız eğitmen): 🎯 Amaç → sırayla Söyleyin / Yapın / Sorun → kısa bilgi */
   function notHtml(s) {
+    var no = 0, bilgi = [], pin = [];
+    function satirH(t, ad, ic) { return '<div class="kv-satir kv-' + t + '"><b class="kv-no">' + no + '</b><div class="kv-ic"><span class="kv-tur">' + ad + '</span>' + ic + '</div></div>'; }
+    var amac = s.amac || s.bolumCip ? '<div class="kv-amac"><div class="kv-amac-ust"><span>🎯 AMAÇ</span>' + (s.bolumCip ? '<em>' + esc(s.bolumCip) + '</em>' : '') + '</div>' + (s.amac ? '<p>' + esc(s.amac) + '</p>' : '') + (s.mesaj ? '<p class="kv-mesaj">💡 <b>Ana mesaj:</b> ' + esc(s.mesaj) + '</p>' : '') + '</div>' : '';
     var satir = (s.not || []).map(function (x) {
-      if (/^—.*—$/.test(x)) return '<h4>' + esc(x.replace(/—/g, '').trim()) + '</h4>';
-      if (/^ℹ /.test(x)) return '<p class="sn-bilgi">' + esc(x.slice(2)) + '</p>';
-      if (/^❓/.test(x)) { var qc = x.slice(1).split('⟶'); return '<p class="sn-soru"><span>SORUN</span>“' + esc(qc[0]) + '”' + (qc[1] ? '<em><b>Beklenen cevap:</b> ' + esc(qc[1]) + '</em>' : '') + '</p>'; }
-      if (/^▸/.test(x)) return '<p class="sn-eylem"><span>YAPIN</span>' + esc(x.replace(/^▸\s*/, '')) + '</p>';
-      if (/\?\s*["”’]?$/.test(x)) return '<p class="sn-soru"><span>SORUN</span>“' + esc(x) + '”</p>';
-      return '<p class="sn-soz"><span>SÖYLEYİN</span>“' + esc(x) + '”</p>';
+      if (/^—.*—$/.test(x)) return '<h4 class="kv-ara">' + esc(x.replace(/—/g, '').trim()) + '</h4>';
+      if (/^ℹ /.test(x)) { bilgi.push(x.slice(2)); return ''; }
+      if (/^📌 /.test(x)) { pin.push(x.replace(/^📌 /, '')); return ''; }
+      no++;
+      if (/^❓/.test(x)) { var qc = x.slice(1).split('⟶'); return satirH('sor', 'SORUN', '“' + esc(qc[0]) + '”' + (qc[1] ? '<em><b>Beklenen cevap:</b> ' + esc(qc[1]) + '</em>' : '')); }
+      if (/^▸/.test(x)) return satirH('yap', 'YAPIN', esc(x.replace(/^▸\s*/, '')));
+      if (/\?\s*["”’]?$/.test(x)) return satirH('sor', 'SORUN', '“' + esc(x) + '”');
+      return satirH('soyle', 'SÖYLEYİN', '“' + esc(x) + '”');
     }).join('');
-    var ek = '';
-    if (s.tur === 'istem' || s.tur === 'kod') ek = '<div class="sn-not-ek"><div class="sn-kilavuz-etiket">TAHTADAKİ ' + (s.tur === 'kod' ? 'KOD' : 'İSTEM') + '</div><pre>' + esc(String(s.metin).slice(0, 1500)) + '</pre></div>';
-    if (s.tur === 'uygulama') ek = '<div class="sn-not-ek"><div class="sn-kilavuz-etiket">TAHTADAKİ ADIMLAR</div><ol start="' + (s.bas + 1) + '">' + s.adimlar.map(function (a) { return '<li>' + esc(duz(a)) + '</li>'; }).join('') + '</ol></div>';
-    if (s.tur === 'etkinlik') ek = etkKilavuz(s);
-    if (s.tur === 'araclar') ek = '<div class="sn-not-ek"><div class="sn-kilavuz-etiket">ARAÇLAR VE DOSYALAR</div><ul>' + s.araclar.map(function (a) { return '<li>' + esc(a.ad) + ' – <small>' + esc(a.url) + '</small></li>'; }).join('') + s.dosyalar.map(function (d) { return '<li>' + esc(d.ad) + '</li>'; }).join('') + '</ul></div>';
+    satir = amac + (satir ? '<div class="kv-akis"><div class="kv-baslik">SIRAYLA</div>' + satir + '</div>' : '') + bilgi.map(function (x) { return '<p class="kv-bilgi">ℹ ' + esc(x) + '</p>'; }).join('') +
+      (pin.length ? '<details class="kv-notlar"><summary>📌 Eğitmen notları (' + pin.length + ') · hazırlık, doğru bilgiler, B planı</summary><ul>' + pin.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '');
+    var ek = s.tur === 'etkinlik' ? etkKilavuz(s) : ''; // slaydın kendisi solda görünür; kılavuzda tekrar edilmez
     return (satir || '<p class="sn-bos">Bu slayt için not yok.</p>') + ek + tamamDugmesi(s);
   }
   /* Ders tamamlama (ortak kurs durumu): ders sonu sorularında ve kapanışta büyük düğme */
