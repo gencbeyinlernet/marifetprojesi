@@ -42,9 +42,9 @@
     if (!window.fetch) { cb(null); return; }
     fetch(yol).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DOSYA[yol] = t; cb(t); }).catch(function () { cb(null); });
   }
-  function canliUrl(anahtar, sube) {
+  function canliUrl(anahtar, sube, e) {
     var u = new URL('katilimci.html', location.href);
-    u.search = ''; if (sube) u.searchParams.set('sube', sube);
+    u.search = ''; if (sube) u.searchParams.set('sube', sube); if (e) u.searchParams.set('e', e);
     u.hash = '#/canli/' + anahtar;
     return u.href;
   }
@@ -185,7 +185,7 @@
     var md = A.MOD[s.modul] || { id: s.modul, kisa: '' }, ab = md.id + ' · ' + md.kisa, sure = s.dk || (s.sure || 1) * 50;
     var sl = [{ tur: 'kapak', baslik: s.baslik, no: modNo(s.modul), kategori: s.gun ? s.gun + '. GÜN · ' + A.dersNo(s) + '. DERS' : md.id + ' · ÇİZELGEYE ÖZEL DERS',
       alt: md.kisa + ' · ' + sure + ' dakika', egitmen: '', bilgi: '', altBilgi: ab, not: ['ℹ ' + duz(s.ozet)] },
-      { tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl('d/' + s.id), altBilgi: ab, not: ['▸ Herkes sayfayı açana kadar bekleyin.'] }];
+      { tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl('d/' + s.id, '', odaEk()), altBilgi: ab, not: ['▸ Herkes sayfayı açana kadar bekleyin.'] }];
     sl = sl.concat(dersDestesi(s, { no: '01', olcek: 1, sure: sure, basDk: null, altBilgi: ab }).slice(1));
     var son = null; if (s.gun) { var t = A.TUM_SAATLER; son = t[t.indexOf(s) + 1] || null; }
     sl.push({ tur: 'kapanis', baslik: 'Kapanış', etiket: 'DERS TAMAMLANDI', gorev: kisalt(urun(s) || 'Ürünlerinizi Fikir Panosu’na yükleyin.', 190), sonrakiEtiket: 'SONRAKİ DERS',
@@ -525,7 +525,18 @@
   /* =====================================================================
      CANLI BAĞLANTI (imzalı konum mesajları)
      ===================================================================== */
-  function yetkili() { return !A.KAT && !!A.kontrol(); }
+  /* Aynı anda birden çok eğitmen: Her blok kendi şubesinin odasıdır (blok kimliği şubeyi içerir).
+     Başka eğitmenin bloğu açılırsa cihaz ÖNİZLEME'dedir: bağlanmaz, o şubenin tahtasını ve katılımcılarını etkilemez.
+     Yerine derse giren eğitmen "Bu dersi ben yürütüyorum" onayıyla yönetimi alır (bu cihazda hatırlanır). */
+  function odaEk() {
+    if (A.KAT) { try { var v = new URLSearchParams(location.search).get('e') || ''; return /^[a-z0-9-]{1,40}$/.test(v) ? v : ''; } catch (e) { return ''; } }
+    return A.egitmen() || '';
+  }
+  function yerineAnahtar() { return 'marifet:yerine:' + S.blokId + ':' + (A.egitmen() || '-'); }
+  function yerineMi() { if (S.yerine) return true; try { return localStorage.getItem(yerineAnahtar()) === '1'; } catch (e) { return false; } }
+  function sahip() { if (!S.blokId) return true; var b = A.BLOK[S.blokId]; return !!b && !!A.egitmen() && b.egitmen === A.egitmen(); }
+  function onizleme() { return !A.KAT && !!S.blokId && !sahip() && !yerineMi(); }
+  function yetkili() { return !A.KAT && !!A.kontrol() && !onizleme(); }
   function imzala(i, z) { return A.sha256(A.kontrol() + '|' + S.oda + '|' + i + '|' + z); }
   function konumGonder(cevap) {
     if (!S.bag || !yetkili() || S.mod === 'canli') return;
@@ -566,7 +577,7 @@
     if (S.bag) S.bag.kapat();
     S.oda = A.sha256('oda|' + S.anahtar).slice(0, 16);
     S.kid = etkKimlik(); S.etk = etkDepoAl();
-    if (!window.MarifetCanli) { S.bag = null; return; }
+    if (!window.MarifetCanli || onizleme()) { S.bag = null; return; } // önizleme: hiçbir odaya bağlanmaz
     S.bag = window.MarifetCanli.baglan(S.oda, { rol: S.mod, ntfyYedek: S.mod === 'canli' }, mesaj, function (d) {
       var once = S.ag.ag; S.ag = d;
       if (d.ag && !once && S.bag) S.bag.gonder({ tip: 'kim', rol: S.mod }, false);
@@ -577,6 +588,7 @@
   function durumCiz() {
     if (!KOK) return;
     var el = $('#snDurum'); if (!el) return;
+    if (onizleme()) { el.innerHTML = '<span class="sn-nokta gri"></span>👁 Önizleme · bağlı değil'; return; }
     var t = Date.now(), ag = S.ag && S.ag.ag;
     var tahtaVar = t - S.tahtaGor < 180000, yonetVar = t - S.yonetGor < 180000;
     if (S.mod === 'yonet') el.innerHTML = '<span class="sn-nokta ' + (tahtaVar ? 'yesil' : (ag ? 'sari' : 'gri')) + '"></span>' + (tahtaVar ? 'Tahta bağlı' : (ag ? 'Tahta bekleniyor' : 'Bağlanıyor…'));
@@ -687,6 +699,13 @@
     if (!KOK || !S.blokId || A.KAT) return;
     var ac = blokAcik(), tam = A.durumBit(S.blokId), b = A.BLOK[S.blokId];
     var el = $('#snAcik', KOK);
+    if (onizleme()) {
+      var oz = '👁 <b>Önizleme.</b> Bu blok ' + esc(A.egtAd(b.egitmen)) + ' eğitmeninin (' + esc(b.sube) + ' Şubesi). Bu ekran o şubenin tahtasını ve katılımcılarını <b>etkilemez</b>.';
+      if (el) el.innerHTML = '<div class="sn-acik-kapali sn-onizleme"><span>' + oz + '</span><button class="sn-btn" data-sn="yerine">Bu dersi ben yürütüyorum</button></div>';
+      var bo = $('#snAcikBtn', KOK);
+      if (bo) { bo.hidden = false; bo.textContent = '👁 Önizleme'; bo.setAttribute('data-sn', 'yerine'); bo.classList.remove('birincil'); }
+      return;
+    }
     if (el) el.innerHTML = !ac ? '<div class="sn-acik-kapali"><span>🔒 <b>Katılımcılara kapalı.</b> ' + esc(b.sube) + ' Şubesi bu dersi henüz göremez.</span><button class="sn-btn birincil" data-sn="ders-ac">▶ Dersi başlat · katılımcılara aç</button></div>'
       : '<div class="sn-acik-acik"><span>🟢 <b>Ders açık</b> · ' + esc(b.sube) + ' Şubesi izliyor</span>' + (tam ? '<small>✓ işlendi</small>' : '<button class="sn-btn" data-sn="ders-kapat">Kapat</button>') + '</div>';
     var bt = $('#snAcikBtn', KOK);
@@ -816,10 +835,17 @@
       if (!w) A.bildir('Açılır pencere engellendi: tarayıcıda bu siteye izin verin.');
       $('#snMenu', KOK).hidden = true;
     }
+    else if (k === 'yerine') {
+      var yb = A.BLOK[S.blokId]; if (!yb || !onizleme()) return;
+      if (!confirm(yb.sube + ' Şubesinin bu dersini ' + A.egtAd(yb.egitmen) + ' yerine siz mi yürütüyorsunuz?\n\nOnaylarsanız bu cihaz ' + yb.sube + ' Şubesinin tahtasını ve katılımcı ekranlarını yönetir. Derse girmiyorsanız İptal’e basın.')) return;
+      S.yerine = true; try { localStorage.setItem(yerineAnahtar(), '1'); } catch (x) {}
+      baglantiKur(); acikCiz(); durumCiz(); otoAc(); A.bildir(yb.sube + ' Şubesi: dersi siz yönetiyorsunuz');
+    }
     else if (k === 'ders-ac') dersiAc(true);
-    else if (k === 'ders-kapat') { if (confirm('Ders katılımcılara kapatılsın mı? Katılımcı ekranları kilitlenir.') && A.acikYaz(S.blokId, false)) A.bildir('Ders katılımcılara kapatıldı'); acikCiz(); }
+    else if (k === 'ders-kapat') { if (!yetkili()) return; if (confirm('Ders katılımcılara kapatılsın mı? Katılımcı ekranları kilitlenir.') && A.acikYaz(S.blokId, false)) A.bildir('Ders katılımcılara kapatıldı'); acikCiz(); }
     else if (k === 'bilgi-acik') A.bildir('Bu ders katılımcılara açık');
     else if (/^tamam-/.test(k)) {
+      if (!yetkili()) { A.bildir('Önizlemede işaretlenemez'); return; }
       var bit = A.durumBit(S.blokId), yeni;
       if (k === 'tamam-3') yeni = 3; else if (k === 'tamam-0') yeni = 0;
       else { var db = k === 'tamam-ders-1' ? 1 : 2; yeni = bit & db ? bit & ~db : bit | db; }
@@ -909,7 +935,7 @@
         (sr ? '<div class="sa-siradaki"><div class="sa-etiket">SIRADAKİ DERSİNİZ · ' + esc(A.blokEtiket(sr)).toLocaleUpperCase('tr') + '</div><h2>' + esc(sr.konu) + '</h2><p>' + esc(sr.sube) + ' Şubesi' + (sr.toplam > 1 ? ' · ' + sr.sira + '. blok / ' + sr.toplam : '') + ' · 90 dakika</p>' +
           '<a class="sa-baslat" href="#/sunum/' + sr.id + '">▶ Sunumu başlat</a></div>' : '<div class="sa-siradaki"><h2>Tüm dersleriniz tamamlandı.</h2></div>') +
         '<details class="sa-diger"><summary>Diğer derslerim (' + l.length + ')</summary>' + liste + '</details>' +
-        '<div class="sa-alt"><button class="sa-kucuk" data-sa="tam">⛶ Tam ekran</button><a class="sa-kucuk" href="#/benim">🗂️ Hazırlık ve program</a><button class="sa-kucuk" data-sa="cikis">Çıkış</button></div></section>' +
+        '<div class="sa-alt"><button class="sa-kucuk" data-sa="tam">⛶ Tam ekran</button><a class="sa-kucuk" href="#/benim">🗂️ Hazırlık ve program</a><a class="sa-kucuk" href="#/egitmen-sec">👤 Siz değil misiniz? Eğitmen değiştir</a><button class="sa-kucuk" data-sa="cikis">Çıkış</button></div></section>' +
         '<aside class="sa-sag"><img class="sa-l-marifet" src="assets/logo/marifet.png" alt="MARİFET"><img class="sa-l-meb" src="assets/logo/meb-dogm.png" alt="MEB Din Öğretimi Genel Müdürlüğü">' +
         '<div class="sa-qr"><div class="sa-etiket">KILAVUZ TELEFONUNUZDA</div>' + A.qrSvg(kilavuzUrl.href) + '<p>Telefonunuzla okutun; giriş yapıp <strong>📱 Kılavuz</strong>’u seçin. Telefonda İleri dedikçe tahta ilerler.</p></div></aside></div>';
     } else {
@@ -948,7 +974,8 @@
       var yol = '#/' + mod + '/';
       if (p[1] === 'd') {
         var s = A.dersAl(p[2]); if (!s) return false;
-        deste = tekDersDestesi(s); anahtar = 'ders:' + s.id; taban = yol + 'd/' + s.id; qr = canliUrl('d/' + s.id);
+        var ek = odaEk(); // tek ders sunumu: her eğitmenin kendi odası (aynı dersi aynı anda anlatan eğitmenler karışmaz)
+        deste = tekDersDestesi(s); anahtar = 'ders:' + s.id + (ek ? '|' + ek : ''); taban = yol + 'd/' + s.id; qr = canliUrl('d/' + s.id, '', ek);
         ad = s.baslik; altAd = (A.MOD[s.modul] ? A.MOD[s.modul].kisa : '') + (s.gun ? ' · ' + s.gun + '. Gün' : '');
         donus = s.gun ? '#/gun/' + s.gun + '/' + s.id : '#/ders/' + s.id;
         if (/^\d+$/.test(p[3] || '')) basla = +p[3] - 1;
@@ -964,6 +991,7 @@
       S.taban = taban; S.donus = donus;
       if (ayni) { git(basla, false); return true; }
       if (KOK) kapat();
+      S.yerine = false;
       S.mod = mod; S.anahtar = anahtar; S.ad = ad; S.altAd = altAd; S.tarih = tarih; S.qrUrl = qr; S.blokId = p[1] === 'd' ? null : S.blokIdYeni;
       S.deste = deste; S.i = Math.max(0, Math.min(deste.length - 1, basla));
       S.sonZ = {}; S.sonYerel = 0; S.sonCevap = 0; S.tahtaGor = 0; S.yonetGor = 0; S.canliGor = 0; S.canliI = S.i; S.takip = true; S.ag = { ag: false };

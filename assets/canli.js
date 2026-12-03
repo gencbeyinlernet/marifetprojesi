@@ -119,12 +119,12 @@
     var sayac = 0;
     return {
       kimlik: kimlik,
-      gonder: function (m, sakla, kanal) {
+      gonder: function (m, sakla, kanalAdi) {
         m.oda = oda; m.kim = kimlik; m.id = kimlik + '-' + (++sayac); m.t = Date.now();
         var metin = JSON.stringify(m);
-        try { if (kanal) kanal.postMessage(metin); } catch (e) {}
+        try { if (kanal) kanal.postMessage(metin); } catch (e) {} // aynı bilgisayardaki pencereler (oda kimliğiyle süzülür)
         try { localStorage.setItem('marifet-canli', metin); } catch (e) {}
-        tasiyicilar.forEach(function (t) { t.yayinla(metin, sakla, kanal); });
+        tasiyicilar.forEach(function (t) { t.yayinla(metin, sakla, kanalAdi); });
       },
       durum: ozet,
       kapat: function () {

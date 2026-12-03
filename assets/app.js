@@ -202,6 +202,11 @@
     if (!window.MarifetDurum || !window.MarifetDurum.yaz(id, yeni)) { bildir('Dersi açmak için eğitmen girişi gerekir'); return false; }
     durumdanTamam(); ARAMA_DIZIN = null; return true;
   }
+  /* Başka eğitmenin bloğunu (başka şube) işaretlemeden önce onay: aynı anda çalışan eğitmenler birbirinin dersini yanlışlıkla açıp kapatmasın */
+  function sahipOnay(id) {
+    var b = BLOK[id]; if (!b || (secEgitmen && b.egitmen === secEgitmen)) return true;
+    return confirm('Bu blok ' + egtAd(b.egitmen) + ' eğitmeninin (' + b.sube + ' Şubesi).\nDeğişiklik ' + b.sube + ' Şubesinin katılımcılarını etkiler. Yerine derse giriyorsanız Tamam’a basın.');
+  }
   function durumdanTamam() { blokTamam = {}; BLOKLAR.forEach(function (b) { if (durumBit(b.id) === 3) blokTamam[b.id] = true; }); }
   function durumIsaret(id) { var bt = durumBit(id); return bt === 3 ? '<span class="durum-rozet tamam" title="Tamamlandı">✓</span>' : bt ? '<span class="durum-rozet yarim" title="' + (bt === 1 ? '1. ders' : '2. ders') + ' tamamlandı">◐</span>' : ''; }
   function durumYaz(id, bit) {
@@ -1278,6 +1283,7 @@
     if (t.matches('[data-hz]')) depo.yaz(t.getAttribute('data-hz'), t.checked);
     if (t.matches('[data-ders-tamam]')) {
       var dp = t.getAttribute('data-ders-tamam').split(':'), dbit = +dp[1] === 1 ? 1 : 2, eski = durumBit(dp[0]);
+      if (!sahipOnay(dp[0])) { t.checked = !t.checked; return; }
       var yeni = t.checked ? (eski | dbit) : (eski & ~dbit);
       if (!durumYaz(dp[0], yeni)) { t.checked = !t.checked; return; }
       bildir(t.checked ? dp[0].split('-')[0] + ' Şubesi · ' + dbit + '. ders tamamlandı olarak işaretlendi; tüm eğitmenler görecek' : 'İşaret kaldırıldı');
@@ -1285,6 +1291,7 @@
     }
     if (t.matches('[data-blok-acik]')) {
       var ab = t.getAttribute('data-blok-acik');
+      if (!sahipOnay(ab)) { t.checked = !t.checked; return; }
       if (!acikYaz(ab, t.checked)) { t.checked = !t.checked; return; }
       bildir(t.checked ? ab.split('-')[0] + ' Şubesi: ders katılımcılara açıldı' : 'Ders katılımcılara kapatıldı');
       return;
