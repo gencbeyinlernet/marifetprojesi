@@ -52,34 +52,38 @@ Object.assign(window.KURS.konusma, {
   g2s3: [
     [
       '▸ Elma ve armut resimlerini gösterin.',
-      'Gruplar, size bir görev: Bir bilgisayara elmayı armuttan ayırmasını öğretecek kuralları yazın. İki dakikanız var.',
+      'Küçük bir çocuğa elmayı nasıl öğrettik? “Kırmızı, yuvarlak, saplı meyveye elma denir” diye kural mı ezberlettik? Hayır; ona bir sürü elma gösterdik.',
+      'Şimdi tersini deneyelim. Gruplar, bir bilgisayara elmayı armuttan ayırmasını öğretecek kuralları yazın. İki dakikanız var.',
       '▸ Kuralları okutun, sonra yeşil elma ve kırmızımsı armut resmini gösterin.',
-      'Kural “kırmızıysa elmadır” diyordu. Peki bu yeşil elma? Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralları biz yazmıyoruz; makineye yüzlerce örnek gösteriyoruz, kuralı o çıkarıyor.'
+      'Kural “kırmızıysa elmadır” diyordu. Peki bu yeşil elma? Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralı biz yazmıyoruz; makineye örnek gösteriyoruz, kuralı o çıkarıyor. Tıpkı çocuk gibi.'
     ],
     [
-      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Önce dört kavram: Özellik, modelin baktığı şey. Etiket, doğru cevap. Model, öğrenilmiş kural. Ve eğitim ile test verisi.',
-      'Üç öğrenme türü var: Denetimli öğrenmede etiketli veri var. Denetimsiz öğrenmede etiket yok, makine benzerleri gruplar. Pekiştirmeli öğrenmede ödül ve ceza ile deneme-yanılma var.',
-      'Problem türleri: Sınıflandırma kategori tahmin eder, spam mı değil mi. Regresyon sayı tahmin eder, ev fiyatı gibi. Kümeleme etiket olmadan gruplar.',
-      '▸ İşlem basamaklarını tahtaya yazın.',
-      'Makine öğrenmesinin işlem basamakları: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme ve kullanım. Bugün özellikle üçüncü basamağa, veri ön işlemeye odaklanacağız.'
+      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Üç kelimeyle başlayalım: ipucu, cevap, kural.',
+      'Karpuz alırken neye bakarsınız? Ağırlığına, kabuğunun rengine, vurunca çıkan sese. Bunlar ipucu; makine öğrenmesinde adı “özellik”. Karpuz olgun mu, değil mi? Bu doğru cevap; adı “etiket”. Yüzlerce karpuzdan çıkarılan “olgun karpuz böyle olur” bilgisi ise “model”.',
+      'Üç öğrenme türü var. Denetimli: cevap anahtarıyla test çözen öğrenci gibi; her örneğin doğru cevabı belli. Denetimsiz: çamaşırı renklerine göre ayırmak gibi; kimse grupların adını söylemiyor, benzerler bir araya geliyor. Pekiştirmeli: bisiklet sürmeyi düşe kalka öğrenmek gibi; deniyor, ödül ya da ceza alıyor.',
+      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sorusu sınıflandırma: Bu e-posta spam mı? “Kaç?” sorusu regresyon: Yarın kaç derece olacak? “Kimler benzer?” sorusu kümeleme.',
+      '▸ İşlem basamaklarını tahtaya yemek tarifi gibi yazın.',
+      'Basamaklar bir yemek tarifine benziyor: Ne pişireceğimize karar veririz, malzeme alırız, ayıklar ve yıkarız, pişiririz, tadına bakarız, sofraya koyarız. Makinedeki adları: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme, kullanım. Bugün “ayıklama ve yıkama” kısmına, yani veri ön işlemeye odaklanacağız.'
     ],
     [
-      '▸ Senaryo kartlarını dağıtın, tahtaya 4 sütun çizin.',
-      'On iki kart var. Her kartı doğru sütuna yerleştirin ve denetimli mi denetimsiz mi olduğunu yazın. Sekiz dakikanız var.',
+      '▸ Senaryo kartlarını dağıtın; tahtaya 4 sütun çizin: Hangisi? · Kaç? · Kimler benzer? · Deneyerek öğrenme.',
+      'On iki kart var. Her kart için kendinize sorun: Cevap bir ad mı, bir sayı mı, yoksa benzerleri gruplamak mı? Bir de denetimli mi, denetimsiz mi olduğunu yazın. Sekiz dakikanız var.',
       '▸ Cevap anahtarıyla karşılaştırın; en çok tartışılan kartı konuşun.',
-      'Sınıflandırma ile kümelemeyi en çok karıştırıyoruz. Farkı şu: Sınıflandırmada sınıfların adı önceden belli; kümelemede veri kendi benzerliğine göre gruplanıyor.'
+      'En çok sınıflandırma ile kümelemeyi karıştırıyoruz. Farkı şu: Spam kutusunda grupların adı baştan belli, spam ya da değil. Çamaşır ayırırken ise kimse ad vermiyor; benzerler kendiliğinden bir araya geliyor.'
     ],
     [
-      'Şimdi gerçek bir veri setine bakalım. Dosyalar bölümünden öğrenci çalışma alışkanlıkları veri setini indirin ve Google E-Tablolar’a aktarın. Bu veri gerçek değil, bu kurs için üretilmiş sentetik bir veri.',
-      'Önce sütunları tanıyalım: Hangisi özellik, hangisi etiket, hangisi yalnızca kimlik numarası?',
-      'Filtre oluşturun ve uyku saati, ödev oranı, ekran süresi sütunlarında boş hücreleri sayın. Kaç tane buldunuz?',
-      'Şimdi uyku saati sütununu sıralayın. Yirmi beş, otuz saat uyku! Bir günde 24 saat var. Sıfır saat uyku da mantıksız. Bunlar veri girişi hatası.',
-      'EĞERSAY ile sınıfları sayın: Kaç başarılı, kaç destek gerekli? Sınıflar dengeli mi?',
-      'Şimdi kararları verin ve veri temizleme günlüğüne yazın: Hatalı satırları ne yapacaksınız? Boş hücreleri ortalamayla mı dolduracaksınız, satırı mı sileceksiniz? Neden?',
-      'Bir de şunu düşünün: Modeli verinin tamamıyla eğitirsek, nasıl test edeceğiz? Bu yüzden veriyi genellikle yüzde seksen eğitim, yüzde yirmi test diye ayırırız.'
+      '▸ “Mini örnek” slaytını yansıtın.',
+      'Önce küçük bir tabloya bakalım; beş satır var. Bu tabloda üç sorun saklı. Bulabilir misiniz?',
+      '▸ Cevapları alın.',
+      'İkinci satırda uyku saati boş: eksik veri. Üçüncü satırda 25 saat uyku: Bir gün 24 saat, demek ki hatalı değer. Dördüncü satırda “başarılı” küçük harfle yazılmış: Bilgisayar bunu başka bir cevap sanabilir; buna tutarsız yazım diyoruz.',
+      'Şimdi aynı işi büyük tabloda yapalım. Dosyalar bölümünden öğrenci çalışma alışkanlıkları veri setini indirin ve E-Tablolar’a aktarın. Bu veri gerçek değil, kurs için üretilmiş kurgusal bir veri.',
+      'Filtre oluşturun ve uyku saati, ödev oranı, ekran süresi sütunlarında boş hücreleri sayın. Sonra uyku saati sütununu sıralayın: Mantıksız değerler var mı?',
+      'EĞERSAY ile sınıfları sayın: Kaç başarılı, kaç destek gerekli? Sayılar birbirine yakın mı? Çok farklıysa model kalabalık gruba kayar.',
+      'Kararlarınızı veri temizleme günlüğüne tek cümleyle yazın: “Uyku saati 25 olan satırı çıkardım, çünkü bir gün 24 saattir.” Sebze ayıklar gibi: çürüğü atıyoruz, eksiği tamamlıyoruz.',
+      'Son bir şey: Sınavda derste çözülen soruların aynısı sorulursa ezberleyen de tam puan alır. Model için de öyle; verinin yüzde sekseniyle çalıştırırız, yüzde yirmisini sınav için ayırırız.'
     ],
     [
-      'Bilgisayarcıların bir sözü var: “Çöp girerse çöp çıkar.” Model ne kadar iyi olursa olsun, verisi kirliyse sonucu da yanlış olur.',
+      'Bilgisayarcıların bir sözü var: “Çöp girerse çöp çıkar.” Bozuk malzemeyle iyi yemek olmaz; kirli veriyle de iyi model olmaz.',
       'Bugün yazdığınız kararları öğleden sonra Orange’da uygulayacağız. Şimdi Teachable Machine ile kendi modelimizi eğitmeye geçiyoruz.'
     ]
   ],
@@ -87,48 +91,51 @@ Object.assign(window.KURS.konusma, {
   g2s4: [
     [
       '▸ Teachable Machine’de canlı olarak 2 sınıflı model eğitin.',
-      'Bakın, iki sınıf oluşturuyorum: “el açık” ve “el kapalı”. Her birine 30 saniye kamerayla örnek veriyorum, “Eğit” diyorum. Ve iki dakikada çalışan bir yapay zekâ modelimiz var.',
-      'Kod yok, sunucu yok; eğitim tamamen bu tarayıcıda yapıldı.'
+      'Bakın, iki kutu açıyorum: “el açık” ve “el kapalı”. Her kutuya 30 saniye kamerayla örnek fotoğraf atıyorum, “Eğit” diyorum. İki dakikada çalışan bir yapay zekâ modelimiz var.',
+      'Hiç kural yazmadım; yalnızca örnek gösterdim. Kod yok, sunucu yok; eğitim bu tarayıcıda yapıldı.'
     ],
     [
       '▸ Her gruba atık nesneleri setini verin.',
-      'Sizin göreviniz bir “Atık Ayrıştırıcı” eğitmek. Dört sınıf: Kâğıt, Plastik, Metal ve Boş. Boş sınıfına yalnızca arka planı gösterin; bunun neden gerekli olduğunu sonra soracağım.',
-      'Her sınıfa 150 ile 300 arası görüntü verin. Nesneyi döndürün, yaklaştırın, uzaklaştırın. Çeşitlilik ne kadar fazlaysa model o kadar iyi olur.',
-      'Kameraya yüzünüzün girmemesine dikkat edin. Eğitirken tarayıcı sekmesini değiştirmeyin; eğitim yavaşlar.'
+      'Sizin göreviniz bir “Atık Ayrıştırıcı” eğitmek. Dört kutu: Kâğıt, Plastik, Metal ve Boş. Boş kutusuna yalnızca arka planı gösterin; “burada bir şey yok” cevabını da öğretmemiz gerekiyor.',
+      'Her kutuya 150 ile 300 arası fotoğraf. Nesneyi döndürün, yaklaştırın, uzaklaştırın. Çocuğa yalnız tek bir elmayı gösterseydik başka elmaları tanıyamazdı; çeşitlilik bu yüzden önemli.',
+      'Kameraya yüzünüzün girmemesine dikkat edin. Eğitirken tarayıcı sekmesini değiştirmeyin.'
     ],
     [
-      'Şimdi bilim insanı gibi deney yapıyoruz. Birinci deney: Plastik sınıfındaki örneklerin çoğunu silin, yirmi kadar bıraksanız ne olur? Yeniden eğitin ve görün.',
-      'İkinci deney: Arka planı değiştirin. Üçüncü deney: Gelişmiş ayarlardan epoch değerini 10 ve 100 yapın, grafiklere bakın.',
-      '“Under the hood” bölümünde sınıf bazında doğruluk ve karışıklık matrisini açın.'
+      'Şimdi üç basit deney. Birinci deney: Plastik kutusunda yirmi fotoğraf bırakın, gerisini silin, yeniden eğitin. Plastiği hâlâ tanıyor mu?',
+      'İkinci deney: Nesneyi başka renkte bir zeminde gösterin. Tahmin değişiyorsa model nesneye değil zemine bakıyordur.',
+      'Üçüncü deney: Gelişmiş ayarlardan epoch değerini 10 ve 100 yapın. Epoch, modelin bütün örneklere baştan sona kaç kez baktığı; kitabı kaç kez okuduğu gibi. Az okursa öğrenemez, çok fazla okursa ezberleyebilir.',
+      'Yanındaki iki ayar: Batch size, bir oturuşta kaç sayfa okuduğu; learning rate, her hatadan sonra ne kadar büyük düzeltme yaptığı. “Under the hood” bölümünde grafiklere bakın.'
     ],
     [
       'Modeliniz en çok neyi neyle karıştırdı? Neden?',
       '▸ 2–3 cevap alın.',
-      'Az örnek verdiğimiz sınıfı model zayıf tanıdı, değil mi? Gerçek hayatta da veri dengesizse model önyargılı olur. Yüz tanıma sistemlerindeki ünlü hatalar tam olarak buradan çıkar.',
-      'Projenizi Drive’a kaydedin; sonraki derste dışa aktaracağız.'
+      'Bir çocuğa 100 kedi, 3 köpek resmi gösterirseniz her hayvana “kedi” der. Az örnek verdiğimiz plastikte model de zorlandı. Gerçek hayatta buna veri önyargısı diyoruz; yüz tanıma sistemlerindeki bazı ünlü hatalar da buradan çıkar.',
+      'Projenizi Drive’a kaydedin; sonraki derste test edip dışa aktaracağız.'
     ]
   ],
 
   g2s5: [
     [
-      'Bir önceki derste modelinizi eğittiniz. Şimdi bilim insanı gibi test ediyoruz. Projenizi Drive’dan açın.',
-      'Eğitimde hiç kullanmadığınız yirmi yeni deneme yapın: farklı nesneler, farklı açılar, farklı ışık. Tabloya gerçek sınıfı ve modelin tahminini yazın.',
-      'Doğruluk, doğru tahmin sayısının toplam denemeye oranı. Teachable Machine’in kendi hesapladığı değerle sizin bulduğunuz aynı mı? Neden farklı olabilir?'
+      'Bir önceki derste modelinizi eğittiniz; şimdi ona sınav yapacağız. Projenizi Drive’dan açın.',
+      'Sınavın kuralı: Sorular, modelin çalışırken hiç görmediği nesneler ya da açılar olacak. Yirmi deneme yapın; tabloya “gerçekte ne” ve “model ne dedi” yazın.',
+      'Doğruluk basit: doğru sayısı bölü yirmi. On yedi doğru varsa yüzde seksen beş.',
+      '▸ “Karışıklık matrisini okuyalım” slaytını gösterin.',
+      'Karışıklık matrisi aslında “kim kimi karıştırdı” tablosu. Satırlar gerçekte ne olduğunu, sütunlar modelin ne dediğini gösteriyor. Bu örnekte model iki plastiğe “kâğıt” demiş. Çaprazdaki sayılar doğrular: altı artı beş artı altı, on yedi.'
     ],
     [
-      'Modeliniz en çok hangi iki sınıfı karıştırdı? O sınıflar için yeni örnekler toplayın: farklı açılar, farklı arka planlar. Sınıflardaki örnek sayılarını dengeleyin.',
-      'Yeniden eğitin ve aynı yirmi testi tekrarlayın. Doğruluk arttı mı? İşte makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir.'
+      'Modeliniz en çok hangi iki kutuyu karıştırdı? O kutulara yeni fotoğraflar ekleyin: farklı açılar, farklı zeminler. Kutulardaki fotoğraf sayılarını birbirine yaklaştırın.',
+      'Yeniden eğitin ve aynı yirmi soruyla tekrar sınayın. Not yükseldi mi? Makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir; tıpkı öğrencinin eksik konusunu tekrar çalışması gibi.'
     ],
     [
-      'Bir modeli eğitmek yetmez, başka yerde kullanabilmemiz gerekir. Programdaki ifadeyle: dışa aktarım.',
-      '“Export Model”e tıklayın, TensorFlow.js sekmesinde “Upload my model” deyin ve paylaşılabilir bağlantıyı kopyalayın.',
+      'Modeli eğitmek yetmez, başka yerde de kullanabilmeliyiz. Programdaki adıyla: dışa aktarım. Bir belgeyi bağlantıyla paylaşmak gibi düşünün.',
+      '“Export Model”e tıklayın, TensorFlow.js sekmesinde “Upload my model” deyin ve bağlantıyı kopyalayın.',
       '▸ Model Test Sayfası’nın bağlantısını yansıtın.',
-      'Bu sitedeki Model Test Sayfası’na bağlantıyı yapıştırın, kamerayı açın. Modeliniz artık Teachable Machine’in dışında, başka bir web sayfasında çalışıyor.',
-      'TensorFlow seçeneği modeli bilgisayarda Python ile kullanmak için; TensorFlow Lite ise telefon ya da küçük bir kart üzerinde çalıştırmak için.'
+      'Bu sitedeki Model Test Sayfası’na bağlantıyı yapıştırın, kamerayı açın. Modeliniz artık Teachable Machine’in dışında, başka bir sayfada çalışıyor.',
+      'Diğer iki seçenek: TensorFlow, modeli bilgisayarda Python ile kullanmak için; TensorFlow Lite ise telefona ya da küçük bir karta sığacak küçük sürüm.'
     ],
     [
-      'Bu modeli gerçek bir akıllı geri dönüşüm kutusuna dönüştürmek isteseydik neye ihtiyacımız olurdu?',
-      '▸ Cevapları tahtaya yazın: kamera, mikrodenetleyici, TensorFlow Lite modeli, kapağı açan motor, güç kaynağı.',
+      'Bu modeli gerçek bir akıllı geri dönüşüm kutusuna dönüştürseydik neye ihtiyacımız olurdu? Bir göz, bir beyin, bir el.',
+      '▸ Cevapları tahtaya yazın: kamera (göz), model ve mikrodenetleyici (beyin), kapağı çeviren motor (el), güç kaynağı.',
       'İşte bu bir STEM projesi. ML Problem Kanvası’nı bu fikirle doldurun.'
     ]
   ],
@@ -136,24 +143,26 @@ Object.assign(window.KURS.konusma, {
   g2s6: [
     [
       '▸ Orange’ı açıp boş kanvası yansıtın.',
-      'Programdaki konumuz: Orange ile veri görselleştirme. Orange’da kod yazmıyoruz; widget denen kutucukları birbirine bağlıyoruz. Veri soldan sağa akıyor.',
-      'Sabah E-Tablolar’da incelediğimiz sentetik veri setini kullanacağız.'
+      'Programdaki konumuz: Orange ile veri görselleştirme. Orange’da kod yazmıyoruz; kutucukları borularla birbirine bağlıyoruz. Veri, borudan akan su gibi soldan sağa akıyor: önce dosya, sonra temizlik, sonra grafik.',
+      'Sabah E-Tablolar’da incelediğimiz kurgusal veri setini kullanacağız.'
     ],
     [
-      'File widget’ını sürükleyin ve veri setini açın. File penceresinde “sonuc” satırının rolünü target yapın.',
-      'Feature Statistics’i bağlayın: Sabah E-Tablolar’da bulduğunuz eksik ve hatalı değerler burada da görünüyor mu?',
-      'Şimdi veri temizleme günlüğünüzdeki kararları uygulayın: Select Rows ile uyku saati 4 ile 12 arasındaki satırları alın; kaç satır kaldı? Sonra Impute ile diğer eksikleri ortalamayla doldurun.'
+      'File kutucuğunu sürükleyin ve veri setini açın. File penceresinde “sonuc” satırının rolünü target yapın; yani “doğru cevap bu sütun” diyoruz.',
+      'Feature Statistics’i bağlayın: Sabah bulduğunuz boş ve hatalı değerler burada da görünüyor mu?',
+      'Sabahki kararları uygulayın: Select Rows ile uyku saati 4 ile 12 arasındaki satırları alın; kaç satır kaldı? Sonra Impute ile kalan boşları ortalamayla doldurun.'
     ],
     [
-      'Dersin asıl konusu görselleştirme. Distributions’da çalışma saatini sonuca göre ayırın: Başarılı öğrencilerin dağılımı nerede yoğunlaşıyor?',
-      'Box Plot’ta ekran süresini sonuca göre karşılaştırın. Ortadaki çizgi medyan; iki grubun medyanı farklı mı?',
-      'Scatter Plot’ta çalışma saati ile ödev oranını çizin, renk sonuç olsun. “Find Informative Projections” düğmesine basın: Orange sizin için en çok bilgi veren ikiliyi arıyor.',
+      'Şimdi verinin resmini çekiyoruz. Üç grafik, üç soru.',
+      'Birinci grafik, Distributions. Sınıftaki ayakkabı numaralarını düşünün: Çoğu 38 ile 40 arasında toplanır. Burada da soruyoruz: Başarılı grubun çalışma saatleri nerede toplanmış?',
+      'İkinci grafik, Box Plot. İki sınıfın boylarını karşılaştırmak gibi. Ortadaki çizgi medyan: Herkesi boyuna göre dizince tam ortadaki kişi. İki grubun ekran süresi medyanı farklı mı?',
+      'Üçüncü grafik, Scatter Plot. Her nokta bir kayıt. Sıcaklık arttıkça dondurma satışı artıyor mu diye bakmak gibi; burada çalışma saati arttıkça ödev oranı da artıyor mu? “Find Informative Projections” düğmesine basın: Orange en çok bilgi veren ikiliyi sizin için arıyor.',
       '▸ Grupları dolaşın; her grafikte bir bulgu cümlesi yazdırın.'
     ],
     [
-      'Ekran süresi yüksek olanların sonucu daha düşük görünüyor. Peki ekran süresi başarıyı düşürüyor mu?',
+      'Yazın hem dondurma satışı artar hem güneş gözlüğü satışı. Dondurma güneş gözlüğü mü sattırıyor?',
       '▸ Kısa tartışma.',
-      'Bu bir ilişki, yani korelasyon. Neden-sonuç için deney gerekir; belki de araya başka bir değişken giriyor. Öğrencilerimize grafikten bu ayrımı yapmayı öğretmeliyiz.',
+      'Hayır; ikisinin ortak nedeni sıcak hava. Birlikte artmak, neden olmak demek değil. Buna korelasyon diyoruz.',
+      'Bizim grafikte de ekran süresi yüksek olanların sonucu daha düşük görünüyor. Bu da bir korelasyon; neden-sonuç için deney gerekir, araya uyku düzeni gibi başka bir etken girebilir. Öğrencilerimize grafikten bu ayrımı yapmayı öğretmeliyiz.',
       'İş akışınızı kaydedin; bir sonraki derste aynı veriyle karar ağacı kuracağız.'
     ]
   ],
@@ -161,21 +170,24 @@ Object.assign(window.KURS.konusma, {
   g2s7: [
     [
       '▸ Piknik tablosunu dağıtın.',
-      'On dört gün var; her gün pikniğe gidilip gidilmediği yazıyor. Tek bir soru sorma hakkınız olsa hangi soruyla bu günleri en iyi ayırırsınız? Hava mı, sıcaklık mı, nem mi, rüzgâr mı?',
-      'Kâğıda bir ağaç çizin: ilk soru en üstte, cevaplara göre dallar.'
+      '“Aklımdaki hayvanı bul” oyununu bilirsiniz. İlk soruyu akıllıca seçersiniz: “Uçar mı?” Bir soruda hayvanların yarısını elersiniz. Karar ağacı tam olarak böyle çalışır.',
+      'On dört gün var; her gün pikniğe gidilip gidilmediği yazıyor. Tek bir soru sorma hakkınız olsa hangisini sorardınız? Hava mı, sıcaklık mı, nem mi, rüzgâr mı?',
+      'Kâğıda bir ağaç çizin: ilk soru en üstte, cevaplara göre dallar, en uçta karar.'
     ],
     [
-      'Şimdi aynı veriyi Orange’a verin: File, Tree, Tree Viewer. Küçük veri için Tree ayarlarını ekrandaki gibi değiştirin.',
-      'Orange’ın ağacı sizin kâğıttaki ağacınızla aynı mı? Hangi sütun ağaçta hiç yok? Demek ki her özellik işe yaramıyor.'
+      'Şimdi aynı veriyi Orange’a verin: File, Tree, Tree Viewer. Veri küçük olduğu için Tree ayarlarını ekrandaki gibi değiştirin.',
+      'Orange’ın ağacı sizin kâğıttaki ağacınızla aynı mı? Hangi sütun ağaçta hiç yok? Demek ki her ipucu işe yaramıyor.'
     ],
     [
-      'Öğrenci veri setine dönün. Impute’tan sonra Tree ekleyin, derinliği 3 ile sınırlayın. En üstte hangi değişken var?',
-      'Modeli değerlendirmek için Test and Score’u bağlayın. Tree’nin yanına Logistic Regression’ı da ekleyin, on katlı çapraz doğrulama seçin. CA, kesinlik ve duyarlılık değerlerini yazın.',
+      'Öğrenci veri setine dönün. Impute’tan sonra Tree ekleyin, derinliği 3 ile sınırlayın; yani en fazla üç soru. En üstte hangi soru var?',
+      'Modelin karnesine bakalım: Test and Score’u bağlayın, Tree’nin yanına Logistic Regression’ı da ekleyin, on katlı çapraz doğrulama seçin. Çapraz doğrulama, on farklı deneme sınavı yapıp ortalamasını almak gibi.',
+      '▸ “Yangın alarmı” slaytını gösterin.',
+      'Üç ölçütü yangın alarmıyla düşünelim. CA: Alarm, günlerin kaçında doğru davrandı? Precision: Alarm çaldığında gerçekten yangın var mıydı, yoksa boşuna mı çaldı? Recall: Gerçek yangınların kaçında alarm çaldı? Okulda destek gereken öğrenciyi kaçırmak, yangını kaçırmak gibidir; bu yüzden Recall’a dikkat ediyoruz.',
       'Confusion Matrix’te yanlış tahmin edilen hücreye tıklayın: Model kimleri yanlış sınıfladı?'
     ],
     [
       'Şimdi bir şeyi bozalım. Ağacın derinlik sınırını kaldırın, yapraktaki en az örnek sayısını 1 yapın. Önce “Test on train data”, sonra çapraz doğrulama sonucuna bakın.',
-      'Eğitim verisinde neredeyse yüzde yüz, yeni veride daha düşük. Model ezberlemiş. Buna aşırı öğrenme diyoruz; sınavdan önce yalnızca çıkmış soruları ezberleyen öğrenci gibi.'
+      'Çalıştığı sorularda neredeyse yüzde yüz, yeni sorularda daha düşük. Model ezberlemiş. Buna aşırı öğrenme diyoruz; sınavdan önce yalnızca çıkmış soruları ezberleyen öğrenci gibi.'
     ],
     [
       'Son soru: Bu model okulumuzda gerçek öğrencileri “destek gerekli” diye etiketlese ne olur?',

@@ -49,6 +49,7 @@ window.KURS.etkinlik = {
   ],
   g2s3: [
     { a: 0, tur: 'oylama', soru: 'Elmayı armuttan ayırmak için hangisi daha güvenilir?', sec: ['Kurallar yazmak', 'Makineye çok sayıda örnek göstermek'] },
+    { a: 1, yer: 'son', tur: 'test', soru: '“Yarın kaç derece olacak?” sorusu hangi problem türüdür?', sec: ['Sınıflandırma (Hangisi?)', 'Regresyon (Kaç?)', 'Kümeleme (Kimler benzer?)', 'Pekiştirmeli öğrenme', 'Hiçbiri'], dogru: 1 },
     { a: 2, tur: 'test', soru: 'Ev fiyatını tahmin etmek hangi problem türüdür?', sec: ['Sınıflandırma', 'Regresyon', 'Kümeleme', 'Pekiştirmeli öğrenme', 'Hiçbiri'], dogru: 1 },
     { a: 3, yer: 'son', tur: 'test', soru: 'Uyku saati “25” olan kayıt hangi veri sorunudur?', sec: ['Eksik veri', 'Hatalı/aykırı değer', 'Tutarsız yazım', 'Dengesiz sınıf', 'Ölçek farkı'], dogru: 1 }
   ],
@@ -66,6 +67,7 @@ window.KURS.etkinlik = {
   ],
   g2s7: [
     { a: 0, tur: 'oylama', soru: 'Pikniğe gidilip gidilmeyeceğini en iyi ayıran ilk soru sizce hangisi?', sec: ['Hava', 'Sıcaklık', 'Nem', 'Rüzgâr'], ipucu: 'Orange’ın ağacında kök “hava” çıkar; sıcaklık ağaçta yer almaz.' },
+    { a: 2, yer: 'son', tur: 'test', soru: 'Yangın alarmı örneğinde “Gerçek yangınların kaçında alarm çaldı?” sorusu hangi ölçüttür?', sec: ['CA (doğruluk)', 'Precision (kesinlik)', 'Recall (duyarlılık)', 'Epoch', 'Medyan'], dogru: 2 },
     { a: 3, yer: 'son', tur: 'test', soru: 'Eğitim verisinde %100, yeni veride düşük başarı neyi gösterir?', sec: ['Az öğrenme', 'Aşırı öğrenme (ezber)', 'Dengeli veri', 'Mükemmel model', 'Veri eksikliği yok'], dogru: 1 },
     { a: 4, tur: 'oylama', soru: 'Böyle bir model gerçek öğrencileri etiketlemek için kullanılmalı mı?', sec: ['Evet', 'Hayır', 'Yalnız öğretmen kararına destek olarak'] }
   ],
