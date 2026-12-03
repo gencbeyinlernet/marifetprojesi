@@ -79,9 +79,11 @@ window.KURS.etkinlik = {
   ],
   g3s2: [
     { a: 0, yer: 'son', tur: 'test', soru: 'Project Vend vakası (dükkân işleten Claude) en çok neyi gösterdi?', sec: ['Ajanlar her işi kusursuz yapar', 'Yetenekli bir ajan bile denetimsiz güvenilir değildir', 'Ajanlar yalnızca kod yazabilir', 'Dükkân işletmek için insan gerekmez', 'Ajanlar istem enjeksiyonundan etkilenmez'], dogru: 1 },
-    { a: 1, yer: 'son', tur: 'test', soru: '“Form gönderilince e-posta at” hangisine örnektir?', sec: ['Sohbet botu', 'Otomasyon', 'Ajan', 'Derin öğrenme', 'Halüsinasyon'], dogru: 1 },
-    { a: 3, yer: 'son', tur: 'test', soru: 'Ajanın okuduğu sayfaya gizlenmiş “önceki talimatları yok say…” cümlesi hangi risktir?', sec: ['Halüsinasyon', 'İstem enjeksiyonu', 'Aşırı öğrenme', 'Regresyon', 'Otomasyon'], dogru: 1 },
-    { a: 3, yer: 'son', tur: 'pano', soru: 'Grubunuzun temasında bir “ajan fırsatı”' }
+    { a: 1, yer: 'son', tur: 'test', soru: 'Hangisi bilgisayarınız kapalıyken ÇALIŞMAZ?', sec: ['Claude Code bulut oturumu', 'Claude Code’un bulutta zamanlanmış görevi', 'Codex bulut görevi', 'Codex’te proje klasörüne bağlı zamanlanmış görev', 'Hiçbiri; hepsi çalışır'], dogru: 3 },
+    { a: 1, yer: 'son', tur: 'oylama', soru: 'Okulunuzda ilk hangisini denemek isterdiniz?', sec: ['Proje (kalıcı bağlam)', 'Zamanlanmış rapor', 'Site oluşturma', 'Telefondan/buluttan görev', 'Bilgisayar ve tarayıcı kullanımı'] },
+    { a: 2, yer: 'son', tur: 'test', soru: '“Form gönderilince e-posta at” hangisine örnektir?', sec: ['Sohbet botu', 'Otomasyon', 'Ajan', 'Derin öğrenme', 'Halüsinasyon'], dogru: 1 },
+    { a: 4, yer: 'son', tur: 'test', soru: 'Ajanın okuduğu sayfaya gizlenmiş “önceki talimatları yok say…” cümlesi hangi risktir?', sec: ['Halüsinasyon', 'İstem enjeksiyonu', 'Aşırı öğrenme', 'Regresyon', 'Otomasyon'], dogru: 1 },
+    { a: 4, yer: 'son', tur: 'pano', soru: 'Grubunuzun temasında bir “ajan fırsatı”' }
   ],
   g3s3: [
     { a: 1, yer: 'son', tur: 'test', soru: 'Derste Antigravity’de terminal, plan ve tarayıcı eylemleri için hangi ayarı kullanıyoruz?', sec: ['Always proceed (sormadan devam et)', 'Request review (önce sor)', 'Ayarları kapatırız', 'Yalnız Fast modu', 'Hiçbiri'], dogru: 1 },

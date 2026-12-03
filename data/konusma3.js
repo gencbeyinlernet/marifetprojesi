@@ -36,6 +36,21 @@ Object.assign(window.KURS.konusma, {
       'Project Vend’de ise Claude ofiste küçük bir dükkân işletti. Maliyetin altında sattı, indirim isteyenlere kolayca ikna oldu, hatta bir ara kendini insan sandı. Anthropic’in yorumu: “Bugün karar verseydik onu işe almazdık.” İkinci aşamada yeni araçlar ve bir yönetici ajanla işler düzeldi; ama ders açık: Yetenekli olmak, güvenilir olmak demek değil.'
     ],
     [
+      '▸ “Claude Code + Cowork” slaytını yansıtın. Uygulama yok; kursiyerler “okulda ne işime yarar?” notu alır.',
+      'Şimdi bu işleri yapan iki büyük ajan ailesini yan yana koyalım: Bir yanda Anthropic’in Claude Code ve Cowork’ü, öbür yanda OpenAI’ın ChatGPT Codex’i. Yine yalnız izleyeceğiz; ücretli hesap gerekmiyor.',
+      'Claude Code yazılım işi yapar: kodu okur, yazar, test eder, GitHub’a gönderir. Cowork ise kod dışı işler için: belge, e-tablo, rapor. Cowork’te proje açabiliyorsunuz; talimatlar, dosyalar, bellek ve zamanlanmış görevler o projede bir arada duruyor.',
+      'Önemli bir özellik buluttan çalışma. Claude Code’u tarayıcıdan ya da telefondan bulutta başlatabiliyorsunuz; dizüstünü kapatsanız da iş sürüyor. Zamanlanmış görevler de bulutta çalışıyor: her gece, her pazartesi ya da GitHub’da bir olay olunca. Canlı bir örnek: Şu an kullandığımız bu kurs sitesi de Claude Code ile bulut oturumunda yazıldı ve GitHub Pages’te yayımlandı. Ama her sürümü bir insan istedi ve kontrol etti.',
+      '▸ “ChatGPT Codex” slaytına geçin.',
+      'Codex, OpenAI’ın kodlama ajanı; bu yıl ChatGPT’nin masaüstü uygulamasının içine girdi. Projeleri bilgisayarınızdaki klasörler; kalıcı talimatları AGENTS.md adlı bir dosyaya yazıyorsunuz. Bulut görevleri OpenAI’ın bilgisayarlarında çalışıyor ve sonucu GitHub’da değişiklik önerisi olarak getiriyor.',
+      'Codex’in zamanlanmış görevlerinde bir ayrıntı var: Projeye bağlı görevlerde bilgisayarınız açık ve ChatGPT uygulaması çalışır durumda olmalı. Claude Code’un buluttaki zamanlanmış görevinde bu şart yok.',
+      'Codex’in gerçek vakası: OpenAI’da dört mühendis, Sora’nın Android uygulamasını Codex’le 28 günde çıkardı; 18 günde şirket içi sürüm, 10 gün sonra Play Store. Ekibin dersi ilginç: Codex’e “iOS’takinin aynısını yap” deyince çalışan ama zayıf bir ürün çıktı; önce sistemi açıklatıp plan yaptırınca sonuç düzeldi. Yani burada da önce plan, sonra eylem.',
+      '▸ İki karşılaştırma tablosunu yansıtın; satır satır okuyun.',
+      'Projeler, zamanlanmış görevler, site oluşturma, buluttan çalışma… İkisi de bunların çoğunu yapıyor; farklar ayrıntıda. Ücrette de fark var: Codex ücretsiz ChatGPT planında da sınırlı olarak var ama bulut görevleri Plus ve üstünde. Claude Code ve Cowork ise yalnız ücretli planlarda.',
+      'Bir uyarı: Bu ürünler ayda birkaç kez değişiyor. Tablodaki bilgiler Aralık 2026 itibarıyla; kullanmadan önce resmî sayfaya bakın.',
+      '▸ “Okulda neler yapılabilir?” slaytını gösterin; her satırda “insan onayı nerede?” diye sorun.',
+      'Okulda ne yapabiliriz? Bir Erasmus+ projesi açıp bütün belgeleri orada tutmak; her pazartesi toplantı notlarından haftanın yapılacaklar listesini hazırlatmak; bilim fuarı için bir tanıtım sitesi; telefondan verilen küçük bir güncelleme. Hepsinde kural aynı: kişisel veri yok; göndermeden, silmeden, yayımlamadan önce insan onayı.'
+    ],
+    [
       '▸ “Ajan döngüsü – üç örnekte” slaytını yansıtın; satırları birlikte doldurun.',
       'Peki bu sistemler nasıl çalışıyor? Hepsinde aynı döngü var: hedef, plan, araç kullanma, sonucu gözleme, değerlendirip gerekirse tekrar etme ve insan onayı.',
       'Rakuten’de hedef yeni bir yöntem eklemekti; araçlar kod okuma, yazma ve testlerdi; ajan test geçene kadar düzeltti; insan ara sıra yön verdi. Cowork’te araç dosyalar; insan klasör iznini veriyor ve sonucu denetliyor.',

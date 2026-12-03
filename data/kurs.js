@@ -111,7 +111,7 @@ window.KURS.hazirlik = [
       'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her grup için birer set).',
       'Flipchart, yapışkan not (3 renk), kalın kalemler, bant; yazdırılmış kartlar (Dosyalar → Yazdırılabilir Kartlar ve Kanvaslar).',
       'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, marifet-ajan.zip (Antigravity örnek klasörü), B planı için Proje Ajanı kodu ve SKILL.md → ortak Drive klasörüne.',
-      '3. gün ajan vakaları: Claude vakalarının kaynak sayfaları (3. gün, 2. ders eğitmen notları) – gösterimden önce açıp rakamları kontrol edin.',
+      '3. gün ajan vakaları: Claude vakalarının ve Claude Code + Cowork / ChatGPT Codex karşılaştırmasının kaynak sayfaları (3. gün, 2. ders eğitmen notları) – gösterimden önce açıp rakamları, plan ve özellik adlarını kontrol edin.',
       'Katılımcı sayfası: Her bloğun sunumunda QR kodu hazırdır; oylama, kelime bulutu ve Fikir Panosu bu sayfada çalışır (ek hesap gerekmez).'
     ]
   },

@@ -30,6 +30,7 @@ window.KURS.katilimci = {
     g3s2: {
       adimlar: [
         'Eğitmenin gösterdiği beş gerçek vakayı (Claude’un ücretli ajan araçları) izleyin; <strong>bu bölümde uygulama yok</strong>. Her vaka için üç not alın: Hedef ne? · Hangi araçları kullandı? · İnsan nerede devreye girdi?',
+        'Claude Code + Cowork ile ChatGPT Codex karşılaştırmasını izleyin (<strong>uygulama yok</strong>). Projeler, zamanlanmış görevler, site oluşturma ve buluttan çalışma satırlarının her biri için not alın: “Okulda bunu ne için kullanırdım? İnsan onayı nerede olmalı?”',
         '“Ajan döngüsü” tablosunu birlikte doldururken son sütuna dikkat edin: Bir sonraki derste aynı işi Antigravity’de siz yapacaksınız.',
         '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört gruba ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
         '“Ajan” dediğiniz her kart için yazın: Hangi adımdan önce insan onayı şart?',
