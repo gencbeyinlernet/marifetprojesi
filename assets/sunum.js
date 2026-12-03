@@ -4,7 +4,7 @@
    - Yönet   (#/yonet/<blok>)  : yalnız eğitmen; telefondan dersi yönetir: ne söyleyecek, ne yapacak, plan saati,
                                  sıradaki slayt, cevaplar; tahtayı ileri/geri alır.
    - Canlı   (katilimci.html#/canli/<blok>) : katılımcının telefonu/bilgisayarı; o anki slaytın içeriği,
-                                 kopyalanabilir istemler, indirilebilir dosyalar, araç bağlantıları; eğitmeni izler.
+                                 kopyalanabilir istemler, indirilebilir dosyalar, araç bağlantıları; geçişleri katılımcı kendisi yapar.
    Cihazlar arası bağlantı: assets/canli.js. Tahtayı yalnız eğitmen girişi yapılmış cihazlar yönetebilir (imzalı mesaj).
    Ders kilidi: katılımcı ekranı, eğitmen dersi başlatana (ortak durumda "açık" biti) kadar kilitli kalır. */
 (function () {
@@ -249,8 +249,8 @@
       alt: '2 ders saati · 90 dakika' + (b.toplam > 1 ? ' · ' + b.sira + '. blok / ' + b.toplam : ''), egitmen: A.egtAd(b.egitmen), bilgi: A.blokEtiket(b),
       plan: { bas: bas, bit: bas + 5 }, amac: b.ilk ? 'Kendinizi ve kursu tanıtmak; katılımcıları derse hazırlamak.' : 'Kendinizi tanıtmak; bugünkü konuyu önceki derslerle bağlamak.', not: kapakNotu(b), altBilgi: ab });
     sl.push({ tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl(b.id, b.sube), plan: { bas: bas, bit: bas + 3 }, altBilgi: ab,
-      amac: 'Herkesin katılımcı sayfasını telefonundan açması: sayfa tahtayı canlı izler; istemler ve dosyalar oradadır.',
-      not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun. Sayfa sunumu kendiliğinden izleyecek; istemleri ve dosyaları oradan alacaksınız.', '▸ Herkes sayfayı açana kadar bekleyin (1–2 dk); açamayana yanındaki yardım etsin.'] });
+      amac: 'Herkesin katılımcı sayfasını telefonundan açması: sayfa eğitmenin slaytından açılır, sonra kursiyer kendisi ilerler; istemler ve dosyalar oradadır.',
+      not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun. Slaytlar arasında kendiniz geçebilirsiniz; “Eğitmenin slaytına git” düğmesi sizi tahtadaki slayta götürür. İstemleri ve dosyaları oradan alacaksınız.', '▸ Herkes sayfayı açana kadar bekleyin (1–2 dk); açamayana yanındaki yardım etsin.'] });
     sl.push({ tur: 'gundem', etiket: 'KONU BAŞLIKLARI', baslik: 'Bu blokta neler var?', altBilgi: ab, plan: { bas: bas, bit: A.sDk(b.bit) },
       satirlar: dersler.map(function (s, i) { return [s.baslik, (s.akis || []).map(function (r) { return duz(r[1]); }).join(' · '), A.dkYaz(bas + i * 45) + '–' + A.dkYaz(bas + (i + 1) * 45)]; })
         .concat([['Kapanış ve sonraki adım', 'Ürünlerin paylaşımı, sorular', '']]),
@@ -271,7 +271,7 @@
     var sl = [{ tur: 'kapak', baslik: s.baslik, no: modNo(s.modul), kategori: s.gun ? s.gun + '. GÜN · ' + A.dersNo(s) + '. DERS' : md.id + ' · ÇİZELGEYE ÖZEL DERS',
       alt: md.kisa + ' · ' + sure + ' dakika', egitmen: '', bilgi: '', altBilgi: ab, amac: 'Kendinizi tanıtmak ve dersin konusunu duyurmak.', not: ['Hoş geldiniz. Bugün “' + s.baslik + '” konusunda birlikteyiz.', 'ℹ ' + duz(s.ozet)] },
       { tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl('d/' + s.id, '', odaEk()), altBilgi: ab, amac: 'Herkesin katılımcı sayfasını telefonundan açması.',
-        not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun; sayfa sunumu kendiliğinden izleyecek.', '▸ Herkes sayfayı açana kadar bekleyin.'] }];
+        not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun; slaytlar arasında kendiniz geçebilirsiniz.', '▸ Herkes sayfayı açana kadar bekleyin.'] }];
     sl = sl.concat(dersDestesi(s, { no: '01', olcek: 1, sure: sure, basDk: null, altBilgi: ab }).slice(1));
     var son = null; if (s.gun) { var t = A.TUM_SAATLER; son = t[t.indexOf(s) + 1] || null; }
     sl.push({ tur: 'kapanis', baslik: 'Kapanış', etiket: 'DERS TAMAMLANDI', gorev: kisalt(urun(s) || 'Ürünlerinizi Fikir Panosu’na yükleyin.', 190), sonrakiEtiket: 'SONRAKİ DERS',
@@ -345,7 +345,7 @@
           '<div class="slc-kutu"><div class="sl-etiket">GÖREV</div><p data-sigdir="18">' + esc(sl.gorev) + '</p></div>' +
           '<div class="slc-kutu"><div class="sl-etiket">' + esc(sl.sonrakiEtiket) + '</div><p data-sigdir="18">' + esc(sl.sonraki) + '</p></div></div></div><div class="sl-koyu-alt">' + logolar(true) + '</div></div>';
       case 'qr':
-        return acik('<div class="sl-iki"><div class="sl-qr-metin sl-kol"><ul class="sl-madde"><li>Telefonunuzun kamerasıyla QR kodu okutun.</li><li>Sayfanız tahtadaki slaytı <strong>canlı</strong> izler.</li><li>İstemleri <strong>Kopyala</strong> ile alın, dosyaları <strong>İndir</strong> ile indirin.</li></ul><p class="sl-url">' + esc(sl.url) + '</p></div>' +
+        return acik('<div class="sl-iki"><div class="sl-qr-metin sl-kol"><ul class="sl-madde"><li>Telefonunuzun kamerasıyla QR kodu okutun.</li><li>Slaytlar arasında <strong>kendiniz</strong> geçin; “Eğitmenin slaytına git” ile tahtaya yetişin.</li><li>İstemleri <strong>Kopyala</strong> ile alın, dosyaları <strong>İndir</strong> ile indirin.</li></ul><p class="sl-url">' + esc(sl.url) + '</p></div>' +
           '<div class="sl-qr">' + A.qrSvg(sl.url) + '</div></div>', sl, '', i, n);
       case 'gundem': return acik(satirlarT(sl.satirlar), sl, '', i, n);
       case 'kazanim':
@@ -399,7 +399,7 @@
         return '<article class="mk mk-koyu mk-kapanis"><div class="mk-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1>' +
           '<div class="mk-kutu"><div class="mk-etiket">GÖREV</div><p>' + esc(sl.gorev) + '</p></div><div class="mk-kutu"><div class="mk-etiket">' + esc(sl.sonrakiEtiket) + '</div><p>' + esc(sl.sonraki) + '</p></div></article>';
       case 'qr':
-        h = A.KAT ? '<div class="mk-bilgi">✓ Bu sayfa tahtadaki sunumu canlı izliyor. Her slaytta istemleri <strong>Kopyala</strong>, dosyaları <strong>İndir</strong> ile alabilirsiniz.</div>'
+        h = A.KAT ? '<div class="mk-bilgi">✓ Slaytlar arasında <strong>kendiniz</strong> geçin (aşağıdaki oklar); tahtaya yetişmek için “● Eğitmenin slaytına git”. Her slaytta istemleri <strong>Kopyala</strong>, dosyaları <strong>İndir</strong> ile alabilirsiniz.</div>'
           : '<div class="mk-qr">' + A.qrSvg(sl.url) + '</div><p class="mk-url">' + esc(sl.url) + '</p><div class="mk-eylem"><button class="mk-btn" data-mk="kopya-url">Bağlantıyı kopyala</button></div>';
         break;
       case 'gundem':
@@ -662,7 +662,9 @@
     } else {
       if (m.rol !== 'sunum' && m.rol !== 'yonet') return;
       S.canliI = Math.min(m.i, S.deste.length - 1); S.canliGor = Date.now();
-      if (S.takip) git(S.canliI, true);
+      // Katılımcı geçişleri kendisi yapar: yalnız sayfayı ilk açtığında (henüz gezinmediyse) eğitmenin slaytından başlar
+      var su = Date.now(); if (!S.ilkKonum) S.ilkKonum = su;
+      if (!S.sonYerel && su - S.ilkKonum < 2000 && su - S.acilis < 15000) git(S.canliI, true);
     }
     durumCiz();
   }
@@ -689,8 +691,8 @@
     else {
       var canli = t - (S.canliGor || 0) < 900000;
       if (S.kilitli) { el.innerHTML = '<span class="sn-nokta ' + (ag ? 'sari' : 'gri') + '"></span>' + (ag ? '🔒 Eğitmenin dersi başlatması bekleniyor' : 'Bağlanıyor…'); return; }
-      el.innerHTML = S.takip ? '<span class="sn-nokta ' + (canli ? 'kirmizi' : (ag ? 'sari' : 'gri')) + '"></span>' + (canli ? 'CANLI · eğitmeni izliyorsunuz' : (ag ? 'Canlı bağlantı hazır · eğitmen bekleniyor' : 'Bağlanıyor… (kendiniz de ilerleyebilirsiniz)'))
-        : '<span class="sn-nokta gri"></span>Kendi hızınızda' + (S.canliGor ? ' <button class="mk-btn kucuk" data-mk="canli">● Canlıya dön (' + (S.canliI + 1) + ')</button>' : '');
+      el.innerHTML = '<span class="sn-nokta ' + (canli ? 'kirmizi' : (ag ? 'sari' : 'gri')) + '"></span>Kendi hızınızda ilerleyin' +
+        (S.canliGor && canli ? (S.canliI === S.i ? ' · eğitmenle aynı slayttasınız' : ' <button class="mk-btn kucuk" data-mk="canli">● Eğitmenin slaytına git (' + (S.canliI + 1) + ')</button>') : '');
     }
   }
 
@@ -849,7 +851,7 @@
     S.i = i; ciz();
     if (!uzaktan) {
       S.sonYerel = Date.now();
-      if (S.mod === 'canli') { S.takip = !S.canliGor || S.canliI === i; durumCiz(); }
+      if (S.mod === 'canli') durumCiz();
       else konumGonder();
       if (S.mod === 'yonet' && !S.sayac.calisiyor && !S.sayac.birikmis) { S.sayac.bas = Date.now(); S.sayac.calisiyor = true; }
       otoAc();
@@ -906,7 +908,7 @@
       var k2 = mk.getAttribute('data-mk'), s2 = S.deste[S.i];
       if (k2 === 'kopya') { if (s2.dosya) dosyaAl(s2.dosya, function (t) { A.kopyala(t != null ? t : s2.metin); }); else A.kopyala(s2.metin); }
       else if (k2 === 'kopya-url') A.kopyala(s2.url);
-      else if (k2 === 'canli') { S.takip = true; git(S.canliI, true); durumCiz(); }
+      else if (k2 === 'canli') { git(S.canliI, true); durumCiz(); }
       return;
     }
     var b = e.target.closest('[data-sn]');
@@ -1091,7 +1093,7 @@
       S.yerine = false;
       S.mod = mod; S.anahtar = anahtar; S.ad = ad; S.altAd = altAd; S.tarih = tarih; S.qrUrl = qr; S.blokId = p[1] === 'd' ? null : S.blokIdYeni;
       S.deste = deste; S.i = Math.max(0, Math.min(deste.length - 1, basla));
-      S.sonZ = {}; S.sonYerel = 0; S.sonCevap = 0; S.tahtaGor = 0; S.yonetGor = 0; S.canliGor = 0; S.canliI = S.i; S.takip = true; S.ag = { ag: false };
+      S.sonZ = {}; S.sonYerel = 0; S.sonCevap = 0; S.tahtaGor = 0; S.yonetGor = 0; S.canliGor = 0; S.canliI = S.i; S.takip = false; S.ilkKonum = 0; S.acilis = Date.now(); S.ag = { ag: false };
       S.sayac = { bas: 0, birikmis: 0, calisiyor: false };
       S.kilitli = mod === 'canli' && !!S.blokId && !blokAcik();
       kur();
@@ -1108,7 +1110,7 @@
       else if (S.mod === 'sunum') acikCiz();
       else if (S.mod === 'canli' && S.blokId) {
         var kl = !blokAcik();
-        if (kl !== !!S.kilitli) { S.kilitli = kl; if (!kl && S.canliGor) S.i = S.canliI; ciz(); if (!kl) A.bildir('▶ Ders başladı'); }
+        if (kl !== !!S.kilitli) { S.kilitli = kl; if (!kl) { S.acilis = Date.now(); S.ilkKonum = 0; if (S.canliGor && !S.sonYerel) S.i = S.canliI; } ciz(); if (!kl) A.bildir('▶ Ders başladı'); }
       }
     },
     kapat: kapat,

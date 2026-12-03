@@ -42,7 +42,7 @@ Eğitmen kılavuzundaki ⚙️ Ayarlar’da saat çizelgesi değiştirilirse kat
 
 ## Canlı ders: tahta + eğitmen telefonu + katılımcı ekranı
 
-**İki ekran:** 📱 **Kılavuz** eğitmenin telefonunda veya kendi bilgisayarındadır; dersin akışı, söylenecek cümleler, örnekler, ara sorular ve beklenen cevaplar buradadır ve yalnız eğitmen görür. 📽️ **Sunum** akıllı tahtadadır; dersin tüm içeriği (önce kazanımlar, sonra konu anlatımı ve uygulama adımları, istemler, dosyalar, oylamalar) buradadır. Katılımcı ekranı sunumla eş zamanlı ilerler.
+**İki ekran:** 📱 **Kılavuz** eğitmenin telefonunda veya kendi bilgisayarındadır; dersin akışı, söylenecek cümleler, örnekler, ara sorular ve beklenen cevaplar buradadır ve yalnız eğitmen görür. 📽️ **Sunum** akıllı tahtadadır; dersin tüm içeriği (önce kazanımlar, sonra konu anlatımı ve uygulama adımları, istemler, dosyalar, oylamalar) buradadır. Katılımcı slaytlar arasında **kendisi geçer** (eğitmen ilerleyince katılımcının ekranı kendiliğinden değişmez); sayfayı açtığında eğitmenin o anki slaytından başlar, istediğinde “● Eğitmenin slaytına git” düğmesiyle eğitmenin olduğu yere atlar.
 
 **Ders kilidi:** Katılımcı sayfasında bir bloğun içeriği (canlı ekran, ders kartları, istemler, dosyalar, arama sonuçları) eğitmen dersi başlatana kadar görünmez; yalnız gün, saat, konu adı ve eğitmen görünür. Eğitmen kılavuzun üstündeki **▶ Dersi başlat · katılımcılara aç** düğmesine basar (tahtadaki denetim çubuğunda **🔒 Katılımcılara aç**, hazırlık sayfasındaki blok kartında **Katılımcılara açık** kutusu da aynı işi görür). Ders gününde ve saatinde (başlangıçtan 30 dk önce – bitişten 30 dk sonra) sunum açılınca veya ilerletilince ders kendiliğinden açılır. Katılımcı ekranı kilitliyken bekler ve ders açılınca yenilemeden açılır. İşlenmiş (tamamlandı işaretli) dersler açık kalır. Not: Bu bir görünürlük düzenidir; içerik herkese açık site dosyalarında durduğu için gerçek bir gizlilik sağlamaz.
 
@@ -61,7 +61,7 @@ Her blok (ve 40 saatlik plandaki her ders) için MARİFET slayt şablonunda bir 
 |---|---|---|---|
 | **Tahta** | `index.html#/sunum/<blok>` | Tahtadaki bilgisayar (eğitmen girişi) | Şablondaki slaytlar (1600×900, ekrana ölçeklenir); F tam ekran, B siyah ekran, kumanda/ok tuşları, dokunma/kaydırma |
 | **Ders yönetimi** | `index.html#/yonet/<blok>` | Eğitmenin telefonu (yalnız eğitmen) | Tahtadaki slayt, o an **söyleyeceği** ve **yapacağı**, eğitmen notları, ders sonu cevapları, plan saati (geride/zamanında), süre, sıradaki slayt, slayt listesi; büyük İleri/Geri |
-| **Canlı ders** | `katilimci.html#/canli/<blok>` | Kursiyerler (QR ile) | O anki slaytın telefona uygun hâli: **İstemi kopyala**, **kodu kopyala/indir**, **dosyaları indir**, araç bağlantıları; eğitmeni canlı izler, isterse kendi hızında gezip “Canlıya dön” der |
+| **Canlı ders** | `katilimci.html#/canli/<blok>` | Kursiyerler (QR ile) | O anki slaytın telefona uygun hâli: **İstemi kopyala**, **kodu kopyala/indir**, **dosyaları indir**, araç bağlantıları; kursiyer slaytlar arasında kendisi geçer; “● Eğitmenin slaytına git” ile eğitmenin olduğu slayta atlar |
 
 Deste içeriği: kapak, katılımcı QR’ı, gündem, her ders için bölüm sayfası, kazanımlar, ders akışı, her aşama (süre ve saatiyle) ve o aşamanın **konu anlatımı** (tanım, açıklama, tablo, örnek), araçlar ve dosyalar, uygulama adımları, çalışma metni, hazır istemler, kodlar, ders sonu soruları, kapanış.
 
