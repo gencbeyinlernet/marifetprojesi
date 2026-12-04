@@ -94,7 +94,7 @@ Object.assign(window.KURS.konusma, {
 
   x_ml1: [
     [
-      'İlk derste yemek tarifinden söz etmiştik: Kaggle malzemeyi verir, Colab ayıklar. Bu derste o iki adımı yapıyoruz.',
+      'İlk derste işlem basamaklarını görmüştük: Kaggle veri toplamada, Colab veri ön işlemede işe yarar. Bu derste o iki basamağı yapıyoruz.',
       'Kaggle, dünyanın her yerinden paylaşılmış açık veri setlerinin kütüphanesi. Hava kalitesinden geri dönüşüme, öğrenci başarısından iklime binlerce veri seti var. Göz atmak serbest; indirmek için ücretsiz hesap gerekiyor.',
       'Colab ise tarayıcıda çalışan bir Python defteri. Kurulum yok; Google hesabıyla açılıyor. Kod yazmayacağız: Hazır defterdeki hücreleri sırayla çalıştırıp sonuçları yorumlayacağız.'
     ],

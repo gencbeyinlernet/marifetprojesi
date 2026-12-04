@@ -50,7 +50,7 @@ window.KURS.etkinlik = {
     { a: 3, tur: 'oylama', soru: 'Üretken YZ modülünde en çok işinize yarayacak araç türü?', sec: ['Metin/sohbet', 'Görsel', 'Video/avatar', 'Ses/müzik', 'Kaynaklı not defteri (NotebookLM)'] }
   ],
   g2s3: [
-    { a: 0, tur: 'oylama', soru: 'Elmayı armuttan ayırmak için hangisi daha güvenilir?', sec: ['Kurallar yazmak', 'Makineye çok sayıda örnek göstermek'] },
+    { a: 0, tur: 'oylama', soru: 'Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?', sec: ['Bir programcının yazdığı kurallarla', 'Etiketli milyonlarca e-postadan öğrenen bir modelle', 'İkisinin birlikte kullanılmasıyla', 'Emin değilim'], ipucu: 'Günümüz filtreleri ağırlıkla makine öğrenmesi kullanır; bilinen zararlı adresleri engellemek gibi kesin kurallar yanında çalışır.' },
     { a: 5, yer: 'son', tur: 'pano', soru: 'Yayımladığınız sayfanın adresi (kullaniciadi.github.io/ml-sayfam)' }
   ],
   g2s4: [

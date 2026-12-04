@@ -51,20 +51,20 @@ Object.assign(window.KURS.konusma, {
 
   g2s3: [
     [
-      '▸ Elma ve armut resimlerini gösterin.',
-      'Küçük bir çocuğa elmayı nasıl öğrettik? “Kırmızı, yuvarlak, saplı meyveye elma denir” diye kural mı ezberlettik? Hayır; ona bir sürü elma gösterdik.',
-      'Şimdi tersini deneyelim. Her biriniz bir bilgisayara elmayı armuttan ayırmasını öğretecek kuralları yazın. İki dakikanız var.',
-      '▸ Kuralları okutun, sonra yeşil elma ve kırmızımsı armut resmini gösterin.',
-      'Kural “kırmızıysa elmadır” diyordu. Peki bu yeşil elma? Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralı biz yazmıyoruz; makineye örnek gösteriyoruz, kuralı o çıkarıyor. Tıpkı çocuk gibi.'
+      'Önce bir oylama: Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?',
+      'Sonuçlara bakalım. Neden yalnız kural yetmiyor? Spamcı “kazandınız” yerine “k@zandınız” yazınca kural boşa çıkıyor; model ise milyonlarca örnekten bu hileleri de öğreniyor.',
+      'Bunu modülün örneğiyle deneyelim: Bir kamera atıkları kâğıt, plastik ve metal diye ayıracak. Her biriniz bu ayrımı yapacak kuralları yazın; “parlaksa metaldir” gibi. Bir dakikanız var.',
+      '▸ Birkaç kuralı okutun; sonra parlak plastik ambalajı ve boyalı (mat) metal kutuyu gösterin.',
+      'Kural “parlaksa metaldir” diyordu; bu parlak ambalaj plastik, bu mat kutu ise metal. Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralı biz yazmıyoruz; modele etiketli örnekler gösteriyoruz, kuralı model çıkarıyor. Aynı problemi Teachable Machine dersinde böyle çözeceğiz.'
     ],
     [
-      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Üç kelimeyle başlayalım: ipucu, cevap, kural.',
-      'Karpuz alırken neye bakarsınız? Ağırlığına, kabuğunun rengine, vurunca çıkan sese. Bunlar ipucu; makine öğrenmesinde adı “özellik”. Karpuz olgun mu, değil mi? Bu doğru cevap; adı “etiket”. Yüzlerce karpuzdan çıkarılan “olgun karpuz böyle olur” bilgisi ise “model”.',
-      'Üç öğrenme türü var. Denetimli: cevap anahtarıyla test çözen öğrenci gibi. Denetimsiz: çamaşırı renklerine göre ayırmak gibi; grupların adı yok. Pekiştirmeli: bisiklet sürmeyi düşe kalka öğrenmek gibi.',
+      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Üç kavramla başlayalım: özellik, etiket, model.',
+      'Atık Ayrıştırıcı neye bakıyor? Rengine, parlaklığına, şekline, saydamlığına. Bunlar özellik. “Bu atık metal” bilgisi doğru cevap; adı etiket. Yüzlerce etiketli fotoğraftan çıkarılan karar kuralı ise model.',
+      'Üç öğrenme türü var. Denetimli: doğru cevapları belli, etiketli örneklerden öğrenir; Atık Ayrıştırıcı ve spam filtresi gibi. Denetimsiz: etiket yok, benzerleri kendisi gruplar; kitapları konu benzerliğine göre ayırmak gibi. Pekiştirmeli: deneme-yanılmayla, ödül ve ceza alarak öğrenir; oyun oynayan programlar gibi.',
       'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme.',
       '▸ Senaryo kartlarından ilk 6’sını dağıtın; tahtaya 4 sütun çizin.',
       'Kartlarınızı sütunlara yerleştirin: Cevap bir ad mı, bir sayı mı, benzerleri gruplamak mı, yoksa deneyerek öğrenmek mi? Üç dakikanız var.',
-      'Basamaklar bir yemek tarifine benziyor: Ne pişireceğimize karar veririz, malzeme alırız, ayıklarız, pişiririz, tadına bakarız, sofraya koyarız. Makinedeki adları: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme, kullanım.'
+      'İşlem basamakları sırayla: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme ve kullanım. Atık Ayrıştırıcıda: hangi kutu sorusu, fotoğraf çekmek, bulanık fotoğrafları ayıklamak, Teachable Machine’de eğitmek, yeni bir atıkla denemek ve sayfaya eklemek.'
     ],
     [
       '▸ “Araç haritası” slaytını yansıtın.',
@@ -72,7 +72,7 @@ Object.assign(window.KURS.konusma, {
       'GitHub: dosyalarımızı geçmişiyle saklayan çevrim içi bir dosya dolabı. İçindeki GitHub Pages ise o dolaptaki sayfayı herkesin açabileceği bir web adresinde yayımlıyor.',
       'Antigravity: Google’ın yapay zekâ ajanı. Ona ne istediğimizi yazıyoruz; o önce bir plan çıkarıyor, biz onaylayınca dosyaları kendisi yazıyor.',
       'Teachable Machine: kod yazmadan, örnek göstererek model eğitiyoruz. Kaggle: dünyanın her yerinden paylaşılmış açık veri setleri kütüphanesi. Colab: kurulum gerektirmeyen, tarayıcıda çalışan bir Python defteri.',
-      'Yemek tarifine bağlarsak: Kaggle malzemeyi verir, Colab ayıklar, Teachable Machine pişirir, GitHub sofraya koyar. Bugün önce sofrayı kuruyoruz: kendi web sayfamızı yayımlayacağız.'
+      'Basamaklara bağlarsak: Kaggle veri toplamada, Colab veri ön işlemede, Teachable Machine eğitim ve değerlendirmede, GitHub kullanımda işe yarıyor. Bugün son basamaktan başlıyoruz: kendi web sayfamızı yayımlayacağız.'
     ],
     [
       '▸ github.com/signup adresini yansıtın.',
@@ -111,7 +111,7 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ Atık nesnelerini masalara dağıtın; herkes kendi modelini eğitecek.',
       'Sizin göreviniz bir “Atık Ayrıştırıcı” eğitmek. Dört kutu: Kâğıt, Plastik, Metal ve Boş. Boş kutusuna yalnızca arka planı gösterin; “burada bir şey yok” cevabını da öğretmemiz gerekiyor.',
-      'Her kutuya 150 ile 300 arası fotoğraf. Nesneyi döndürün, yaklaştırın, uzaklaştırın. Çocuğa yalnız tek bir elmayı gösterseydik başka elmaları tanıyamazdı; çeşitlilik bu yüzden önemli.',
+      'Her kutuya 150 ile 300 arası fotoğraf. Nesneyi döndürün, yaklaştırın, uzaklaştırın. Hep aynı açıdan çekilmiş tek bir şişe gösterirsek model başka şişeleri tanıyamaz; çeşitlilik bu yüzden önemli.',
       'Kameraya yüzünüzün girmemesine dikkat edin. Eğitirken tarayıcı sekmesini değiştirmeyin.'
     ],
     [
@@ -123,7 +123,7 @@ Object.assign(window.KURS.konusma, {
     [
       'Modeliniz en çok neyi neyle karıştırdı? Neden?',
       '▸ 2–3 cevap alın.',
-      'Bir çocuğa 100 kedi, 3 köpek resmi gösterirseniz her hayvana “kedi” der. Az örnek verdiğimiz plastikte model de zorlandı. Gerçek hayatta buna veri önyargısı diyoruz; yüz tanıma sistemlerindeki bazı ünlü hatalar da buradan çıkar.',
+      'Modele 100 kâğıt, 3 plastik fotoğrafı gösterirseniz kararsız kaldığı her atığa “kâğıt” der. Az örnek verdiğimiz plastikte model bu yüzden zorlandı. Gerçek hayatta buna veri önyargısı diyoruz; yüz tanıma sistemlerindeki bazı ünlü hatalar da buradan çıkar.',
       'Projenizi Drive’a kaydedin; sonraki derste test edip dışa aktaracak ve ilk derste yayımladığınız kendi sayfanıza ekleyeceğiz.'
     ]
   ],
