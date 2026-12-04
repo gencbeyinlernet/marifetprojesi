@@ -733,3 +733,5 @@ body.sunum-acik { overflow: hidden; }
 .sl-asama-sl .sl-asama-icinde ul { gap: 8px 10px; }
 .sl-asama-sl .sl-asama-icinde li { font-size: 19px; padding: 6px 15px; }
 .sl-asama-sl .sl-asama-sonra { font-size: 19px; padding: 9px 15px; }
+/* Koyu kutularda satır içi kod okunur kalsın */
+.sl-ipucu code, .sl-serit-kutu code { background: rgba(255,255,255,.14); color: inherit; padding: 0 .3em; border-radius: 5px; font-size: .92em; word-break: break-word; }

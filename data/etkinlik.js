@@ -50,8 +50,8 @@ window.KURS.etkinlik = {
   g2s3: [
     { a: 0, tur: 'oylama', soru: 'Elmayı armuttan ayırmak için hangisi daha güvenilir?', sec: ['Kurallar yazmak', 'Makineye çok sayıda örnek göstermek'] },
     { a: 1, yer: 'son', tur: 'test', soru: '“Yarın kaç derece olacak?” sorusu hangi problem türüdür?', sec: ['Sınıflandırma (Hangisi?)', 'Regresyon (Kaç?)', 'Kümeleme (Kimler benzer?)', 'Pekiştirmeli öğrenme', 'Hiçbiri'], dogru: 1 },
-    { a: 2, tur: 'test', soru: 'Ev fiyatını tahmin etmek hangi problem türüdür?', sec: ['Sınıflandırma', 'Regresyon', 'Kümeleme', 'Pekiştirmeli öğrenme', 'Hiçbiri'], dogru: 1 },
-    { a: 3, yer: 'son', tur: 'test', soru: 'Uyku saati “25” olan kayıt hangi veri sorunudur?', sec: ['Eksik veri', 'Hatalı/aykırı değer', 'Tutarsız yazım', 'Dengesiz sınıf', 'Ölçek farkı'], dogru: 1 }
+    { a: 2, tur: 'test', soru: 'Hangi araç açık veri setleri sunar?', sec: ['GitHub', 'Antigravity', 'Teachable Machine', 'Kaggle', 'Colab'], dogru: 3 },
+    { a: 5, yer: 'son', tur: 'pano', soru: 'Yayımladığınız sayfanın adresi (kullaniciadi.github.io/ml-sayfam)' }
   ],
   g2s4: [
     { a: 2, yer: 'son', tur: 'test', soru: 'Bir sınıfı 20 örneğe düşürüp yeniden eğitince model ne yapar?', sec: ['Hiç değişmez', 'Çoğunluk sınıflarına kayar', 'Daha iyi olur', 'Eğitilemez', 'Yalnız o sınıfı tanır'], dogru: 1 },
@@ -59,6 +59,7 @@ window.KURS.etkinlik = {
   ],
   g2s5: [
     { a: 0, yer: 'son', tur: 'test', soru: 'Doğruluk nasıl hesaplanır?', sec: ['Yanlış ÷ doğru', 'Doğru tahmin ÷ toplam deneme', 'Toplam ÷ sınıf sayısı', 'Epoch × örnek sayısı', 'Güven yüzdelerinin ortalaması'], dogru: 1 },
+    { a: 2, yer: 'son', tur: 'test', soru: 'Modeli eklediğiniz sayfayı neden GitHub Pages adresinde denersiniz?', sec: ['Daha hızlı olduğu için', 'Kamera yalnız https:// sayfalarda açılır', 'Teachable Machine ister', 'Bilgisayarda çalışmaz', 'Zorunlu değildir'], dogru: 1 },
     { a: 3, tur: 'pano', soru: 'STEM fikri: Modelinizi gerçek hayatta nerede kullanırdınız?' }
   ],
   g2s6: [
@@ -190,8 +191,8 @@ window.KURS.etkinlik = {
   y_m3a: [{ ref: ['g1s5', 0], a: 0, yer: 'son' }, { ref: ['g1s6', 0], a: 1, yer: 'son' }, { ref: ['g1s5', 1], a: 2 }],
   y_m3b: [{ ref: ['g2s2', 1], a: 0, yer: 'son' }, { ref: ['g1s7', 0], a: 1, yer: 'son' }, { ref: ['g2s2', 0], a: 2 }],
   x_ml1: [
-    { a: 1, yer: 'son', tur: 'test', soru: 'Ses projesinde “Background Noise” sınıfı neden gereklidir?', sec: ['Ses kalitesini artırır', 'Hiçbir sınıf yokken modelin uydurmasını önler', 'Zorunlu değildir', 'Eğitimi hızlandırır', 'Mikrofonu açar'], dogru: 1 },
-    { a: 3, tur: 'pano', soru: 'Branşınızda bir ses veya poz modeli etkinliği fikri' }
+    { a: 1, yer: 'son', tur: 'test', soru: 'Uyku saati “25” olan kayıt hangi veri sorunudur?', sec: ['Eksik veri', 'Hatalı/aykırı değer', 'Tutarsız yazım', 'Dengesiz sınıf', 'Ölçek farkı'], dogru: 1 },
+    { a: 3, tur: 'pano', soru: 'Kaggle veri setiniz ve bulduğunuz bir sorun' }
   ],
   x_ml2: [
     { a: 1, tur: 'oylama', soru: 'Anket 1 · YZ araçlarını ne sıklıkla kullanıyorsunuz?', sec: ['Hiç', 'Ayda birkaç kez', 'Haftada birkaç kez', 'Her gün'] },

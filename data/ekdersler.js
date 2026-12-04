@@ -167,46 +167,56 @@ window.KURS.ekDersler = [
 
   /* ===================== M4 ===================== */
   {
-    id: 'x_ml1', modul: 'M4', dk: 45, kaynak: ['g2s4', 'g2s5'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
-    kisa: 'Teachable Machine: ses ve poz modelleri',
-    baslik: 'Teachable Machine ile Ses ve Poz Sınıflandırma Modelleri',
-    ozet: 'Görüntüden sonra farklı veri türleriyle sınıflandırma denenir: ses projesinde arka plan gürültüsü sınıfının işlevi, poz projesinde vücut noktalarıyla sınıflandırma öğrenilir; sınıfta kullanım fikirleri ve gizlilik önlemleri tasarlanır.',
+    id: 'x_ml1', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s6'], altKonu: 'Problem Türleri ve Temel Veri Ön İşleme',
+    kisa: 'Kaggle ve Colab ile veri ön işleme',
+    baslik: 'Kaggle ve Google Colab ile Veri Seti İnceleme ve Ön İşleme',
+    ozet: 'Kaggle açık veri setleri kütüphanesi, Google Colab tarayıcıda çalışan Python defteri olarak tanıtılır. Kursiyerler hazır bir Colab defterinin hücrelerini kod yazmadan sırayla çalıştırarak kurgusal bir veri setinde eksik veri, hatalı değer ve sınıf dengesizliğini bulur; temizleme kararlarını yazar, veriyi %80 eğitim / %20 test olarak ayırıp basit bir karar ağacı kurar. Son bölümde Kaggle’dan kendi konularına uygun bir veri seti seçip aynı soruları sorarlar.',
     kazanimlar: [
-      'Teachable Machine ile ses ve poz verisinden sınıflandırma modeli eğitir.',
-      'Ses projesinde “arka plan gürültüsü” sınıfının ve yeterli örnek sayısının önemini açıklar.',
-      'Ses/poz modellerinin derste kullanım fikirlerini tasarlar ve kişisel veri risklerini değerlendirir.'
+      'Kaggle’da bir veri setini lisans, belgelenme (Usability, Data Card) ve kişisel veri açısından değerlendirir.',
+      'Google Colab’da hazır bir not defterinin hücrelerini çalıştırır ve çıktıları yorumlar.',
+      'Bir veri setinde eksik veri, hatalı/aykırı değer ve sınıf dengesizliğini tespit eder; temel ön işleme kararlarını gerekçesiyle yazar.',
+      'Veriyi eğitim ve test olarak ayırmanın amacını açıklar; test doğruluğunu ve karışıklık matrisini okur.'
     ],
-    araclar: ['teachable', 'chatgpt'],
-    materyal: ['Mikrofon/kulaklık', 'Web kamerası', 'Sessiz bir köşe (ses kaydı için)'],
+    araclar: ['kaggle', 'colab', 'chatgpt'],
+    materyal: ['<a href="dosyalar/ml-veri-inceleme.ipynb" download>ml-veri-inceleme.ipynb</a> – Colab defteri (Dosyalar)', '<a href="dosyalar/ogrenci_calisma_aliskanliklari.csv" download>ogrenci_calisma_aliskanliklari.csv</a> – sentetik veri seti (Dosyalar)', 'Google hesabı (Colab ve Kaggle girişi için)'],
     akis: [
-      ['0–5', 'Görüntüden sese ve poza', 'Aynı sınıflandırma mantığı, farklı veri: ses (spektrogram), poz (vücut noktaları).'],
-      ['5–22', 'Ses projesi', 'Audio Project: önce Background Noise (en az 20 örnek), sonra iki sınıf (ör. alkış, şıklatma; en az 8’er örnek) → eğit → dene.'],
-      ['22–35', 'Poz projesi', 'Pose Project: “dik oturuş / kambur oturuş” → eğit → dene; hatalı tahminlerin nedenleri.'],
-      ['35–45', 'Sınıfta kullanım ve gizlilik', 'Branşa göre kullanım fikri; öğrencinin sesi/görüntüsü kişisel veridir: önlemler.']
+      ['0–7', 'Kaggle ve Colab nedir?', 'Kaggle: açık veri setleri kütüphanesi (malzeme). Colab: tarayıcıda Python defteri (ayıklama). Kod yazmıyoruz, hücreleri çalıştırıp yorumluyoruz.'],
+      ['7–27', 'Colab’da veri inceleme', 'Defteri yükle → CSV’yi seç (240 satır) → 5 satırlık mini tabloda 3 sorun → eksik veri (uyku 8, ödev 10, ekran 6) → hatalı değer (0, 25, 30) → sınıf dengesi (149/91) → temizle (237 satır); kararları günlüğe yaz.'],
+      ['27–35', 'Eğitim, test ve ilk model', '%80 eğitim (189) / %20 test (48) → karar ağacı → doğruluk ≈ %88, karışıklık matrisi, en önemli sütun. Etik soru: Bu modelle öğrenci etiketlenir mi?'],
+      ['35–45', 'Kaggle’dan kendi veri setin', 'kaggle.com/datasets → konuna uygun veri seti → License, Usability, Data Card → indir → defterin Bölüm B hücreleri → bir sorunu Fikir Panosu’na yaz.']
     ],
     adimlar: [
-      '<a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine</a> → <strong>Audio Project</strong>.',
-      '<strong>Background Noise</strong> sınıfına sessiz ortamda en az 20 örnek (1’er sn) kaydedin.',
-      'İki sınıf ekleyin (ör. “Alkış”, “Şıklatma”) ve her birine en az 8 örnek kaydedin → <strong>Train Model</strong> → Preview’da deneyin.',
-      'Arka plan sınıfını silerseniz ya da az örnek verirseniz ne olur? Bir deneme yapın.',
-      '<strong>Pose Project</strong> açın → “Dik oturuş” ve “Kambur oturuş” sınıflarına webcam ile örnek toplayın → eğitip deneyin.',
-      '“Ses modeli sınıf etkinliği” veya “Poz modeli etkinliği” istemiyle branşınıza uygun bir etkinlik taslağı alın; “Gizlilik kontrolü” istemiyle önlemleri yazın.'
+      'Dosyalar bölümünden <a href="dosyalar/ml-veri-inceleme.ipynb" download>ml-veri-inceleme.ipynb</a> defterini ve <a href="dosyalar/ogrenci_calisma_aliskanliklari.csv" download>ogrenci_calisma_aliskanliklari.csv</a> veri setini indirin.',
+      '<a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> → Google hesabınızla girin → <strong>Dosya → Not defteri yükle</strong> (File → Upload notebook) → indirdiğiniz <code>.ipynb</code> dosyasını seçin.',
+      'İlk kod hücresinin solundaki <strong>▶</strong> düğmesine basın (veya <strong>Shift+Enter</strong>). Uyarı çıkarsa <strong>Yine de çalıştır</strong> (Run anyway) deyin. <strong>Dosya seç</strong> düğmesiyle CSV dosyasını yükleyin: “240 satır · 8 sütun” yazmalı.',
+      'Hücreleri sırayla çalıştırıp her başlıktaki soruyu yanıtlayın: Hangi sütunda kaç boş hücre var? Hangi uyku değerleri olamaz? Sınıflar dengeli mi?',
+      '<strong>Veriyi temizleyin</strong> hücresini çalıştırın (hatalı satırlar çıkarılır, boşlar ortanca değerle doldurulur). Kararlarınızı <strong>veri temizleme günlüğü</strong>ne tek cümleyle yazın. Örnek: “Uyku saati 25 olan satırı çıkardım, çünkü bir gün 24 saattir.”',
+      '<strong>Basit bir model</strong> hücresini çalıştırın: Eğitim ve test satır sayısını, doğruluğu ve karışıklık matrisini not edin. Son hücre modelin en çok hangi sütuna baktığını gösterir.',
+      '<a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">kaggle.com/datasets</a> → konunuzla ilgili bir veri seti arayın (ör. <em>recycling</em>, <em>air quality</em>, <em>energy</em>). <strong>License</strong>, <strong>Usability</strong> ve <strong>Data Card</strong>’a bakın; kişisel veri içerenleri seçmeyin.',
+      '<strong>Download</strong> ile indirin (giriş gerekir; Google hesabıyla girilebilir). Zip ise açın; CSV dosyasını defterin <strong>Bölüm B</strong> hücrelerinde yükleyip aynı soruları sorun.',
+      'Bulduğunuz bir veri sorununu ve kararınızı tek cümleyle <strong>Fikir Panosu</strong>’na yazın.'
     ],
     istemler: [
-      { baslik: 'Ses modeli sınıf etkinliği', arac: 'ChatGPT / Gemini', metin: '[3. sınıf müzik] dersinde ritim aletlerini (davul, zil, marakas) sesinden tanıyan bir Teachable Machine ses modeli etkinliği planla: 40 dk, öğrencilerin veri topladığı, modeli test ettiği ve hatalarını tartıştığı adımlar olsun. Öğrencilerin kendi seslerinin kaydedilmemesi için önlem ekle.' },
-      { baslik: 'Poz modeli etkinliği', arac: 'ChatGPT / Gemini', metin: '[Beden eğitimi] dersinde doğru ve yanlış duruşu (ör. plank) ayırt eden bir Teachable Machine poz modeli etkinliği planla. Görüntülerin kaydedilmemesi, yalnızca tarayıcıda işlenmesi ve gönüllülük için önlemleri yaz.' },
-      { baslik: 'Gizlilik kontrolü', arac: 'ChatGPT / Gemini', metin: 'Öğrencilerin sesini veya görüntüsünü kullanan bir sınıflandırma etkinliği için KVKK ve MEB YZ etik ilkeleri açısından alınması gereken 6 önlemi madde madde yaz (veri minimizasyonu, kayıt yapmama, veli bilgilendirmesi, YAZEK değerlendirmesi dahil).' }
+      { baslik: 'Colab hücresini açıkla', arac: 'ChatGPT / Gemini (veya Colab’daki Gemini)', metin: 'Aşağıdaki Python hücresini makine öğrenmesine yeni başlayan bir öğretmene satır satır, teknik terimleri basitçe açıklayarak anlat. Sonunda bu hücrenin çıktısında neye bakmam gerektiğini tek cümleyle söyle.\n[HÜCRE]' },
+      { baslik: 'Veri ön işleme kararları', arac: 'ChatGPT / Gemini', metin: 'Bir veri setinde şu sorunları buldum: [uyku_saati sütununda 8 boş hücre ve 0, 25, 30 değerleri; odev_orani sütununda 10 boş hücre; ekran_suresi sütununda 6 boş hücre; hedef sütunda 149 "Başarılı" ve 91 "Destek Gerekli"]. Her sorun için olası ön işleme seçeneklerini (satırı çıkarma, ortalama/medyan/en sık değerle doldurma, düzeltme, sınıf dengeleme) avantaj ve dezavantajlarıyla tablo hâlinde ver ve hangi kararın neden daha uygun olabileceğini açıkla. Kişisel veri kullanma.' },
+      { baslik: 'Kaggle veri seti seçimi', arac: 'ChatGPT / Gemini', metin: 'Temam "[Sıfır Atık]". Kaggle’da arayabileceğim 5 İngilizce anahtar kelime öner. Bir veri setini seçerken lisans (CC0, CC BY vb.), belgelenme, satır/sütun sayısı ve kişisel veri açısından kontrol etmem gereken 6 maddelik bir liste ver. Var olmayan bir veri seti adı uydurma.' },
+      { baslik: 'Bulgularımı yorumla', arac: 'ChatGPT / Gemini', metin: 'Kaggle’dan indirdiğim veri setinin özeti şöyle: [satır/sütun sayısı, boş hücre sayıları, describe() tablosundaki min/max değerleri, etiket sütununun sınıf sayıları]. (1) Hangi veri sorunları var? (2) Her biri için hangi ön işleme kararını önerirsin, neden? (3) Bu veriyle hangi makine öğrenmesi problemi (sınıflandırma/regresyon/kümeleme) kurulabilir? Kısa ve maddeli yaz.' }
     ],
-    urun: 'Çalışan bir ses ve bir poz modeli denemesi; branşa uygun etkinlik taslağı ve gizlilik önlemleri listesi.',
+    urun: 'Çalıştırılmış Colab defteri, gerekçeli “veri temizleme günlüğü” (eksik/hatalı veri, sınıf dengesi, eğitim/test kararları) ve Kaggle’dan seçilen veri setine ait bir bulgu (Fikir Panosu).',
     notlar: [
-      'Ses projesinde “Background Noise” sınıfı zorunludur ve en az 20 örnek ister; diğer sınıflar en az 8 örnek ister. Poz projesi vücut noktalarını kullanır.',
-      'Bu ders çizelgede “Makine Öğrenmesi” konusuna programdakinden fazla saat verilmesi nedeniyle eklenmiştir ve programdaki “Teachable Machine ile örnek bir sınıflandırma modeli” alt konusunu derinleştirir.',
-      'Kursiyerler yetişkindir ve kendi rızalarıyla deneme yapar; öğrencilerle uygulamada ses/görüntü kişisel veridir.',
-      'Bu sitedeki Model Test Sayfası yalnızca görüntü modelleriyle çalışır.'
+      '<strong>Beklenen sonuçlar (Bölüm A):</strong> 240 satır × 8 sütun · boş hücre: uyku 8, ödev oranı 10, ekran süresi 6 · hatalı uyku değerleri: 0, 25, 30 · sınıflar: 149 Başarılı, 91 Destek Gerekli · temizlik sonrası 237 satır · 189 eğitim / 48 test · karar ağacı doğruluğu yaklaşık %88 · en önemli sütun <code>calisma_saati</code>. Veri <strong>sentetiktir</strong>, gerçek öğrenci verisi değildir.',
+      '<strong>Basit anlatım:</strong> <em>Veri ön işleme</em> – yemekten önce sebze ayıklamak: çürüğü atarız (hatalı değer), eksiği tamamlarız (eksik veri). <em>Ortanca (medyan)</em> – değerler sıraya dizildiğinde ortadaki değer; uç değerlerden ortalama kadar etkilenmez. <em>Eğitim/test</em> – derste çözülen sorular / sınavdaki yeni sorular.',
+      '<strong>Colab:</strong> Ücretsizdir, Google hesabı ister. Yüklenen dosyalar oturum kapanınca silinir; uzun süre boşta kalan oturum kapanır (hücreleri baştan çalıştırmak yeter). Defteri saklamak için <strong>Dosya → Drive’da kopya kaydet</strong> (Save a copy in Drive).',
+      '<strong>Kaggle:</strong> Veri setlerine göz atmak serbesttir; indirmek için ücretsiz hesap gerekir (Google ile giriş yapılabilir). Lisansa bakın: CC0 serbest kullanım, CC BY atıf ister; lisansı belirsiz veri setlerini derste kullanmayın.',
+      'Kaggle hesabı açamayan kursiyer Bölüm B’yi kendi ürettiği ya da kursun sentetik veri setiyle yapabilir; amaç aynı soruları sormaktır.',
+      'Etik soru (defterin 8. adımından sonra): Bu veri gerçek olsaydı, böyle bir modelle öğrencileri “destek gerekli” diye etiketlemek doğru olur muydu? Model bir karar destek aracıdır; son karar öğretmenindir.',
+      'Bu ders çizelgede “Makine Öğrenmesi” konusuna programdakinden fazla saat verilmesi nedeniyle eklenmiştir ve programdaki “temel veri ön işleme” alt konusunu uygulamalı işler. Orange dersinde aynı kararlar görsel olarak tekrar edilir.'
     ],
     sorular: [
-      ['Ses projesinde “Background Noise” sınıfı neden gereklidir?', 'Ortamda sınıflardan hiçbiri yokken modelin yanlış bir sınıf tahmin etmesini önlemek için.'],
-      ['Poz modeli görüntüdeki hangi bilgiyi kullanır?', 'Vücudun eklem/nokta konumlarını (poz noktaları).']
+      ['Uyku saati sütununda 25 değerini gördünüz. Ne yaparsınız?', 'Bir gün 24 saattir; değer hatalıdır. Düzeltilir ya da satır çıkarılır; karar günlüğe yazılır.'],
+      ['Boş hücreleri neden ortalama yerine ortanca (medyan) ile doldurabiliriz?', 'Ortanca, uç değerlerden (ör. hatalı 30 saat) ortalama kadar etkilenmez.'],
+      ['Model neden eğitimde görmediği verilerle test edilir?', 'Sınavda yeni soru sormak gibi: Ezberlemiş mi, gerçekten öğrenmiş mi anlamak için.'],
+      ['Kaggle’da bir veri setini seçerken nelere bakılır?', 'Lisansına (License), belgelenme puanına (Usability), sütun açıklamalarına (Data Card) ve kişisel veri içerip içermediğine.']
     ]
   },
   {

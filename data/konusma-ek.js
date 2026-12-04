@@ -87,22 +87,32 @@ Object.assign(window.KURS.konusma, {
 
   x_ml1: [
     [
-      'Önceki derste görüntüyle sınıflandırma yaptık. Mantık aynı kalıyor, sadece veri değişiyor. Ses projesinde model sesin resmini, yani spektrogramını görüyor. Poz projesinde ise vücudun eklem noktalarını.'
+      'İlk derste yemek tarifinden söz etmiştik: Kaggle malzemeyi verir, Colab ayıklar. Bu derste o iki adımı yapıyoruz.',
+      'Kaggle, dünyanın her yerinden paylaşılmış açık veri setlerinin kütüphanesi. Hava kalitesinden geri dönüşüme, öğrenci başarısından iklime binlerce veri seti var. Göz atmak serbest; indirmek için ücretsiz hesap gerekiyor.',
+      'Colab ise tarayıcıda çalışan bir Python defteri. Kurulum yok; Google hesabıyla açılıyor. Kod yazmayacağız: Hazır defterdeki hücreleri sırayla çalıştırıp sonuçları yorumlayacağız.'
     ],
     [
-      'Audio Project’i açın. İlk sınıf hazır gelir: Background Noise. Önce bunu dolduracağız; en az yirmi örnek, sessiz ortamda.',
-      'Neden? Ortamda ne alkış ne şıklatma varken model yine de bir şey tahmin etmek zorunda kalır. Arka plan sınıfı ona “hiçbiri” deme şansı verir.',
-      'Şimdi iki sınıf ekleyin, alkış ve şıklatma; her birine en az sekiz örnek. Eğitin ve deneyin.',
-      '▸ Bir gönüllünün arka plan sınıfını sildirip yeniden eğittirin; sonucu herkese gösterin.'
+      '▸ Defterin ve veri setinin indirme bağlantılarını gösterin.',
+      'Dosyalar bölümünden iki şey indirin: ml-veri-inceleme defteri ve öğrenci çalışma alışkanlıkları veri seti. Bu veri gerçek değil, kurs için üretilmiş kurgusal bir veri.',
+      'colab.research.google.com adresine gidin. Dosya menüsünden “Not defteri yükle” deyin ve defteri seçin. Bir uyarı çıkarsa “Yine de çalıştır” diyebilirsiniz; defteri kurs için biz hazırladık.',
+      'İlk hücrenin solundaki oynat düğmesine basın ya da Shift+Enter. “Dosya seç” düğmesi çıkacak; CSV dosyasını seçin. 240 satır, 8 sütun görmelisiniz.',
+      '▸ “Mini örnek” slaytını yansıtın.',
+      'Önce küçük bir tabloya bakalım. Bu beş satırda üç sorun saklı: Bir hücre boş, bir değer olamaz, bir yazım farklı. Bulabildiniz mi?',
+      'Şimdi büyük tabloda aynı soruları Colab’a sorduruyoruz. Eksik veri hücresi: Uyku saatinde 8, ödev oranında 10, ekran süresinde 6 boş hücre.',
+      'Mantıksız değerler hücresi: Uyku saati 0, 25 ve 30 olan üç kayıt. Bir gün 24 saat; bunlar hatalı. Sınıf dengesi: 149 başarılı, 91 destek gerekli. Hafif dengesiz.',
+      'Temizleme hücresinde kararlarımız yazılı: Hatalı satırları çıkarıyoruz, boşları ortanca değerle dolduruyoruz. Sonuç 237 satır. Bu kararları veri temizleme günlüğünüze tek cümleyle yazın.'
     ],
     [
-      'Pose Project: dik oturuş ve kambur oturuş. Kamera ekranda sizin noktalarınızı çizecek. Farklı açılardan, farklı kişilerden örnek toplayın.',
-      'Model nerede yanıldı? Işık mı, açı mı, az örnek mi? Bunu not edin; sınıfta öğrencilerinizle tartışacağınız soru tam olarak bu.'
+      'Sınavda derste çözülen soruların aynısı sorulursa ezberleyen de tam puan alır. Model için de öyle: Verinin yüzde sekseniyle eğitiyoruz, yüzde yirmisiyle sınav yapıyoruz.',
+      'Model hücresini çalıştırın: 189 satırla eğitildi, 48 satırla test edildi. Doğruluk yaklaşık yüzde 88. Karışıklık matrisine bakın: Model en çok neyi karıştırmış?',
+      'Son hücre, modelin en çok hangi sütuna baktığını gösteriyor: çalışma saati. Peki bu veri gerçek olsaydı, böyle bir modelle öğrencileri etiketlemek doğru olur muydu? Tartışalım.'
     ],
     [
-      'Bunu derste nasıl kullanırız? Müzikte çalgıyı sesinden tanımak, beden eğitiminde duruşu ayırt etmek, dil dersinde telaffuz farkını göstermek.',
-      'Ama dikkat: Öğrencinin sesi ve görüntüsü kişisel veridir. Kayıt yapmıyoruz, tarayıcıda deniyoruz, gönüllülük esas ve YAZEK değerlendirmesi yapılıyor.',
-      '▸ Gizlilik kontrolü istemini yansıtıp çıkan altı önlemi birlikte okuyun.'
+      '▸ kaggle.com/datasets adresini yansıtın.',
+      'Şimdi kendi malzemenizi seçin. Kaggle’da konunuzla ilgili bir veri seti arayın: geri dönüşüm, hava kalitesi, enerji.',
+      'Seçerken üç yere bakın: License, yani kullanım izni; Usability puanı; ve Data Card, yani sütunların açıklaması. Kişisel veri içeren setleri seçmeyin.',
+      'İndirmek için giriş yapın; Google hesabıyla girebilirsiniz. CSV dosyasını defterin Bölüm B hücrelerinde yükleyin ve aynı soruları sorun: Boş var mı, mantıksız değer var mı, sınıflar dengeli mi?',
+      'Bulduğunuz bir sorunu tek cümleyle Fikir Panosu’na yazın. Colab’a yüklediğiniz dosyalar oturum kapanınca silinir; önemli notlarınızı panoya almayı unutmayın.'
     ]
   ],
 

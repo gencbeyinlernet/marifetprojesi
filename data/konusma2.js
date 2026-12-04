@@ -60,31 +60,45 @@ Object.assign(window.KURS.konusma, {
     [
       'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Üç kelimeyle başlayalım: ipucu, cevap, kural.',
       'Karpuz alırken neye bakarsınız? Ağırlığına, kabuğunun rengine, vurunca çıkan sese. Bunlar ipucu; makine öğrenmesinde adı “özellik”. Karpuz olgun mu, değil mi? Bu doğru cevap; adı “etiket”. Yüzlerce karpuzdan çıkarılan “olgun karpuz böyle olur” bilgisi ise “model”.',
-      'Üç öğrenme türü var. Denetimli: cevap anahtarıyla test çözen öğrenci gibi; her örneğin doğru cevabı belli. Denetimsiz: çamaşırı renklerine göre ayırmak gibi; kimse grupların adını söylemiyor, benzerler bir araya geliyor. Pekiştirmeli: bisiklet sürmeyi düşe kalka öğrenmek gibi; deniyor, ödül ya da ceza alıyor.',
-      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sorusu sınıflandırma: Bu e-posta spam mı? “Kaç?” sorusu regresyon: Yarın kaç derece olacak? “Kimler benzer?” sorusu kümeleme.',
-      '▸ İşlem basamaklarını tahtaya yemek tarifi gibi yazın.',
-      'Basamaklar bir yemek tarifine benziyor: Ne pişireceğimize karar veririz, malzeme alırız, ayıklar ve yıkarız, pişiririz, tadına bakarız, sofraya koyarız. Makinedeki adları: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme, kullanım. Bugün “ayıklama ve yıkama” kısmına, yani veri ön işlemeye odaklanacağız.'
+      'Üç öğrenme türü var. Denetimli: cevap anahtarıyla test çözen öğrenci gibi. Denetimsiz: çamaşırı renklerine göre ayırmak gibi; grupların adı yok. Pekiştirmeli: bisiklet sürmeyi düşe kalka öğrenmek gibi.',
+      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme.',
+      '▸ Senaryo kartlarından ilk 6’sını dağıtın; tahtaya 4 sütun çizin.',
+      'Kartlarınızı sütunlara yerleştirin: Cevap bir ad mı, bir sayı mı, benzerleri gruplamak mı, yoksa deneyerek öğrenmek mi? Üç dakikanız var.',
+      'Basamaklar bir yemek tarifine benziyor: Ne pişireceğimize karar veririz, malzeme alırız, ayıklarız, pişiririz, tadına bakarız, sofraya koyarız. Makinedeki adları: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme, kullanım.'
     ],
     [
-      '▸ Senaryo kartlarını dağıtın; tahtaya 4 sütun çizin: Hangisi? · Kaç? · Kimler benzer? · Deneyerek öğrenme.',
-      'On iki kart var. Her kart için kendinize sorun: Cevap bir ad mı, bir sayı mı, yoksa benzerleri gruplamak mı? Bir de denetimli mi, denetimsiz mi olduğunu yazın. Sekiz dakikanız var.',
-      '▸ Cevap anahtarıyla karşılaştırın; en çok tartışılan kartı konuşun.',
-      'En çok sınıflandırma ile kümelemeyi karıştırıyoruz. Farkı şu: Spam kutusunda grupların adı baştan belli, spam ya da değil. Çamaşır ayırırken ise kimse ad vermiyor; benzerler kendiliğinden bir araya geliyor.'
+      '▸ “Araç haritası” slaytını yansıtın.',
+      'Bu modülde beş araç kullanacağız. Önce ne işe yaradıklarını bilelim, sonra tek tek deneyelim.',
+      'GitHub: dosyalarımızı geçmişiyle saklayan çevrim içi bir dosya dolabı. İçindeki GitHub Pages ise o dolaptaki sayfayı herkesin açabileceği bir web adresinde yayımlıyor.',
+      'Antigravity: Google’ın yapay zekâ ajanı. Ona ne istediğimizi yazıyoruz; o önce bir plan çıkarıyor, biz onaylayınca dosyaları kendisi yazıyor.',
+      'Teachable Machine: kod yazmadan, örnek göstererek model eğitiyoruz. Kaggle: dünyanın her yerinden paylaşılmış açık veri setleri kütüphanesi. Colab: kurulum gerektirmeyen, tarayıcıda çalışan bir Python defteri.',
+      'Yemek tarifine bağlarsak: Kaggle malzemeyi verir, Colab ayıklar, Teachable Machine pişirir, GitHub sofraya koyar. Bugün önce sofrayı kuruyoruz: kendi web sayfamızı yayımlayacağız.'
     ],
     [
-      '▸ “Mini örnek” slaytını yansıtın.',
-      'Önce küçük bir tabloya bakalım; beş satır var. Bu tabloda üç sorun saklı. Bulabilir misiniz?',
-      '▸ Cevapları alın.',
-      'İkinci satırda uyku saati boş: eksik veri. Üçüncü satırda 25 saat uyku: Bir gün 24 saat, demek ki hatalı değer. Dördüncü satırda “başarılı” küçük harfle yazılmış: Bilgisayar bunu başka bir cevap sanabilir; buna tutarsız yazım diyoruz.',
-      'Şimdi aynı işi büyük tabloda yapalım. Dosyalar bölümünden öğrenci çalışma alışkanlıkları veri setini indirin ve E-Tablolar’a aktarın. Bu veri gerçek değil, kurs için üretilmiş kurgusal bir veri.',
-      'Filtre oluşturun ve uyku saati, ödev oranı, ekran süresi sütunlarında boş hücreleri sayın. Sonra uyku saati sütununu sıralayın: Mantıksız değerler var mı?',
-      'EĞERSAY ile sınıfları sayın: Kaç başarılı, kaç destek gerekli? Sayılar birbirine yakın mı? Çok farklıysa model kalabalık gruba kayar.',
-      'Kararlarınızı veri temizleme günlüğüne tek cümleyle yazın: “Uyku saati 25 olan satırı çıkardım, çünkü bir gün 24 saattir.” Sebze ayıklar gibi: çürüğü atıyoruz, eksiği tamamlıyoruz.',
-      'Son bir şey: Sınavda derste çözülen soruların aynısı sorulursa ezberleyen de tam puan alır. Model için de öyle; verinin yüzde sekseniyle çalıştırırız, yüzde yirmisini sınav için ayırırız.'
+      '▸ github.com/signup adresini yansıtın.',
+      'GitHub’a kayıt olun: e-posta, parola ve kullanıcı adı. Kullanıcı adınız yayın adresinizde görünecek; kısa ve kurumsal bir ad seçin.',
+      'E-postanıza bir doğrulama kodu gelecek; onu girin. Hesabı önceden açanlar yanındakilere yardım edebilir.',
+      'Şimdi sağ üstteki artı işaretine tıklayın, New repository. Adı ml-sayfam olsun. Public seçili kalsın, README eklemeyi açın ve Create repository deyin.',
+      'Public, herkese açık demek. Ücretsiz yayın yalnız böyle çalışıyor; bu yüzden depoya hiçbir zaman öğrenci adı ya da fotoğrafı koymuyoruz.'
     ],
     [
-      'Bilgisayarcıların bir sözü var: “Çöp girerse çöp çıkar.” Bozuk malzemeyle iyi yemek olmaz; kirli veriyle de iyi model olmaz.',
-      'Bugün yazdığınız kararları öğleden sonra Orange’da uygulayacağız. Şimdi Teachable Machine ile kendi modelimizi eğitmeye geçiyoruz.'
+      '▸ Antigravity’yi açıp ekranınızı yansıtın.',
+      'Masaüstünde boş bir ml-sayfam klasörü oluşturun. Antigravity’yi açın, Open Folder ile bu klasörü seçin. Onay ayarı Request review olsun: ajan her adımda bize soracak.',
+      '“ML ders sayfası” istemini kopyalayıp Agent Manager’a yapıştırın. İstemin sonunda “önce planı göster” diyoruz.',
+      '▸ Ajanın planını birlikte okuyun; bir yorum yazıp onaylayın.',
+      'Plan geldi. Okuyalım: Bölümler istediğimiz gibi mi? Eksik varsa yorum yazıyoruz, uygunsa onaylıyoruz. Karar sizde.',
+      'index.html oluştu. Klasörde çift tıklayıp tarayıcıda açın. Bilgiler doğru mu, yazım temiz mi, mini test çalışıyor mu? Yapay zekâ üretti ama sorumluluk bizde.',
+      'Değiştirmek istediğiniz bir şey varsa “Düzeltme” istemiyle ajana söyleyin: Yalnız istediğiniz yeri değiştirmesini, sonra neyi değiştirdiğini listelemesini istiyoruz.',
+      'Yayından önce “Sayfayı denetlet” istemiyle ajana ikinci bir göz gibi baktırın: bilgi hatası, yazım, test cevapları, telefon görünümü. Bulduklarını düzeltmeden önce yine onayınızı isteyecek.',
+      'Antigravity açılmayan arkadaşlar B planı istemini Gemini ya da ChatGPT’de kullanabilir; kodu Not Defteri’ne yapıştırıp index.html adıyla kaydedin. Ya da örnek sayfayı indirin.'
+    ],
+    [
+      '▸ GitHub’daki deponuzu yansıtın.',
+      'Deponuzda Add file, Upload files. index.html dosyasını sürükleyin ve Commit changes deyin. Dosyanın adı mutlaka index.html olmalı.',
+      'Settings, sonra soldan Pages. Deploy from a branch seçin, dal olarak main ve kök klasörü seçip Save deyin.',
+      'Bir iki dakika bekleyin; sayfanın üstünde adresiniz görünecek: kullanıcı adınız nokta github nokta io eğik çizgi ml-sayfam.',
+      '▸ Birkaç kursiyerin sayfasını telefonda açıp herkese gösterin.',
+      'Tebrikler, yapay zekâyla ürettiğiniz ve kendiniz kontrol ettiğiniz ilk sayfanız yayında. Adresi Fikir Panosu’na ekleyin. Sonraki derslerde Teachable Machine ile bir model eğitip bu sayfaya ekleyeceğiz.'
     ]
   ],
 
@@ -110,7 +124,7 @@ Object.assign(window.KURS.konusma, {
       'Modeliniz en çok neyi neyle karıştırdı? Neden?',
       '▸ 2–3 cevap alın.',
       'Bir çocuğa 100 kedi, 3 köpek resmi gösterirseniz her hayvana “kedi” der. Az örnek verdiğimiz plastikte model de zorlandı. Gerçek hayatta buna veri önyargısı diyoruz; yüz tanıma sistemlerindeki bazı ünlü hatalar da buradan çıkar.',
-      'Projenizi Drive’a kaydedin; sonraki derste test edip dışa aktaracağız.'
+      'Projenizi Drive’a kaydedin; sonraki derste test edip dışa aktaracak ve ilk derste yayımladığınız kendi sayfanıza ekleyeceğiz.'
     ]
   ],
 
@@ -127,11 +141,14 @@ Object.assign(window.KURS.konusma, {
       'Yeniden eğitin ve aynı yirmi soruyla tekrar sınayın. Not yükseldi mi? Makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir; tıpkı öğrencinin eksik konusunu tekrar çalışması gibi.'
     ],
     [
-      'Modeli eğitmek yetmez, başka yerde de kullanabilmeliyiz. Programdaki adıyla: dışa aktarım. Bir belgeyi bağlantıyla paylaşmak gibi düşünün.',
-      '“Export Model”e tıklayın, TensorFlow.js sekmesinde “Upload my model” deyin ve bağlantıyı kopyalayın.',
-      '▸ Model Test Sayfası’nın bağlantısını yansıtın.',
-      'Bu sitedeki Model Test Sayfası’na bağlantıyı yapıştırın, kamerayı açın. Modeliniz artık Teachable Machine’in dışında, başka bir sayfada çalışıyor.',
-      'Diğer iki seçenek: TensorFlow, modeli bilgisayarda Python ile kullanmak için; TensorFlow Lite ise telefona ya da küçük bir karta sığacak küçük sürüm.'
+      'Modeli eğitmek yetmez, başka yerde de kullanabilmeliyiz. Programdaki adıyla: dışa aktarım. Bugün modelinizi ilk derste yayımladığınız kendi sayfanıza taşıyacağız.',
+      '“Export Model”e tıklayın, TensorFlow.js sekmesinde “Download” seçeneğini işaretleyip “Download my model” deyin. İnen zip’in içinde üç dosya var: model.json, metadata.json ve weights.bin.',
+      'Masaüstündeki ml-sayfam klasörünüzde “model” adlı bir klasör açın ve bu üç dosyayı içine koyun.',
+      '▸ “Modelimi sayfaya ekle” istemini yansıtın.',
+      'Antigravity’de ml-sayfam klasörünü açıp istemi yapıştırın. Plan yalnız “Modelim” bölümünü değiştirmeli; uygunsa onaylayın.',
+      'GitHub’da Add file, Upload files: yeni index.html ile model klasörünü birlikte sürükleyip Commit changes deyin.',
+      'Bir iki dakika sonra sayfanızı telefonda açın ve kamerayla bir atık gösterin. Kamera yalnız https sayfalarda açılır; bu yüzden denemeyi yayından sonra yapıyoruz.',
+      'Takılan olursa B planı: Upload my model ile bağlantı alın ve Model Test Sayfası’na yapıştırın. TensorFlow bilgisayarda Python için, TensorFlow Lite telefon ve küçük kartlar için.'
     ],
     [
       'Bu modeli gerçek bir akıllı geri dönüşüm kutusuna dönüştürseydik neye ihtiyacımız olurdu? Bir göz, bir beyin, bir el.',

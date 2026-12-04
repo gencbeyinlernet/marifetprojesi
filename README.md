@@ -10,7 +10,7 @@ MEB Millî Eğitim Akademisi **3.02.03.02.103 – Marifet Projesi Yapay Zekâ ve
 - **Görseller:** Her slayt türü konuya uygun ikon ve illüstrasyonla desteklenir (`assets/ikon.js` anahtar kelimeden ikon seçer). İkon çizimleri [Lucide](https://lucide.dev) setindendir (ISC lisansı, `assets/vendor/ikonlar.js`); şemalar `assets/gorsel/` klasöründedir.
 - Her ders için **eğitmen konuşma metni**: akıştaki her bölümde söylenecek cümleler ve yapılacak eylemler.
 - YZ ajanları modülü (M6): önce Claude’un ücretli ajan araçlarıyla yapılmış belgelenmiş vakalar ve Claude Code + Cowork / ChatGPT Codex karşılaştırması (projeler, zamanlanmış görevler, site oluşturma, buluttan çalışma; yalnız gösterim), sonra ajan döngüsü örnekleri, ardından Google Antigravity ile somut uygulamalar (görev tanımı ve onay ayarları, toplantı notlarından görev listesi, dört araç seçeneği, tarayıcıda test ve istem enjeksiyonu testi).
-- Dosyalar: Proje Şablonları (Excel, formüllü), sentetik veri setleri (Orange), Antigravity örnek klasörü (marifet-ajan.zip, kurgusal), B planı için Proje Ajanı (Apps Script + Gemini API) ve Gemini becerisi, Teachable Machine Model Test Sayfası, yazdırılabilir kartlar/kanvaslar, 50 soruluk deneme sınavı ve Google Form oluşturucu.
+- Dosyalar: Proje Şablonları (Excel, formüllü), sentetik veri setleri (Colab/Orange), Colab defteri (ml-veri-inceleme.ipynb), örnek ML ders sayfası (GitHub Pages için), Antigravity örnek klasörü (marifet-ajan.zip, kurgusal), B planı için Proje Ajanı (Apps Script + Gemini API) ve Gemini becerisi, Teachable Machine Model Test Sayfası, yazdırılabilir kartlar/kanvaslar, 50 soruluk deneme sınavı ve Google Form oluşturucu.
 
 ## İki bağlantı
 
