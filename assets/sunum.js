@@ -165,7 +165,7 @@
       // Bu aşamanın slaytları: kılavuz çipi, tahtadaki "bu bölümde" listesi ve konuşma metninin dağıtımı
       var grup = sl.slice(ia + 1), asl = sl[ia];
       sl.slice(ia).forEach(function (y) { y.bolumCip = cip; });
-      asl.icinde = grup.map(function (y) { return y.tur === 'etkinlik' ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
+      asl.icinde = grup.map(function (y) { return y.tur === 'etkinlik' ? (y.et.tur === 'test' || !y.baslik ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.baslik) : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
         .filter(function (t, j, d) { return t && d.indexOf(t) === j; }).slice(0, 6);
       var satir = (konus[i] || []).slice(), hedef = grup.filter(function (y) { return y.tur === 'icerik' || (y.tur === 'etkinlik' && y.et.tur !== 'olcek') || (y.tur === 'uygulama' && !y.bas) || y.tur === 'istem'; });
       var gecis = (i ? 'Şimdi ' + (i + 1) + '. bölüme geçiyoruz: ' : 'İlk bölümle başlıyoruz: ') + x.ad + '. Yaklaşık ' + dk + ' dakika sürecek.';
@@ -370,7 +370,7 @@
           (sl.egitmen ? '<div class="slk-etiket">EĞİTMEN</div><div class="slk-ad">' + esc(sl.egitmen) + '</div>' : '') + (sl.bilgi ? '<div class="slk-bilgi">' + esc(sl.bilgi) + '</div>' : '') +
           '</div><div class="slk-sag">' + kahramanH([sl.baslik, sl.alt, sl.kategori], null, 'slk-kahraman') + '<div class="slk-logolar">' + logolar(false) + '</div></div></div>';
       case 'bolum':
-        return '<div class="sl sl-koyu sl-bolum"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slb-ic"><b class="slb-no">' + esc(sl.no) + '</b><h1 data-sigdir="48">' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="slb-ozet">' + esc(sl.ozet) + '</p>' : '') + '</div>' + kahramanH([sl.baslik, sl.alt, sl.ozet], { koyu: true }, 'slb-kahraman') +
+        return '<div class="sl sl-koyu sl-bolum"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slb-ic"><b class="slb-no">' + esc(sl.no) + '</b><h1 data-sigdir="48">' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p></div>' + kahramanH([sl.baslik, sl.alt, sl.ozet], { koyu: true }, 'slb-kahraman') +
           '<div class="sl-koyu-alt">' + logolar(true) + '</div><i class="sl-serit-alt"></i></div>';
       case 'kapanis':
         return '<div class="sl sl-koyu sl-kapanis"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slc-ic"><div class="sl-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1><div class="slc-kutular">' +
@@ -388,7 +388,7 @@
           return (k ? '<i class="sl-ok">➜</i>' : '') + '<div class="sl-adim sl-kol"><div class="sl-adim-ust"><b class="' + (k % 2 ? 'teal' : '') + '">' + (k + 1) + '</b><i class="ik-kap buyuk r' + (k % 4) + '">' + MI.svg(MI.bul(x.ad, ['hand-heart', 'search', 'pen-line', 'share-2'][k % 4])) + '</i></div><strong data-sigdir="15">' + esc(x.ad) + '</strong><small>' + x.a + '–' + x.b + '. dk' + (x.saat ? '<br>' + x.saat : '') + '</small></div>';
         }).join('') + '</div>', sl, 'sl-akis', i, n);
       case 'asama':
-        return acik('<div class="sl-iki"><div class="sl-asama sl-kol"><div class="sl-asama-gor">' + MI.kahraman([sl.baslik, sl.metin, (sl.icinde || []).join(' '), sl.arac]) + '<b class="sl-asama-no">' + sl.no + '</b></div><div class="sl-asama-ic"><p data-sigdir="18">' + sl.metin + '</p>' +
+        return acik('<div class="sl-iki"><div class="sl-asama sl-kol"><div class="sl-asama-gor">' + MI.kahraman([sl.baslik, sl.metin, (sl.icinde || []).join(' '), sl.arac]) + '<b class="sl-asama-no">' + sl.no + '</b></div><div class="sl-asama-ic">' +
           ((sl.icinde || []).length ? '<div class="sl-asama-icinde"><div class="sl-etiket">BU BÖLÜMDE</div><ul>' + sl.icinde.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
           (sl.uyg ? '<div class="sl-asama-sonra">▶ Araçlar, uygulama adımları ve hazır istemler katılımcı sayfanızda da var</div>' : '') + '</div></div>' +
           panelT([['SÜRE', sl.sure, 'buyuk'], ['SAAT', sl.saat], ['ARAÇ', sl.arac]]) + '</div>' + asamaYolu(sl, 'sl-asama-yol'), sl, 'sl-asama-sl', i, n);
@@ -428,7 +428,7 @@
           (sl.egitmen ? '<div class="mk-etiket">EĞİTMEN</div><strong class="mk-ad">' + esc(sl.egitmen) + '</strong>' : '') + (sl.bilgi ? '<p class="mk-soluk">' + esc(sl.bilgi) + '</p>' : '') +
           '<div class="mk-logolar"><img src="assets/logo/marifet-koyu.png" alt="MARİFET"><img src="assets/logo/meb-dogm-koyu.png" alt="MEB"></div></article>';
       case 'bolum':
-        return '<article class="mk mk-koyu mk-bolum">' + kahramanH([sl.baslik, sl.alt, sl.ozet], { koyu: true }, 'mk-kahraman') + '<b class="mk-buyuk-no">' + esc(sl.no) + '</b><h1>' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="mk-soluk">' + esc(sl.ozet) + '</p>' : '') + '</article>';
+        return '<article class="mk mk-koyu mk-bolum">' + kahramanH([sl.baslik, sl.alt, sl.ozet], { koyu: true }, 'mk-kahraman') + '<b class="mk-buyuk-no">' + esc(sl.no) + '</b><h1>' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p></article>';
       case 'kapanis':
         return '<article class="mk mk-koyu mk-kapanis"><div class="mk-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1>' +
           '<div class="mk-kutu"><div class="mk-etiket">GÖREV</div><p>' + esc(sl.gorev) + '</p></div><div class="mk-kutu"><div class="mk-etiket">' + esc(sl.sonrakiEtiket) + '</div><p>' + esc(sl.sonraki) + '</p></div>' + gecDugmesi(sl, 'mk-btn birincil mk-gec') + '</article>';
@@ -446,7 +446,7 @@
         h = '<ol class="mk-akis">' + sl.asamalar.map(function (x, k) { return '<li><b class="' + (k % 2 ? 'teal' : '') + '">' + (k + 1) + '</b><div><strong>' + esc(x.ad) + '</strong><small>' + x.a + '–' + x.b + '. dk' + (x.saat ? ' · ' + x.saat : '') + '</small></div></li>'; }).join('') + '</ol>';
         break;
       case 'asama':
-        h = '<div class="mk-asama"><b>' + sl.no + '</b><p>' + sl.metin + '</p></div><div class="mk-cipler"><span>⏱ ' + esc(sl.sure) + '</span>' + (sl.saat ? '<span>🕘 ' + esc(sl.saat) + '</span>' : '') + (sl.arac ? '<span>🧰 ' + esc(sl.arac) + '</span>' : '') + '</div>' +
+        h = '<div class="mk-asama"><b>' + sl.no + '</b><p><strong>' + esc(sl.baslik) + '</strong></p></div><div class="mk-cipler"><span>⏱ ' + esc(sl.sure) + '</span>' + (sl.saat ? '<span>🕘 ' + esc(sl.saat) + '</span>' : '') + (sl.arac ? '<span>🧰 ' + esc(sl.arac) + '</span>' : '') + '</div>' +
           ((sl.icinde || []).length ? '<div class="mk-panel"><div class="mk-etiket">BU BÖLÜMDE</div><ul class="mk-madde">' + sl.icinde.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') + asamaYolu(sl, 'mk-asama-yol');
         break;
       case 'araclar':

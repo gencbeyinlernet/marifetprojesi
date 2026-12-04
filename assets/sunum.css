@@ -309,7 +309,7 @@ body.sunum-acik { overflow: hidden; }
 .sl-asama p { margin: 6px 0 0; font-size: 40px; line-height: 1.45; color: #14213D; overflow: hidden; }
 .sl-asama-sl .sl-asama p { font-size: 36px; }
 .sl-asama-icinde ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 12px 0 0; padding: 0; }
-.sl-asama-icinde li { font-size: 22px; font-weight: 600; color: #0E2551; background: #E3F3F6; border-radius: 999px; padding: 8px 18px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-asama-icinde li { font-size: 22px; font-weight: 600; color: #0E2551; background: #E3F3F6; border-radius: 16px; padding: 8px 18px; max-width: 100%; line-height: 1.3; }
 .sl-asama-yol, .mk-asama-yol { flex: none; display: flex; gap: 10px; margin-top: 20px; }
 .sl-asama-yol span, .mk-asama-yol span { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; color: #5C6B88; background: #EEF2F8; border-radius: 10px; padding: 10px 14px; }
 .sl-asama-yol em, .mk-asama-yol em { font-style: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

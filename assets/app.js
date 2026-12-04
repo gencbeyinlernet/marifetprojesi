@@ -543,7 +543,7 @@
     var ak = DERS_ALTKONU[s.id] || (s.altKonu ? { m: s.modul, ad: s.altKonu } : null);
     if (ak && MOD[ak.m]) h += '<p class="resmi-konu">📌 <strong>Programdaki konu:</strong> ' + esc(MOD[ak.m].ad) + (MOD[ak.m].ad !== ak.ad ? ' → <strong>' + esc(ak.ad) + '</strong>' : '') + '</p>';
     if (s.ekDers && !KAT && (s.kaynak || []).length) h += '<p class="resmi-konu">🔗 <strong>40 saatlik plandaki ilgili ders(ler):</strong> ' + s.kaynak.map(dersLink).join(', ') + '</p>';
-    h += '<p class="saat-ozet">' + s.ozet + '</p>';
+    if (!KAT) h += '<p class="saat-ozet">' + s.ozet + '</p>'; // özet eğitmene yöneliktir; katılımcı kazanımları görür
     var snYol = o && o.blok ? o.blok + '/' + s.id : 'd/' + s.id;
     h += '<div class="saat-eylem">' + (KAT ? '<a class="btn birincil kucuk" href="#/canli/' + snYol + '">🔴 Canlı sunumu aç</a>'
       : '<a class="btn birincil kucuk" href="#/yonet/' + snYol + '">📱 Dersi yönet</a><a class="btn kucuk" href="#/sunum/' + snYol + '">📽️ Tahtada sun</a>') +
