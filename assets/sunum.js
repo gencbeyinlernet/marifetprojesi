@@ -728,6 +728,7 @@
     if (m.tip !== 'konum' || typeof m.i !== 'number') return;
     if (S.mod !== 'canli') {
       if (!yetkili() || m.imza !== imzala(m.i, m.z)) return; // imzasız/yanlış imzalı komutlar tahtayı yönetemez
+      if (m.sakli || m.z < S.acilis - 5000) return; // sunucuda saklı kalmış eski konum: dersi ortadan açmasın (canlı cihazlar zaten güncel konumu bildirir)
       if (S.sonZ[m.kim] && m.z <= S.sonZ[m.kim]) return;
       S.sonZ[m.kim] = m.z;
       if (m.takip && !m.cevap && m.takip !== takipMod()) { takipKaydet(m.takip); takipCiz(); }
@@ -735,6 +736,7 @@
       git(m.i, true);
     } else {
       if (m.rol !== 'sunum' && m.rol !== 'yonet') return;
+      if (m.sakli && Date.now() - (m.z || 0) > 600000) return; // 10 dakikadan eski saklı konum: önceki oturumdan kalmış
       S.canliI = Math.min(m.i, S.deste.length - 1); S.canliGor = Date.now();
       var oncekiMod = S.takipMod; S.takipMod = m.takip === 'egitmen' ? 'egitmen' : 'bireysel';
       var su = Date.now(); if (!S.ilkKonum) S.ilkKonum = su;
@@ -752,10 +754,11 @@
     if (!window.MarifetCanli || onizleme()) { S.bag = null; return; } // önizleme: hiçbir odaya bağlanmaz
     S.bag = window.MarifetCanli.baglan(S.oda, { rol: S.mod, ntfyYedek: S.mod === 'canli' }, mesaj, function (d) {
       var once = S.ag.ag; S.ag = d;
-      if (d.ag && !once && S.bag) S.bag.gonder({ tip: 'kim', rol: S.mod }, false);
+      if (d.ag && !once && S.bag) { S.bag.gonder({ tip: 'kim', rol: S.mod }, false); if (S.mod === 'yonet') konumGonder(); }
       durumCiz();
     });
     S.bag.gonder({ tip: 'kim', rol: S.mod }, false);
+    if (S.mod === 'yonet') setTimeout(function () { konumGonder(); }, 300);
   }
   function durumCiz() {
     if (!KOK) return;
@@ -1202,6 +1205,8 @@
       S.sonZ = {}; S.sonYerel = 0; S.sonCevap = 0; S.tahtaGor = 0; S.yonetGor = 0; S.canliGor = 0; S.canliI = S.i; S.takip = false; S.ilkKonum = 0; S.acilis = Date.now(); S.ag = { ag: false };
       S.sayac = { bas: 0, birikmis: 0, calisiyor: false };
       S.kilitli = mod === 'canli' && !!S.blokId && !blokAcik();
+      // Kılavuz (yönet) açıldığı slayttan başlar ve tahtayı kendine uydurur; tahtanın eski konumuna atlamaz
+      if (mod === 'yonet') S.sonYerel = Date.now();
       kur();
       baglantiKur();
       otoAc();

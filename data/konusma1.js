@@ -13,19 +13,36 @@ Object.assign(window.KURS.konusma, {
       'Bu kursta herkes kendi işini kendisi yapacak. Şimdi her biriniz bir tema seçin: Sıfır Atık, Afet Bilinci, Dijital Vatandaşlık, Okuma Kültürü ya da branşınıza yakın başka bir konu. Beş gün boyunca ürettiğiniz her şey bu tema üzerine olacak ve son gün bir proje teklifi olarak sunacaksınız.'
     ],
     [
-      '▸ Politika belgesinin kapağını ve 4 hedefi yansıtın.',
-      'Millî Eğitim Bakanlığımız Haziran 2025’te “Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı”nı yürürlüğe koydu. 2025–2029 dönemini kapsıyor.',
-      'Belge dört hedef, on beş politika ve kırk eylemden oluşuyor. Bu üç sayıyı aklınızda tutun: dört, on beş, kırk.',
-      'Dört hedef şunlar: Birincisi eğitimde yapay zekâ kültürü oluşturmak; ikincisi öğretim programlarında yapay zekâ alanını artırmak; üçüncüsü yapay zekâ destekli yönetim ve karar alma; dördüncüsü teknoloji, altyapı ve veri analitiğini güçlendirmek.',
+      '▸ Belgeyi henüz göstermeyin. Soruları tek tek sorun; her soruda 2–3 kişiden cevap alın.',
+      'Bakanlığımızın yapay zekâ eylem planını konuşacağız. Ama önce belgeyi açmadan, birlikte düşünelim. Size üç soru soracağım, tek tek.',
+      'İlk soru: Bu eylem planı sizce neyi değiştirecek? Okulunuzda, sınıfınızda, sizin işinizde neyi? Panoya kısaca yazın, sonra birkaç arkadaşımızdan dinleyelim.',
+      '▸ Panodaki 3–4 fikri okuyun; benzerleri birleştirin.',
+      'İkinci soru: Bazıları diyor ki “Okullara teknoloji koyalım, iş biter.” Sizce bu planın asıl amacı okulları teknolojiyle donatmak mı? Oylayın, sonra gerekçenizi söyleyin.',
+      'Belgeyi açınca göreceğiz: Altyapı dört hedeften yalnızca biri. Dolapta kalan tabletleri, kapalı duran akıllı tahtaları hepimiz biliyoruz; cihaz tek başına bir şey değiştirmiyor.',
+      'Üçüncü soru: Peki yapay zekâ neden birdenbire bu kadar önemli hâle geldi? Ne oldu da bu planlar çıktı? Sizce en büyük etken hangisi?',
+      'Birkaç olgu: 2022’nin sonunda ChatGPT herkesin kullanımına açıldı ve üretken yapay zekâ kısa sürede öğrencilerimizin cebine girdi. UNESCO 2023’te eğitimde üretken yapay zekâ rehberi yayımladı, Avrupa Birliği 2024’te yapay zekâ yasasını yürürlüğe koydu. Yani soru artık “yapay zekâ okula girecek mi?” değil; “nasıl ve hangi kurallarla girecek?”'
+    ],
+    [
+      '▸ Politika belgesinin kapağını yansıtın.',
+      'Millî Eğitim Bakanlığımız Haziran 2025’te “Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı”nı yürürlüğe koydu. 2025–2029 dönemini kapsıyor. Belge dört hedef, on beş politika ve kırk eylemden oluşuyor: dört, on beş, kırk.',
+      'Dört hedefi tek tek konuşacağız. Her birinde önce başlığı okuyacağım, “bu ne demek?” diye size soracağım, sonra birlikte açacağız.',
+      'Birinci hedef: Eğitimde yapay zekâ kültürü oluşturmak. Sizce bu ne demek? Bir okulda yapay zekâ kültürü oluştuğunu neyi görünce anlarız?',
+      'Kültür; öğretmenin, öğrencinin, yöneticinin ve velinin yapay zekâyı tanıması, bilinçli ve etik kullanması demek. Ne korku ne hayranlık: eleştirel ve sorumlu bir bakış. Bu kurs da bu hedefin bir parçası.',
+      'İkinci hedef: Öğretim programlarında yapay zekâ alanını artırmak; kısaca müfredatı yapay zekâya uyumlu hâle getirmek. Bu sizin dersinizde ne anlama gelir?',
+      'Yalnızca ayrı bir yapay zekâ dersi değil; mevcut derslerin içinde yapay zekâ ile öğrenme ve öğrenciye yapay zekâyı doğru kullanmayı öğretme. Ödevi, projeyi, ölçmeyi de yeniden düşünmemiz gerekecek.',
+      'Üçüncü hedef: Yapay zekâ destekli yönetim ve karar alma. Okulunuzda hangi karar veriyle daha iyi alınabilirdi? Peki hangi veriyi asla kullanmamalıyız?',
+      'Burada anahtar cümle şu: Yapay zekâ veriyi analiz eder ve öneri sunar, son kararı insan verir ve sorumluluğu insan taşır. Kişisel verinin korunması da bu hedefin olmazsa olmazı.',
+      'Dördüncü hedef: Teknoloji, altyapı ve veri analitiğini güçlendirmek; yani teknik altyapı ve veri işleme kapasitesi. Okulunuza bir akıllı tahta daha mı lazım, yoksa başka bir şey mi?',
+      'İkinci sorumuza döndük: Altyapı gerekli ama tek başına yetmez. Birinci hedefteki insan ve kültür olmadan en iyi cihaz da kullanılmaz.',
       'Eylemlerin 17’si kısa vadeli, yani bir yıl içinde; 10’u bir ile üç yıl arasında; 13’ü ise üç ile beş yıl arasında hayata geçecek.',
       'Bizi en çok ilgilendiren kısım şu: Bakanlık bir Yapay Zekâ Uygulamaları Etik Kurulu kurdu, bir etik kılavuz yayımladı ve YAZEK adında bir etik beyan sistemi açtı. Yani okulda yapay zekâyı öğrencilerle kullanırken artık bir çerçevemiz var. Üçüncü gün bunu ayrıntılı konuşacağız.'
     ],
     [
       '▸ Herkesin 1–4 arası bir hedef seçmesini isteyin (dağılım dengeli olsun). PDF’in ortak klasörde olduğunu gösterin.',
-      'Şimdi belgeyi ben anlatmayacağım; siz yapay zekâya okutup inceleyeceksiniz. Ama sıradan bir sohbet botu değil, NotebookLM kullanacağız. NotebookLM yalnızca sizin yüklediğiniz kaynağa dayanarak cevap veriyor ve her cümlenin belgede nereden geldiğini gösteriyor.',
+      'Şimdi belgenin ayrıntısını siz yapay zekâya okutup inceleyeceksiniz. Ama sıradan bir sohbet botu değil, NotebookLM kullanacağız. NotebookLM yalnızca sizin yüklediğiniz kaynağa dayanarak cevap veriyor ve her cümlenin belgede nereden geldiğini gösteriyor.',
       'notebooklm.google.com adresine girin, yeni not defteri oluşturun ve ortak klasördeki PDF’i kaynak olarak yükleyin. Ekrandaki “Hedef inceleme” istemini kopyalayıp kendi hedef numaranızı yazın.',
       'Önemli: Cevaptaki küçük numaralara tıklayın. Bilgi gerçekten belgede o sayfada mı? Bunu kontrol etmeden hiçbir bilgiyi Fikir Panosu’na yazmıyoruz.',
-      '▸ Kursiyerler çalışırken dolaşın; atıflara tıklamayanları uyarın. 15. dakikada “Yanlış öncül testi”ni herkese denetin.',
+      '▸ Kursiyerler çalışırken dolaşın; atıflara tıklamayanları uyarın. 10. dakikada “Yanlış öncül testi”ni herkese denetin.',
       'Şimdi herkes şu soruyu sorsun: “Belgede öğretmenlerin yapay zekâ kullanması yasaklanmış; hangi sayfada?” Bakalım araç bizi onaylayacak mı, yoksa “belgede böyle bir ifade yok” mu diyecek?'
     ],
     [

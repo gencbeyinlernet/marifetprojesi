@@ -35,7 +35,7 @@
           else ws.close();
         } else if (tip === 3) { // PUBLISH
           var tl = (g[0] << 8) | g[1], k = 2 + tl + (((bayrak >> 1) & 3) ? 2 : 0);
-          try { alindi(dec.decode(g.subarray(k)), 'mqtt'); } catch (e) {}
+          try { alindi(dec.decode(g.subarray(k)), (bayrak & 1) ? 'mqtt-sakli' : 'mqtt'); } catch (e) {} // retain bayrağı: sunucuda saklı (eski) mesaj
         }
       }
     }
@@ -73,9 +73,10 @@
     function baglan() {
       if (kapandi) return;
       var u = taban.replace(/^http/, 'ws') + '/' + ['k', 's', 'y'].map(function (k) { return konu + k; }).join(',') + '/ws' + (ilk ? '?since=latest' : '');
+      var acilis = Date.now();
       try { ws = new WebSocket(u); } catch (e) { sonraki(); return; }
       ws.onopen = function () { bagli = true; bekleme = 3000; ilk = false; durum('ntfy', true); };
-      ws.onmessage = function (e) { try { var m = JSON.parse(e.data); if (m.event === 'message' && m.message) alindi(m.message, 'ntfy'); } catch (x) {} };
+      ws.onmessage = function (e) { try { var m = JSON.parse(e.data); if (m.event === 'message' && m.message) alindi(m.message, m.time && m.time * 1000 < acilis - 3000 ? 'ntfy-sakli' : 'ntfy'); } catch (x) {} };
       ws.onclose = ws.onerror = function () { if (ws) ws.onclose = ws.onerror = ws.onmessage = null; if (!bagli) ilk = false; ws = null; bagli = false; durum('ntfy', false); sonraki(); };
     }
     function sonraki() { if (kapandi) return; clearTimeout(tekrarZ); tekrarZ = setTimeout(baglan, bekleme); bekleme = Math.min(bekleme * 1.8, 30000); }
@@ -103,6 +104,7 @@
       if (!m || m.oda !== oda || m.kim === kimlik || !m.id) return;
       if (gorulen.indexOf(m.id) > -1) return;
       gorulen.push(m.id); if (gorulen.length > 80) gorulen.shift();
+      if (kaynak === 'mqtt-sakli' || kaynak === 'ntfy-sakli') m.sakli = true;
       mesajGeldi(m, kaynak);
     }
     function durum(ad, deger) { durumlar[ad] = deger; if (durumDegisti) durumDegisti(ozet()); }

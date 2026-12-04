@@ -11,20 +11,21 @@ window.KURS.gunler.push({
     {
       id: 'g1s1', modul: 'M1', kisa: 'Politika Belgesi ve Eylem Planı',
       baslik: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)',
-      ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır; her kursiyer kendi temasını seçer. Politika belgesi, NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her kursiyer okulu için eylem önerisi yazar.',
+      ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır; her kursiyer kendi temasını seçer. Belge anlatılmadan önce üç soru tek tek tartışılır: Bu plan neyi değiştirecek? Amaç okulları teknolojiyle donatmak mı? YZ neden birdenbire bu kadar önemli oldu? Ardından dört hedef tek tek, her biri önce bir tartışma sorusuyla incelenir. Son olarak belge NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her kursiyer okulu için eylem önerisi yazar.',
       kazanimlar: [
         'Kursun amacını, 5 günlük yapısını ve ölçme-değerlendirme koşullarını açıklar.',
-        'Politika belgesinin 4 hedefini sıralar; 15 politika ve 40 eylemin kısa/orta/uzun vadeye dağılımını açıklar.',
+        'Politika belgesinin neden hazırlandığını tartışır; 4 hedefini okul açısından yorumlar ve 15 politika, 40 eylemin vadelere dağılımını açıklar.',
         'Belgenin öğretmen ve okul için doğurduğu sorumlulukları (YZ okuryazarlığı, etik kurul, etik beyan, veri güvenliği) örneklendirir.',
         'Belge hedefleriyle uyumlu, okuluna özgü bir eylem önerisi yazar.'
       ],
       araclar: ['notebooklm', 'meb_yz', 'yazek'],
       materyal: ['Politika belgesi PDF’i (yerel kopya)', 'Tema kartları', 'Katılımcı sayfasındaki Fikir Panosu ve Soru Otoparkı'],
       akis: [
-        ['0–10', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası, sınav bilgisi, herkesin kendi tema seçimi.'],
-        ['10–22', 'Politika belgesi sunumu', '4 hedef, 15 politika, 40 eylem; 17 kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun vadeli (3–5 yıl) eylem. Etik Kurul Yönergesi, Etik Kılavuz, YAZEK.'],
-        ['22–42', 'Bireysel belge incelemesi', 'Herkes bir hedefi seçip NotebookLM ile kendi inceler; atıfları tıklayarak doğrular; okulu için 2–3 eylem önerisi yazar.'],
-        ['42–50', 'Paylaşım ve kapanış', 'Herkes önerisini Fikir Panosu’na ekler; 3–4 gönüllü 1’er dakika paylaşır. Kavram tohumu: “Kaynağa dayalı YZ”.']
+        ['0–8', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası, sınav bilgisi, herkesin kendi tema seçimi.'],
+        ['8–17', 'Tartışalım: Neden bir eylem planı?', 'Üç soru tek tek sorulur, her biri ayrı tartışılır: (1) Bu eylem planı sizce neyi değiştirecek? (2) Amaç okulları teknolojiyle donatmak mı? (3) Yapay zekâ neden birdenbire bu kadar önemli hâle geldi?'],
+        ['17–31', 'Dört hedef tek tek', 'Belge bir bakışta (4 hedef, 15 politika, 40 eylem). Her hedef ayrı ele alınır: önce “Bu ne demek?” diye tartışılır, sonra açıklanır. Ardından vadeler (17 kısa, 10 orta, 13 uzun) ve etik çerçeve (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK).'],
+        ['31–44', 'Bireysel belge incelemesi', 'Herkes bir hedefi seçip NotebookLM ile kendi inceler; atıfları tıklayarak doğrular; okulu için 2–3 eylem önerisi yazar.'],
+        ['44–50', 'Paylaşım ve kapanış', 'Herkes önerisini Fikir Panosu’na ekler; 3–4 gönüllü 1’er dakika paylaşır. Kavram tohumu: “Kaynağa dayalı YZ”.']
       ],
       adimlar: [
         '<a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a> adresine kişisel Google hesabıyla girin → <strong>Yeni not defteri</strong>.',
@@ -46,12 +47,16 @@ window.KURS.gunler.push({
         '<strong>Doğrulanmış sayılar:</strong> 4 hedef, 15 politika, 40 eylem; 17 eylem kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun vadeli (3–5 yıl). Belge Haziran 2025’te yürürlüğe girdi; Türkiye Yüzyılı Maarif Modeli ve Ulusal Yapay Zekâ Stratejisi ile uyumludur.',
         '<strong>Dört hedef:</strong> (1) Eğitimde Yapay Zekâ Kültürü Oluşturmak, (2) Öğretim Programlarında Yapay Zekâ Alanını Artırmak, (3) Eğitimde Yapay Zekâ Destekli Yönetim ve Karar Alma Mekanizmasını Desteklemek, (4) Teknoloji, Altyapı ve Veri Analitiğini Güçlendirmek.',
         '<strong>İlgili güncel düzenlemeler:</strong> Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi (Ekim 2025; üst kurul, il/ilçe kurulları, okul YZ etik ekipleri), Eğitimde Yapay Zekâ Uygulamaları Etik Kılavuzu (Ocak 2026), YAZEK etik beyan sistemi (yazek.meb.gov.tr). Öğrencinin YZ ile doğrudan etkileşimi, öğrenci verisi/ürününün YZ’ye verilmesi veya ölçme-değerlendirmede YZ kullanımı gibi durumlarda beyan gerekir; öğretmenin kendi ders planı hazırlığı gibi kullanımlar için gerekmez. <em>Kursa gelmeden önce kılavuzun güncel metnini okuyun.</em>',
+        '<strong>Tartışma yönetimi:</strong> Soruları <strong>tek tek</strong> sorun; her soruda önce 2–3 kişiden cevap alın, sonra kısa bir toparlama yapın. Doğru-yanlış aramayın; amaç belgeyi okumadan önce merak ve kendi görüşü oluşturmaktır. Her soruya en çok 2–3 dakika ayırın.',
+        '<strong>“Neden şimdi?” için olgular:</strong> ChatGPT Kasım 2022’de herkesin kullanımına açıldı ve üretken YZ kısa sürede öğrencilerin cebine girdi. UNESCO 2023’te eğitimde üretken YZ rehberi yayımladı; AB Yapay Zekâ Yasası 2024’te yürürlüğe girdi. Türkiye’nin Ulusal Yapay Zekâ Stratejisi 2021–2025 dönemini kapsar; Türkiye Yüzyılı Maarif Modeli 2024’te uygulamaya girdi. Yani soru “YZ okula girecek mi?” değil, “nasıl, hangi kurallarla girecek?” hâline geldi.',
+        '<strong>“Teknolojiyle donatmak mı?” sorusunun toparlaması:</strong> Altyapı dört hedeften yalnızca biridir (4. hedef). İlk hedefin kültür, yani insan olması bilinçlidir: Cihaz alınıp kullanılmayan örnekler (dolapta kalan tabletler, kapalı akıllı tahtalar) bunu gösterir.',
         'MEB siteleri yavaş açılabilir; PDF’i mutlaka yerel kopyadan dağıtın.',
         'NotebookLM yalnızca yüklenen kaynaklardan yanıt verir: bu, “kaynağa dayalı (grounded) YZ” fikrinin ilk deneyimidir; 7. modülde kaynak doğrulamaya geri dönülecek.',
         'Sınav bilgisini ilk derste net verin: 50 soru, 5 seçenek, 100 üzerinden 50 ve üzeri başarılı. Devam zorunluluğunu hatırlatın.',
         'B planı: NotebookLM açılmazsa PDF’i Gemini veya ChatGPT’ye yükleyin ve istemin sonuna “yalnızca bu belgeye dayan, sayfa numarası ver” ekleyin.'
       ],
       sorular: [
+        ['Eylem planının asıl amacı okulları teknolojiyle donatmak mıdır?', 'Hayır; altyapı dört hedeften yalnızca biridir. Belge kültür (insan), öğretim programları ve veriye dayalı yönetimi de hedefler.'],
         ['Politika belgesinin dört hedefi nelerdir?', 'YZ kültürü oluşturmak; öğretim programlarında YZ alanını artırmak; YZ destekli yönetim ve karar almayı desteklemek; teknoloji, altyapı ve veri analitiğini güçlendirmek.'],
         ['40 eylemin vadelere dağılımı nasıldır?', '17 kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun (3–5 yıl).'],
         ['NotebookLM’i bir genel sohbet botundan ayıran temel özellik nedir?', 'Yanıtlarını yalnızca yüklenen kaynaklara dayandırması ve atıf göstermesi.']

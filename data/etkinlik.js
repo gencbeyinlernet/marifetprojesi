@@ -6,8 +6,11 @@ window.KURS = window.KURS || {};
 window.KURS.etkinlik = {
   g1s1: [
     { a: 0, tur: 'kelime', soru: 'Yapay zekâ deyince aklınıza gelen ilk kelime nedir?', ipucu: 'Bulutta hem umut (hız, kolaylık) hem kaygı (kopya, endişe) çıkar; beş günde hepsine değineceğimizi söyleyin.' },
-    { a: 1, yer: 'son', tur: 'test', soru: 'Eğitimde Yapay Zekâ Politika Belgesi kaç hedeften oluşur?', sec: ['2', '3', '4', '5', '6'], dogru: 2 },
-    { a: 3, tur: 'pano', soru: 'Okulunuz için YZ eylem önerileriniz' }
+    { a: 1, tur: 'pano', soru: 'Bu eylem planı sizce neyi değiştirecek?', ipucu: 'Önce 2–3 kişiye sözlü söz verin, sonra panodaki fikirleri birlikte okuyun. Doğru-yanlış aramayın.' },
+    { a: 1, tur: 'oylama', soru: 'Eylem planının asıl amacı okulları teknolojiyle donatmak mı?', sec: ['Evet, asıl amaç donanım ve altyapı', 'Hayır, asıl amaç insan ve kültür', 'İkisi birlikte'], ipucu: 'Altyapı 4 hedeften yalnızca biridir; ilk hedefin kültür olması bilinçlidir.' },
+    { a: 1, tur: 'oylama', soru: 'Yapay zekâ sizce neden birdenbire bu kadar önemli hâle geldi? En büyük etken hangisi?', sec: ['Üretken YZ herkesin cebine girdi (ChatGPT, 2022)', 'Öğrenciler zaten kullanıyor', 'Ülkeler arası rekabet ve stratejiler', 'Uluslararası kurallar ve düzenlemeler'], ipucu: 'Hepsi etkili; tartışmayı “Soru artık YZ okula girecek mi değil, nasıl ve hangi kurallarla girecek?” cümlesiyle toparlayın.' },
+    { a: 2, yer: 'son', tur: 'test', soru: 'Eğitimde Yapay Zekâ Politika Belgesi kaç hedeften oluşur?', sec: ['2', '3', '4', '5', '6'], dogru: 2 },
+    { a: 4, tur: 'pano', soru: 'Okulunuz için YZ eylem önerileriniz' }
   ],
   g1s2: [
     { a: 0, tur: 'oylama', soru: 'Ekrandaki metni/görseli kim üretti?', sec: ['İnsan', 'Yapay zekâ', 'Emin değilim'], ipucu: 'Her örnek için oylamayı sıfırlayıp yeniden açabilirsiniz.' },
