@@ -178,6 +178,14 @@
         kalan.forEach(function (l, j) { pay[yer[j]].push(l); });
         hedef.forEach(function (y, k) {
           if (y.tur === 'icerik') y.not = pay[k].length ? pay[k] : icerikYedek(y);
+          else if (pay[k].length && y.tur === 'etkinlik' && y.et.tur !== 'test' && y.et.yer !== 'son') {
+            // Görüş etkinliği: önce soru ve oylama, sonra açıklama (fikirler konu anlatılmadan alınır)
+            var p = pay[k], q = -1; p.forEach(function (l, j) { if (q < 0 && /\?/.test(l) && !/^▸/.test(l)) q = j; });
+            if (q < 0) { y.not = p.concat(y.not); return; }
+            var aciklama = p.slice(q + 1);
+            y.not = p.slice(0, q + 1).concat([y.not[0], '▸ Önce herkesin cevabını alın; açıklamayı sonuçları gördükten sonra yapın.'])
+              .concat(aciklama.some(function (l) { return !/^▸/.test(l); }) ? ['— Sonuçlar gelince açıklayın —'] : []).concat(aciklama).concat(y.not.slice(1));
+          }
           else if (pay[k].length) y.not = y.tur === 'etkinlik' ? pay[k].concat(y.not) : pay[k].concat(y.not.filter(function (n) { return /^(▸|ℹ|—)/.test(n); }));
         });
       }
@@ -263,7 +271,7 @@
       plan: { bas: bas, bit: bas + 5 }, amac: b.ilk ? 'Kendinizi ve kursu tanıtmak; katılımcıları derse hazırlamak.' : 'Kendinizi tanıtmak; bugünkü konuyu önceki derslerle bağlamak.', not: kapakNotu(b), altBilgi: ab });
     sl.push({ tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl(b.id, b.sube), plan: { bas: bas, bit: bas + 3 }, altBilgi: ab,
       amac: 'Herkesin katılımcı sayfasını telefonundan açması: sayfa eğitmenin slaytından açılır, sonra kursiyer kendisi ilerler; istemler ve dosyalar oradadır.',
-      not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun. Eğitmen modunda ekranınız benimle birlikte değişir; bireysel modda slaytlar arasında kendiniz geçersiniz. İstemleri ve dosyaları oradan alacaksınız.', '▸ Herkes sayfayı açana kadar bekleyin (1–2 dk); açamayana siz yardım edin. Takip modunu üst çubuktaki “Eğitmen modu / Bireysel mod” düğmesiyle seçin.'] });
+      not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun. Sayfanın üstündeki “Eğitmenle” düğmesini seçerseniz ekranınız benimle birlikte değişir; “Kendim” düğmesini seçerseniz slaytlar arasında kendiniz geçersiniz. İstemleri ve dosyaları oradan alacaksınız.', '▸ Herkes sayfayı açana kadar bekleyin (1–2 dk); açamayana siz yardım edin. Herkesi kendinizle birlikte götürmek için üst çubuktaki “Eğitmen modu” düğmesine basın; katılımcılar yine de kendi ekranlarından değiştirebilir.'] });
     sl.push({ tur: 'gundem', etiket: 'KONU BAŞLIKLARI', baslik: 'Bu blokta neler var?', altBilgi: ab, plan: { bas: bas, bit: A.sDk(b.bit) },
       satirlar: dersler.map(function (s, i) { return [s.baslik, (s.akis || []).map(function (r) { return duz(r[1]); }).join(' · '), A.dkYaz(bas + i * 45) + '–' + A.dkYaz(bas + (i + 1) * 45)]; })
         .concat([['Kapanış ve sonraki adım', 'Ürünlerin paylaşımı, sorular', '']]),
@@ -377,7 +385,7 @@
           '<div class="slc-kutu"><div class="sl-etiket">GÖREV</div><p data-sigdir="18">' + esc(sl.gorev) + '</p></div>' +
           '<div class="slc-kutu"><div class="sl-etiket">' + esc(sl.sonrakiEtiket) + '</div><p data-sigdir="18">' + esc(sl.sonraki) + '</p></div></div>' + gecDugmesi(sl, 'slc-gec') + '</div><div class="sl-koyu-alt">' + logolar(true) + '</div></div>';
       case 'qr':
-        return acik('<div class="sl-iki"><div class="sl-qr-metin sl-kol"><ul class="sl-madde"><li>Telefonunuzun kamerasıyla QR kodu okutun.</li><li><strong>Eğitmen modu</strong>nda ekranınız tahtayla birlikte değişir; <strong>bireysel mod</strong>da kendiniz geçersiniz.</li><li>İstemleri <strong>Kopyala</strong> ile alın, dosyaları <strong>İndir</strong> ile indirin.</li></ul><p class="sl-url">' + esc(sl.url) + '</p></div>' +
+        return acik('<div class="sl-iki"><div class="sl-qr-metin sl-kol"><ul class="sl-madde"><li>Telefonunuzun kamerasıyla QR kodu okutun.</li><li>Üstteki <strong>Eğitmenle</strong> düğmesiyle ekranınız tahtayla birlikte değişir; <strong>Kendim</strong> düğmesiyle kendiniz geçersiniz.</li><li>İstemleri <strong>Kopyala</strong> ile alın, dosyaları <strong>İndir</strong> ile indirin.</li></ul><p class="sl-url">' + esc(sl.url) + '</p></div>' +
           '<div class="sl-qr">' + A.qrSvg(sl.url) + '</div></div>', sl, '', i, n);
       case 'gundem': return acik(satirlarT(sl.satirlar, MI.liste(sl.satirlar.map(function (r) { return '<strong>' + r[0] + '</strong> ' + r[1]; }), ['flag'])), sl, '', i, n);
       case 'kazanim':
@@ -433,7 +441,7 @@
         return '<article class="mk mk-koyu mk-kapanis"><div class="mk-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1>' +
           '<div class="mk-kutu"><div class="mk-etiket">GÖREV</div><p>' + esc(sl.gorev) + '</p></div><div class="mk-kutu"><div class="mk-etiket">' + esc(sl.sonrakiEtiket) + '</div><p>' + esc(sl.sonraki) + '</p></div>' + gecDugmesi(sl, 'mk-btn birincil mk-gec') + '</article>';
       case 'qr':
-        h = A.KAT ? '<div class="mk-bilgi">✓ <strong>Eğitmen modu</strong>nda ekranınız eğitmenle birlikte değişir; <strong>bireysel mod</strong>da aşağıdaki oklarla kendiniz geçersiniz (üstteki yazı modu gösterir). Her slaytta istemleri <strong>Kopyala</strong>, dosyaları <strong>İndir</strong> ile alabilirsiniz.</div>'
+        h = A.KAT ? '<div class="mk-bilgi">✓ Üstteki <strong>👩‍🏫 Eğitmenle</strong> düğmesini seçerseniz ekranınız eğitmenle birlikte değişir; <strong>🧭 Kendim</strong> düğmesini seçerseniz aşağıdaki oklarla kendiniz geçersiniz. Her slaytta istemleri <strong>Kopyala</strong>, dosyaları <strong>İndir</strong> ile alabilirsiniz.</div>'
           : '<div class="mk-qr">' + A.qrSvg(sl.url) + '</div><p class="mk-url">' + esc(sl.url) + '</p><div class="mk-eylem"><button class="mk-btn" data-mk="kopya-url">Bağlantıyı kopyala</button></div>';
         break;
       case 'gundem':
@@ -655,6 +663,12 @@
   /* Aynı anda birden çok eğitmen: Her blok kendi şubesinin odasıdır (blok kimliği şubeyi içerir).
      Başka eğitmenin bloğu açılırsa cihaz ÖNİZLEME'dedir: bağlanmaz, o şubenin tahtasını ve katılımcılarını etkilemez.
      Yerine derse giren eğitmen "Bu dersi ben yürütüyorum" onayıyla yönetimi alır (bu cihazda hatırlanır). */
+  function acikBlokBul(dersId) {
+    var sube = A.sube ? A.sube() : '', ben = A.egitmen();
+    return (A.BLOKLAR || []).filter(function (b) {
+      return b.dersler.indexOf(dersId) > -1 && A.acikMi(b.id) && (A.KAT ? b.sube === sube : !!ben && b.egitmen === ben);
+    })[0] || null;
+  }
   function odaEk() {
     if (A.KAT) { try { var v = new URLSearchParams(location.search).get('e') || ''; return /^[a-z0-9-]{1,40}$/.test(v) ? v : ''; } catch (e) { return ''; } }
     return A.egitmen() || '';
@@ -669,6 +683,10 @@
   function takipAnahtar() { return 'marifet:takip:' + (S.blokId || S.anahtar); }
   function takipMod() { if (S.mod === 'canli') return S.takipMod || 'bireysel'; try { return localStorage.getItem(takipAnahtar()) === 'egitmen' ? 'egitmen' : 'bireysel'; } catch (e) { return 'bireysel'; } }
   function takipKaydet(v) { try { localStorage.setItem(takipAnahtar(), v); } catch (e) {} }
+  // Katılımcının kendi seçimi (üst şeritteki iki düğme). Seçmediyse eğitmenin belirlediği mod geçerlidir.
+  function katTercih() { try { var v = localStorage.getItem('marifet-k:takip'); return v === 'egitmen' || v === 'bireysel' ? v : ''; } catch (e) { return ''; } }
+  function katTercihKaydet(v) { try { if (v) localStorage.setItem('marifet-k:takip', v); else localStorage.removeItem('marifet-k:takip'); } catch (e) {} }
+  function katMod() { return katTercih() || S.takipMod || 'bireysel'; }
   function takipCiz() { var b = $('#snTakip', KOK); if (!b) return; var eg = takipMod() === 'egitmen'; b.innerHTML = eg ? '👩‍🏫 Eğitmen modu' : '🧭 Bireysel mod'; b.classList.toggle('birincil', eg); b.setAttribute('aria-pressed', eg ? 'true' : 'false'); }
   /* Sonraki ders: kılavuz ve tahta birlikte geçer (imzalı 'ders-gec'); katılımcılar eğitmen modundaysa izler */
   function sonrakiHedef() {
@@ -722,7 +740,7 @@
     if (m.tip === 'ekontrol') { if (S.mod !== 'canli' && (!yetkili() || m.imza !== kontrolImza(m.e, m.islem, m.hedef, m.z))) return; if (etkSlaytBul(m.e)) kontrolUygula(m); return; }
     if (m.tip === 'ders-gec' && typeof m.h === 'string' && Date.now() - (m.z || 0) < 120000) {
       if (S.mod !== 'canli') { if (yetkili() && m.imza === gecImza(m.h, m.z)) dersGec(m.h, false); }
-      else if (S.takipMod === 'egitmen') dersGec(m.h, false);
+      else if (katMod() === 'egitmen') dersGec(m.h, false);
       return;
     }
     if (m.tip !== 'konum' || typeof m.i !== 'number') return;
@@ -738,10 +756,12 @@
       if (m.rol !== 'sunum' && m.rol !== 'yonet') return;
       if (m.sakli && Date.now() - (m.z || 0) > 600000) return; // 10 dakikadan eski saklı konum: önceki oturumdan kalmış
       S.canliI = Math.min(m.i, S.deste.length - 1); S.canliGor = Date.now();
-      var oncekiMod = S.takipMod; S.takipMod = m.takip === 'egitmen' ? 'egitmen' : 'bireysel';
+      var oncekiMod = katMod(), oncekiEg = S.takipMod; S.takipMod = m.takip === 'egitmen' ? 'egitmen' : 'bireysel';
+      // Eğitmen modu değiştirdiyse (ör. "Eğitmen modu"na aldıysa) herkes bu moda geçer; katılımcı sonra yine kendisi değiştirebilir
+      if (oncekiEg && oncekiEg !== S.takipMod && !m.cevap) katTercihKaydet('');
       var su = Date.now(); if (!S.ilkKonum) S.ilkKonum = su;
       // Eğitmen modu: eğitmen slayt değiştirdikçe katılımcının ekranı da değişir
-      if (S.takipMod === 'egitmen') { if (!m.cevap || oncekiMod !== 'egitmen' || !S.sonYerel) git(S.canliI, true); }
+      if (katMod() === 'egitmen') { if (!m.cevap || oncekiMod !== 'egitmen' || !S.sonYerel) git(S.canliI, true); }
       // Bireysel mod: katılımcı kendisi geçer; yalnız sayfayı ilk açtığında eğitmenin slaytından başlar
       else if (!S.sonYerel && su - S.ilkKonum < 2000 && su - S.acilis < 15000) git(S.canliI, true);
     }
@@ -752,11 +772,12 @@
     S.oda = A.sha256('oda|' + S.anahtar).slice(0, 16);
     S.kid = etkKimlik(); S.etk = etkDepoAl();
     if (!window.MarifetCanli || onizleme()) { S.bag = null; return; } // önizleme: hiçbir odaya bağlanmaz
-    S.bag = window.MarifetCanli.baglan(S.oda, { rol: S.mod, ntfyYedek: S.mod === 'canli' }, mesaj, function (d) {
+    var b1 = window.MarifetCanli.baglan(S.oda, { rol: S.mod, ntfyYedek: S.mod === 'canli' }, mesaj, function (d) {
       var once = S.ag.ag; S.ag = d;
       if (d.ag && !once && S.bag) { S.bag.gonder({ tip: 'kim', rol: S.mod }, false); if (S.mod === 'yonet') konumGonder(); }
       durumCiz();
     });
+    S.bag = b1;
     S.bag.gonder({ tip: 'kim', rol: S.mod }, false);
     if (S.mod === 'yonet') setTimeout(function () { konumGonder(); }, 300);
   }
@@ -769,11 +790,19 @@
     if (S.mod === 'yonet') el.innerHTML = '<span class="sn-nokta ' + (tahtaVar ? 'yesil' : (ag ? 'sari' : 'gri')) + '"></span>' + (tahtaVar ? 'Tahta bağlı' : (ag ? 'Tahta bekleniyor' : 'Bağlanıyor…'));
     else if (S.mod === 'sunum') el.innerHTML = '<span class="sn-nokta ' + (yonetVar ? 'yesil' : (ag ? 'sari' : 'gri')) + '"></span>' + (yonetVar ? 'Telefon bağlı' : (ag ? 'Ağ bağlı' : 'Yalnız bu cihaz'));
     else {
-      var canli = t - (S.canliGor || 0) < 900000;
-      if (S.kilitli) { el.innerHTML = '<span class="sn-nokta ' + (ag ? 'sari' : 'gri') + '"></span>' + (ag ? '🔒 Eğitmenin dersi başlatması bekleniyor' : 'Bağlanıyor…'); return; }
-      if (canli && S.takipMod === 'egitmen') { el.innerHTML = '<span class="sn-nokta kirmizi"></span>👩‍🏫 Eğitmen modu · slaytlar eğitmenle birlikte değişir' + (S.canliI === S.i ? '' : ' <button class="mk-btn kucuk" data-mk="canli">● Eğitmenin slaytına dön (' + (S.canliI + 1) + ')</button>'); return; }
-      el.innerHTML = '<span class="sn-nokta ' + (canli ? 'kirmizi' : (ag ? 'sari' : 'gri')) + '"></span>' + (canli ? '🧭 Bireysel mod · kendi hızınızda ilerleyin' : 'Kendi hızınızda ilerleyin') +
-        (S.canliGor && canli ? (S.canliI === S.i ? ' · eğitmenle aynı slayttasınız' : ' <button class="mk-btn kucuk" data-mk="canli">● Eğitmenin slaytına git (' + (S.canliI + 1) + ')</button>') : '');
+      var canli = t - (S.canliGor || 0) < 900000, eg = katMod() === 'egitmen', h;
+      if (S.kilitli) h = '<span class="sn-nokta ' + (ag ? 'sari' : 'gri') + '"></span>' + (ag ? '🔒 Eğitmenin dersi başlatması bekleniyor' : 'Bağlanıyor…');
+      else {
+        var sec = '<span class="sn-mod-sec" role="group" aria-label="Slaytları kim ilerletsin?">' +
+          '<button type="button" class="' + (eg ? 'secili' : '') + '" data-mk="mod-egitmen" aria-pressed="' + eg + '">👩‍🏫 Eğitmenle</button>' +
+          '<button type="button" class="' + (eg ? '' : 'secili') + '" data-mk="mod-bireysel" aria-pressed="' + !eg + '">🧭 Kendim</button></span>';
+        var bilgi;
+        if (!canli) bilgi = '<span class="sn-nokta ' + (ag ? 'sari' : 'gri') + '"></span>' + (eg ? (ag ? 'Eğitmen bekleniyor…' : 'Bağlanıyor…') : 'Kendi hızınızda');
+        else if (S.canliI === S.i) bilgi = '<span class="sn-nokta kirmizi"></span>' + (eg ? 'Eğitmenle birlikte' : 'Eğitmenle aynı slayttasınız');
+        else bilgi = '<button class="mk-btn kucuk" data-mk="canli">● Eğitmenin slaytına ' + (eg ? 'dön' : 'git') + ' (' + (S.canliI + 1) + ')</button>';
+        h = sec + '<span class="sn-mod-bilgi">' + bilgi + '</span>';
+      }
+      if (el._h !== h) { el.innerHTML = h; el._h = h; }
     }
   }
 
@@ -1013,6 +1042,11 @@
       if (k2 === 'kopya') { if (s2.dosya) dosyaAl(s2.dosya, function (t) { A.kopyala(t != null ? t : s2.metin); }); else A.kopyala(s2.metin); }
       else if (k2 === 'kopya-url') A.kopyala(s2.url);
       else if (k2 === 'canli') { git(S.canliI, true); durumCiz(); }
+      else if (k2 === 'mod-egitmen' || k2 === 'mod-bireysel') {
+        var yeniMod = k2 === 'mod-egitmen' ? 'egitmen' : 'bireysel'; katTercihKaydet(yeniMod);
+        if (yeniMod === 'egitmen' && S.canliGor) git(S.canliI, true);
+        durumCiz(); A.bildir(yeniMod === 'egitmen' ? '👩‍🏫 Slaytlarınız eğitmenle birlikte değişecek' : '🧭 Slaytlar arasında kendiniz geçeceksiniz');
+      }
       return;
     }
     var b = e.target.closest('[data-sn]');
@@ -1180,6 +1214,12 @@
       var mod = A.KAT ? 'canli' : (p[0] === 'sunum' ? 'sunum' : (p[0] === 'canli' ? 'canli' : 'yonet'));
       var deste, anahtar, taban, ad, altAd, tarih = '', basla = 0, donus, qr;
       var yol = '#/' + mod + '/';
+      // Ders, şubenin açık bloğundaysa herkes aynı odada buluşsun: eğitmen dersi "Gün" sayfasından, katılımcı kendi
+      // sayfasından açsa bile ikisi de o bloğun sunumuna gider (aksi hâlde farklı odalara bağlanıp birbirini görmezler).
+      if (p[1] === 'd' && !(mod === 'canli' && odaEk())) {
+        var hb = acikBlokBul(p[2]);
+        if (hb) { location.replace(yol + hb.id + '/' + p[2]); return true; }
+      }
       if (p[1] === 'd') {
         var s = A.dersAl(p[2]); if (!s) return false;
         var ek = odaEk(); // tek ders sunumu: her eğitmenin kendi odası (aynı dersi aynı anda anlatan eğitmenler karışmaz)

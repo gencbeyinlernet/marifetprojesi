@@ -1326,12 +1326,6 @@
   });
   $('#aramaSonuc').addEventListener('click', function (e) { if (e.target.closest('a')) { $('#aramaSonuc').hidden = true; aramaK.value = ''; } });
 
-  $('#temaBtn').addEventListener('click', function () {
-    var kok = document.documentElement;
-    var simdi = kok.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var yeni = simdi === 'dark' ? 'light' : 'dark';
-    kok.setAttribute('data-theme', yeni); depo.yaz('tema', yeni);
-  });
 
   // Ayarlar
   $('#ayarBtn').addEventListener('click', function () {
@@ -1399,7 +1393,7 @@
     K: K, KAT: KAT, esc: esc, dersAl: dersAl, dersGun: dersGun, saatBul: saatBul, dersNo: dersNo, TUM_SAATLER: TUM_SAATLER,
     BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz,
     katilimciUrl: katilimciUrl, qrSvg: qrSvg, bildir: bildir, kopyala: kopyala, yerTutucu: yerTutucu,
-    egitmen: function () { return secEgitmen; },
+    egitmen: function () { return secEgitmen; }, sube: function () { return secSube; },
     sha256: sha256, kontrol: function () { return KAT ? '' : depo.al('kontrol', ''); },
     egitmenBloklari: egitmenBloklari, siradakiBlok: siradakiBlok, blokTamam: function (id) { return !!blokTamam[id]; },
     durumBit: durumBit, durumYaz: durumYaz, acikMi: acikMi, acikYaz: acikYaz, BLOKLAR: BLOKLAR, SUBELER: SUBELER,

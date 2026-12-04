@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
+<meta name="color-scheme" content="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marifet YZ ve Proje Yönetimi – Eğitmen Paneli</title>
@@ -14,13 +15,9 @@
 <script>
   // Eski "?kursiyer=1" bağlantıları katılımcı sayfasına yönlenir
   if (/[?&]kursiyer=1/.test(location.search)) location.replace('katilimci.html' + location.hash);
-  // Tema, sayfa çizilmeden önce uygulanır (yanıp sönmeyi önler)
-  (function () {
-    try {
-      var t = localStorage.getItem('marifet:tema');
-      if (t) document.documentElement.setAttribute('data-theme', JSON.parse(t));
-    } catch (e) {}
-  })();
+  // Tema her zaman açık: cihaz koyu modda olsa da tüm sayfalar açık renkte açılır
+  document.documentElement.setAttribute('data-theme', 'light');
+  try { localStorage.removeItem('marifet:tema'); } catch (e) {}
 </script>
 </head>
 <body>
@@ -47,9 +44,6 @@
   <div class="ust-btnler">
     <button class="ikon-btn" id="sayacBtn" title="Etkinlik zamanlayıcısı" aria-label="Zamanlayıcı">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    </button>
-    <button class="ikon-btn" id="temaBtn" title="Açık/koyu tema" aria-label="Temayı değiştir">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
     </button>
     <button class="ikon-btn" id="ayarBtn" title="Ayarlar (saat çizelgesi, kursiyer modu)" aria-label="Ayarlar">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>

@@ -135,6 +135,11 @@ body.sunum-acik { overflow: hidden; }
 /* --- Canlı ders (katılımcı) --- */
 .sn-canli-durum { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px; font-size: .8rem; font-weight: 600; color: #B8C4D9; background: #0E2551; border-bottom: 1px solid #1E3F73; }
 .sn-canli-durum:empty { display: none; }
+.sn-canli-durum { flex-wrap: wrap; row-gap: 6px; }
+.sn-mod-sec { display: inline-flex; border: 1px solid #2B4A7E; border-radius: 999px; overflow: hidden; flex: none; }
+.sn-mod-sec button { font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 12px; min-height: 34px; border: 0; background: transparent; color: #B8C4D9; cursor: pointer; }
+.sn-mod-sec button.secili { background: #0E8FA2; color: #fff; }
+.sn-mod-bilgi { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .sn-canli-govde { flex: 1; min-height: 0; overflow: auto; padding: 14px 12px 24px; background: #F4F6FA; -webkit-overflow-scrolling: touch; }
 .sn-canli-slayt { max-width: 760px; margin: 0 auto 12px; aspect-ratio: 16 / 9; border-radius: 10px; background: #071431; }
 .sn-canli-slayt[hidden] { display: none; }
