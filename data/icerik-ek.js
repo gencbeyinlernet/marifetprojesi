@@ -13,6 +13,7 @@ Object.assign(window.KURS.icerik, {
   ],
   y_m2a: [
     { a: 0, ref: ['g1s2', 0] }, { a: 0, ref: ['g1s2', 1] },
+    { a: 0, ref: ['g1s2', 5] }, { a: 0, ref: ['g1s2', 6] }, { a: 0, ref: ['g1s2', 7] },
     { a: 1, ref: ['g1s2', 2] },
     { a: 2, ref: ['g1s3', 0] }, { a: 2, ref: ['g1s3', 1] }, { a: 2, ref: ['g1s3', 3] },
     { a: 3, ref: ['g1s2', 4] }

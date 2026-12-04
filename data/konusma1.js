@@ -60,7 +60,8 @@ Object.assign(window.KURS.konusma, {
       'İlk soru: ChatGPT gibi bir araç sorunuza cevap verirken sizce arka planda ne yapıyor?',
       '▸ Doğru cevabı henüz söylemeyin; “Kavramlar” bölümünde açılacak.',
       'İkinci soru: Bir dil modeli emin bir dille ve kaynak göstererek cevap verdiyse bu cevaba ne kadar güvenirsiniz?',
-      '▸ Sonucu not edin; dersin sonunda aynı soruya döneceğiz.'
+      '▸ Sonucu not edin; dersin sonunda aynı soruya döneceğiz.',
+      'Üçüncü soru bir tahmin: Sizce ChatGPT’den sonra web’de en çok ziyaret edilen yapay zekâ asistanı hangisi?'
     ],
     [
       '▸ YZ ⊃ Makine öğrenmesi ⊃ Derin öğrenme ⊃ Üretken YZ şemasını çizin.',
@@ -69,7 +70,13 @@ Object.assign(window.KURS.konusma, {
       'Baştaki ilk sorunun cevabı bu: Model hazır bir cevabı bir yerden getirmiyor; öğrendiği örüntülere göre en olası devamı kelime kelime üretiyor. Web araması yapan araçlar bile bulduklarını bu yolla yeniden yazar.',
       '▸ Tokenizer sayfasında Türkçe ve İngilizce cümleyi gösterin.',
       'Bakın, “Öğretmenlerimiz” kelimesi tek parça değil, birkaç parçaya bölündü. Model işte bu parçalarla, yani token’larla çalışıyor. Türkçe gibi eklemeli dillerde token sayısı daha fazla oluyor.',
-      'Model bilmediği bir şeyi sorduğunuzda “bilmiyorum” demek yerine en olası kelimeleri dizebilir. Buna halüsinasyon diyoruz. Akıcı dil, doğru bilgi demek değildir.'
+      'Model bilmediği bir şeyi sorduğunuzda “bilmiyorum” demek yerine en olası kelimeleri dizebilir. Buna halüsinasyon diyoruz. Akıcı dil, doğru bilgi demek değildir.',
+      'Bugün en çok kullanılan asistanlar ChatGPT, Gemini, Claude, Copilot, DeepSeek, Grok ve Perplexity. Unutmayın: Asistan bir uygulamadır; arkasında bir ya da birkaç dil modeli çalışır.',
+      'Kullanım verilerine bakalım. Ekim 2026’da ChatGPT web’de yaklaşık 6 milyar, Gemini 2,6 milyar, Claude 1,25 milyar ziyaret almış. Claude bir ayda yüzde 24 büyümüş. Tahminleriniz tuttu mu?',
+      'Popüler olan, sizin işinize en uygun olan demek değil. Hangi işe hangi aracı seçeceğimizi ayrıca konuşacağız.',
+      'Peki bu uygulamalar modele nasıl ulaşıyor? API ile. Uygulama isteği gönderir: model adı, istem ve API anahtarı. Model yanıtı token token üretir ve yanıt uygulamaya geri döner.',
+      '▸ Animasyonda isteğin ve yanıtın yolunu gösterin; API anahtarının parola gibi gizli tutulduğunu vurgulayın.',
+      'Birçok eğitim aracı kendi modelini kurmaz; hazır bir dil modeline API ile bağlanır ve ücreti token başına öder. Yani yazdığınız her metin bir şirketin sunucusuna gider. Öğrenci adı ve kişisel veri yazmıyoruz.'
     ],
     [
       '▸ Gözlem formlarını herkese dağıtın; YZ’yi ilk kez kullananların yanında durun.',
@@ -113,6 +120,9 @@ Object.assign(window.KURS.konusma, {
 
   g1s4: [
     [
+      'Önce bir oylama: Sizce yapay zekâdan aldığınız cevabın kalitesini en çok ne belirler?',
+      'Sonuçlara bakalım. Araç farkı elbette var; ama asıl fark yazanın dilinden geliyor. Yapay zekâyla tek iletişim aracımız dil. Ne kadar açık, doğru ve ayrıntılı yazarsak o kadar iyi cevap alıyoruz.',
+      'Bu konu araştırmaların da gündeminde. Bakanımız Yusuf Tekin de DİLİM platformunun tanıtımında ana dilde sağlam bir zeminin önemini vurguladı. Dil becerisi bugün aynı zamanda bir yapay zekâ becerisi.',
       '▸ Aynı araçta önce zayıf istemi, sonra 5S istemini canlı çalıştırın.',
       'Önce şunu yazıyorum: “Fotosentez hakkında bir şey yaz.” Bakın, genel bir ansiklopedi metni geldi. Sınıfta işime yarar mı? Pek değil.',
       'Şimdi aynı konuyu farklı soruyorum: kim olduğunu, hangi sınıf olduğunu, kaç dakika olduğunu, nasıl bir çıktı istediğimi söylüyorum. Aradaki farkı görüyor musunuz? Değişen yapay zekâ değil, bizim sorma biçimimiz.'
@@ -120,17 +130,21 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ 5S kartını yansıtın ve sürekli görünür bırakın.',
       'İyi bir istemin beş adımı var, kısaca 5S diyoruz. Bir: Sahneyi kur, yani rol ve bağlam ver. İki: Spesifik ol; konu, düzey, süre ve kısıtları yaz. Üç: Sade dil kullan ve tonu belirt. Dört: Sonucu yapılandır; tablo mu, başlıklar mı, kaç kelime? Beş: Sürekli geri bildirim ver, ilk çıktı taslaktır.',
-      'Birkaç ileri teknik daha var. Örnekli istem: Bir örnek soru verip “bunun gibi üç tane yaz” demek. Ters istem: “Yazmadan önce bana soru sor” demek. Meta-istem: Kendi isteminizi yapay zekâya değerlendirtmek.'
+      'Şimdi istem türlerine bakalım. Sekiz tür var ve hepsini aynı örnekle deneyeceğiz: deyimler.',
+      'Sıfır örnek: hiç örnek vermeden doğrudan sormak. Rol: yapay zekâya bir kimlik vermek. Bağlam: sınıfı, düzeyi, önceki dersi anlatmak. Çıktı formatı: tablo mu, madde mi, kaç kelime, açıkça söylemek.',
+      'Örnekli istem: bir örnek verip “bunun gibi yaz” demek. Zincirleme düşünme: “adım adım düşün” deyip adımları vermek. Negatif: ne istemediğimizi yazmak. Tersine: cevap yerine önce yapay zekânın bize soru sormasını istemek.'
     ],
     [
-      'Şimdi atölye zamanı. Üç görev var: ders planı, ölçme sorusu ve veli mektubu. İkisini seçin.',
-      'Her görev için 5S ile istem yazın, çalıştırın ve en az iki kez geri bildirimle iyileştirin. Sonra yanınızdaki arkadaşınız kontrol listesine bakarak isteminizde 5S’in hangi ögelerinin eksik olduğunu söylesin.',
+      'Şimdi atölye zamanı. Sekiz istem türünü sırayla kendiniz çalıştıracaksınız; hepsi katılımcı sayfanızda hazır. Köşeli parantezleri branşınıza göre değiştirebilirsiniz.',
+      'Sıfır örnekle başlayın, sonra aynı deyimi rol vererek sorun. İki cevabı yan yana koyun: Ne değişti?',
       '▸ Dolaşırken en sık hatayı yakalayın: “harika”, “güzel” gibi ölçülemeyen sıfatlar. Bunun yerine süre, kelime sayısı, başlık istemelerini söyleyin.',
+      'Örnekli istemle ürettiğiniz soruların doğru cevaplarını ve çeldiricilerini mutlaka kendiniz kontrol edin.',
+      'Negatif istemde kurallara uyulmuş mu, tek tek sayın: kelime sayısı, yasak kelime.',
       'Hatırlatma: “28 öğrencim var” yazabilirsiniz; öğrencinin adını yazamazsınız.'
     ],
     [
-      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Fikir Panosu; hangisini kullanırsanız. Başlık, amaç, istem ve araç bilgisini yazın.',
-      'Bu kütüphane, ilinizde vereceğiniz eğitimde en çok işinize yarayacak şey olacak. Öğleden sonra görsellerle devam ediyoruz.'
+      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Fikir Panosu; hangisini kullanırsanız. Başlık, istem türü, istem ve araç bilgisini yazın.',
+      'Kaydetmeden önce meta-istemle isteminizi yapay zekâya değerlendirtin. Bu kütüphane, ilinizde vereceğiniz eğitimde en çok işinize yarayacak şey olacak. Öğleden sonra görsellerle devam ediyoruz.'
     ]
   ],
 

@@ -51,23 +51,25 @@ window.KURS.ekDersler = [
     id: 'y_m2a', modul: 'M2', dk: 45, kaynak: ['g1s2', 'g1s3'], altKonu: 'Yapay Zekâ Okuryazarlığı · Araç Seçimi',
     kisa: 'YZ okuryazarlığı ve araç seçimi',
     baslik: 'Yapay Zekâ Okuryazarlığı ve Araç Seçimi (yoğunlaştırılmış)',
-    ozet: 'Büyük dil modellerinin çalışma mantığı ve sınırları kısa testlerle deneyimlenir; aynı istem iki araçta karşılaştırılarak gizlilik, yaş sınırı, Türkçe desteği ve maliyet ölçütleriyle araç seçimi yapılır.',
+    ozet: 'Büyük dil modellerinin çalışma mantığı, en çok kullanılan YZ asistanları, kullanım verileri ve API mantığı işlenir; sınırlar kısa testlerle deneyimlenir; aynı istem iki araçta karşılaştırılarak gizlilik, yaş sınırı, Türkçe desteği ve maliyet ölçütleriyle araç seçimi yapılır.',
     kazanimlar: [
       'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ ilişkisini; dil modellerinin sonraki token’ı tahmin ederek çalıştığını açıklar.',
+      'En çok kullanılan YZ asistanlarını tanır; uygulamaların dil modellerine API ile nasıl bağlandığını açıklar.',
       'Halüsinasyon, uydurma kaynak ve önyargı gibi sınırlılıkları testlerle gösterir.',
       'Aynı istemi iki araçta karşılaştırır; gizlilik, yaş sınırı, Türkçe desteği ve maliyet ölçütleriyle araç seçer.'
     ],
     araclar: ['chatgpt', 'gemini', 'copilot', 'tokenizer', 'perplexity'],
     materyal: ['YZ sınırları gözlem formu (Dosyalar → Kartlar)', 'Paylaşımlı araç seçim matrisi (E-Tablolar)'],
     akis: [
-      ['0–8', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ üretken YZ; dil modeli = sonraki token tahmini (Tokenizer demosu); halüsinasyon.'],
-      ['8–25', 'Sınır testleri (bireysel)', 'Halüsinasyon, uydurma kaynak ve mantık testi iki farklı araçta; gözlem formuna kayıt.'],
+      ['0–12', 'Kavramlar ve dil modelleri', 'Tahmin oylaması; YZ ⊃ ML ⊃ DL ⊃ üretken YZ; dil modeli = sonraki token tahmini (Tokenizer demosu); en çok kullanılan asistanlar ve kullanım verileri; API mantığı (animasyon).'],
+      ['12–25', 'Sınır testleri (bireysel)', 'Halüsinasyon, uydurma kaynak ve mantık testi iki farklı araçta; gözlem formuna kayıt.'],
       ['25–38', 'Araç seçimi', 'Aynı öğretim istemi iki araçta + 5 ölçütlü rubrik; bir aracın veri kullanım ayarı ve yaş sınırı resmî sayfadan bulunur.'],
       ['38–45', 'Araç seçim matrisi', 'Bulgular ortak matrise; “YZ’ye ne zaman güvenmemeliyim?” listesi.']
     ],
     adimlar: [
       'Tokenizer sayfasına bir Türkçe ve bir İngilizce cümle yazın; token sayılarını karşılaştırın.',
-      '“Halüsinasyon testi”, “Uydurma kaynak testi” ve “Mantık testi”ni iki farklı araçta çalıştırın; DOI’leri doi.org’da açın.',
+      'Dil modelleri tablosundan iki farklı şirketin asistanını seçin (ör. ChatGPT ve Gemini).',
+      '“Halüsinasyon testi”, “Uydurma kaynak testi” ve “Mantık testi”ni seçtiğiniz iki asistanda çalıştırın; DOI’leri doi.org’da açın.',
       'Gözlem formuna her test için “Ne bekledim / Ne oldu / Ders” yazın.',
       '“Karşılaştırma istemi”ni kendi branşınıza uyarlayıp iki araçta çalıştırın; doğruluk, Türkçe, pedagojik uygunluk, biçim ve kaynak ölçütleriyle 1–5 puan verin.',
       'Kullandığınız bir aracın veri kullanım ayarını ve yaş sınırını resmî yardım sayfasından bulun.',
@@ -79,7 +81,8 @@ window.KURS.ekDersler = [
       'Çizelgede bu konuya 2 ders saati verilmiştir (programda 3). Bu ders “YZ Okuryazarlığı” ve “Araç Seçimi” alt konularını birleştirir; ikinci ders ana plandaki “Prompt Mühendisliği” dersidir.',
       'Mantık testinin doğru cevabı: 12 kız, 16 erkek → 6 + 4 = 10 gözlüklü.',
       'Yaş sınırı örnekleri (kontrol edin): ChatGPT 13 yaş alt sınırı ve 18 yaş altına veli izni; Claude tüketici kullanımı 18+.',
-      'Süre yetmezse önyargı testini ev görevi olarak bırakın; kaynak testini mutlaka yapın.'
+      'Süre yetmezse önyargı testini ev görevi olarak bırakın; kaynak testini mutlaka yapın.',
+      'Kullanım verileri Similarweb’in Ekim 2026 web tahminleridir (mobil uygulamalar hariç); rakamlar her ay değişir, ders öncesi güncelini kontrol edin.'
     ],
     sorular: [
       ['Halüsinasyon nedir?', 'YZ’nin gerçekte olmayan bilgi/kaynağı emin bir dille gerçekmiş gibi sunması.'],

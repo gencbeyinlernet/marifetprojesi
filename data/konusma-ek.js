@@ -24,12 +24,19 @@ Object.assign(window.KURS.konusma, {
 
   y_m2a: [
     [
+      'Önce bir tahmin: Sizce ChatGPT’den sonra web’de en çok ziyaret edilen yapay zekâ asistanı hangisi? Telefonunuzdan oylayın.',
       'Yapay zekâ çatıdır; makine öğrenmesi onun içinde, derin öğrenme onun da içinde. Bugün kullandığımız sohbet araçları üretken yapay zekâ, yani yeni içerik üreten modeller.',
       'Bir dil modeli aslında bir sonraki kelime parçasını, yani token’ı tahmin eder. Bilmediği yerde de tahmin etmeye devam eder. Halüsinasyon dediğimiz şey tam olarak budur.',
-      '▸ Tokenizer sayfasında bir Türkçe ve bir İngilizce cümleyi gösterin; token sayılarını karşılaştırın.'
+      '▸ Tokenizer sayfasında bir Türkçe ve bir İngilizce cümleyi gösterin; token sayılarını karşılaştırın.',
+      'Bugün en çok kullanılan asistanlar ChatGPT, Gemini, Claude, Copilot, DeepSeek, Grok ve Perplexity. Unutmayın: Asistan bir uygulamadır; arkasında bir ya da birkaç dil modeli çalışır.',
+      'Kullanım verilerine bakalım. Ekim 2026’da ChatGPT web’de yaklaşık 6 milyar, Gemini 2,6 milyar, Claude 1,25 milyar ziyaret almış. Claude bir ayda yüzde 24 büyümüş. Tahminleriniz tuttu mu?',
+      'Popüler olan, sizin işinize en uygun olan demek değil. Hangi işe hangi aracı seçeceğimizi ayrıca konuşacağız.',
+      'Peki bu uygulamalar modele nasıl ulaşıyor? API ile. Uygulama isteği gönderir: model adı, istem ve API anahtarı. Model yanıtı token token üretir ve yanıt uygulamaya geri döner.',
+      '▸ Animasyonda isteğin ve yanıtın yolunu gösterin; API anahtarının parola gibi gizli tutulduğunu vurgulayın.',
+      'Birçok eğitim aracı kendi modelini kurmaz; hazır bir dil modeline API ile bağlanır ve ücreti token başına öder. Yani yazdığınız her metin bir şirketin sunucusuna gider. Öğrenci adı ve kişisel veri yazmıyoruz.'
     ],
     [
-      'Şimdi modelleri sınayacağız. Her biriniz üç testi iki farklı araçta kendiniz çalıştırın.',
+      'Şimdi modelleri sınayacağız. Tablodan iki farklı şirketin asistanını seçin ve üç testi ikisinde de kendiniz çalıştırın.',
       'Kaynak testinde araç size makale ve DOI verecek. O DOI’leri doi.org’a yapıştırın. Açılmıyorsa, kaynak uydurma.',
       '▸ Mantık testinin cevabını şimdi söylemeyin: 12 kız, 16 erkek; 6 artı 4, 10 gözlüklü.',
       'Gözlem formuna üç şey yazın: Ne bekledim, ne oldu, buradan ne ders çıkarıyorum.'

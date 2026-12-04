@@ -78,7 +78,7 @@ window.KURS.gunler.push({
       materyal: ['Test istasyonu gözlem formu (herkese bir tane)'],
       akis: [
         ['0–8', 'Görüşlerimiz: Dil modeli nasıl cevap verir?', 'İki görüş sorusu oylanır: Dil modeli cevap verirken arka planda ne yapıyor? Kaynak gösteren emin bir cevaba ne kadar güvenirsiniz? Cevaplar kavramlar ve testlerden sonra açılır.'],
-        ['8–20', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ Üretken YZ. LLM: eğitim verisi → örüntü → sonraki token tahmini; “telefonunuzdaki otomatik tamamlamanın çok gelişmiş hâli”. Tokenizer demosu.'],
+        ['8–20', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ Üretken YZ. LLM: eğitim verisi → örüntü → sonraki token tahmini; “telefonunuzdaki otomatik tamamlamanın çok gelişmiş hâli”. Tokenizer demosu. En çok kullanılan YZ asistanları ve kullanım verileri (Similarweb, Ekim 2026); API mantığı (istek → API → model → yanıt).'],
         ['20–40', 'Sınırları test et (bireysel)', '4 istasyon istemi aynı anda 2 farklı araçta denenir; gözlem formuna yazılır.'],
         ['40–50', 'Paylaşım ve çerçeve', 'Bulgular; “YZ okuryazarı öğretmen” tanımı; UNESCO çerçevesinin 5 boyutu ve 3 düzeyi.']
       ],
@@ -161,52 +161,63 @@ window.KURS.gunler.push({
     {
       id: 'g1s4', modul: 'M2', parca: '3/3', kisa: 'Prompt mühendisliği',
       baslik: 'Prompt Mühendisliği',
-      ozet: 'Zayıf ve güçlü istem canlı karşılaştırılır. 5S modeli (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) ile ileri teknikler (örnekli istem, adım adım, ters istem, meta-istem) uygulanır; herkes kişisel istem kütüphanesini başlatır.',
+      ozet: 'Dil becerisinin istem kalitesine etkisi tartışılır; zayıf ve güçlü istem canlı karşılaştırılır. 5S modeli (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) ve sekiz istem türü (sıfır örnek, rol, bağlam, çıktı formatı, örnekli, zincirleme düşünme, negatif, tersine) “deyimler” örneğiyle uygulanır; herkes kişisel istem kütüphanesini başlatır.',
       kazanimlar: [
         '5S modelinin beş adımını bir öğretim görevine uygular.',
         'İsteminde rol, ton, kısıtlama ve çıktı formatı ögelerini bilinçli kullanır.',
-        'Örnekli (few-shot), adım adım, ters istem (YZ’ye soru sordurma) ve yineleme tekniklerini uygular.',
+        'Sıfır örnek, rol, bağlam, çıktı formatı, örnekli (few-shot), zincirleme düşünme (adım adım), negatif ve tersine (YZ’ye soru sordurma) istem türlerini uygular.',
         'Zayıf bir istemi iyileştirir ve kişisel istem kütüphanesine kaydeder.'
       ],
       araclar: ['chatgpt', 'gemini', 'copilot'],
-      materyal: ['5S kartı (projeksiyonda kalsın)', 'Akran değerlendirme kontrol listesi (5S’in her ögesi var mı?)'],
+      materyal: ['5S kartı (projeksiyonda kalsın)', '8 istem türü tablosu (slaytta)', 'Deyim örnekleri: etekleri zil çalmak, göz kulak olmak, kulak asmamak, ağzı kulaklarına varmak'],
       akis: [
-        ['0–8', 'Canlı demo', '“Fotosentez hakkında bir şey yaz” ile 5S istemini yan yana çalıştırın; farkı tartışın.'],
-        ['8–18', '5S ve teknikler', 'Sahneyi kur (rol + bağlam + hedef kitle) · Spesifik ol (konu, süre, düzey, kısıtlar) · Sade dil (açık, tek anlamlı; ton) · Sonucu yapılandır (tablo, başlık, uzunluk) · Sürekli geri bildirim (yinele). Ek teknikler.'],
-        ['18–40', 'İstem atölyesi', 'Her kursiyer 3 görevden ikisini seçer: ders planı, ölçme sorusu, veli mektubu. 5S ile yazar, çalıştırır, en az 2 kez geri bildirimle iyileştirir; yanındaki kişi kontrol listesiyle değerlendirir.'],
-        ['40–50', 'İstem kütüphanesi', 'En iyi 3–5 istemi Google Dokümanlar/Keep/Fikir Panosu’na kaydet: Başlık · Amaç · İstem · Araç · Not.']
+        ['0–8', 'Dil ve istem', 'Görüş oylaması: Cevabın kalitesini en çok ne belirler? Dil becerisi ile istem kalitesi ilişkisi; “Fotosentez hakkında bir şey yaz” ile 5S istemi yan yana çalıştırılır.'],
+        ['8–16', '5S ve 8 istem türü', '5S modeli; sekiz istem türü: sıfır örnek, rol, bağlam, çıktı formatı, örnekli (few-shot), zincirleme düşünme, negatif, tersine.'],
+        ['16–42', 'İstem türleri atölyesi', 'Herkes “deyimler” örneğiyle sekiz istem türünü sırayla kendisi çalıştırır, çıktıları karşılaştırır ve en az bir çıktıyı geri bildirimle iyileştirir.'],
+        ['42–50', 'İstem kütüphanesi', 'En iyi 3–5 istem kaydedilir: Başlık · Tür · İstem · Araç · Not; meta-istemle kontrol.']
       ],
       adimlar: [
-        '“Zayıf istem”i çalıştırın; çıktının neden genel ve kullanışsız olduğunu not edin.',
-        '“5S ders planı” istemini kendi branşınıza uyarlayıp çalıştırın; YZ’nin sorduğu 2 soruyu yanıtlayın.',
-        '“Geri bildirimle yineleme” istemiyle çıktıyı en az iki tur iyileştirin.',
-        'Örnekli istem ile kendi branşınızdan 3 soru üretin; çeldiricileri kontrol edin.',
-        '“Ters istem” ile bir veli mektubu yazdırın; YZ’nin sorduğu soruların istemi nasıl tamamladığını gözleyin.',
-        '“Meta-istem” ile ilk yazdığınız istemi YZ’ye değerlendirtin.',
-        'En iyi istemlerinizi kişisel kütüphanenize kaydedin.'
+        '“Zayıf istem” ile “5S ders planı” istemini aynı araçta çalıştırın; iki çıktının farkını not edin.',
+        '<strong>Sıfır örnek:</strong> Deyimi örneksiz, doğrudan sorun; çıktıyı saklayın.',
+        '<strong>Rol:</strong> Aynı deyimi “deneyimli Türkçe öğretmeni” rolüyle sorun; iki çıktıyı karşılaştırın.',
+        '<strong>Bağlam:</strong> Sınıf düzeyi, öğrenci sayısı ve önceki dersi ekleyip etkinlik isteyin.',
+        '<strong>Çıktı formatı:</strong> Deyimleri tablo olarak isteyin.',
+        '<strong>Örnekli (few-shot):</strong> Örnek soruyla yeni sorular üretin; doğru cevapları ve çeldiricileri kontrol edin.',
+        '<strong>Zincirleme düşünme:</strong> Bir öğrenci hatasını adım adım çözümletin.',
+        '<strong>Negatif:</strong> “Şunu yapma” kurallarını ekleyin; her kurala uyulmuş mu, sayın.',
+        '<strong>Tersine:</strong> YZ’nin önce size soru sormasını isteyin; cevaplarınızla etkinliği yazdırın.',
+        'Bir çıktıyı “Geri bildirimle yineleme” ile iki tur iyileştirin; en iyi istemlerinizi “Meta-istem” ile kontrol edip kütüphanenize kaydedin.'
       ],
       istemler: [
         { baslik: 'Zayıf istem (karşılaştırma için)', arac: 'Tüm araçlar', metin: 'Fotosentez hakkında bir şey yaz.' },
         { baslik: '5S ders planı istemi', arac: 'ChatGPT / Gemini', metin: '[Sahneyi kur] Sen, Türkiye Yüzyılı Maarif Modeli’ni bilen deneyimli bir ortaokul fen bilimleri öğretmenisin. 6. sınıf öğrencileriyle çalışıyorum; sınıfımda 28 öğrenci var, 3’ü Türkçeyi yeni öğreniyor.\n[Spesifik ol] "[Fotosentez]" konusunda 40 dakikalık bir ders planı hazırla. Öğrenciler ders sonunda fotosentezin girdi ve çıktılarını açıklayabilmeli. Laboratuvar yok; yalnızca sınıf malzemeleri kullanılabilir.\n[Sade dil] Öğrenci yönergelerini kısa ve 11–12 yaşa uygun cümlelerle yaz.\n[Sonucu yapılandır] Çıktıyı şu başlıklarla ver: Kazanım | Giriş (5 dk) | Etkinlik (25 dk) | Değerlendirme (10 dk) | Farklılaştırma önerisi. Toplam 300 kelimeyi geçme.\n[Sürekli geri bildirim] Planı yazmadan önce eksik bilgi için bana en fazla 2 soru sor.' },
+        { baslik: '1. Sıfır örnek (zero-shot)', arac: 'ChatGPT / Gemini', metin: '"[Etekleri zil çalmak]" deyiminin anlamını açıkla.', not: 'Örnek, rol veya bağlam yok. Çıktıyı saklayın; sonraki türlerle karşılaştıracağız.' },
+        { baslik: '2. Rol tabanlı (persona)', arac: 'ChatGPT / Gemini', metin: 'Sen 20 yıllık deneyimli bir [Türkçe öğretmeni]sin. "[Etekleri zil çalmak]" deyimini [6. sınıf] öğrencilerine, onların gündelik hayatından bir örnekle açıkla.', not: 'Rol; dilin düzeyini, tonu ve örneklerin türünü değiştirir. Sıfır örnek çıktısıyla karşılaştırın.' },
+        { baslik: '3. Bağlamlı (context)', arac: 'ChatGPT / Gemini', metin: 'Bağlam: [6. sınıf] Türkçe dersindeyim. Sınıfta [28] öğrenci var, [3]’ü Türkçeyi yeni öğreniyor. Geçen derste deyimin tanımını işledik; bugün öğrencilerin deyimleri günlük konuşmada fark etmesini istiyorum. Ders [40] dakika.\nGörev: Bu bağlama uygun, [10] dakikalık bir giriş etkinliği öner.', not: 'Bağlam ne kadar somutsa öneri o kadar sınıfa uygun olur. Öğrenci adı yazmayın.' },
+        { baslik: '4. Çıktı formatlı', arac: 'ChatGPT / Gemini', metin: 'Duygu bildiren [5] deyimi tablo olarak ver. Sütunlar: Deyim | Anlamı | Örnek cümle | Hangi duygu? Tablonun dışında açıklama yazma.', not: 'Biçimi siz belirleyin: tablo, madde, kelime sınırı, başlıklar.' },
+        { baslik: '5. Örnekli (few-shot)', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki örnekle aynı biçimde [4] deyim için çoktan seçmeli soru yaz. Çeldiriciler deyimin kelime anlamından (gerçek anlamından) gelsin.\n\nÖRNEK:\nDeyim: Ağzı kulaklarına varmak\nSoru: Takımı şampiyon olunca Ali’nin ağzı kulaklarına vardı. Ali nasıl hissediyordu?\nA) Üzgün  B) Çok sevinçli  C) Kızgın  D) Yorgun\nDoğru cevap: B', not: 'Bir iyi örnek, uzun açıklamadan daha etkilidir. Doğru cevapları ve çeldiricileri kendiniz kontrol edin.' },
+        { baslik: '6. Zincirleme düşünme (CoT)', arac: 'ChatGPT / Gemini', metin: 'Bir [6. sınıf] öğrencisi "[göz kulak olmak]" deyimini "gözü iyi görmek, kulağı iyi duymak" diye açıkladı. Adım adım düşün:\n1) Deyimin gerçek anlamını yaz.\n2) Öğrencinin hangi kelimeleri tek tek, kelime anlamıyla yorumladığını göster.\n3) Bu hatanın arkasındaki kavram yanılgısını adlandır.\n4) Öğrencinin doğru anlama kendisinin ulaşmasını sağlayacak 2 soru öner.', not: 'Adımları siz verdiğinizde model akıl yürütmesini görünür kılar; her adımı ayrı ayrı kontrol edebilirsiniz.' },
+        { baslik: '7. Negatif istem', arac: 'ChatGPT / Gemini', metin: '"[Kulak asmamak]" deyimini [2. sınıf] öğrencisine açıkla.\nKurallar:\n- Sözlük tanımı verme.\n- "Mecaz" kelimesini kullanma.\n- 60 kelimeyi geçme.\n- Azar, ceza gibi olumsuz örnekler kullanma.', not: 'Ne istemediğinizi açıkça yazmak çıktıyı daraltır. Her kurala uyulmuş mu, tek tek kontrol edin.' },
+        { baslik: '8. Tersine (reverse)', arac: 'ChatGPT / Gemini', metin: 'Öğrencilerim için deyimlerle ilgili bir sınıf etkinliği hazırlamak istiyorum. Etkinliği hemen yazma. Önce iyi bir etkinlik için ihtiyaç duyduğun bilgileri bana tek tek sor (sınıf düzeyi, süre, amaç, materyal…). Bütün cevaplarımı aldıktan sonra etkinliği yaz.', not: 'Diğer kullanım: Beğendiğiniz bir çıktıyı verip “Bu metni üretmek için nasıl bir istem yazılmalı?” diye sorun; çıkan istemi kütüphanenize ekleyin.' },
         { baslik: 'Geri bildirimle yineleme', arac: 'Aynı sohbette', metin: 'Etkinlik bölümü çok öğretmen merkezli oldu. Öğrencilerin 4’erli gruplarla çalıştığı, keşfe dayalı bir etkinlikle değiştir. Türkçeyi yeni öğrenen öğrenciler için görsel destek öner. Diğer bölümleri değiştirme.' },
-        { baslik: 'Örnekli (few-shot) soru üretimi', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki örnek biçimde, [8. sınıf "Basınç"] konusundan 3 yeni soru yaz. Her soru tek doğru cevaplı ve 4 seçenekli olsun; çeldiriciler yaygın kavram yanılgılarına dayansın.\n\nÖRNEK:\nSoru: Aynı tuğla yere önce geniş, sonra dar yüzeyi üzerine konuyor. Yere uyguladığı basınç için ne söylenebilir?\nA) Değişmez  B) Dar yüzeyde artar  C) Geniş yüzeyde artar  D) Ağırlığı değiştiği için azalır\nDoğru: B\nÇeldirici gerekçesi: A – basıncı yalnızca kuvvete bağlayan yanılgı; D – yüzey değişince ağırlığın değiştiğini sanma.' },
-        { baslik: 'Adım adım rubrik', arac: 'ChatGPT / Gemini', metin: 'Bir [sunum] ödevi için analitik dereceli puanlama anahtarı (rubrik) oluştur. Önce değerlendirilecek 4–5 ölçütü ve neden seçtiğini listele; sonra her ölçüt için 4 performans düzeyini (1–4 puan) gözlenebilir davranışlarla tanımla. Sonucu tablo olarak ver.' },
-        { baslik: 'Ters istem: YZ bana soru sorsun', arac: 'ChatGPT / Gemini', metin: 'Velilere gönderilecek, okulumuzun "[Kitap Kurdu]" okuma kampanyasını duyuran bir mektup yazmak istiyorum. Mektubu yazmadan önce iyi bir mektup için ihtiyaç duyduğun bilgileri bana tek tek sor. Tüm cevaplarımı aldıktan sonra en fazla 150 kelimelik mektubu yaz.' },
-        { baslik: 'Ton ve hedef kitle değiştirme', arac: 'Aynı sohbette', metin: 'Aynı duyuruyu 3 farklı tonda yeniden yaz: (1) resmî, (2) sıcak ve samimi, (3) öğrencilere yönelik eğlenceli. Her biri en fazla 80 kelime olsun.' },
         { baslik: 'Meta-istem: istemimi değerlendir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki istemimi 5S modeline göre (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) değerlendir. Hangi ögeler eksik veya zayıf? Ardından iyileştirilmiş bir sürüm yaz.\nİstemim: "[İSTEMİNİZİ BURAYA YAPIŞTIRIN]"' }
       ],
-      urun: 'Kişisel <strong>istem kütüphanesi</strong> (en az 5 istem; başlık, amaç, araç, not ile) ve bir ders planı taslağı.',
+      urun: 'Kişisel <strong>istem kütüphanesi</strong> (en az 5 istem; başlık, tür, araç, not ile) ve “deyimler” örneğinde sekiz istem türünün çıktıları.',
       notlar: [
         '5S modeli, eğitim alanında yaygın kullanılan “5S Framework”ün (Set the scene, Be specific, Simplify language, Structure output, Share feedback) Türkçe uyarlamasıdır. Kursun resmî kazanımındaki “rol, ton, kısıtlama, çıktı formatı” ögeleri 5S içinde yer alır: rol → Sahne, kısıtlama → Spesifik, ton → Sade dil, format → Sonuç.',
         'İyi istem tek seferde yazılmaz; asıl beceri yinelemedir. Kursiyerlere “ilk çıktı taslaktır” cümlesini ezberletin.',
         'Uzun sohbetlerde model önceki talimatları “unutabilir”; önemli kuralları yeni istemde tekrar edin veya yeni sohbet açın.',
         'Kişisel veriler istemlere asla yazılmaz: “28 öğrencim var” yazılabilir; isim, numara, sağlık bilgisi yazılmaz.',
-        'Yaygın hata: “Bana harika bir plan yaz” gibi değer sözcükleri. Bunun yerine ölçülebilir ölçüt verin (süre, kelime sayısı, başlıklar).'
+        'Yaygın hata: “Bana harika bir plan yaz” gibi değer sözcükleri. Bunun yerine ölçülebilir ölçüt verin (süre, kelime sayısı, başlıklar).',
+        'Sekiz istem türü, kazanımdaki “rol, ton, kısıtlama, çıktı formatı” ögelerini ve ileri teknikleri (örnekli, adım adım, ters istem) kapsar. Gerçek kullanımda türler birleştirilir.',
+        'Deyimlerin anlamları: etekleri zil çalmak (çok sevinmek), göz kulak olmak (korumak, gözetmek), kulak asmamak (önemsememek), ağzı kulaklarına varmak (çok sevinmek). Çıktılardaki anlamları TDK Güncel Türkçe Sözlük’ten kontrol edin.',
+        'Dil ve YZ slaytının kaynakları: Zhao, D. (2025). Education and Information Technologies, 30, 8055–8086 · Moorhouse, B. L. ve Wong, K. M. (2025). Generative Artificial Intelligence and Language Teaching, Cambridge Elements · UNESCO, Artificial intelligence in education · meb.gov.tr, DİLİM tanıtım haberi (16.06.2026).'
       ],
       sorular: [
         ['5S modelinin adımları nelerdir?', 'Sahneyi kur, Spesifik ol, Sade dil kullan, Sonucu yapılandır, Sürekli geri bildirim ver.'],
-        ['“Ters istem” hangi durumda işe yarar?', 'Ne vermeniz gerektiğinden emin olmadığınızda; YZ’nin eksik bilgileri size sormasını sağlayarak istemi tamamlar.'],
-        ['Örnekli (few-shot) istemin avantajı nedir?', 'İstenen biçim ve kalite düzeyini örnekle göstererek çıktıların tutarlılığını artırır.']
+        ['Sıfır örnek ile örnekli (few-shot) istem arasındaki fark nedir?', 'Sıfır örnekte örnek verilmez; örnekli istemde istenen biçimi gösteren bir veya birkaç örnek verilir, çıktılar daha tutarlı olur.'],
+        ['Zincirleme düşünme istemi neden işe yarar?', 'Modelin akıl yürütme adımlarını görünür kılar; her adımı ayrı ayrı kontrol edip hatanın nerede olduğunu görebiliriz.'],
+        ['“Tersine” istem hangi durumda işe yarar?', 'Ne vermeniz gerektiğinden emin olmadığınızda; YZ’nin eksik bilgileri size sormasını sağlayarak istemi tamamlar.']
       ]
     },
 

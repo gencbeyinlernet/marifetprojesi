@@ -165,7 +165,7 @@
       // Bu aşamanın slaytları: kılavuz çipi, tahtadaki "bu bölümde" listesi ve konuşma metninin dağıtımı
       var grup = sl.slice(ia + 1), asl = sl[ia];
       sl.slice(ia).forEach(function (y) { y.bolumCip = cip; });
-      asl.icinde = grup.map(function (y) { return y.tur === 'etkinlik' ? (y.et.tur === 'test' || !y.baslik ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.baslik) : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
+      asl.icinde = grup.map(function (y) { return y.tur === 'etkinlik' ? (y.etiket === 'TAHMİN' ? '🎯 Tahmin' : y.et.tur === 'test' || !y.baslik ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.baslik) : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
         .filter(function (t, j, d) { return t && d.indexOf(t) === j; }).slice(0, 6);
       var satir = (konus[i] || []).slice(), hedef = grup.filter(function (y) { return y.tur === 'icerik' || (y.tur === 'etkinlik' && y.et.tur !== 'olcek') || (y.tur === 'uygulama' && !y.bas) || y.tur === 'istem'; });
       var gecis = (i ? 'Şimdi ' + (i + 1) + '. bölüme geçiyoruz: ' : 'İlk bölümle başlıyoruz: ') + x.ad + '. Yaklaşık ' + dk + ' dakika sürecek.';
@@ -237,7 +237,9 @@
     else not.push('▸ Sonuçları birlikte yorumlayın; farklı seçenekteki birine nedenini sorun.');
     if (e.ipucu) not.push('ℹ ' + e.ipucu);
     if (e.tur === 'test' && e.sec) not.push('ℹ Doğru cevap: ' + String.fromCharCode(65 + e.dogru) + ') ' + e.sec[e.dogru]);
-    return { tur: 'etkinlik', eid: e.id, et: e, etiket: ETK_AD[e.tur] || 'ETKİNLİK', baslik: e.soru, amac: ETK_AMAC[e.tur] || ETK_AMAC.oylama, not: not };
+    var tahmin = e.tur === 'test' && /^Sizce/.test(e.soru || '');
+    if (tahmin) not[0] = 'Önce tahmininizi işaretleyin; doğru cevabı ve açıklamayı sonuçlardan sonra göreceğiz.';
+    return { tur: 'etkinlik', eid: e.id, et: e, etiket: tahmin ? 'TAHMİN' : (ETK_AD[e.tur] || 'ETKİNLİK'), baslik: e.soru, amac: tahmin ? 'Konuyu açmadan önce katılımcıların tahminini almak; açıklamayı sonuçlarla birlikte yapmak.' : (ETK_AMAC[e.tur] || ETK_AMAC.oylama), not: not };
   }
   /* Konu anlatımı: data/icerik*.js; { ref: ['g1s2', 0] } başka dersin içerik slaytını kullanır */
   function konuIcerigi(s) {
