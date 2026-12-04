@@ -3,23 +3,23 @@ window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {}
 Object.assign(window.KURS.konusma, {
   g5s1: [
     [
-      'Günaydın, son günümüz. Bir hayal kuralım: Projeniz bitti ve tamamen başarısız oldu. Neden?',
+      'Günaydın, son günümüz. Dün incelediğimiz Sıfır Atık Okulum projesiyle bir hayal kuralım: Proje bitti ve tamamen başarısız oldu. Neden?',
       'Üç dakika, herkes sessizce kendi başına en az üç neden yazsın.',
       '▸ Zamanlayıcıyı 3 dakikaya kurun; sonra birkaç nedeni tahtada toplayın.',
       'Buna “pre-mortem”, yani ölüm öncesi analiz diyoruz. Projeye başlarken hepimiz iyimseriz; bu teknik o iyimserliği kırıp gerçek riskleri görmemizi sağlar.'
     ],
     [
-      'Üç kavramı ayıralım: Risk henüz olmamış ama olabilecek bir şey. Sorun olmuş bir şey. Varsayım ise projenin dışındaki bir koşul. Dün yazdığınız varsayımların gerçekleşmeme ihtimali, aslında bir risktir.',
+      'Üç kavramı ayıralım: Risk henüz olmamış ama olabilecek bir şey. Sorun olmuş bir şey. Varsayım ise projenin dışındaki bir koşul. Örnek MÇM’deki varsayımların gerçekleşmeme ihtimali, aslında bir risktir.',
       'Her riske iki puan veriyoruz: olasılık ve etki, birden beşe. Çarpımı skoru verir. Altıya kadar düşük, sekizden on ikiye orta, on beş ve üstü yüksek.',
       'Riske dört şekilde yanıt verilir: kaçınma, yani riski doğuran şeyi değiştirmek; azaltma; aktarma, mesela sigorta veya sözleşmeyle; ve kabul etme.'
     ],
     [
-      'Proje Şablonları’nda risk sayfasını açın. En az sekiz risk yazın: insan kaynağı, zaman, bütçe, teknik, yasal ve etik, paydaş.',
+      'Proje Şablonları’nda risk sayfasını açın. Örnek kayıtta birkaç risk var; listeyi en az sekize tamamlayın: insan kaynağı, zaman, bütçe, teknik, yasal ve etik, paydaş.',
       'Okullarda en sık görülen riskler şunlar: koordinatörün tayini, sınav dönemiyle çakışma, malzemenin geç gelmesi, veli izninin alınamaması, kişisel veri ihlali. Bir de yapay zekâ kullanımından doğan riskleri unutmayın.',
       'Puanları girince skor ve renk kendiliğinden geliyor. Her riskin yanına strateji, önlem, sorumlu ve bir erken uyarı göstergesi yazın.'
     ],
     [
-      'Listenizi yapay zekâya karşılaştırtın: Hangi riskleri görmemişsiniz?',
+      'Listeyi yapay zekâya karşılaştırtın: Hangi riskleri görmemişiz?',
       'Kırmızı yanan, yani yüksek riskler için önlemi somutlaştırın. “Dikkat edeceğiz” bir önlem değildir; “yardımcı koordinatör belirleyeceğiz ve tüm belgeleri ortak klasörde tutacağız” bir önlemdir.'
     ]
   ],
@@ -31,16 +31,16 @@ Object.assign(window.KURS.konusma, {
       'Girdi, faaliyet, çıktı, sonuç ve etki. “Altı atölye yaptık” bir çıktıdır. “Öğrencilerin ayrıştırma oranı yüzde kırktan seksene çıktı” bir sonuçtur. “Okulun karışık atığı azaldı” etkiye doğru bir adımdır.'
     ],
     [
-      'Dün yazdığınız göstergeleri izleme-değerlendirme sayfasına taşıyın. Her biri için veri toplama aracı, sıklık, sorumlu ve raporlama zamanı yazın.',
+      'Örnek projenin izleme-değerlendirme sayfasını açın. Göstergeler MÇM’den buraya taşınmış; her birinin veri toplama aracı, sıklığı, sorumlusu ve raporlama zamanı var. Eksik iki göstergeyi siz ekleyin.',
       'Ara değerlendirme ve final değerlendirme için üçer soru da ekleyin.'
     ],
     [
-      'Projenizde öğretmenlere bir eğitim var mı? Varsa onu Kirkpatrick’in dört düzeyiyle değerlendiririz: Birinci düzey tepki, memnun kaldılar mı? İkinci düzey öğrenme, ön-son testte ne değişti? Üçüncü düzey davranış, öğrendiklerini sınıfta uyguluyorlar mı? Dördüncü düzey sonuçlar, öğrencilerde ve kurumda ne değişti?',
+      'Örnek projede öğrencilere atölyeler veriliyor. Bir eğitimi Kirkpatrick’in dört düzeyiyle değerlendiririz: Birinci düzey tepki, memnun kaldılar mı? İkinci düzey öğrenme, ön-son testte ne değişti? Üçüncü düzey davranış, öğrendiklerini sınıfta uyguluyorlar mı? Dördüncü düzey sonuçlar, öğrencilerde ve kurumda ne değişti?',
       'Her düzey için bir ölçme aracı tasarlayın ve tepki anketini Google Formlar’da oluşturun.'
     ],
     [
       'Son soru, belki de en önemlisi: Proje bittiğinde geriye ne kalacak? Kim sahiplenecek, bütçe gerekecek mi, okulun yıllık planına girecek mi?',
-      'Sürdürülebilirlik, faydanın proje bittikten sonra da devam etmesidir. Yaygınlaştırma ise sonuçlarınızı başkalarıyla paylaşmanızdır. İkisini de yazın; yarım saat sonra teklifinizi bütünleştireceksiniz.'
+      'Sürdürülebilirlik, faydanın proje bittikten sonra da devam etmesidir. Yaygınlaştırma ise sonuçları başkalarıyla paylaşmaktır. Örnek proje için ikisini de yazın.'
     ]
   ],
 
@@ -58,7 +58,7 @@ Object.assign(window.KURS.konusma, {
       'Programımız bir beceri daha istiyor: mentorluk. Mentor, deneyimini paylaşır ama çözümü hazır vermez; soru sorarak karşısındakinin kendi çözümünü bulmasını sağlar. Bunu bugün hazırlık dersindeki provada uygulayacağız.'
     ],
     [
-      'Her birinizin görevi: Öğleden sonraki mini eğitim oturumunuz için bir etkinlik tasarlamak. Bir teknik seçin ve ekrandaki istemlerden uygun olanıyla taslak alın.',
+      'Her birinizin görevi: Kursun bir konusunda vereceğiniz mini eğitim oturumu için bir etkinlik tasarlamak. Bir teknik seçin ve ekrandaki istemlerden uygun olanıyla taslak alın.',
       'Quiz seçenler tabloyu Kahoot veya Wordwall’a aktarsın. Etkinliğin yanında kolaylaştırma planınızı da yazın: hangi soruları soracaksınız, sessiz katılımcıyı nasıl dahil edeceksiniz?',
       'Rekabet bazı yetişkinleri kaygılandırabilir; takım modunu düşünün.'
     ],
@@ -70,21 +70,21 @@ Object.assign(window.KURS.konusma, {
   g5s4: [
     [
       '▸ Sunum formatını ve rubriği yansıtın.',
-      'Sunum formatı şöyle: Herkes kendi sunumunu yapacak ve her birinizin dört dakikası var. İki dakika proje teklifi, iki dakika mini eğitim oturumunuzdan canlı bir kesit. Kesitte diğer kursiyerler sizin katılımcınız olacak.',
-      'Değerlendirme rubriğinde on ölçüt var; beşi teklif, beşi mini oturum için. Şimdi bir göz atın.'
+      'Sunum formatı şöyle: Her birinizin dört dakikası var. Üç dakika mini eğitim oturumunuzdan canlı bir kesit, bir dakika soru. Kesitte diğer kursiyerler sizin katılımcınız olacak.',
+      'Değerlendirme rubriğinde altı ölçüt var: açık hedef, katılımcı merkezli teknik, içerik doğruluğu, zaman, kolaylaştırma ve değerlendirme. Şimdi bir göz atın.'
     ],
     [
-      'Her şeyi kendiniz hazırlayacaksınız: teklif özeti, dört slaytlık kısa sunum ve mini oturum planı.',
-      'Teklif dosyası için ekrandaki istem on dört bölümlük bir taslak verecek; [EKSİK] yazan her yeri siz dolduracaksınız. Proje Şablonları’ndaki “Teklif Dosyası” sayfası hangi bölümün hazır, hangisinin eksik olduğunu gösteriyor.',
-      'Mini oturum, kursta öğrendiğiniz bir konuyu öğretmek için: 5S istem, Teachable Machine, sorun ağacı gibi. Proje sunumunun tekrarı değil.',
-      'Sunumda slayt kalabalığından kaçının: her slaytta en fazla üç madde. Görselleri ilk günkü ürünlerinizden kullanın.',
+      'Önce hazır bir örnek teklife bakalım: Sıfır Atık Okulum. Ekrandaki istemle bir sayfalık özetini çıkarın; sonra “Hakem gözüyle teklif” istemiyle puanlatın. Hangi bölüm zayıf, neden?',
+      'Proje Şablonları’ndaki “Teklif Dosyası” sayfası bir teklifte hangi bölümlerin bulunması gerektiğini gösteriyor; örneği bu listeyle karşılaştırın.',
+      'Sonra mini oturumunuza geçin. Mini oturum, kursta öğrendiğiniz bir konuyu öğretmek için: 5S istem, Teachable Machine, sorun ağacı, SMART gösterge gibi.',
+      'Slayt kalabalığından kaçının: her slaytta en fazla üç madde ve katılımcıya bir görev.',
       '▸ 30. dakikada teknik kontrol hatırlatması: videolar, bağlantılar, QR kodlar laboratuvar bilgisayarında açılıyor mu?'
     ],
     [
-      '▸ Herkes yanındaki arkadaşıyla prova yapsın; zamanlayıcıyı 4 dakikaya kurun.',
-      'Şimdi prova ve akran mentorluğu. Biriniz dört dakikalık sunumunu prova ediyor; yanındaki arkadaşı mentor olarak dinliyor.',
+      '▸ Herkes yanındaki arkadaşıyla prova yapsın; zamanlayıcıyı 3 dakikaya kurun.',
+      'Şimdi prova ve akran mentorluğu. Biriniz üç dakikalık kesitini prova ediyor; yanındaki arkadaşı mentor olarak dinliyor.',
       'Mentorlar, prova bitince iki dakikalık bir mentorluk görüşmesi yapın. GROW sorularını kullanın: Hedefiniz neydi? Şu an ne oldu? Hangi seçenekleriniz var? İlk adımınız ne olacak? Dikkat: Çözümü siz söylemiyorsunuz, soru soruyorsunuz.',
-      'Sonra roller değişiyor. Dört dakikayı provada aşan, sunumda da aşar.'
+      'Sonra roller değişiyor. Üç dakikayı provada aşan, sunumda da aşar.'
     ]
   ],
 
@@ -96,13 +96,13 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ 1. turdaki ilk kursiyeri davet edin; 4 dakikalık zamanlayıcıyı başlatın. Sırayla devam edin.',
-      'İlk arkadaşımız, sahne sizin. Dört dakikanız başladı.',
+      'İlk arkadaşımız, sahne sizin. Üç dakikalık kesitiniz başladı.',
       '▸ Mini oturum kesitinde katılımcı olun; kolaylaştırıcıyı kurtarmayın, gözlem formuna not alın.',
       'Tur bitince iki dakika soru alalım.'
     ],
     [
       '▸ Aynı akışla 2. tur.',
-      'İkinci turun ilk arkadaşı, buyurun. Dört dakikanız başladı.'
+      'İkinci turun ilk arkadaşı, buyurun. Üç dakikalık kesitiniz başladı.'
     ],
     [
       'Formları doldurun. Şimdi birkaç sunuma sözlü birer geri bildirim verelim; SBI modeliyle: hangi durumda, hangi davranış, nasıl bir etki.',
@@ -112,8 +112,8 @@ Object.assign(window.KURS.konusma, {
 
   g5s6: [
     [
-      '▸ 3. tur: her kursiyere 4 dakika (2 + 2).',
-      'Üçüncü turun ilk arkadaşı, sahne sizin. Dört dakikanız başladı.'
+      '▸ 3. tur: her kursiyere 4 dakika (3 dk kesit + 1 dk soru).',
+      'Üçüncü turun ilk arkadaşı, sahne sizin. Üç dakikalık kesitiniz başladı.'
     ],
     [
       '▸ 4. tur: aynı akış.',
@@ -121,7 +121,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ Akran değerlendirme sonuçlarını sınıf ortalaması olarak yansıtın.',
-      'Hepinizi tebrik ederim. Beş gün önce boş bir Fikir Panosu’le başladık; bugün her birinizin kendi proje teklifi ve mini eğitim oturumu var.',
+      'Hepinizi tebrik ederim. Beş gün önce boş bir Fikir Panosu’le başladık; bugün her birinizin uyguladığı bir mini eğitim oturumu ve ilinize götüreceğiniz hazır materyaller var.',
       'Son görev: İlinizde önümüzdeki üç ayda vereceğiniz eğitimler için bir eylem planı hazırlayın. Ekrandaki istemi kullanabilirsiniz. İlk eğitiminiz kısa ve uygulamalı olsun.',
       'Fikir Panosu’na tek cümle yazın: “Bu kurstan ilime götüreceğim tek şey…”',
       '▸ Sınav kurallarını hatırlatın ve 10 dakika ara verin.'

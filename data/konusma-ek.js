@@ -18,7 +18,7 @@ Object.assign(window.KURS.konusma, {
     [
       'İki gönüllüden dinleyelim; üçer dakika. Diğerleri şunu dinlesin: Bu plandaki en güçlü gösterge hangisi?',
       '▸ Tüm planların Fikir Panosu’na yüklendiğini kontrol edin.',
-      'Bugünkü çıkarımımız şu zincir: Belge, okul, sınıf. Bu planı 4. ve 5. günde proje fikrine dönüştürebilirsiniz.'
+      'Bugünkü çıkarımımız şu zincir: Belge, okul, sınıf.'
     ]
   ],
 
@@ -52,7 +52,7 @@ Object.assign(window.KURS.konusma, {
       'Bir kural: Türkçe yazıyı görselin içine yazdırmayın. Harfler bozulur. Görseli üretin, yazıyı Canva’da ekleyin.'
     ],
     [
-      'Herkes kendi temasında bir ürün seçecek: afiş, infografik ya da kavram kartı.',
+      'Örnek konumuz Sıfır Atık Haftası. Herkes bir ürün türü seçecek: afiş, infografik ya da kavram kartı.',
       'Afiş seçenler önce içerik planını alsın, sonra görseli üretsin, sonra Canva’ya geçsin.',
       'İnfografik seçenler dikkat: Yapay zekâ istatistik uydurabilir. [KONTROL ET] işaretli her bilgiyi resmî kaynakta doğrulayın.',
       'Kavram kartı seçenler Frayer tablosunu CSV olarak alsın; tanım, özellikler, örnek, örnek olmayan.',
@@ -233,8 +233,8 @@ Object.assign(window.KURS.konusma, {
       'Gördüğünüz gibi sorunların çoğu uygulamada patlıyor ama analiz ve planlamada doğuyor.'
     ],
     [
-      'Şimdi kendi projenize geçiyoruz. Temayı seçin, istemle fikirler üretin, birini seçin.',
-      'Proje fikri kartında beş şey: çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre. Kartı Fikir Panosu’na ekleyin; kursun geri kalanında bu fikir üzerinde çalışacaksınız.'
+      'Şimdi hazır bir örnek proje kartına bakalım: Sıfır Atık Okulum. İstemle kartı çözümleyin: Bu iş neden rutin değil de proje?',
+      'Kartta belirsiz kalan bir ifade bulun, örneğin “farkındalık artacak”. Nasıl netleştirirsiniz? Önerinizi Fikir Panosu’na yazın.'
     ]
   ],
 
@@ -244,7 +244,7 @@ Object.assign(window.KURS.konusma, {
       'Sürdürülebilirlik, bu dört nedenin her biri için önceden çözüm yazmaktır.'
     ],
     [
-      'Projenizi dört boyutta düşünün: Kurumsal, yani okul yönetimi ve kurul kararları. Mali, yani bütçe gerektirmeyen yollar ve yerel paydaşlar. İnsan kaynağı, yani eğitici eğitimi ve görev devri. Çıktı, yani açık materyal ve kılavuz.',
+      'Örnek projeyi dört boyutta düşünün: Kurumsal, yani okul yönetimi ve kurul kararları. Mali, yani bütçe gerektirmeyen yollar ve yerel paydaşlar. İnsan kaynağı, yani eğitici eğitimi ve görev devri. Çıktı, yani açık materyal ve kılavuz.',
       'İstemi çalıştırın, sonra her satıra “Bu gerçekçi mi, sorumlusu kim?” diye sorun. Gerçekçi olmayanı silin.',
       '▸ Büyük bütçeli önerilere itiraz edin: “Bu parayı kim verecek?”'
     ],
@@ -253,13 +253,13 @@ Object.assign(window.KURS.konusma, {
       'Tabloda en az beş faaliyet; her birine ölçülebilir bir gösterge. “Paylaşım yapılacak” değil, “ilçedeki 10 okula kılavuz gönderilecek ve 5’inde uygulanacak”.'
     ],
     [
-      'Tablonuzu Fikir Panosu’na ekleyin ve bir başka kursiyerin planına tek bir cümle yazın: Bu plandaki en zayıf halka hangisi?'
+      'Tablonuzu Fikir Panosu’na ekleyin ve tek cümle yazın: Bu plandaki en zayıf halka hangisi?'
     ]
   ],
 
   x_ekip2: [
     [
-      'Şimdi her biriniz kendi projeniz için bir yürütme toplantısını yazılı olarak simüle edeceksiniz. Koordinatör sizsiniz; diğer rolleri isimsiz düşünün: bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi.',
+      'Şimdi her biriniz örnek proje Sıfır Atık Okulum için bir yürütme toplantısını yazılı olarak simüle edeceksiniz. Koordinatör sizsiniz; diğer rolleri isimsiz düşünün: bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi.',
       'Tek kural: Her gündem maddesinin sonunda bir karar ve bir sorumlu olacak. Kararsız biten toplantı, toplantı değildir.'
     ],
     [
@@ -270,7 +270,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Notlarınızı istemle tutanağa çevirin. Dikkat: Yapay zekâ toplantıda alınmamış kararlar ekleyebilir. Her kararı kontrol edin.',
-      'Krizi risk tablonuza işleyin: olasılık, etki, önlem, sorumlu.'
+      'Krizi örnek projenin risk tablosuna işleyin: olasılık, etki, önlem, sorumlu.'
     ],
     [
       'Kendi tutanağınıza bakın: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi? İki gönüllüden dinleyelim.'
@@ -283,7 +283,7 @@ Object.assign(window.KURS.konusma, {
       'Renkleri de kararlaştıralım: yüzde doksan ve üstü yeşil, altmış ile seksen dokuz arası sarı, altmışın altı kırmızı.'
     ],
     [
-      'Yeni bir e-tablo açın, sütunları yazın. Mantıksal çerçevenizden dört beş göstergeyi taşıyın.',
+      'Yeni bir e-tablo açın, sütunları yazın. Örnek projenin mantıksal çerçevesinden dört beş göstergeyi taşıyın.',
       'Gerçekleşen sütununa altıncı ay için hayali değerler girin; birkaçı bilerek düşük olsun.',
       'Oran hücresine eşittir C2 bölü B2 yazın, yüzde biçimine çevirin, aşağı çekin.',
       '▸ Koşullu biçimlendirmeyi ekranda adım adım gösterin.'
@@ -303,7 +303,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Her teknik için kısa örneği yansıtın.'
     ],
     [
-      'Herkes bir teknik ve bir konu seçsin: mini eğitim oturumu ya da proje teklif sunumu. Plan on dakikalık olacak; sunumda iki dakikalık kesitini göstereceksiniz.',
+      'Herkes bir teknik ve kursta öğrendiği bir konuyu seçsin; on dakikalık bir mini eğitim oturumu planlayacaksınız. Sunumda iki dakikalık kesitini göstereceksiniz.',
       'Katılımcı etkinliği oturumun en az yarısı olmalı. Siz anlatırsanız oturum başarısız sayılır.',
       'Kolaylaştırıcı da, zaman tutucu da, sunucu da sizsiniz; süreyi kendiniz yönetin.',
       '▸ Hangi istemi kullanacaklarını gösterin; slayt sayısını 5 ile sınırlayın.'
@@ -354,11 +354,11 @@ Object.assign(window.KURS.konusma, {
 
   x_egit2: [
     [
-      'Şimdi tarafı değiştiriyoruz: Siz hakemsiniz. Bir fon kuruluşunun hakemi olarak başka bir kursiyerin teklifini tek başınıza değerlendireceksiniz.',
+      'Şimdi tarafı değiştiriyoruz: Siz hakemsiniz. Bir fon kuruluşunun hakemi olarak örnek proje teklifini, Sıfır Atık Okulum’u, tek başınıza değerlendireceksiniz.',
       'Beş ölçüt: ihtiyaç ve amaç uyumu, yöntem ve faaliyetler, ekip ve yönetim, yaygın etki ve sürdürülebilirlik, bütçe uygunluğu.'
     ],
     [
-      '▸ Teklif özetlerini Fikir Panosu’ndan kursiyerler arasında çapraz dağıtın.',
+      '▸ Örnek teklif özetini ekrana yansıtın ve bağlantısını paylaşın.',
       'Herkes tek başına puan versin, konuşmadan. Gerçek hakem süreçleri de bağımsız puanlamayla başlar.',
       'Her ölçüt için bir güçlü yön ve bir somut öneri yazın. “Bütçe zayıf” bir öneri değil; “Eğitim materyali kalemi birim fiyatla gerekçelendirilmeli” bir öneridir.'
     ],
@@ -366,7 +366,7 @@ Object.assign(window.KURS.konusma, {
       'Hakem kararlarından birkaçını dinleyelim: Desteklenir, revizyonla desteklenir veya desteklenmez. Bir dakikada gerekçesiyle.'
     ],
     [
-      'Hakem raporunuzu alın ve teklifinizi düzeltin.',
+      'Şimdi en düşük puan verdiğiniz bölümü kendi önerinize göre yeniden yazın.',
       'İsterseniz yapay zekâdan ikinci görüş alın; ama hangi öneriyi kabul edeceğinize siz karar veriyorsunuz.'
     ]
   ]

@@ -23,9 +23,9 @@ window.KURS.meta = {
     'Yetişkin eğitimi ilkelerini, katılımcı merkezli öğretim tekniklerini (vaka, senaryo, simülasyon), kolaylaştırıcılık/mentorluk becerilerini ve yetişkinlerle etkili iletişim yöntemlerini eğitim oturumlarında uygular.'
   ],
   grupProjesi:
-    '<p><strong>Gruplara ayrılma yoktur; bütün uygulamalar bireyseldir.</strong> İlk derste her kursiyer kendine bir tema seçer. Kurs boyunca tüm ürünlerini bu tema üzerinde kendisi üretir; son gün kendi proje teklifini ve kısa mini eğitim oturumunu sunar.</p>' +
-    '<p><strong>Önerilen temalar:</strong> Sıfır Atık ve Geri Dönüşüm · Afet Bilinci · Dijital Vatandaşlık ve Güvenli İnternet · Okuma Kültürü (veya kursiyerin branşından kendi önerdiği tema).</p>' +
-    '<p><strong>Ürün zinciri:</strong> eylem önerisi → istem kütüphanesi → afiş, infografik, kavram kartları → video, avatar klibi, seslendirme, şarkı → dijital portfolyo → Teachable Machine modeli → Orange analizi → STEM proje fikri → proje asistanı ajanı → YZ entegreli ders tasarımı → sorun ağacı, MÇM, Gantt, bütçe → ekip/iletişim/risk/İ-D planları → proje teklifi + mini eğitim oturumu.</p>',
+    '<p><strong>Kurs boyunca ayrı bir proje, tema veya ekip çalışması yoktur.</strong> Her derste uygulamalı örnekler vardır; kursiyerler bu örnekleri ders içinde, YZ araçlarıyla kendileri uygular. İsteyen örneği kendi branşına uyarlayabilir.</p>' +
+    '<p><strong>Proje yönetimi dersleri (4–5. gün):</strong> sorun ağacı, MÇM, Gantt, bütçe, risk ve izleme-değerlendirme araçları hazır bir örnek proje (“Sıfır Atık Okulum”, Proje Şablonları.xlsx) üzerinde uygulanır.</p>' +
+    '<p><strong>Son gün:</strong> her kursiyer kursta öğrendiği bir konudan 3 dakikalık mini eğitim oturumu kesiti sunar (+1 dk soru).</p>',
   kullanim:
     '<ul>' +
     '<li><strong>Gün sayfası:</strong> saat çizelgesi + 8 ders kartı. Kartı açınca akış, adımlar ve istemler görünür.</li>' +

@@ -2,7 +2,7 @@
 window.KURS = window.KURS || {}; window.KURS.icerik = window.KURS.icerik || {};
 Object.assign(window.KURS.icerik, {
   g5s1: [
-    { a: 0, e: 'PRE-MORTEM', b: '“Proje bitti ve başarısız oldu. Neden?”', m: ['Herkes 3 dakika sessizce kendi projesi için en az üç neden yazar; sonra tahtada birlikte toplanır.', 'Projeye başlarken hepimiz iyimseriz; bu teknik <strong>iyimserlik yanlılığını</strong> kırar.', 'Ortaya çıkan nedenler, risk listesinin ilk taslağıdır.'],
+    { a: 0, e: 'PRE-MORTEM', b: '“Proje bitti ve başarısız oldu. Neden?”', m: ['Herkes 3 dakika sessizce örnek proje (Sıfır Atık Okulum) için en az üç neden yazar; sonra tahtada birlikte toplanır.', 'Projeye başlarken hepimiz iyimseriz; bu teknik <strong>iyimserlik yanlılığını</strong> kırar.', 'Ortaya çıkan nedenler, risk listesinin ilk taslağıdır.'],
       k: ['KAYNAK', 'Pre-mortem (ölüm öncesi analiz) tekniği Gary Klein tarafından önerilmiştir.'] },
     { a: 1, e: 'KAVRAMLAR', b: 'Risk, sorun, varsayım', t: [['Kavram', 'Anlamı', 'Örnek'], ['Risk', 'Henüz olmamış ama olabilecek olumsuz durum', 'Koordinatör tayin olabilir'], ['Sorun', 'Olmuş olan durum', 'Koordinatör tayin oldu'], ['Varsayım', 'Projenin dışında, başarı için gereken koşul', 'Veliler izin verir']],
       k: ['BAĞLANTI', 'MÇM’deki bir varsayımın gerçekleşmeme ihtimali bir risktir.'] },
@@ -33,7 +33,7 @@ Object.assign(window.KURS.icerik, {
       n: 'Ücretsiz planlarda katılımcı, soru türü veya etkinlik sayısı sınırları olabilir.' }
   ],
   g5s4: [
-    { a: 0, e: 'SUNUM FORMATI', b: 'Herkesin 4 dakikası', t: [['Bölüm', 'Süre', 'İçerik'], ['Proje teklifi', '2 dk', 'Sorun, amaç, MÇM, faaliyet ve bütçe, risk, İ-D'], ['Mini oturumdan kesit', '2 dk', 'Kursta öğrenilen bir konuyu diğer kursiyerlere canlı öğretmek'], ['Soru-cevap', 'Tur sonunda', '']],
+    { a: 0, e: 'SUNUM FORMATI', b: 'Herkesin 4 dakikası', t: [['Bölüm', 'Süre', 'İçerik'], ['Mini oturumdan kesit', '3 dk', 'Kursta öğrenilen bir konuyu diğer kursiyerlere canlı öğretmek'], ['Soru', '1 dk', 'Dinleyicilerden bir soru veya kısa geri bildirim']],
       k: ['RUBRİK (1–4)', 'Teklif: sorun-amaç tutarlılığı · MÇM mantığı · bütçe-faaliyet uyumu · risk ve İ-D · YZ kullanımının etik ve gerekçeli olması. Mini oturum: açık hedef · katılımcı merkezlilik · süre · materyal · kolaylaştırma.'] },
     { a: 1, e: 'PROJE TEKLİFİ', b: 'Teklif dosyasının bölümleri', t: [['Bölüm', 'Nereden gelir?'], ['Özet, gerekçe, sorun', 'Sorun ağacı ve ihtiyaç analizi'], ['Amaç ve hedefler', 'Amaç ağacı, MÇM'], ['Hedef gruplar ve paydaşlar', 'Paydaş analizi'], ['Faaliyetler ve takvim', 'MÇM faaliyetleri, Gantt'], ['Bütçe', 'Bütçe tablosu'], ['Proje yönetimi ve ekip', 'RACI'], ['Riskler', 'Risk kaydı'], ['İzleme-değerlendirme', 'İ-D planı'], ['Sürdürülebilirlik ve yaygınlaştırma', 'Sürdürülebilirlik planı']],
       k: ['YZ İLE', 'YZ taslak verir; [EKSİK] yazan her yeri kursiyer kendi bilgileriyle doldurur.'] },

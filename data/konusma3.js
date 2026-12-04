@@ -19,8 +19,8 @@ Object.assign(window.KURS.konusma, {
       'Sağlık kartındaki soruya özellikle dikkat edin: Yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor.'
     ],
     [
-      'Şimdi kendi temanızda, öğrencilerin Teachable Machine, Orange veya basit bir sensörle yapabileceği bir STEM proje fikri tasarlayın.',
-      'Fikri bulduktan sonra “Jüri gözüyle eleştir” istemiyle güçlendirin. Bu fikir yarın proje teklifine dönüşebilir; TÜBİTAK 2204 araştırma projesi olarak da düşünebilirsiniz.'
+      'Şimdi bir örnekle deneyelim: lise öğrencileri, Afet Bilinci. Yapay zekâdan öğrencilerin Teachable Machine, Orange veya basit bir sensörle yapabileceği üç STEM fikri isteyin.',
+      'Sonra birini “Jüri gözüyle eleştir” istemiyle değerlendirin: Özgün mü, uygulanabilir mi, etik riski ne? Bu tür fikirler öğrencilerle TÜBİTAK 2204 araştırma projelerinde kullanılabilir.'
     ]
   ],
 
@@ -223,7 +223,7 @@ Object.assign(window.KURS.konusma, {
     [
       'Planlarınızı yanınızdaki arkadaşınızla değiştirin ve SBI modeliyle birer geri bildirim yazın: hangi durumda, hangi davranış, nasıl bir etki.',
       'Yirmi dört saatlik yapay zekâ bölümünü bitirdik. Son bir 3-2-1: İlinizde ilk uygulayacağınız şey ne olacak?',
-      'Yarın proje yönetimine geçiyoruz. Bu üç günde ürettiğiniz her şey, yarın bir proje teklifinin parçası olacak.'
+      'Yarın proje yönetimine geçiyoruz. Bütün uygulamaları hazır bir örnek proje, “Sıfır Atık Okulum” üzerinde yapacağız.'
     ]
   ]
 });

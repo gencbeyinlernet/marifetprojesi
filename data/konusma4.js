@@ -3,25 +3,26 @@ window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {}
 Object.assign(window.KURS.konusma, {
   g4s1: [
     [
-      '▸ “Proje mi, rutin iş mi?” oylamasını açın; örnekleri sırayla okuyun, katılımcılar sayfalarından oylasın.',
-      'Günaydın. Bugün programımızın proje bölümüne geçiyoruz ve ilk konu: Proje kavramı. Bir ısınmayla başlayalım: Okuyacağım her iş için oy verin, bu bir proje mi, yoksa rutin bir iş mi?',
-      'Okul bahçesine sera kurmak. Her sabah yoklama almak. Altı aylık bir okuma kampanyası. Haftalık nöbet listesi…',
-      '▸ Tartışmalı olanı konuşun.'
+      'Günaydın. Bugün programımızın proje bölümüne geçiyoruz ve ilk konu: Proje kavramı. Tanımı vermeden önce sizin görüşünüzü alalım.',
+      'Okulunuzda her yıl düzenlenen bilim fuarı sizce bir proje midir, yoksa rutin bir iş mi?',
+      '▸ Farklı seçenekteki iki kişiye nedenini sorun; tanımı henüz vermeyin.'
     ],
     [
-      'Proje, belirli bir amaca ulaşmak için başlangıcı ve bitişi belli, sınırlı kaynaklarla yürütülen ve özgün bir sonuç ortaya koyan geçici bir çabadır. Yoklama her gün tekrar ediyor; o bir rutin.',
+      'Proje, belirli bir amaca ulaşmak için başlangıcı ve bitişi belli, sınırlı kaynaklarla yürütülen ve özgün bir sonuç ortaya koyan geçici bir çabadır. ',
+      'Bilim fuarına dönelim: Her yıl aynı kalıpla yapılıyorsa rutine döner; yeni bir amaç, bütçe ve takvimle tasarlanıyorsa projedir. Her sabah alınan yoklama ise kesin bir rutin.',
       '▸ Üçlü kısıt üçgenini çizin.',
       'Her projenin üç kısıtı var: kapsam, zaman ve maliyet. Ortada da kalite. Bunlardan biri değişince diğerleri de etkilenir.',
       'Başarılı proje ne demek? Zamanında, bütçesinde, planlanan kapsamda bitmiş ve amacına ulaşmış proje.'
     ],
     [
       'Okullarımızda hangi tür projeler var? Öğrenci araştırma projeleri, okul geliştirme projeleri, öğretmen ve öğrenci hareketliliği, okullar arası ortaklıklar, sosyal sorumluluk projeleri.',
-      'Şimdi bir senaryo: Projenizin bütçesi yüzde otuz kesildi, süre aynı kaldı. Ne yaparsınız? Kapsamı mı daraltırsınız, kaliteden mi ödün verirsiniz, yoksa yeni kaynak mı ararsınız? Kararınızı kendiniz yazın ve gerekçelendirin.',
+      'Şimdi bir senaryo: Bir okul projesinin bütçesi yüzde otuz kesildi, süre aynı kaldı. Ne yaparsınız? Kapsamı mı daraltırsınız, kaliteden mi ödün verirsiniz, yoksa yeni kaynak mı ararsınız? Kararınızı kendiniz yazın ve gerekçelendirin.',
       '▸ 2–3 gönüllünün kararını dinleyin.'
     ],
     [
-      'Şimdi kendi projenize dönün. İlk üç günde çalıştığınız temada üç proje fikri üretin ve birini seçin.',
-      'Proje fikri kartını doldurun: çalışma başlığı, sorun, hedef kitle, beklenen sonuç ve süre. Fikir Panosu’na ekleyin. Bu fikir yarın akşama kadar tam bir proje teklifine dönüşecek.'
+      'Şimdi hazır bir örnek proje üzerinde çalışalım: Sıfır Atık Okulum. Bir ortaokulda 7. sınıflarla 12 ay sürüyor; atık ayrıştırma atölyeleri, sınıflarda ayrıştırma noktaları ve Teachable Machine destekli bir atık tanıma istasyonu var.',
+      '“Örnek proje kartını çözümle” istemiyle kartı çıkarın: çalışma başlığı, sorun, hedef kitle, beklenen sonuç ve süre. Sonra kartta belirsiz kalan bir ifadeyi daha net yazıp Fikir Panosu’na ekleyin.',
+      '▸ İki gönüllünün düzelttiği ifadeyi okuyun.'
     ]
   ],
 
@@ -40,7 +41,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Analiz aşaması paydaşlarla başlar: Projeden etkilenen ya da projeyi etkileyebilecek herkes. Hedef grup doğrudan etkilenenler; nihai yararlanıcılar uzun vadede yararlananlar.',
-      'Kendi projeniz için paydaşları yazın; sonra yapay zekâya eksikleri sorun. Ama okulunuzun gerçeğini düşünün: kantin işletmecisi, servis şoförü, mahalle muhtarı.',
+      'Şimdi Sıfır Atık Okulum örneğinin paydaş listesine bakın. Kim eksik? Önce siz bulun, sonra yapay zekâya sorun. Bir okulun gerçeğini düşünün: kantin işletmecisi, servis şoförü, mahalle muhtarı, belediyenin temizlik işleri.',
       'Paydaş analizi sayfasını doldurun ve paydaşları etki–ilgi matrisine yerleştirin: Etkisi ve ilgisi yüksek olanları yakından yönetiriz; etkisi yüksek, ilgisi düşük olanları memnun tutarız.'
     ],
     [
@@ -59,13 +60,13 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ Herkes projesine uygun bir kurum seçsin; dört kurumun da seçildiğini kontrol edin.',
-      'Dört kurum var: TÜBİTAK, TEKNOFEST, kalkınma ajansı ve Erasmus+. Her biriniz projenize en uygun görünen kurumu seçin, güncel çağrı belgesini NotebookLM’e yükleyin ve Çağrı Analiz Kartı’nı kendiniz doldurun.',
+      'Dört kurum var: TÜBİTAK, TEKNOFEST, kalkınma ajansı ve Erasmus+. Her biriniz bir kurum seçin, güncel çağrı belgesini NotebookLM’e yükleyin ve Çağrı Analiz Kartı’nı kendiniz doldurun.',
       'Kim başvurabilir, ortak gerekiyor mu, destek üst limiti ne, süre ne, son başvuru tarihi ne, nasıl puanlanıyor? Her bilgiyi atıfa tıklayarak belgeden doğrulayın.',
       '▸ 15 dakika sonra herkesin kartını tamamladığını kontrol edin.',
       'Kartınızı Fikir Panosu’na ekleyin; diğer kurumların kartlarını panodan okuyun.'
     ],
     [
-      'Şimdi kendi fikrinize en uygun fonu seçin. “Uygunluk kontrolü” istemiyle başvurabilir miyiz diye kontrol edin. Belirsiz noktaları da yazın.',
+      'Sıfır Atık Okulum örneği incelediğiniz çağrıya başvurabilir mi? “Uygunluk kontrolü” istemiyle kontrol edin; uygun, uygun değil ve belirsiz noktaları ayrı yazın.',
       'Kararınızı ve gerekçenizi Fikir Panosu’na ekleyin.'
     ]
   ],
@@ -77,7 +78,7 @@ Object.assign(window.KURS.konusma, {
       'İki kural: Her kartta tek bir sorun olacak. Ve sorunu “çözüm yokluğu” olarak yazmayacağız. “Okulda bilgisayar yok” yazarsak projeyi baştan bilgisayar almaya kilitleriz. Doğrusu: “Öğrencilerin dijital araçlara erişimi sınırlı.”'
     ],
     [
-      'Önce ana sorununuzu netleştirin ve tek cümleyle kâğıdınızın ortasına yazın. Ana sorun projenin yönetebileceği büyüklükte olsun: “Türkiye’de afet bilinci düşük” çok geniş; “okulumuzdaki 7. sınıfların afet anında doğru davranış bilgisi yetersiz” uygun.',
+      'Örnek ana sorunumuz: “Okulumuzdaki 7. sınıfların afet anında doğru davranış bilgisi yetersiz.” Kâğıdın ortasına yazın. Ana sorun projenin yönetebileceği büyüklükte olmalı: “Türkiye’de afet bilinci düşük” çok geniş olurdu.',
       'Sonra nedenleri aşağıya, etkileri yukarıya yapıştırın. Her nedene en az iki kez “neden?” diye sorun; kök nedene inin.'
     ],
     [
@@ -85,8 +86,8 @@ Object.assign(window.KURS.konusma, {
       'Şimdi ağacı tersine çeviriyoruz: Her olumsuz ifade olumlu bir duruma dönüşüyor. Nedenler araçlara, ana sorun proje amacına, etkiler genel amaca. Buna amaç ağacı diyoruz ve bir sonraki dersin temeli bu.'
     ],
     [
-      'Ana sorununuzun gerçekten var olduğunu nasıl kanıtlarsınız? Anket, görüşme, gözlem ya da resmî istatistik.',
-      'Öğrencilere uygulanacak, kişisel veri toplamayan, sekiz soruluk anonim bir anket hazırlayın ve Google Formlar’da oluşturun. Kursta uygulamıyoruz; projenizde kullanacaksınız.'
+      'Bu sorunun gerçekten var olduğunu nasıl kanıtlarız? Anket, görüşme, gözlem ya da resmî istatistik.',
+      'Öğrencilere uygulanacak, kişisel veri toplamayan, sekiz soruluk anonim bir anket hazırlayın ve Google Formlar’da oluşturun. Kursta uygulamıyoruz; bir ihtiyaç analizi anketinin nasıl kurulduğunu görmek için hazırlıyoruz.'
     ]
   ],
 
@@ -102,7 +103,7 @@ Object.assign(window.KURS.konusma, {
       'En sık hata şu: Faaliyeti sonuç gibi yazmak. “Atölye düzenlendi” bir faaliyettir. “Öğrencilerin atık ayrıştırma becerisi geliştirildi” bir sonuçtur.'
     ],
     [
-      'Kendi matrisinizi aşağıdan yukarı okuyun: “Eğer bu üç faaliyet yapılırsa, o hâlde bu sonuç gerçekten elde edilir mi?”',
+      'Yazdığınız matrisi aşağıdan yukarı okuyun: “Eğer bu üç faaliyet yapılırsa, o hâlde bu sonuç gerçekten elde edilir mi?”',
       'Eksik bir halka bulursanız söyleyin. Sonra yapay zekâya da aynı denetimi yaptırın ve düzeltmeleri şablona işleyin.'
     ]
   ],
@@ -133,16 +134,16 @@ Object.assign(window.KURS.konusma, {
       'Kalemleri kategorilerle düşünün: personel, seyahat, ekipman, sarf malzemesi, hizmet alımı, görünürlük. Bir de dolaylı maliyet var; bunun oranını seçtiğiniz programın rehberi belirler.'
     ],
     [
-      'Proje Şablonları’nda Gantt sayfasını açın. Örnek satırları silin; faaliyetinizi, sorumlusunu, başlangıç ayını ve süresini yazın. Bakın, ay sütunları kendiliğinden doluyor.',
+      'Proje Şablonları’nda Gantt sayfasını açın. Örnek planı inceleyin ve iki faaliyet ekleyin: veli bilgilendirme toplantısı ve yıl sonu sergisi. Sorumlusunu, başlangıç ayını ve süresini yazın. Bakın, ay sütunları kendiliğinden doluyor.',
       'En alttaki satır her ayda kaç faaliyet olduğunu sayıyor; dörtten fazlaysa kırmızı yanıyor. Sınav haftalarına ve tatillere dikkat edin. Tedarik gibi gecikebilecek işlere bir ay tampon koyun.'
     ],
     [
-      'Şimdi bütçe sayfası. Her kalemin yanına faaliyet numarasını yazın. Miktar ve birim fiyatı girdiğinizde toplam ve kategori ara toplamları kendiliğinden hesaplanıyor.',
+      'Şimdi bütçe sayfası. Eklediğiniz faaliyetler için kalem ekleyin ve her kalemin yanına faaliyet numarasını yazın. Miktar ve birim fiyatı girdiğinizde toplam ve kategori ara toplamları kendiliğinden hesaplanıyor.',
       'Birim fiyatları yapay zekâdan almıyoruz; güncel değil ve uydurabilir. Piyasa araştırması yapın ya da teklif alın.',
       'Dolaylı maliyet oranını programın rehberine göre B2 hücresine yazın.'
     ],
     [
-      'Faaliyet planınızı ve bütçenizi kopyalayıp yapay zekâya tutarlılık denetimi yaptırın: Bütçesi olmayan faaliyet var mı? Hiçbir faaliyete bağlı olmayan kalem var mı? Unuttuğunuz bir maliyet türü var mı?',
+      'Faaliyet planını ve bütçeyi kopyalayıp yapay zekâya tutarlılık denetimi yaptırın: Bütçesi olmayan faaliyet var mı? Hiçbir faaliyete bağlı olmayan kalem var mı? Unuttuğunuz bir maliyet türü var mı?',
       'Bulduğunuz sorunları hemen düzeltin.'
     ]
   ],
@@ -154,7 +155,7 @@ Object.assign(window.KURS.konusma, {
       'Tuckman’a göre ekipler beş aşamadan geçer: oluşma, çatışma, normlaşma, işlevsellik ve dağılma. Çatışma aşaması kötü değildir; doğru yönetilirse ekip normlaşır. Koordinatörün işi her aşamada farklıdır: önce yönlendirir, sonra arabuluculuk yapar, sonra yetki devreder.'
     ],
     [
-      'Önce kendi okul projenizde rolleri okulunuzdaki kişilere unvanla dağıtın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik ve yapay zekâ sorumlusu.',
+      'Örnek projenin rollerine bakın: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik ve yapay zekâ sorumlusu, okul müdürü. Hepsi isimsiz, unvanla yazılmış.',
       'Rolleri netleştirmek için RACI matrisi kullanıyoruz. R işi yapan kişi. A sonuçtan hesap veren ve onaylayan kişi. C görüşü alınan. I bilgilendirilen.',
       'Altın kural: Her faaliyette tek bir A olur. Şablondaki son sütun bunu kontrol ediyor; A sayısı birden farklıysa kırmızı yanıyor.',
       'Bir kişide çok fazla R birikti mi? O kişi projenin darboğazıdır.'
@@ -162,11 +163,11 @@ Object.assign(window.KURS.konusma, {
     [
       'İletişim ikiye ayrılır: İç iletişim; toplantı ritmi, ortak klasör ve karar kaydı. Dış iletişim; veliler, paydaşlar, yerel basın, sosyal medya.',
       'Fon kuruluşlarının görünürlük kuralları var. Erasmus+ projelerinde AB amblemi ve “Avrupa Birliği tarafından finanse edilmektedir” ifadesi kullanılır. TÜBİTAK ve kalkınma ajanslarının da kendi rehberleri var.',
-      'Öğrenci fotoğrafı paylaşmadan önce veli izni ve KVKK; bunu planınıza yazın. Sonra açılış duyurunuzu yazdırın ve görselini dünkü afişten uyarlayın.'
+      'Öğrenci fotoğrafı paylaşmadan önce veli izni ve KVKK; bunu plana yazın. Sonra örnek projenin açılış duyurusunu yazdırın ve görselini Canva’da hazırlayın.'
     ],
     [
-      'Bugün çok yol aldık. Proje dosyanızda şunlar hazır mı: paydaş analizi, sorun ve amaç ağacı, mantıksal çerçeve matrisi, Gantt, bütçe, RACI ve iletişim planı?',
-      'Eksiklerinizi Fikir Panosu’na yazın. Yarın sabah risk ve izleme-değerlendirmeyle dosyayı tamamlayıp öğleden sonra sunuyoruz.'
+      'Bugün bir projenin bütün planlama araçlarını gördük: paydaş analizi, sorun ve amaç ağacı, mantıksal çerçeve matrisi, Gantt, bütçe, RACI ve iletişim planı.',
+      'Bunlardan okulunuzda ilk hangisini kullanırsınız? Bir cümleyle Fikir Panosu’na yazın. Yarın risk yönetimi ve izleme-değerlendirmeyle devam ediyoruz.'
     ]
   ]
 });

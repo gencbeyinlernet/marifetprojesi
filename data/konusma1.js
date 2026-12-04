@@ -10,7 +10,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Kelime bulutu oluşunca en büyük 3 kelimeyi okuyun.',
       'Bakın: “hız”, “kolaylık”, ama “kopya” ve “endişe” de var. Bu beş günde bu kelimelerin hepsine cevap arayacağız.',
       'Kursun yapısı şöyle: İlk üç gün yapay zekâ, dördüncü ve beşinci gün proje yönetimi ve eğiticilik becerileri. Son iki ders saati 50 soruluk, beş seçenekli bir sınav var; 100 üzerinden 50 alan başarılı sayılıyor.',
-      'Bu kursta herkes kendi işini kendisi yapacak. Şimdi her biriniz bir tema seçin: Sıfır Atık, Afet Bilinci, Dijital Vatandaşlık, Okuma Kültürü ya da branşınıza yakın başka bir konu. Beş gün boyunca ürettiğiniz her şey bu tema üzerine olacak ve son gün bir proje teklifi olarak sunacaksınız.'
+      'Bu kursta her ders uygulamalı. Ayrı bir ödev ya da proje yok; her uygulamayı derste, ekrandaki hazır örnekle birlikte yapacağız. İsteyen örneği kendi branşına uyarlayabilir.'
     ],
     [
       '▸ Belgeyi henüz göstermeyin. Soruları tek tek sorun; her soruda 2–3 kişiden cevap alın.',
@@ -142,7 +142,7 @@ Object.assign(window.KURS.konusma, {
       'Son kısma dikkat: Görselde yazı istemiyoruz. Çünkü bu araçlar Türkçe harfleri hâlâ bozabiliyor. Yazıyı Canva’da kendimiz ekleyeceğiz.'
     ],
     [
-      'Şimdi her biriniz kendi temanız için afiş hazırlıyorsunuz. Önce “Afiş içerik planı” istemiyle slogan ve görsel istemi alın. Sonra görseli iki farklı araçta üretin: Gemini’de Türkçe istemle, ChatGPT veya Designer’da İngilizce istemle.',
+      'Şimdi her biriniz örnek konumuz Sıfır Atık Haftası için bir afiş hazırlıyorsunuz. Önce “Afiş içerik planı” istemiyle slogan ve görsel istemi alın. Sonra görseli iki farklı araçta üretin: Gemini’de Türkçe istemle, ChatGPT veya Designer’da İngilizce istemle.',
       'Her adımı kendiniz yapacaksınız: istemi yazın, görseli üretin, Canva’da tamamlayın. Ücretsiz kotalar sınırlı, bir araç dolarsa diğerine geçin.',
       '▸ Kapsayıcılığı hatırlatın.',
       'Tekerlekli sandalye kullanan bir öğrenci, kız ve erkek öğrenciler: Bunları istemde açıkça yazmazsak araçlar genellikle tek tip görseller üretiyor.'

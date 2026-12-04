@@ -38,7 +38,7 @@ window.KURS.ekDersler = [
     notlar: [
       'Çizelgede bu konuya 2 ders saati verilmiştir (programda 1). İlk ders ana plandaki “Politika Belgesi” dersi, bu ders onun uygulamasıdır.',
       'Doğrulanmış bilgiler: 4 hedef, 15 politika, 40 eylem; 17 kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun vadeli (3–5 yıl). Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi (Ekim 2025), Eğitimde YZ Uygulamaları Etik Kılavuzu (Ocak 2026), YAZEK (yazek.meb.gov.tr). Güncel metinleri kurs öncesi kontrol edin.',
-      'Eylem planı kursun geri kalanında da kullanılabilir: 4–5. günde proje fikri olarak geliştirilebilir.'
+      'Eylem planı taslağı okula dönünce okul yönetimi ve YZ etik ekibiyle paylaşılabilir.'
     ],
     sorular: [
       ['Okulunuzda YZ etik ekibi hangi düzenlemeye göre kurulur?', 'Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi (Ekim 2025).'],
@@ -92,14 +92,14 @@ window.KURS.ekDersler = [
     id: 'y_m3a', modul: 'M3', dk: 45, kaynak: ['g1s5', 'g1s6'], altKonu: 'Görsel Üretimi (Afiş, İnfografik, Kavram Kartı)',
     kisa: 'Görsel üretimi: afiş, infografik, kavram kartı',
     baslik: 'Üretken YZ ile Görsel Üretimi: Afiş, İnfografik ve Kavram Kartı (yoğunlaştırılmış)',
-    ozet: 'Görsel istem anatomisi öğrenilir; her kursiyer kendi temasında afiş, infografik veya kavram kartından birini seçip üretir, Canva’da tamamlayıp Fikir Panosu’na yükler.',
+    ozet: 'Görsel istem anatomisi öğrenilir; her kursiyer ders örneği üzerinde afiş, infografik veya kavram kartından birini seçip üretir, Canva’da tamamlayıp Fikir Panosu’na yükler.',
     kazanimlar: [
       'Görsel istem ögelerini (özne, eylem, ortam, stil, kompozisyon, ışık/renk, oran, hariç tutulanlar) kullanarak istem yazar.',
-      'Kendi temasında afiş, infografik veya kavram kartı üretir; metinleri tasarım aracında ekler ve bilgileri resmî kaynaktan doğrular.',
+      'Ders örneği üzerinde afiş, infografik veya kavram kartı üretir; metinleri tasarım aracında ekler ve bilgileri resmî kaynaktan doğrular.',
       'Görsel tasarım ve erişilebilirlik ilkelerini (okunabilirlik, kontrast, alternatif metin) uygular.'
     ],
     araclar: ['gemini', 'chatgpt', 'designer', 'canva', 'napkin'],
-    materyal: ['Görsel istem anatomisi kartı (Dosyalar → Kartlar)', 'Kursiyerin kendi teması'],
+    materyal: ['Görsel istem anatomisi kartı (Dosyalar → Kartlar)', 'Ders örneği: Sıfır Atık Haftası (isteyen branşına uyarlar)'],
     akis: [
       ['0–8', 'Görsel istem anatomisi', 'İyi/kötü istem karşılaştırması; “görselde yazı olmasın, metni Canva’da ekleyin” kuralı.'],
       ['8–35', 'Bireysel ürün üretimi', 'Herkes bir ürün türü seçer: afiş (Gemini/Designer + Canva), infografik (LLM iskeleti → doğrulama → Napkin) veya kavram kartı (Frayer tablosu → Canva).'],
@@ -114,7 +114,7 @@ window.KURS.ekDersler = [
       'Ürünü Fikir Panosu’na kullandığınız araç ve “YZ ile üretildi” notuyla yükleyin.'
     ],
     istemler: [{ ref: ['g1s5', 0] }, { ref: ['g1s5', 1] }, { ref: ['g1s6', 0] }, { ref: ['g1s6', 2] }, { ref: ['g1s5', 5] }],
-    urun: 'Kursiyerin kendi temasında bir afiş, bir infografik veya kavram kartı seti (Fikir Panosu’nda, alternatif metinli).',
+    urun: 'Ders örneği üzerinde bir afiş, bir infografik veya kavram kartı seti (Fikir Panosu’nda, alternatif metinli).',
     notlar: [
       'Çizelgede “Üretken YZ ile Eğitim Materyalleri ve İçerik Üretimi” konusuna 2 ders saati verilmiştir (programda 6). Bu iki ders, programdaki dört alt konunun hepsine seçmeli bireysel ürünlerle değinir; ayrıntılı dersler ana planda 1. gün 5–8 ve 2. gün 1–2. derslerdir.',
       'Ücretsiz görsel kotaları sınırlıdır; kotası dolan kursiyer başka bir araca (Designer / Canva) geçsin ya da eğitmenin hazır görseliyle Canva’da devam etsin.',
@@ -430,11 +430,11 @@ window.KURS.ekDersler = [
     id: 'y_m8a', modul: 'M8', dk: 45, kaynak: ['g4s1', 'g4s2'], altKonu: 'Proje Kavramı · Proje Döngüsü Yönetimi (PDY) Aşamaları (Analiz, Planlama, Uygulama, Değerlendirme)',
     kisa: 'Proje kavramı ve PDY aşamaları',
     baslik: 'Proje Kavramı ve Proje Döngüsü Yönetimi (PDY) Aşamaları (yoğunlaştırılmış)',
-    ozet: 'Proje kavramı, rutin işten farkı ve üçlü kısıt işlenir; PDY’nin dört aşaması “Başarısız Okul Projesi” vakasıyla çalışılır ve her kursiyer kurs boyunca geliştireceği kendi proje fikrini belirler.',
+    ozet: 'Proje kavramı, rutin işten farkı ve üçlü kısıt işlenir; PDY’nin dört aşaması “Başarısız Okul Projesi” vakasıyla çalışılır ve hazır örnek proje kartı (“Sıfır Atık Okulum”) çözümlenir.',
     kazanimlar: [
       'Proje kavramını tanımlar; projeyi rutin işten ayıran özellikleri ve üçlü kısıtı açıklar.',
       'PDY’nin dört aşamasını (Analiz, Planlama, Uygulama, Değerlendirme) ve her aşamanın çıktısını açıklar.',
-      'Başarısız bir projedeki sorunları PDY aşamalarıyla ilişkilendirir ve kendi proje fikrini tanımlar.'
+      'Başarısız bir projedeki sorunları PDY aşamalarıyla ilişkilendirir ve hazır bir proje kartını projenin dört özelliğine göre çözümler.'
     ],
     araclar: ['chatgpt'],
     materyal: ['“Proje mi, rutin iş mi?” örnekleri', 'Başarısız Okul Projesi vakası ve PDY aşama tablosu (aşağıda)'],
@@ -442,18 +442,18 @@ window.KURS.ekDersler = [
       ['0–8', 'Proje mi, rutin iş mi?', 'katılımcı sayfasındaki oylamayla 6–8 örnek; proje tanımı ve özellikleri.'],
       ['8–15', 'Üçlü kısıt', 'Kapsam–zaman–maliyet ve kalite; başarılı proje ölçütleri.'],
       ['15–33', 'PDY aşamaları ve vaka', 'Aşama tablosu; herkes vakadaki sorunları dört aşamaya yerleştirir.'],
-      ['33–45', 'Kişisel proje fikri', 'Tema → fikir; proje fikri kartı Fikir Panosu’na.']
+      ['33–45', 'Örnek proje kartı', 'Hazır “Sıfır Atık Okulum” kartı istemle çözümlenir; belirsiz ifadeler netleştirilir.']
     ],
     adimlar: [
       'Katılımcı sayfasındaki örnekleri “proje” veya “rutin iş” olarak oylayın.',
       'PDY aşama tablosunu inceleyin; her aşamanın temel sorusunu kendi cümlenizle söyleyin.',
       'Vakayı okuyun; sorunları Analiz – Planlama – Uygulama – Değerlendirme sütunlarına yerleştirip her biri için bir önleyici tedbir yazın.',
-      '“Tema → proje fikri” istemiyle fikir üretip birini seçin.',
-      'Proje fikri kartını (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) Fikir Panosu’na ekleyin.'
+      '“Örnek proje kartını çözümle” istemini çalıştırın: Bu iş neden rutin değil de proje?',
+      'Kartta belirsiz kalan bir ifadeyi ve önerdiğiniz netleştirmeyi Fikir Panosu’na yazın.'
     ],
     ekRef: 'g4s2',
     istemler: [{ ref: ['g4s2', 0] }, { ref: ['g4s1', 2] }, { ref: ['g4s1', 0] }],
-    urun: 'Vaka analiz tablosu ve kursiyerin kendi proje fikri kartı.',
+    urun: 'Vaka analiz tablosu ve örnek proje kartının çözümlemesi.',
     notlar: [
       'Çizelgede “Proje Temelleri ve PDY Aşamaları” konusuna 2 ders saati verilmiştir (programda 3). Bu ders “Proje Kavramı” ve “PDY Aşamaları” alt konularını birleştirir; ikinci ders ana plandaki “Ulusal ve Uluslararası Fon Kuruluşları” dersidir.',
       'Paydaş analizi bu yoğunlaştırılmış planda Mantıksal Çerçeve bloğunun başında (sorun ağacıyla birlikte) kısaca yapılabilir.',
@@ -470,23 +470,23 @@ window.KURS.ekDersler = [
     id: 'x_ekip1', modul: 'M10', dk: 45, kaynak: ['g5s2'], altKonu: 'İzleme-Değerlendirme ve Etki Analizi',
     kisa: 'Sürdürülebilirlik ve yaygınlaştırma',
     baslik: 'Sürdürülebilirlik ve Yaygınlaştırma Planı: Proje Bittikten Sonra Ne Olacak?',
-    ozet: 'Kursiyerin kendi projesinin destek bittikten sonra nasıl süreceği (kurumsal, mali, insan kaynağı) ve sonuçlarının kimlerle, hangi araçlarla paylaşılacağı planlanır; etki göstergeleriyle ilişkilendirilir.',
+    ozet: 'Örnek proje “Sıfır Atık Okulum”un destek bittikten sonra nasıl süreceği (kurumsal, mali, insan kaynağı) ve sonuçlarının kimlerle, hangi araçlarla paylaşılacağı planlanır; etki göstergeleriyle ilişkilendirilir.',
     kazanimlar: [
       'Projenin kurumsal, mali ve insan kaynağı boyutlarında sürdürülebilirliğini planlar.',
       'Yaygınlaştırma faaliyetlerini hedef kitle, araç, zaman ve gösterge ile tablolaştırır.',
       'Sürdürülebilirlik ve yaygınlaştırma faaliyetlerini etki göstergeleriyle ilişkilendirir.'
     ],
     araclar: ['chatgpt', 'sheets'],
-    materyal: ['Proje şablonları çalışma kitabı (Dosyalar)', 'Kendi mantıksal çerçeve ve izleme-değerlendirme planı'],
+    materyal: ['Proje şablonları çalışma kitabı (Dosyalar)', 'Örnek projenin MÇM ve İ-D sayfaları (Proje Şablonları.xlsx)'],
     akis: [
       ['0–7', 'Neden biter?', 'Projelerin destek bitince sönmesinin 4 nedeni: sahiplik yok, bütçe yok, kişiye bağlı, belgelenmemiş.'],
-      ['7–27', 'Sürdürülebilirlik planı', 'Herkes kurumsal / mali / insan kaynağı / çıktı boyutlarında “Proje bitince kim, neyle, nasıl sürdürür?” tablosunu doldurur.'],
+      ['7–27', 'Sürdürülebilirlik planı', 'Örnek proje için herkes kurumsal / mali / insan kaynağı / çıktı boyutlarında “Proje bitince kim, neyle, nasıl sürdürür?” tablosunu doldurur.'],
       ['27–40', 'Yaygınlaştırma tablosu', 'Hedef kitle – faaliyet – araç – zaman – gösterge; okul, ilçe, il ve dijital kanallar.'],
-      ['40–45', 'Hızlı geri bildirim', 'Herkes Fikir Panosu’nda bir başka kursiyerin planına “En zayıf halka hangisi?” sorusuyla tek cümle yazar.']
+      ['40–45', 'Hızlı geri bildirim', 'Herkes planın “en zayıf halkası”nı ve önerisini Fikir Panosu’na tek cümleyle yazar.']
     ],
     adimlar: [
-      'Kendi proje özetinizi, mantıksal çerçevesini ve izleme-değerlendirme planını açın.',
-      '“Sürdürülebilirlik planı” istemini proje bilgilerinizle çalıştırın; tabloyu kendi okulunuzun koşullarına göre düzeltin.',
+      'Proje Şablonları.xlsx’te örnek projenin (Sıfır Atık Okulum) özetini, MÇM ve İ-D sayfalarını açın.',
+      '“Sürdürülebilirlik planı” istemini örnek projenin özetiyle çalıştırın; tabloyu bir okulun gerçek koşullarına göre düzeltin.',
       'Her boyut için “Bu gerçekçi mi? Kim sorumlu?” sorusunu yanıtlayın; gerçekçi olmayanları çıkarın.',
       '“Yaygınlaştırma tablosu” istemiyle en az 5 faaliyetlik tablo oluşturun; her faaliyete ölçülebilir bir gösterge yazın.',
       'Tabloları proje şablonları çalışma kitabına (Sürdürülebilirlik sayfası) aktarıp Fikir Panosu’na ekleyin.'
@@ -496,7 +496,7 @@ window.KURS.ekDersler = [
       { baslik: 'Yaygınlaştırma tablosu', arac: 'ChatGPT / Gemini', metin: 'Projemizin sonuçlarını yaygınlaştırmak için 5–7 faaliyetlik bir tablo hazırla: Hedef kitle | Faaliyet | Araç/kanal | Zaman | Gösterge (ölçülebilir). Okul içi, ilçe/il, diğer okullar ve dijital kanalları dengeli dağıt. Öğrenci fotoğrafı/kişisel veri paylaşımında veli izni notunu ekle.\nProje: [PROJE ÖZETİ]' },
       { ref: ['g5s2', 2] }
     ],
-    urun: 'Kursiyerin kendi sürdürülebilirlik planı ve yaygınlaştırma tablosu (çalışma kitabında ve Fikir Panosu’nda).',
+    urun: 'Örnek proje için sürdürülebilirlik planı ve yaygınlaştırma tablosu (çalışma kitabında ve Fikir Panosu’nda).',
     notlar: [
       'Sürdürülebilirlik, fon veren kurumların (TÜBİTAK, Kalkınma Ajansları, Erasmus+) değerlendirme ölçütlerinde ayrı bir başlıktır.',
       'Yaygınlaştırma ≠ görünürlük: görünürlük projenin ve destekçinin tanınması, yaygınlaştırma sonuçların başkalarınca kullanılmasıdır.',
@@ -511,26 +511,26 @@ window.KURS.ekDersler = [
     id: 'x_ekip2', modul: 'M10', dk: 45, kaynak: ['g4s8', 'g5s1'], altKonu: 'Proje Ekip Yönetimi, İletişim ve Görünürlük · Risk Yönetimi',
     kisa: 'Proje toplantısı simülasyonu',
     baslik: 'Proje Ekip Toplantısı Simülasyonu: Gündem, Karar ve Kriz Yönetimi',
-    ozet: 'Her kursiyer kendi projesi için bir yürütme toplantısını planlar ve yazılı olarak simüle eder; ortasında “kriz kartı” gelir. Gündem yönetimi, karar alma, risk tablosunun güncellenmesi ve toplantı tutanağı uygulanır.',
+    ozet: 'Her kursiyer örnek proje (Sıfır Atık Okulum) için bir yürütme toplantısını planlar ve yazılı olarak simüle eder; ortasında “kriz kartı” gelir. Gündem yönetimi, karar alma, risk tablosunun güncellenmesi ve toplantı tutanağı uygulanır.',
     kazanimlar: [
       'Proje toplantısı için gündem hazırlar ve toplantıyı süreye uygun yönetir.',
       'Toplantı sırasında ortaya çıkan bir riski risk tablosuna işler ve önlem kararı alır.',
       'YZ desteğiyle karar ve sorumlu içeren toplantı tutanağı hazırlar ve doğrular.'
     ],
     araclar: ['chatgpt', 'gemini'],
-    materyal: ['Rol listesi (koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi; isim yok)', 'Kriz kartları', 'Kendi RACI matrisi ve risk tablosu'],
+    materyal: ['Rol listesi (koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi; isim yok)', 'Kriz kartları', 'Örnek projenin RACI ve risk sayfaları (Proje Şablonları.xlsx)'],
     akis: [
-      ['0–7', 'Toplantı hazırlığı', 'Herkes kendi projesi için gündem (3 madde), roller, süre; “her maddenin sonunda karar ve sorumlu” kuralı.'],
+      ['0–7', 'Toplantı hazırlığı', 'Herkes örnek proje için gündem (3 madde), roller, süre; “her maddenin sonunda karar ve sorumlu” kuralı.'],
       ['7–27', 'Simülasyon', 'Herkes 15 dk’da toplantı notlarını rolleri düşünerek yazar; 8. dakikada eğitmen herkese bir kriz kartı yansıtır (ör. tedarikçi gecikti, bir ekip üyesi ayrılıyor, veli şikâyeti).'],
       ['27–37', 'Tutanak', 'Notlar YZ ile tutanağa dönüştürülür; kararlar ve sorumlular kontrol edilir; risk tablosu güncellenir.'],
       ['37–45', 'Öz değerlendirme', 'Herkes kendi tutanağına bakar: Gündeme uyuldu mu, karar çıktı mı, kriz nasıl yönetildi? 2 gönüllü paylaşır.']
     ],
     adimlar: [
-      'Projenizdeki rolleri isim vermeden listeleyin: koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi.',
+      'Örnek projedeki rolleri isim vermeden listeleyin: koordinatör, bütçe sorumlusu, iletişim sorumlusu, öğretmen temsilcisi.',
       'Koordinatör siz olun: “Toplantı gündemi” istemiyle 3 maddelik gündem hazırlayın.',
       '15 dakikada her gündem maddesi için kısa notları ve kararı yazın. Kriz kartı geldiğinde gündeme ekleyip karar verin.',
       'Notları “Tutanağa dönüştür” istemiyle tutanağa çevirin; her kararın sorumlusu ve tarihi var mı kontrol edin.',
-      'Krizi risk tablonuza işleyin (olasılık, etki, önlem, sorumlu).',
+      'Krizi örnek projenin risk tablosuna işleyin (olasılık, etki, önlem, sorumlu).',
       'Tutanağınızı öz değerlendirme sorularıyla kontrol edip Fikir Panosu’na ekleyin.'
     ],
     istemler: [
@@ -553,14 +553,14 @@ window.KURS.ekDersler = [
     id: 'x_ekip3', modul: 'M10', dk: 45, kaynak: ['g5s2'], altKonu: 'İzleme-Değerlendirme ve Etki Analizi',
     kisa: 'İzleme tablosu ve ara rapor',
     baslik: 'İzleme Tablosu ve Ara Rapor: Göstergeden Rapora',
-    ozet: 'Kursiyerin kendi projesinin göstergeleri için E-Tablolar’da izleme tablosu kurulur (hedef, gerçekleşen, oran, durum); kurgusal ara dönem verileriyle tablo doldurulur, sapmalar yorumlanır ve YZ desteğiyle kısa ara rapor yazılır.',
+    ozet: 'Örnek projenin (Sıfır Atık Okulum) göstergeleri için E-Tablolar’da izleme tablosu kurulur (hedef, gerçekleşen, oran, durum); kurgusal ara dönem verileriyle tablo doldurulur, sapmalar yorumlanır ve YZ desteğiyle kısa ara rapor yazılır.',
     kazanimlar: [
       'Göstergeleri hedef, gerçekleşen ve gerçekleşme oranıyla izleyen bir tablo kurar.',
       'Sapmaları yorumlar ve düzeltici önlem önerir.',
       'YZ desteğiyle verilere dayalı kısa bir ara rapor yazar ve sayıları doğrular.'
     ],
     araclar: ['sheets', 'chatgpt'],
-    materyal: ['Kendi izleme-değerlendirme planı', 'Proje şablonları çalışma kitabı'],
+    materyal: ['Örnek projenin İ-D sayfası (Proje Şablonları.xlsx)', 'Proje şablonları çalışma kitabı'],
     akis: [
       ['0–7', 'İzleme neden?', 'Gösterge – hedef – gerçekleşen – oran; trafik ışığı (yeşil ≥%90, sarı %60–89, kırmızı <%60).'],
       ['7–25', 'İzleme tablosu', 'E-Tablolar’da 4–5 gösterge; oran formülü ve koşullu biçimlendirme.'],
@@ -569,7 +569,7 @@ window.KURS.ekDersler = [
     ],
     adimlar: [
       'Yeni bir E-Tablolar dosyası açın; sütunlar: Gösterge | Hedef | Gerçekleşen | Oran | Durum | Açıklama.',
-      'Mantıksal çerçevenizden 4–5 göstergeyi yazın; “Gerçekleşen” sütununa 6. ay için kurgusal değerler girin.',
+      'Örnek projenin MÇM sayfasından 4–5 göstergeyi yazın; “Gerçekleşen” sütununa 6. ay için kurgusal değerler girin.',
       'Oran hücresine <code>=C2/B2</code> yazıp yüzde biçimine çevirin ve aşağı doğru kopyalayın.',
       '<strong>Biçim → Koşullu biçimlendirme</strong> ile oran ≥ %90 yeşil, %60–89 sarı, %60 altı kırmızı olsun.',
       'Tabloyu kopyalayıp “Ara rapor” istemine yapıştırın; çıkan rapordaki her sayıyı tabloyla karşılaştırın.',
@@ -596,10 +596,10 @@ window.KURS.ekDersler = [
     id: 'y_egit', modul: 'M11', dk: 45, kaynak: ['g5s3', 'g5s4'], altKonu: 'Katılımcı Merkezli Proje Eğitimi Teknikleri (Vaka, Senaryo, Simülasyon, Oyunlaştırma) · Örnek Proje Teklifi / Mini Eğitim Oturumu Hazırlama',
     kisa: 'Eğitim teknikleri ve mini oturum hazırlığı',
     baslik: 'Katılımcı Merkezli Teknikler ve Mini Eğitim Oturumu Hazırlığı (yoğunlaştırılmış)',
-    ozet: 'Vaka, senaryo, simülasyon ve oyunlaştırma teknikleri kısa örneklerle tanıtılır; her kursiyer bir teknik seçip kendi 10 dakikalık mini eğitim oturumunu veya proje teklif sunumunu hazırlar; kolaylaştırıcılık ve mentorluk ilkelerini planına yansıtır.',
+    ozet: 'Vaka, senaryo, simülasyon ve oyunlaştırma teknikleri kısa örneklerle tanıtılır; her kursiyer bir teknik ve kursta öğrendiği bir konu seçip 10 dakikalık mini eğitim oturumunu hazırlar; kolaylaştırıcılık ve mentorluk ilkelerini planına yansıtır.',
     kazanimlar: [
       'Vaka, senaryo, simülasyon ve oyunlaştırma tekniklerini ayırt eder ve oturumu için birini seçer.',
-      'YZ desteğiyle 10 dakikalık mini eğitim oturumu veya proje teklif sunumu hazırlar.',
+      'YZ desteğiyle 10 dakikalık mini eğitim oturumu hazırlar.',
       'Kolaylaştırıcılık ve mentorluk ilkelerine göre oturumunun akışını ve süre yönetimini planlar.'
     ],
     araclar: ['chatgpt', 'gemini', 'kahoot', 'wordwall', 'canva', 'gamma'],
@@ -610,7 +610,7 @@ window.KURS.ekDersler = [
       ['38–45', 'Prova', 'Herkes açılışını (1 dk) yanındaki arkadaşına prova eder; GROW sorusuyla kısa mentorluk, sonra roller değişir.']
     ],
     adimlar: [
-      'Dört tekniği inceleyin; bir teknik ve sunacağınız konuyu seçin (mini eğitim oturumu veya proje teklif sunumu).',
+      'Dört tekniği inceleyin; bir teknik ve kursta öğrendiğiniz, sunacağınız bir konuyu seçin.',
       '“Mini oturum planı” istemiyle 10 dakikalık planı alın; katılımcı etkinliği oturumun en az yarısını kapsasın.',
       'Tekniğinize uygun istemi çalıştırın (vaka, dallanan senaryo, simülasyon rol kartları veya quiz) ve materyali hazırlayın.',
       'Gamma veya Canva ile en fazla 5 slayt hazırlayın.',
@@ -631,10 +631,10 @@ window.KURS.ekDersler = [
   {
     id: 'y_sunum', modul: 'M11', dk: 45, kaynak: ['g5s5', 'g5s6'], altKonu: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Sunumu',
     kisa: 'Mini oturum sunumları',
-    baslik: 'Mini Eğitim Oturumu / Proje Teklifi Sunumları ve Eğitici Eylem Planı (yoğunlaştırılmış)',
+    baslik: 'Mini Eğitim Oturumu Sunumları ve Eğitici Eylem Planı (yoğunlaştırılmış)',
     ozet: 'Her kursiyer oturumunun açılışını ve ana etkinliğini 2 dakikada sunar; diğer kursiyerler akran değerlendirme formuyla puanlar ve SBI ile geri bildirim verir. Ders kişisel eğitici eylem planıyla kapanır.',
     kazanimlar: [
-      'Hazırladığı mini eğitim oturumunu veya proje teklif sunumunu süreye uygun uygular.',
+      'Hazırladığı mini eğitim oturumunu süreye uygun uygular.',
       'Akranlarının oturumunu formla değerlendirir ve SBI ile yapıcı geri bildirim verir.',
       'Kurs sonrası için kişisel eğitici eylem planı hazırlar.'
     ],
@@ -705,26 +705,26 @@ window.KURS.ekDersler = [
     id: 'x_egit2', modul: 'M11', dk: 45, kaynak: ['g5s4'], altKonu: 'Örnek Proje Teklifi / Mini Eğitim Oturumu Hazırlama · Simülasyon',
     kisa: 'Hakem kurulu simülasyonu',
     baslik: 'Hakem Kurulu Simülasyonu: Proje Teklifini Değerlendirme ve İyileştirme',
-    ozet: 'Her kursiyer fon kuruluşu hakemi rolünde başka bir kursiyerin proje teklif özetini resmî değerlendirme ölçütlerine benzer bir formla puanlar; aldıkları geri bildirimle kendi tekliflerini iyileştirir.',
+    ozet: 'Her kursiyer fon kuruluşu hakemi rolünde hazır örnek proje teklifinin (“Sıfır Atık Okulum”) özetini resmî değerlendirme ölçütlerine benzer bir formla bağımsız puanlar; puanlar karşılaştırılır ve teklifin en zayıf bölümü iyileştirilir.',
     kazanimlar: [
       'Proje teklifini amaç–ihtiyaç uyumu, yöntem, yaygın etki ve bütçe ölçütleriyle değerlendirir.',
       'Hakem gözüyle güçlü yönler ve iyileştirme önerileri yazar.',
-      'Aldığı hakem geri bildirimine göre kendi teklif özetini iyileştirir.'
+      'Hakem önerilerine göre teklifin en zayıf bölümünü iyileştirir.'
     ],
     araclar: ['chatgpt', 'sheets'],
-    materyal: ['Kursiyerlerin kendi proje teklif özetleri (5. gün çalışması)', 'Hakem değerlendirme formu (istemle)'],
+    materyal: ['Örnek proje teklif özeti: Sıfır Atık Okulum (Proje Şablonları.xlsx → 10 Teklif Dosyası)', 'Hakem değerlendirme formu (istemle)'],
     akis: [
       ['0–7', 'Hakem gibi düşünmek', 'Değerlendirme ölçütleri: ihtiyaç ve amaç uyumu, yöntem ve faaliyetler, ekip ve yönetim, yaygın etki ve sürdürülebilirlik, bütçe uygunluğu.'],
-      ['7–25', 'Bağımsız hakemlik', 'Teklifler Fikir Panosu’ndan çapraz dağıtılır; herkes bir teklifi tek başına puanlar: her ölçüte puan + gerekçe + öneri.'],
+      ['7–25', 'Bağımsız hakemlik', 'Herkes örnek teklifi tek başına puanlar: her ölçüte puan + gerekçe + öneri.'],
       ['25–30', 'Hakem kararı', 'Herkes “desteklenir / revizyonla desteklenir / desteklenmez” kararını gerekçesiyle yazar; 2–3 gönüllü açıklar.'],
-      ['30–45', 'İyileştirme', 'Herkes kendine gelen hakem raporuna göre teklif özetini düzeltir; YZ’den ikinci görüş alınır ama karar kursiyerindir.']
+      ['30–45', 'İyileştirme', 'Herkes en düşük puan verdiği bölümü kendi önerisine göre yeniden yazar; YZ’den ikinci görüş alınır ama karar kursiyerindir.']
     ],
     adimlar: [
       '“Hakem değerlendirme formu” istemiyle formu oluşturun ya da eğitmenin verdiği formu kullanın.',
-      'Size düşen kursiyerin teklif özetini okuyun; ölçütlere tek başınıza puan verin.',
+      'Örnek teklif özetini okuyun; ölçütlere tek başınıza puan verin.',
       'Her ölçüt için en az bir güçlü yön ve bir somut öneri yazın.',
       'Hakem kararınızı (desteklenir / revizyonla / desteklenmez) gerekçesiyle yazın.',
-      'Kendi teklifinize gelen hakem raporunu okuyun ve teklif özetinizi düzeltin.',
+      'En düşük puan verdiğiniz bölümü önerinize göre yeniden yazın.',
       'Düzeltilmiş özeti “İkinci görüş” istemiyle kontrol edin; önerileri kabul edip etmemeye kendiniz karar verin.'
     ],
     istemler: [
@@ -732,7 +732,7 @@ window.KURS.ekDersler = [
       { baslik: 'İkinci görüş', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki proje teklif özetini bir hakem gözüyle değerlendir. Hakemlerin büyük olasılıkla soracağı 5 soruyu ve özette en zayıf kalan iki bölümü yaz. Metni yeniden yazma; yalnızca öneri ver.\nÖzet: [ÖZET]' },
       { ref: ['g5s4', 0] }
     ],
-    urun: 'Bir kursiyerin teklifi için hakem raporu ve aldığı hakem geri bildirimiyle düzeltilmiş kendi teklif özeti.',
+    urun: 'Örnek teklif için bağımsız hakem raporu ve en zayıf bölümün iyileştirilmiş hâli.',
     notlar: [
       'Puan ağırlıkları eğitim amaçlı örnektir; TÜBİTAK, Kalkınma Ajansları ve Erasmus+ çağrılarının güncel değerlendirme ölçütleri farklıdır, kurs öncesi ilgili çağrı rehberinden kontrol edin.',
       'Gerçek değerlendirme süreçlerinde hakemler önce bağımsız puanlar, sonra uzlaşır; bu derste bağımsız puanlama aşaması uygulanır.',

@@ -34,7 +34,7 @@ window.KURS.katilimci = {
         '“Ajan döngüsü” tablosunu birlikte doldururken son sütuna dikkat edin: Bir sonraki derste aynı işi Antigravity’de siz yapacaksınız.',
         '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört kümeye ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
         '“Ajan” dediğiniz her kart için yazın: Hangi adımdan önce insan onayı şart?',
-        'Kendi temanızda bir “ajan fırsatı” belirleyip Fikir Panosu’na yazın.',
+        'Okulunuzda ajana devredilebilecek bir işi ve insan onayı gereken adımı Fikir Panosu’na yazın.',
         'Teneffüste: <strong>Antigravity</strong>’yi açıp kişisel Google hesabınızla giriş yapın ve <a href="dosyalar/marifet-ajan.zip" download>marifet-ajan.zip</a> dosyasını indirip masaüstüne çıkarın. “Hesap uygun değil” uyarısı alırsanız eğitmene söyleyin.'
       ]
     },
@@ -61,10 +61,10 @@ window.KURS.katilimci = {
     },
     g4s3: {
       adimlar: [
-        'Kendi projenize en uygun görünen bir fon kuruluşu seçin: TÜBİTAK · TEKNOFEST · Kalkınma Ajansı · Erasmus+.',
+        'Örnek proje (Sıfır Atık Okulum) için uygun görünen bir fon kuruluşu seçin: TÜBİTAK · TEKNOFEST · Kalkınma Ajansı · Erasmus+.',
         'Kurumunuzun güncel çağrı/rehber PDF’ini NotebookLM’e yükleyin ve “Çağrı analiz kartı” istemini çalıştırın.',
         'Atıflara tıklayarak her bilgiyi belgede doğrulayın ve kartı doldurun: program adı/kodu, amaç, kim başvurabilir, ortaklık şartı, destek türü ve üst limit, süre, son başvuru, değerlendirme ölçütleri, belgeler, başvuru kanalı.',
-                'Projeniz için fonu kesinleştirin; “Uygunluk kontrolü” istemiyle kontrol edip kararınızı gerekçesiyle Fikir Panosu’na yazın.'
+                'Örnek proje için fonu kesinleştirin; “Uygunluk kontrolü” istemiyle kontrol edip kararınızı gerekçesiyle Fikir Panosu’na yazın.'
       ]
     },
     g5s3: {
@@ -79,7 +79,7 @@ window.KURS.katilimci = {
     },
     g5s5: {
       adimlar: [
-        'Sunum sıranızı ve sürenizi kontrol edin: 2 dk proje teklifi + 2 dk mini eğitim oturumunuzdan canlı kesit.',
+        'Sunum sıranızı ve sürenizi kontrol edin: 3 dk mini eğitim oturumunuzdan canlı kesit + 1 dk soru.',
         'Diğer kursiyerlerin mini oturum kesitlerine katılımcı olarak katılın.',
         'Her sunumdan sonra QR koddaki akran değerlendirme formunu doldurun.',
         'Gözlem notlarınızı “SBI geri bildirime dönüştür” istemiyle yapıcı bir geri bildirime çevirin.'

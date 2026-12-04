@@ -18,7 +18,7 @@ window.KURS.gunler.push({
         'YZ ile eğitim amaçlı şarkı/jingle üretir; şarkı sözlerinin doğruluğunu ve kullanım lisansını değerlendirir.'
       ],
       araclar: ['elevenlabs', 'clipchamp', 'notebooklm', 'suno', 'chatgpt'],
-      materyal: ['Kulaklıklar', 'Önceki günün video senaryosu', 'Kendi temanızla ilgili 2–3 güvenilir kaynak (PDF/web)'],
+      materyal: ['Kulaklıklar', 'Önceki günün video senaryosu', 'Ders örneği için 2–3 güvenilir kaynak (PDF/web, ortak klasörde)'],
       akis: [
         ['0–5', 'Neden ses?', 'Erişilebilirlik (görme yetersizliği, okuma güçlüğü), dil öğrenimi, mobil öğrenme. 3 örnek dinletin.'],
         ['5–20', 'Metinden sese', 'Senaryoyu seslendirmeye hazırla → ElevenLabs veya Clipchamp → ses seçimi, hız → MP3 → dünkü videoya ekle.'],

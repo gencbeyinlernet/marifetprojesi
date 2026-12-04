@@ -422,7 +422,7 @@
     }
     h += '<div class="kart"><h2>Bu sayfa nasıl çalışır?</h2><ol><li>Derse girince <strong>🔴 Canlı derse katıl</strong>’a dokunun veya tahtadaki QR kodu okutun.</li><li>Eğitmen dersi başlatınca sunum ekranınıza gelir; eğitmen ilerledikçe sizinki de ilerler.</li><li>Uygulama adımları, kopyalanabilir istemler, indirilecek dosyalar ve oylamalar sunumun içindedir.</li><li>Ders içerikleri, eğitmen başlatmadan görünmez.</li></ol></div>';
     h += '<div class="izgara iki"><div class="kart"><h2>Kursa gelmeden önce</h2>' + liste(KK.hazirlik || []) + '</div>';
-    h += '<div class="kart"><h2>Kurs boyu kişisel proje</h2>' + m.grupProjesi + '</div></div>';
+    h += '<div class="kart"><h2>Uygulamalar nasıl yapılır?</h2>' + m.grupProjesi + '</div></div>';
     h += '<div class="kart"><h2>Kursun kazanımları</h2><ol>' + m.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ol></div>';
     h += '<div class="kart"><h2>Ölçme ve değerlendirme</h2>' + liste(PR.olcme ? PR.olcme.map(esc) : []) + '<p>Sınavın tarih ve saati kurs yönetimince duyurulur.</p></div>';
     return h;
@@ -472,7 +472,7 @@
     h += '<div class="izgara iki"><div class="kart"><h2>Kursun kazanımları</h2><ol>' + m.kazanimlar.map(function (k, i) {
       return '<li>' + esc(k) + ' <small style="color:var(--muted)">→ ' + (PR.kazanimDers[i] || []).map(dersLink).join(', ') + '</small></li>';
     }).join('') + '</ol><a class="btn kucuk" href="#/program">Resmî program ve tam eşleştirme →</a></div>';
-    h += '<div><div class="kart"><h2>Kurs boyu kişisel proje</h2>' + m.grupProjesi + '</div>';
+    h += '<div><div class="kart"><h2>Uygulamalar nasıl yapılır?</h2>' + m.grupProjesi + '</div>';
     h += '<div class="kart"><h2>Rehber nasıl kullanılır?</h2>' + m.kullanim + '</div></div></div>';
     h += '<div class="kart"><h2>Uygulama koşulları ve ölçme-değerlendirme</h2>' + m.kosullar + '</div>';
     return h;

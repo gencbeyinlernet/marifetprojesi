@@ -3,15 +3,15 @@ window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
   no: 1, renk: 'g1', kisa: 'Politika, YZ Okuryazarlığı, Üretken YZ',
   baslik: 'Politika Belgesi · YZ Okuryazarlığı, Araç Seçimi ve Prompt Mühendisliği · Üretken YZ: Görsel, Video ve Animasyon',
-  ozet: 'Kurs açılışı ve MEB politika belgesiyle başlanır; yapay zekânın nasıl çalıştığı ve sınırları deneyimlenir, 5S modeliyle istem yazılır. Öğleden sonra her kursiyer kendi temasında afiş, infografik, kavram kartı, video ve avatar klibi üretir.',
-  urunler: ['Okul için 3 eylem önerisi (Fikir Panosu)', 'Araç seçim matrisi', 'Kişisel istem kütüphanesi (en az 5 istem)', 'Kişisel afiş, infografik, kavram kartı seti', '60 sn eğitim videosu ve avatar/animasyon klibi'],
-  hazirlik: ['Politika belgesi PDF’i ortak klasörde', 'Katılımcı sayfası bağlantısı (QR) hazır; oylama ve panolar sunumun içinde', 'Tema kartları (her kursiyer bir tema seçer)', 'Görsel/video araçlarına önceden giriş yapılmış eğitmen hesabı ve B planı örnekleri'],
+  ozet: 'Kurs açılışı ve MEB politika belgesiyle başlanır; yapay zekânın nasıl çalıştığı ve sınırları deneyimlenir, 5S modeliyle istem yazılır. Öğleden sonra hazır örnekler üzerinde afiş, infografik, kavram kartı, video ve avatar klibi üretilir.',
+  urunler: ['Okul için 3 eylem önerisi (Fikir Panosu)', 'Araç seçim matrisi', 'Kişisel istem kütüphanesi (en az 5 istem)', 'Örnek konuda afiş, infografik, kavram kartı seti', '60 sn eğitim videosu ve avatar/animasyon klibi'],
+  hazirlik: ['Politika belgesi PDF’i ortak klasörde', 'Katılımcı sayfası bağlantısı (QR) hazır; oylama ve panolar sunumun içinde', 'Görsel/video araçlarına önceden giriş yapılmış eğitmen hesabı ve B planı örnekleri'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
       id: 'g1s1', modul: 'M1', kisa: 'Politika Belgesi ve Eylem Planı',
       baslik: 'Millî Eğitim Bakanlığı Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029)',
-      ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır; her kursiyer kendi temasını seçer. Belge anlatılmadan önce üç soru tek tek tartışılır: Bu plan neyi değiştirecek? Amaç okulları teknolojiyle donatmak mı? YZ neden birdenbire bu kadar önemli oldu? Ardından dört hedef tek tek, her biri önce bir tartışma sorusuyla incelenir. Son olarak belge NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her kursiyer okulu için eylem önerisi yazar.',
+      ozet: 'Kursun amacı, akışı ve sınav koşulları paylaşılır. Belge anlatılmadan önce üç soru tek tek tartışılır: Bu plan neyi değiştirecek? Amaç okulları teknolojiyle donatmak mı? YZ neden birdenbire bu kadar önemli oldu? Ardından dört hedef tek tek, her biri önce bir tartışma sorusuyla incelenir. Son olarak belge NotebookLM ile <strong>kaynağa dayalı</strong> biçimde incelenir ve her kursiyer okulu için eylem önerisi yazar.',
       kazanimlar: [
         'Kursun amacını, 5 günlük yapısını ve ölçme-değerlendirme koşullarını açıklar.',
         'Politika belgesinin neden hazırlandığını tartışır; 4 hedefini okul açısından yorumlar ve 15 politika, 40 eylemin vadelere dağılımını açıklar.',
@@ -21,7 +21,7 @@ window.KURS.gunler.push({
       araclar: ['notebooklm', 'meb_yz', 'yazek'],
       materyal: ['Politika belgesi PDF’i (yerel kopya)', 'Tema kartları', 'Katılımcı sayfasındaki Fikir Panosu ve Soru Otoparkı'],
       akis: [
-        ['0–8', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası, sınav bilgisi, herkesin kendi tema seçimi.'],
+        ['0–8', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası ve sınav bilgisi.'],
         ['8–17', 'Tartışalım: Neden bir eylem planı?', 'Üç soru tek tek sorulur, her biri ayrı tartışılır: (1) Bu eylem planı sizce neyi değiştirecek? (2) Amaç okulları teknolojiyle donatmak mı? (3) Yapay zekâ neden birdenbire bu kadar önemli hâle geldi?'],
         ['17–31', 'Dört hedef tek tek', 'Belge bir bakışta (4 hedef, 15 politika, 40 eylem). Her hedef ayrı ele alınır: önce “Bu ne demek?” diye tartışılır, sonra açıklanır. Ardından vadeler (17 kısa, 10 orta, 13 uzun) ve etik çerçeve (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK).'],
         ['31–44', 'Bireysel belge incelemesi', 'Herkes bir hedefi seçip NotebookLM ile kendi inceler; atıfları tıklayarak doğrular; okulu için 2–3 eylem önerisi yazar.'],
@@ -214,7 +214,7 @@ window.KURS.gunler.push({
     {
       id: 'g1s5', modul: 'M3', parca: '1/6', kisa: 'Görsel üretimi: afiş',
       baslik: 'Görsel Üretimi (1/2): Afiş',
-      ozet: 'Görsel istemin ögeleri öğrenilir. Her kursiyer kendi teması için LLM ile afiş içeriği ve görsel istemi yazar, iki farklı araçta görsel üretir, düzenler ve Canva’da metin, logo ve QR kod ekleyerek afişi tamamlar.',
+      ozet: 'Görsel istemin ögeleri öğrenilir. Her kursiyer ders örneği (Sıfır Atık Haftası) için LLM ile afiş içeriği ve görsel istemi yazar, iki farklı araçta görsel üretir, düzenler ve Canva’da metin, logo ve QR kod ekleyerek afişi tamamlar.',
       kazanimlar: [
         'Görsel istem ögelerini (özne, eylem, ortam, stil, kompozisyon, ışık/renk, oran, hariç tutulanlar) kullanarak istem yazar.',
         'Metinden görsel üreten araçlarla eğitim amaçlı bir afiş görseli üretir ve düzenletir.',
@@ -230,7 +230,7 @@ window.KURS.gunler.push({
         ['45–50', 'Galeri yürüyüşü', 'Afişleri Fikir Panosu’na yükle; herkes en az bir arkadaşının afişine “bir güçlü yön + bir öneri” yazar.']
       ],
       adimlar: [
-        'LLM’de “Afiş içerik planı” istemini kendi temanızla çalıştırın.',
+        'LLM’de “Afiş içerik planı” istemini ekrandaki örnekle (Sıfır Atık Haftası) çalıştırın.',
         'Gemini’de (görsel oluşturma) Türkçe görsel istemini, ChatGPT veya Microsoft Designer’da İngilizce sürümünü deneyin.',
         'Beğendiğiniz görseli “Düzenleme istemi” ile en az bir kez değiştirtin.',
         'Görseli indirin (PNG). Canva → <strong>Özel boyut</strong> veya A3 afiş şablonu → görseli yükleyin.',
@@ -246,7 +246,7 @@ window.KURS.gunler.push({
         { baslik: 'Stil varyasyonları', arac: 'Gemini / ChatGPT', metin: 'Aynı sahneyi 4 farklı stilde üret: suluboya, düz vektör illüstrasyon (flat), kâğıt kesme (paper-cut) ve fotogerçekçi. Diğer tüm ögeler aynı kalsın.' },
         { baslik: 'Alternatif metin (erişilebilirlik)', arac: 'ChatGPT / Gemini', metin: 'Yüklediğim afiş görseli için ekran okuyucu kullanan bir öğrenciye yönelik, en fazla 2 cümlelik Türkçe alternatif metin yaz. Görseldeki önemli bilgileri ve afişin amacını içersin.' }
       ],
-      urun: 'Her kursiyerin kendi tema afişi (A3, PNG/PDF), alternatif metni ve kullanılan araç/istem notu Fikir Panosu’nda.',
+      urun: 'Her kursiyerin ürettiği örnek afiş (A3, PNG/PDF), alternatif metni ve kullanılan araç/istem notu Fikir Panosu’nda.',
       notlar: [
         'Görsel üreticiler Türkçe metni hâlâ hatalı yazabilir (ğ, ş, ı). <strong>Kural:</strong> görselde yazı istemeyin, metni tasarım aracında ekleyin.',
         'Gerçek kişi (öğrenci, öğretmen, ünlü), marka ve telifli karakter üretmeyin/benzetmeyin. Telif konusu 3. gün ayrıntılandırılacak.',
@@ -280,7 +280,7 @@ window.KURS.gunler.push({
         ['45–50', 'Paylaşım', 'Ürünler Fikir Panosu’na; kartların yazdırılabilir PDF’i.']
       ],
       adimlar: [
-        '“İnfografik içerik iskeleti” istemini kendi temanızla çalıştırın.',
+        '“İnfografik içerik iskeleti” istemini ekrandaki örnek konuyla çalıştırın.',
         '[KONTROL ET] ile işaretli her bilgiyi resmî kaynakta arayın; doğrulanamayanı çıkarın.',
         '<a href="https://www.napkin.ai" target="_blank" rel="noopener">Napkin AI</a> → yeni belge → metni yapıştırın → paragrafın yanındaki görsel üretme simgesine tıklayın → önerilerden birini seçin, renk/ikonları düzenleyin → PNG/SVG indirin.',
         'Alternatif: Gemini’de Canvas’ı açıp “İnfografik web sayfası” istemini kullanın.',

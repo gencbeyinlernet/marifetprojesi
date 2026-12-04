@@ -3,49 +3,49 @@ window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
   no: 4, renk: 'g4', kisa: 'Proje Temelleri, PDY, MÇY',
   baslik: 'Proje Temelleri ve PDY Aşamaları · Mantıksal Çerçeve Yaklaşımı ve Tasarım · Proje Ekip Yönetimi',
-  ozet: 'Her kursiyer YZ bölümünde ürettiği temayı gerçek bir proje teklifine dönüştürmeye başlar: proje kavramı, PDY aşamaları (paydaş analiziyle), ulusal ve uluslararası fon kuruluşları, sorun ağacı ve ihtiyaç analizi, Mantıksal Çerçeve Matrisi, faaliyet planlaması ve bütçe; gün proje ekip yönetimi, iletişim ve görünürlükle biter. YZ her adımda “eleştirel yardımcı” olarak kullanılır, kararları kursiyer kendisi verir.',
-  urunler: ['Proje fikri kartı', 'Paydaş analizi ve etki–ilgi matrisi, PDY yol haritası', 'Fon karşılaştırma tablosu ve çağrı analiz kartı', 'Sorun ağacı ve amaç ağacı (Mermaid diyagramı)', 'Mantıksal Çerçeve Matrisi (4×4)', 'Gantt şeması ve faaliyet bazlı bütçe', 'RACI matrisi ve iletişim-görünürlük planı'],
+  ozet: 'Proje kavramı, PDY aşamaları (paydaş analiziyle), ulusal ve uluslararası fon kuruluşları, sorun ağacı ve ihtiyaç analizi, Mantıksal Çerçeve Matrisi, faaliyet planlaması ve bütçe işlenir; gün proje ekip yönetimi, iletişim ve görünürlükle biter. Her dersin uygulaması hazır örnekler üzerinde yapılır: Proje Şablonları.xlsx’teki “Sıfır Atık Okulum” örnek projesi ve derse özgü kısa vakalar. Katılımcılar kendi projesini kurmaz, ekip oluşturmaz. YZ her adımda “eleştirel yardımcı” olarak kullanılır.',
+  urunler: ['Örnek proje kartı çözümlemesi', 'Vaka analizi; örnek projenin paydaş analizi ve etki–ilgi matrisi', 'Fon karşılaştırma tablosu ve çağrı analiz kartı', 'Sorun ağacı ve amaç ağacı (Mermaid diyagramı)', 'Mantıksal Çerçeve Matrisi (4×4)', 'Gantt şeması ve faaliyet bazlı bütçe (örnek proje)', 'RACI matrisi ve iletişim-görünürlük planı (örnek proje)'],
   hazirlik: ['Proje Şablonları.xlsx ortak klasörde (her kursiyer kendi kopyası)', 'Güncel çağrı/rehber PDF’leri: TÜBİTAK 2204-A/B ve 4006, ilinizdeki kalkınma ajansı, Erasmus+ Program Rehberi', 'Flipchart, 3 renk yapışkan not, kalın kalem', '“Başarısız Okul Projesi” vaka metni yazdırıldı'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
       id: 'g4s1', modul: 'M8', parca: '1/3', kisa: 'Proje kavramı',
       baslik: 'Proje Kavramı',
-      ozet: 'Projenin tanımı ve onu rutin işten ayıran özellikler, üçlü kısıt ve başarılı proje ölçütleri işlenir. Okullarda yürütülen proje türleri örneklerle tanınır; her kursiyer YZ bölümünde çalıştığı temada kendi proje fikrini belirler.',
+      ozet: 'Projenin tanımı ve onu rutin işten ayıran özellikler, üçlü kısıt ve başarılı proje ölçütleri işlenir. Okullarda yürütülen proje türleri örneklerle tanınır; hazır bir örnek proje kartı birlikte çözümlenir.',
       kazanimlar: [
         'Proje kavramını tanımlar; projeyi rutin işten ayıran özellikleri (geçici, özgün, amaç odaklı, sınırlı kaynaklı) açıklar.',
         'Üçlü kısıtı (kapsam–zaman–maliyet) ve kaliteyle ilişkisini örneklendirir.',
         'Okullarda yürütülen proje türlerini (öğrenci araştırma projesi, okul geliştirme, hareketlilik, ortaklık, sosyal sorumluluk) örneklerle tanır.',
-        'Kendi temasında bir proje fikrini çalışma başlığı, hedef kitle ve çözülecek sorunla tanımlar.'
+        'Verilen bir okul projesi örneğini çalışma başlığı, çözülecek sorun, hedef kitle ve beklenen sonuç açısından çözümler.'
       ],
       araclar: ['chatgpt', 'gemini'],
-      materyal: ['“Proje mi, rutin iş mi?” 10 örnek (eğitmen notlarında)', 'Proje fikri kartı: çalışma başlığı · sorun · hedef kitle · beklenen sonuç · süre'],
+      materyal: ['“Proje mi, rutin iş mi?” 10 örnek (eğitmen notlarında)', 'Örnek proje kartı: “Sıfır Atık Okulum” (Proje Şablonları.xlsx)'],
       akis: [
         ['0–8', 'Proje mi, rutin iş mi?', 'katılımcı sayfasındaki oylamayla 10 örnek oylanır: okul bahçesine sera kurmak, her sabah yoklama almak, 6 aylık okuma kampanyası, haftalık nöbet, Erasmus+ öğretmen hareketliliği…'],
         ['8–20', 'Proje kavramı ve üçlü kısıt', 'Tanım ve özellikler; kapsam–zaman–maliyet üçgeni ve ortada kalite; başarılı proje ölçütleri (zamanında, bütçesinde, kapsamında, amacına ulaşmış).'],
         ['20–35', 'Okulda proje türleri ve üçlü kısıt senaryosu', 'Öğrenci araştırma projesi, okul geliştirme projesi, öğretmen/öğrenci hareketliliği, eTwinning ortaklığı, sosyal sorumluluk projesi; herkes “bütçe %30 kesildi” senaryosuna kendi kararını yazar.'],
-        ['35–50', 'Kişisel proje fikri', 'YZ bölümündeki tema → 3 fikir → 1 seçim; proje fikri kartı Fikir Panosu’na.']
+        ['35–50', 'Örnek proje çözümlemesi', 'Hazır “Sıfır Atık Okulum” projesinde dört özellik ve üçlü kısıt nerede? Kartta belirsiz kalan ifadeler birlikte netleştirilir.']
       ],
       adimlar: [
         'Katılımcı sayfasındaki 10 işi “proje” veya “rutin iş” olarak oylayın; tartışmalı olanların gerekçesini söyleyin.',
         'Projenin dört özelliğini (geçici, özgün, amaç odaklı, sınırlı kaynaklı) kendi okulunuzdan bir örnek üzerinde gösterin.',
         '“Üçlü kısıt senaryosu” istemiyle bir vaka üretin ya da eğitmenin verdiği senaryoyu kullanın: Bütçe azalınca kapsam, süre ve kaliteye ne olur? Tercihinizi gerekçelendirin.',
         '“Okulda proje türleri” istemiyle her proje türü için bir örnek inceleyin: amacı, süresi, kaynağı ve çıktısı ne?',
-        '“Tema → proje fikri” istemiyle 3 fikir üretin, birini seçin.',
-        'Proje fikri kartını (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) doldurup Fikir Panosu’na ekleyin. Bu fikir 4–5. gün boyunca tam bir proje teklifine dönüşecek.'
+        '“Örnek proje kartını çözümle” istemiyle hazır örneğin çalışma başlığı, sorun, hedef kitle, beklenen sonuç ve süresini çıkarın.',
+        'Kartta belirsiz kalan bir ifadeyi (ör. çok geniş hedef kitle, ölçülemeyen beklenen sonuç) daha net yazın ve Fikir Panosu’na ekleyin.'
       ],
       istemler: [
         { baslik: 'Üçlü kısıt senaryosu', arac: 'ChatGPT / Gemini', metin: 'Bir okul projesinde bütçe %30 kesildi ve süre değişmedi. Kapsam ve kalite açısından proje ekibinin seçeneklerini tartışan, öğretmenlere yönelik kısa bir vaka sorusu ve 3 farklı çözüm yaklaşımı yaz. Gerçek kurum adı kullanma.' },
         { baslik: 'Okulda proje türleri', arac: 'ChatGPT / Gemini', metin: 'Okullarda yürütülebilecek 5 proje türü için (öğrenci araştırma projesi, okul geliştirme projesi, öğretmen/öğrenci hareketliliği, okullar arası ortaklık, sosyal sorumluluk projesi) birer kısa örnek ver. Tablo: Proje türü | Örnek | Amaç | Tipik süre | Kaynak türü | Somut çıktı. Gerçek okul/kişi adı kullanma.' },
-        { baslik: 'Tema → proje fikri', arac: 'ChatGPT / Gemini', metin: 'Temam "[Afet Bilinci]". Bir [ortaokulda] uygulanabilecek 6–12 ay süreli 3 proje fikri öner. Her biri için: çalışma başlığı, hedef kitle, çözülecek sorun, beklenen sonuç ve YZ’nin projede nasıl kullanılabileceği.' }
+        { baslik: 'Örnek proje kartını çözümle', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki okul projesi özetini oku: "Bir ortaokulda 7. sınıf öğrencileriyle 12 ay sürecek Sıfır Atık Okulum: YZ Destekli Geri Dönüşüm Farkındalığı projesi; atık ayrıştırma atölyeleri, sınıflara ayrıştırma noktaları ve Teachable Machine destekli bir atık tanıma istasyonu içeriyor."\n1) Proje kartını çıkar: çalışma başlığı, çözülecek sorun, hedef kitle, beklenen sonuç, süre.\n2) Bunun neden rutin iş değil proje olduğunu dört özellik (geçici, özgün, amaç odaklı, sınırlı kaynaklı) üzerinden göster.\n3) Kartta belirsiz kalan iki noktayı belirt ve nasıl netleştirileceğini öner.' }
       ],
-      urun: 'Kişisel proje fikri kartı (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) ve üçlü kısıt senaryosuna verilen gerekçeli yanıt.',
+      urun: 'Örnek proje kartının çözümlemesi (çalışma başlığı, sorun, hedef kitle, beklenen sonuç, süre) ve üçlü kısıt senaryosuna verilen gerekçeli yanıt.',
       notlar: [
         '<strong>Tanım:</strong> Proje, belirli bir amaca ulaşmak için başlangıcı ve bitişi belli, sınırlı kaynaklarla yürütülen ve özgün bir ürün, hizmet ya da sonuç ortaya koyan geçici bir çabadır.',
         '<strong>Proje mi, rutin iş mi?</strong> Sera kurmak, 6 aylık okuma kampanyası, Erasmus+ hareketliliği, bilim fuarı düzenlemek → proje (başlangıcı/bitişi belli, özgün çıktı). Yoklama, nöbet, aylık zümre toplantısı, ders programı hazırlamak → rutin iş.',
         '<strong>Üçlü kısıt:</strong> kapsam, zaman ve maliyet birbirine bağlıdır; biri değişince en az biri daha değişir ya da kalite etkilenir.',
         'Bu ders yalnızca “Proje Kavramı” konusudur; PDY aşamaları bir sonraki derste, fon kuruluşları üçüncü derste işlenir.',
-        'Bu andan itibaren her kursiyer, Proje Şablonları.xlsx dosyasının kendi kopyasında çalışır (dosyadaki doldurulmuş örnek, beklenen düzeyi gösterir).'
+        '4. ve 5. gün uygulamalarında Proje Şablonları.xlsx’teki doldurulmuş örnek (“Sıfır Atık Okulum”) kullanılır. Katılımcılar kendi projesini yazmaz ve ekip kurmaz; her derste örneğin ilgili sayfası üzerinde inceleme, tamamlama ve düzeltme yapılır.'
       ],
       sorular: [
         ['Projeyi rutin işten ayıran iki temel özellik nedir?', 'Belirli bir başlangıç ve bitişinin olması (geçicilik) ve özgün bir amaç/çıktıya yönelmesi.'],
@@ -58,7 +58,7 @@ window.KURS.gunler.push({
     {
       id: 'g4s2', modul: 'M8', parca: '2/3', kisa: 'PDY aşamaları',
       baslik: 'Proje Döngüsü Yönetimi (PDY) Aşamaları: Analiz, Planlama, Uygulama, Değerlendirme',
-      ozet: 'PDY’nin dört aşaması; her aşamanın temel sorusu, araçları ve çıktıları işlenir. “Başarısız Okul Projesi” vakasındaki sorunlar aşamalara göre sınıflandırılır. Analiz aşamasının ilk aracı olarak herkes kendi projesinin paydaş analizini yapar.',
+      ozet: 'PDY’nin dört aşaması; her aşamanın temel sorusu, araçları ve çıktıları işlenir. “Başarısız Okul Projesi” vakasındaki sorunlar aşamalara göre sınıflandırılır. Analiz aşamasının ilk aracı olan paydaş analizi hazır örnek proje üzerinde uygulanır.',
       kazanimlar: [
         'PDY’nin dört aşamasını (Analiz, Planlama, Uygulama, Değerlendirme) ve her aşamanın temel sorusunu, araçlarını ve çıktılarını açıklar.',
         'Başarısız bir projedeki sorunları PDY aşamalarındaki eksikliklerle ilişkilendirir ve önleyici tedbir önerir.',
@@ -69,17 +69,17 @@ window.KURS.gunler.push({
       akis: [
         ['0–12', 'PDY döngüsü', 'Aşama | Temel soru | Araçlar | Çıktı tablosu. Analiz → Planlama → Uygulama → Değerlendirme ve yeniden Analiz.'],
         ['12–30', 'Vaka: Başarısız Okul Projesi', 'Herkes sorunları dört aşamaya kendi yerleştirir ve her biri için önleyici tedbir yazar.'],
-        ['30–45', 'Analiz aşaması: paydaş analizi', 'Kendi projeniz için paydaş listesi → paydaş analizi tablosu → etki–ilgi matrisi.'],
+        ['30–45', 'Analiz aşaması: paydaş analizi', '“Sıfır Atık Okulum” örneğinin paydaş tablosu incelenir; eksik paydaşlar bulunur ve etki–ilgi matrisine yerleştirilir.'],
         ['45–50', 'Yol haritası', 'Aşamaların kursun kalan dersleriyle eşleşmesi: Analiz (sorun ağacı), Planlama (MÇM, faaliyet, bütçe), Uygulama (ekip, iletişim, risk), Değerlendirme (izleme-değerlendirme, etki).']
       ],
       adimlar: [
         'PDY aşama tablosunu inceleyin; her aşamanın temel sorusunu kendi cümlenizle söyleyin.',
         'Vakayı okuyun. Sorunları yapışkan notlara yazıp Analiz – Planlama – Uygulama – Değerlendirme sütunlarına yapıştırın; her sorun için bir önleyici tedbir yazın.',
         'Analizinizi “Vakayı PDY’ye göre sınıflandır” istemiyle karşılaştırın: YZ neyi farklı gördü?',
-        'Kendi projeniz için aklınıza gelen tüm paydaşları yazın; “Paydaş analizi” istemiyle eksikleri kontrol edin (okulunuzun gerçek bağlamını düşünün: kantin, servis, muhtarlık…).',
-        'Proje Şablonları.xlsx → “1 Paydaş Analizi” sayfasını doldurun: Paydaş | Tür | Beklenti | Etki | İlgi | Katılım stratejisi.',
+        'Örnek projenin paydaş listesini (Proje Şablonları.xlsx → “1 Paydaş Analizi”) okuyun; eksik olabilecek paydaşları yazın (kantin işletmecisi, servis, muhtarlık, belediye temizlik işleri…) ve “Paydaş analizi” istemiyle karşılaştırın.',
+        'Bulduğunuz paydaşları aynı sayfaya satır olarak ekleyin: Paydaş | Tür | Beklenti | Etki | İlgi | Katılım stratejisi.',
         'Paydaşları etki–ilgi matrisine yerleştirin: Yakından yönet · Memnun tut · Bilgilendir · İzle.',
-        '“PDY yol haritası” istemiyle projeniz için dört aşamada yapılacak başlıca işleri çıkarın ve Fikir Panosu’na ekleyin.'
+        '“PDY yol haritası” istemiyle örnek proje için dört aşamada yapılacak başlıca işleri çıkarın; vakadaki hatalardan hangilerini önlediğini işaretleyip Fikir Panosu’na ekleyin.'
       ],
       ek: '<div class="bilgi"><strong>PDY aşama tablosu</strong><div class="tablo-sar" style="margin-top:8px"><table><thead><tr><th>Aşama</th><th>Temel soru</th><th>Araçlar</th><th>Çıktı</th></tr></thead><tbody>' +
         '<tr><td><strong>Analiz</strong></td><td>Sorun ne, kimin sorunu, neden?</td><td>Paydaş analizi, sorun ağacı, ihtiyaç analizi, amaç ağacı</td><td>Kanıtlanmış sorun ve proje fikri</td></tr>' +
@@ -90,15 +90,15 @@ window.KURS.gunler.push({
         '<div class="bilgi"><strong>Vaka: Başarısız Okul Projesi</strong><br>“Bir ortaokul, ‘Akıllı Sera’ projesi için kalkınma ajansına başvurdu ve destek aldı. İhtiyaç analizi yapılmamış, öğrencilerin ilgisi ölçülmemişti. Bütçede sera bakımı ve elektrik giderleri yoktu. Faaliyetlerin sorumluları yazılmamıştı. Proje koordinatörü ikinci ayda başka okula atandı ve yerine kimse belirlenmedi. Sensörler üç ay geç geldi; takvimde hiç tampon süre yoktu. Göstergeler ‘farkındalık artacak’ gibi ölçülemez ifadelerdi. Ara rapor yazılmadı. Proje bitince sera kullanılmadı ve bir yıl sonra söküldü.”</div>',
       istemler: [
         { baslik: 'Vakayı PDY’ye göre sınıflandır', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki başarısız okul projesi vakasındaki sorunları Proje Döngüsü Yönetimi aşamalarına (Analiz, Planlama, Uygulama, Değerlendirme) göre sınıflandır. Her sorun için o aşamada alınabilecek önleyici bir tedbir yaz.\nTablo: Sorun | PDY aşaması | Önleyici tedbir.\nVaka: [VAKA METNİ]' },
-        { baslik: 'Paydaş analizi', arac: 'ChatGPT / Gemini', metin: 'Proje fikrimiz: [FİKİR]. Bu proje için olası paydaşları listele ve tabloya koy: Paydaş | Tür (hedef grup / nihai yararlanıcı / ortak / karar verici / destekleyici / olası engelleyici) | Beklentisi | Projeye etkisi (Yüksek/Orta/Düşük) | İlgisi (Yüksek/Orta/Düşük) | Katılım stratejisi.\nBizim listemizde olmayanları özellikle belirt. Bizim listemiz: [LİSTE]' },
-        { baslik: 'PDY yol haritası', arac: 'ChatGPT / Gemini', metin: 'Proje fikrimiz: [FİKİR]. Bu proje için PDY’nin dört aşamasında (Analiz, Planlama, Uygulama, Değerlendirme) yapılacak başlıca işleri, kullanılacak araçları ve her aşamanın çıktısını tablo hâlinde ver. Tarih ve tutar yazma.' }
+        { baslik: 'Paydaş analizi', arac: 'ChatGPT / Gemini', metin: 'Örnek proje: "Sıfır Atık Okulum: YZ Destekli Geri Dönüşüm Farkındalığı" (kurgusal örnek; bir ortaokulda 7. sınıf öğrencileriyle 12 ay). Bu proje için olası paydaşları listele ve tabloya koy: Paydaş | Tür (hedef grup / nihai yararlanıcı / ortak / karar verici / destekleyici / olası engelleyici) | Beklentisi | Projeye etkisi (Yüksek/Orta/Düşük) | İlgisi (Yüksek/Orta/Düşük) | Katılım stratejisi.\nÖrnek listede olmayanları özellikle belirt. Örnek liste: [ÖRNEK PAYDAŞ LİSTESİ]' },
+        { baslik: 'PDY yol haritası', arac: 'ChatGPT / Gemini', metin: 'Örnek proje: "Sıfır Atık Okulum: YZ Destekli Geri Dönüşüm Farkındalığı" (kurgusal örnek; bir ortaokulda 7. sınıf öğrencileriyle 12 ay). Bu proje için PDY’nin dört aşamasında (Analiz, Planlama, Uygulama, Değerlendirme) yapılacak başlıca işleri, kullanılacak araçları ve her aşamanın çıktısını tablo hâlinde ver. Tarih ve tutar yazma.' }
       ],
-      urun: 'Vaka analiz tablosu (sorun–aşama–tedbir), kendi paydaş analizi ve etki–ilgi matrisi, projenin PDY yol haritası.',
+      urun: 'Vaka analiz tablosu (sorun–aşama–tedbir), örnek projenin genişletilmiş paydaş analizi ve etki–ilgi matrisi, PDY yol haritası.',
       notlar: [
         'Programdaki aşamalar: <strong>Analiz, Planlama, Uygulama, Değerlendirme</strong>. Avrupa Komisyonu’nun PDY rehberi döngüyü daha ayrıntılı (programlama, tanımlama, formülasyon, finansman, uygulama, değerlendirme-denetim) verir; sınavda programdaki dört aşamayı esas alın.',
         '<strong>Vaka beklenen eşleştirme:</strong> ihtiyaç analizi yok → Analiz · bakım/elektrik bütçesi yok, sorumlular yok, tampon süre yok, ölçülemez göstergeler → Planlama · koordinatörün ayrılması ve tedarik gecikmesinin yönetilememesi → Uygulama (risk yönetimi) · ara rapor yok, sera kullanılmadı → Değerlendirme ve sürdürülebilirlik.',
         '<strong>Paydaş türleri:</strong> AB terminolojisinde hedef gruplar projeden doğrudan ve olumlu etkilenecek gruplar, nihai yararlanıcılar uzun vadede ve daha geniş ölçekte yararlanacak olanlardır. Etki–ilgi matrisi (Mendelow’un güç–ilgi matrisi uyarlaması) iletişim stratejisini belirler.',
-        'YZ genellikle “genel” paydaşlar önerir (ör. Bakanlık); kursiyeri okulunun gerçek bağlamına (kantin işletmecisi, servis şoförleri, mahalle muhtarı) yönlendirin.'
+        'YZ genellikle “genel” paydaşlar önerir (ör. Bakanlık); kursiyerleri bir okulun gerçek bağlamına (kantin işletmecisi, servis şoförleri, mahalle muhtarı) yönlendirin.'
       ],
       sorular: [
         ['PDY’nin dört aşaması nelerdir?', 'Analiz, Planlama, Uygulama, Değerlendirme.'],
@@ -111,35 +111,35 @@ window.KURS.gunler.push({
     {
       id: 'g4s3', modul: 'M8', parca: '3/3', kisa: 'Ulusal ve uluslararası fon kuruluşları',
       baslik: 'Ulusal ve Uluslararası Fon Kuruluşları (TÜBİTAK, Kalkınma Ajansları, Erasmus+)',
-      ozet: 'Okulların ve öğretmenlerin başvurabileceği başlıca fon ve yarışma programları tanıtılır. Her kursiyer projesine uygun bir kurumun güncel çağrı belgesini NotebookLM ile kaynağa dayalı analiz eder, “Çağrı Analiz Kartı”nı doldurur ve kendi fonunu seçer.',
+      ozet: 'Okulların ve öğretmenlerin başvurabileceği başlıca fon ve yarışma programları tanıtılır. Her kursiyer bir kurumun güncel çağrı belgesini NotebookLM ile kaynağa dayalı analiz eder ve “Çağrı Analiz Kartı”nı doldurur; örnek projenin hangi fona uygun olduğu kartlara bakılarak tartışılır.',
       kazanimlar: [
         'TÜBİTAK (2204-A/B, 4006, 4007, 4004, 4005), TEKNOFEST, kalkınma ajansları ve Erasmus+ (KA1, KA2) programlarının amaç ve hedef kitlelerini karşılaştırır.',
         'Bir çağrı/program rehberinden uygunluk ölçütlerini, destek türünü, süreyi, takvimi ve değerlendirme ölçütlerini çıkarır.',
         'Çağrı belgelerini analiz etmek için YZ’yi kaynağa dayalı (atıflı) biçimde kullanır ve bilgileri resmî metinden doğrular.',
-        'Proje fikri için en uygun fon kaynağını gerekçesiyle seçer.'
+        'Verilen bir proje örneği için en uygun fon kaynağını gerekçesiyle seçer.'
       ],
       araclar: ['tubitak', 'teknofest', 'ka', 'ua', 'esep', 'notebooklm'],
       materyal: ['Güncel çağrı/rehber PDF’leri (4 kurum; herkes birini seçer)', 'Çağrı Analiz Kartı (aşağıda)'],
       akis: [
         ['0–15', 'Fon haritası', 'Kurum – program – kim başvurur – ne destekler – başvuru kanalı. Önemli: tarihler ve tutarlar her yıl değişir; daima güncel çağrıya bakılır.'],
         ['15–40', 'Bireysel çağrı analizi', 'Herkes bir kurum seçer: TÜBİTAK · TEKNOFEST · Kalkınma Ajansı · Erasmus+. Rehberi NotebookLM’e yükle → Çağrı Analiz Kartı → Fikir Panosu’na ekle.'],
-        ['40–50', 'Fon seçimi', 'Herkes kendi projesi için en uygun fonu seçer, uygunluk riskini yazar; 2–3 gönüllü paylaşır.']
+        ['40–50', 'Fon seçimi', '“Sıfır Atık Okulum” örneği analiz edilen çağrıya uygun mu? Herkes kendi kartına göre karar verir, uygunluk riskini yazar; 2–3 gönüllü paylaşır.']
       ],
       adimlar: [
-        'Herkes projesine en uygun görünen bir kurumu seçer (dört kurumun da seçildiğinden emin olun).',
+        'Herkes analiz edeceği bir kurumu seçer (dört kurumun da seçildiğinden emin olun).',
         'Herkes seçtiği kurumun güncel çağrı/rehber PDF’ini NotebookLM’e yükler.',
         '“Çağrı analiz kartı” istemini çalıştırır; atıfları tıklayarak her bilgiyi belgede doğrular.',
         'Kartı doldurur: Program adı/kodu · Amaç · Kim başvurabilir · Ortaklık şartı · Destek türü ve üst limit · Süre · Son başvuru · Değerlendirme ölçütleri · Gerekli belgeler · Başvuru kanalı.',
         'Kartlar Fikir Panosu’na eklenir; herkes diğer kurumların kartlarını panodan okur.',
-        'Herkes “Uygunluk kontrolü” istemiyle kendi proje fikrinin seçilen fona uygunluğunu kontrol eder ve kararını Fikir Panosu’na yazar.'
+        'Herkes “Uygunluk kontrolü” istemiyle örnek projenin analiz ettiği fona uygun olup olmadığını kontrol eder ve kararını Fikir Panosu’na yazar.'
       ],
       istemler: [
         { baslik: 'Çağrı analiz kartı', arac: 'NotebookLM', metin: 'Bu çağrı/program rehberinden şu bilgileri tablo hâlinde çıkar: Program adı ve kodu, amaç, kimler başvurabilir, ortaklık şartı, destek türü ve üst limit, proje süresi, son başvuru tarihi, değerlendirme ölçütleri ve puanları, istenen belgeler, başvuru kanalı. Her bilgi için belgede geçtiği yeri atıfla göster. Belgede olmayan bilgi için "belgede yok" yaz; tahmin etme.' },
-        { baslik: 'Uygunluk kontrolü', arac: 'NotebookLM', metin: 'Proje fikrimiz şu: [FİKİR – başlık, hedef kitle, süre, yaklaşık bütçe]. Bu rehberdeki uygunluk ölçütlerine göre başvurabilir miyiz? Uygun olan, uygun olmayan ve belirsiz noktaları ayrı ayrı listele; her biri için rehberdeki ilgili kuralı atıfla göster.' },
+        { baslik: 'Uygunluk kontrolü', arac: 'NotebookLM', metin: 'Örnek proje: "Sıfır Atık Okulum: YZ Destekli Geri Dönüşüm Farkındalığı" (kurgusal örnek; bir ortaokulda 7. sınıf öğrencileriyle 12 ay); başvuru sahibi bir devlet ortaokulu, yaklaşık bütçe [TUTAR]. Bu rehberdeki uygunluk ölçütlerine göre bu proje başvurabilir mi? Uygun olan, uygun olmayan ve belirsiz noktaları ayrı ayrı listele; her biri için rehberdeki ilgili kuralı atıfla göster.' },
         { baslik: 'Hakem gözüyle sık hatalar', arac: 'NotebookLM', metin: 'Bu rehberdeki değerlendirme ölçütlerine göre bir hakem gibi düşün: başvurularda en sık puan kaybettirebilecek 5 hata ne olabilir? Yalnızca rehberdeki ölçütlere dayan ve her hatayı ilgili ölçütle eşleştir.' },
         { baslik: 'Fon karşılaştırma tablosu', arac: 'ChatGPT / Gemini (resmî sitelerden doğrulayın)', metin: 'Okulların ve öğretmenlerin başvurabileceği şu programları karşılaştıran bir tablo hazırla: TÜBİTAK 2204-A, 2204-B, 4006, 4007; TEKNOFEST yarışmaları; kalkınma ajansı mali destek programları; Erasmus+ KA122 ve KA210; eTwinning. Sütunlar: Program | Kurum | Kim başvurur | Ne destekler | Başvuru kanalı | Resmî site. Tarih ve tutar yazma; bunlar için "güncel çağrıya bakınız" yaz.' }
       ],
-      urun: 'Kişisel Çağrı Analiz Kartı ve gerekçeli fon seçimi.',
+      urun: 'Çağrı Analiz Kartı ve örnek proje için gerekçeli fon seçimi.',
       notlar: [
         '<strong>TÜBİTAK (Bilim ve Toplum programları):</strong> 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması; 2204-B Ortaokul Öğrencileri Araştırma Projeleri Yarışması (danışman öğretmenle); 2204-C Lise Öğrencileri Kutup Araştırma Projeleri Yarışması; 4006 TÜBİTAK Bilim Fuarları (okullar, öğrenci projelerini sergiler); 4007 Bilim Şenlikleri (kurum/kuruluşlar); 4004 Doğa Eğitimi ve Bilim Okulları; 4005 Yenilikçi Eğitim Uygulamaları (öğretmenlere yönelik eğitim projeleri). Başvurular TÜBİTAK’ın çevrim içi sistemleri üzerinden yapılır.',
         '<strong>TEKNOFEST:</strong> Türkiye Teknoloji Takımı Vakfı (T3 Vakfı) ve Sanayi ve Teknoloji Bakanlığı öncülüğünde düzenlenen teknoloji yarışmaları; ilkokuldan üniversiteye farklı kategoriler. Şartname ve takvim teknofest.org’da.',
@@ -159,7 +159,7 @@ window.KURS.gunler.push({
     {
       id: 'g4s4', modul: 'M9', parca: '1/4', kisa: 'Sorun ağacı ve ihtiyaç analizi',
       baslik: 'Sorun Ağacı ve İhtiyaç Analizi',
-      ozet: 'Her kursiyer yapışkan notlarla kendi sorun ağacını (nedenler–ana sorun–etkiler) kurar, YZ ile eleştirir ve Mermaid diyagramına dönüştürür. Sorun ağacı amaç ağacına çevrilir; ana sorunu kanıtlamak için anonim ihtiyaç analizi anketi hazırlanır.',
+      ozet: 'Verilen örnek sorun üzerinde yapışkan notlarla sorun ağacı (nedenler–ana sorun–etkiler) kurulur, YZ ile eleştirilir ve Mermaid diyagramına dönüştürülür. Sorun ağacı amaç ağacına çevrilir; ana sorunu kanıtlamak için anonim ihtiyaç analizi anketi hazırlanır.',
       kazanimlar: [
         'İhtiyaç analizi için uygun veri toplama yöntemlerini (anket, görüşme, gözlem, resmî istatistik) seçer.',
         'Ana sorunu, nedenlerini ve etkilerini neden–sonuç ilişkisiyle sorun ağacında gösterir.',
@@ -170,17 +170,17 @@ window.KURS.gunler.push({
       materyal: ['Flipchart, 3 renk yapışkan not (neden / sorun / etki)', 'Proje Şablonları.xlsx → “2 Sorun-Amaç Ağacı”'],
       akis: [
         ['0–10', 'Sorun ağacı kuralları', 'Kökler = nedenler, gövde = ana sorun, dallar = etkiler. Her kartta tek sorun; “çözüm yokluğu” değil olumsuz durum yazılır (“bilgisayar yok” yerine “öğrencilerin dijital araçlara erişimi sınırlı”).'],
-        ['10–30', 'Kişisel sorun ağacı', 'Ana sorunu netleştir → nedenler (en az 2 düzey) → etkiler; yapışkan notlarla veya dijital olarak.'],
+        ['10–30', 'Sorun ağacı uygulaması', 'Örnek ana sorun: “Okulumuzdaki 7. sınıf öğrencilerinin afet anında doğru davranış bilgisi yetersiz.” Nedenler (en az 2 düzey) → etkiler; yapışkan notlarla veya dijital olarak.'],
         ['30–40', 'YZ ile eleştiri + diyagram + amaç ağacı', 'Ağacı YZ’ye eleştirt; Mermaid koduna çevir ve mermaid.live’da görüntüle; amaç ağacına dönüştür.'],
         ['40–50', 'İhtiyaç analizi', 'Ana sorunun kanıtı: anonim, kişisel veri toplamayan 8 soruluk anket (Google Formlar).']
       ],
       adimlar: [
-        'Herkes ana sorununu tek cümleyle yazar ve kâğıdın (A3) ortasına koyar.',
+        'Örnek ana sorunu (“Okulumuzdaki 7. sınıf öğrencilerinin afet anında doğru davranış bilgisi yetersiz”) kâğıdın (A3) ortasına yazın.',
         'Nedenleri altına (kök), etkileri üstüne (dal) yapıştırır; “neden?” sorusunu en az iki kez sorarak kök nedenlere iner.',
         'Ağacı metin olarak yazıp “Sorun ağacını eleştir” istemine verir; geri bildirimlere göre kartları düzenler.',
         '“Mermaid diyagramı” istemiyle kodu alır → <a href="https://mermaid.live" target="_blank" rel="noopener">mermaid.live</a> → sol panele yapıştırır → PNG/SVG indirir.',
         '“Amaç ağacı” istemiyle dönüştürür ve şablondaki tabloya işler.',
-        '“İhtiyaç analizi anketi” istemiyle anketi hazırlar; Google Formlar’da oluşturup bağlantıyı Fikir Panosu’na ekler (kursta uygulanmaz, projede kullanılacak).'
+        '“İhtiyaç analizi anketi” istemiyle anketi hazırlar; Google Formlar’da oluşturup bağlantıyı Fikir Panosu’na ekler (kursta uygulanmaz; örnek olarak hazırlanır).'
       ],
       istemler: [
         { baslik: 'Sorun ağacını eleştir', arac: 'ChatGPT / Gemini', metin: 'Ana sorunumuz: "[Okulumuzdaki öğrencilerin afet anında doğru davranış bilgisi yetersiz]".\nNedenler: [LİSTE]\nEtkiler: [LİSTE]\nBu sorun ağacını Proje Döngüsü Yönetimi ilkelerine göre eleştir: (1) neden–sonuç mantığı hatalı olanlar, (2) "çözüm yokluğu" biçiminde yazılmış sorunlar, (3) eksik olabilecek kök nedenler, (4) ana sorunun kapsamı çok geniş/dar mı? Önerilerini madde madde yaz; ağacı baştan yazma.' },
@@ -206,7 +206,7 @@ window.KURS.gunler.push({
     {
       id: 'g4s5', modul: 'M9', parca: '2/4', kisa: 'MÇM oluşturma (1/2)',
       baslik: 'Mantıksal Çerçeve Matrisi (MÇM) Oluşturma (1/2): Yapı ve Müdahale Mantığı',
-      ozet: 'MÇM’nin 4×4 yapısı ve dikey/yatay mantığı öğrenilir. Her kursiyer kendi amaç ağacından genel amaç, proje amacı, beklenen sonuçlar ve faaliyetleri türetir; “eğer–o hâlde” testiyle müdahale mantığını sınar.',
+      ozet: 'MÇM’nin 4×4 yapısı ve dikey/yatay mantığı öğrenilir. Önceki derste örnek sorundan kurulan amaç ağacından genel amaç, proje amacı, beklenen sonuçlar ve faaliyetler türetilir; “eğer–o hâlde” testiyle müdahale mantığı sınanır.',
       kazanimlar: [
         'MÇM’nin satır (genel amaç, proje amacı, sonuçlar, faaliyetler) ve sütun (müdahale mantığı, göstergeler, doğrulama kaynakları, varsayımlar) yapısını açıklar.',
         'Amaç ağacından müdahale mantığı sütununu türetir; sonuçları ve faaliyetleri numaralandırır.',
@@ -217,13 +217,13 @@ window.KURS.gunler.push({
       akis: [
         ['0–15', 'MÇM anatomisi', 'Örnek MÇM’yi yansıtın; dikey mantık (faaliyet → sonuç → proje amacı → genel amaç, her düzeyde varsayımlarla), yatay mantık (her düzeyin göstergesi ve doğrulama kaynağı).'],
         ['15–40', 'Müdahale mantığı yazımı', '1 genel amaç, 1 proje amacı, 3 sonuç, her sonuç için 3–4 faaliyet (S1 → F1.1, F1.2…). Sonuçlar “ulaşılmış durum”, faaliyetler eylem fiiliyle.'],
-        ['40–50', '“Eğer–o hâlde” testi', 'Herkes kendi mantığını aşağıdan yukarı okuyarak sınar; YZ ile ikinci kontrol.']
+        ['40–50', '“Eğer–o hâlde” testi', 'Herkes yazdığı müdahale mantığını aşağıdan yukarı okuyarak sınar; YZ ile ikinci kontrol.']
       ],
       adimlar: [
         'Şablondaki örnek MÇM’yi inceleyin; satır ve sütunları birlikte okuyun.',
         'Amaç ağacından: en üstteki olumlu etki → <strong>genel amaç</strong>; merkez → <strong>proje amacı</strong>; ana araç dalları → <strong>sonuçlar</strong>.',
         'Her sonuç için o sonucu üretecek 3–4 faaliyet yazın; F1.1 gibi numaralandırın.',
-        'İsterseniz “Müdahale mantığı taslağı” istemiyle taslak alın; ancak kendi amaç ağacınıza sadık kalın.',
+        'İsterseniz “Müdahale mantığı taslağı” istemiyle taslak alın; ancak amaç ağacına sadık kalın.',
         'Matrisinizi aşağıdan yukarı okuyun: “Eğer F1.1–F1.3 yapılırsa (ve varsayımlar gerçekleşirse), o hâlde S1 elde edilir mi?”',
         '“Eğer–o hâlde denetimi” istemiyle YZ’ye de kontrol ettirin; düzeltmeleri şablona işleyin.'
       ],
@@ -258,7 +258,7 @@ window.KURS.gunler.push({
       materyal: ['Proje Şablonları.xlsx → “3 MÇM”', 'Kötü/iyi gösterge örnekleri'],
       akis: [
         ['0–10', 'Kötü vs iyi gösterge', '“Farkındalık artacak” → “Proje sonunda (Haziran 2027) 7. sınıf öğrencilerinin afet bilgi testi ortalaması 55’ten 75’e yükselmiş olacak.”'],
-        ['10–35', 'MÇM sütunları', 'Herkes göstergeler, doğrulama kaynakları ve varsayımlar sütunlarını kendi doldurur.'],
+        ['10–35', 'MÇM sütunları', 'Önceki derste yazılan müdahale mantığı için göstergeler, doğrulama kaynakları ve varsayımlar sütunları doldurulur.'],
         ['35–45', 'YZ ile denetim', 'SMART denetimi; varsayım algoritması (önemli mi? → gerçekleşme olasılığı? → yüksekse yaz, orta ise izle, düşükse projeyi yeniden tasarla).'],
         ['45–50', 'Galeri yürüyüşü', 'Herkes Fikir Panosu’ndaki en az bir arkadaşının göstergesine yorum yazar.']
       ],
@@ -309,12 +309,12 @@ window.KURS.gunler.push({
         ['45–50', 'Tutarlılık denetimi', 'YZ ile “bütçesiz faaliyet / faaliyetsiz bütçe” kontrolü.']
       ],
       adimlar: [
-        '“4 Faaliyet Planı (Gantt)” sayfasında örnek satırları silip kendi faaliyetlerinizi girin: No | Faaliyet | Sorumlu | Başlangıç ayı (1–12) | Süre (ay).',
+        '“4 Faaliyet Planı (Gantt)” sayfasındaki örnek planı inceleyin; örneğe iki yeni faaliyet ekleyin (ör. veli bilgilendirme toplantısı, yıl sonu sergisi): No | Faaliyet | Sorumlu | Başlangıç ayı (1–12) | Süre (ay).',
         'Ay sütunları otomatik “■” ile dolar ve renklenir. Aynı aya 4’ten fazla faaliyet yığılmışsa yeniden dağıtın.',
         'Bağımlılıkları not sütununa yazın (ör. “F2.1, F1.3 bittikten sonra”); kritik faaliyetlere 1 ay tampon ekleyin.',
-        '“5 Bütçe” sayfasında her kalemi bir faaliyet numarasıyla ilişkilendirin: Kalem | Faaliyet | Kategori | Birim | Miktar | Birim fiyat. Toplam sütunu formülle hesaplanır.',
+        'Eklediğiniz faaliyetler için “5 Bütçe” sayfasına kalem ekleyin ve her kalemi bir faaliyet numarasıyla ilişkilendirin: Kalem | Faaliyet | Kategori | Birim | Miktar | Birim fiyat. Toplam sütunu formülle hesaplanır.',
         'Birim fiyatları YZ’den <strong>almayın</strong>; piyasa araştırması, resmî birim maliyet tabloları veya teklifler kullanın.',
-        'Dolaylı maliyet oranını (B2 hücresi) seçtiğiniz programın rehberine göre ayarlayın.',
+        'Dolaylı maliyet oranını (B2 hücresi) önceki derste incelediğiniz programın rehberine göre ayarlayın.',
         'Plan ve bütçe tablolarını kopyalayıp “Tutarlılık denetimi” istemine verin; bulunan sorunları düzeltin.'
       ],
       istemler: [
@@ -322,7 +322,7 @@ window.KURS.gunler.push({
         { baslik: 'Bütçe kalemleri önerisi', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki faaliyetler için gerekebilecek bütçe kalemlerini kategori (personel, seyahat, ekipman, sarf, hizmet alımı, görünürlük, diğer) ve birim (adet, kişi, gün, ay) olarak listele. Birim fiyat ve tutar YAZMA; yalnızca kalem, birim ve tahmini miktar öner.\n[FAALİYETLER]' },
         { baslik: 'Tutarlılık denetimi', arac: 'ChatGPT / Gemini', metin: 'Faaliyet planımız ve bütçe tablomuz aşağıda. Tutarlılık denetimi yap: (1) bütçesi olmayan faaliyet, (2) hiçbir faaliyetle ilişkili olmayan bütçe kalemi, (3) gerçekçi olmayan miktar/süre, (4) unutulmuş olabilecek maliyet türü (ulaşım, sarf, görünürlük, bakım). Birim fiyat önermeden yalnızca sorunları tablo hâlinde listele.\n[FAALİYET PLANI]\n[BÜTÇE]' }
       ],
-      urun: 'Kişisel Gantt şeması ve faaliyet bazlı, formüllü bütçesi (Proje Şablonları.xlsx).',
+      urun: 'Örnek projenin genişletilmiş Gantt şeması ve faaliyet bazlı, formüllü bütçesi (Proje Şablonları.xlsx).',
       notlar: [
         'Gantt şablonunda formül: bir ay sütunu, başlangıç ayı ile başlangıç + süre − 1 arasındaysa “■” yazar; koşullu biçimlendirme hücreyi renklendirir. Google E-Tablolar’da da çalışır.',
         'Bütçe şablonunda toplam = miktar × birim fiyat; kategori ara toplamları ETOPLA (SUMIF) ile; dolaylı maliyet = doğrudan maliyet × oran. Birçok AB hibesinde dolaylı maliyet doğrudan uygun maliyetlerin %7’si ile sınırlıdır; Erasmus+ gibi programlar ise birim maliyet veya götürü (lump sum) bütçe kullanır. <strong>Her zaman seçilen programın rehberine bakın.</strong>',
@@ -341,7 +341,7 @@ window.KURS.gunler.push({
     {
       id: 'g4s8', modul: 'M10', parca: '1/3', kisa: 'Ekip yönetimi, iletişim ve görünürlük',
       baslik: 'Proje Ekip Yönetimi, İletişim ve Görünürlük',
-      ozet: 'Ekip gelişim aşamaları (Tuckman) ve liderin rolü işlenir; her kursiyer kendi okul projesi için RACI matrisiyle sorumlulukları netleştirir. İç ve dış iletişim, görünürlük kuralları ve sosyal medya içerik takvimi planlanır.',
+      ozet: 'Ekip gelişim aşamaları (Tuckman) ve liderin rolü bir vaka üzerinden işlenir; örnek projenin RACI matrisi incelenip tamamlanır. İç ve dış iletişim, görünürlük kuralları ve sosyal medya içerik takvimi örnek proje için planlanır.',
       kazanimlar: [
         'Ekip gelişim aşamalarını (Tuckman: oluşma, çatışma, normlaşma, işlevsellik, dağılma) ve her aşamada liderin rolünü açıklar.',
         'RACI matrisiyle görev ve sorumlulukları netleştirir.',
@@ -352,32 +352,32 @@ window.KURS.gunler.push({
       materyal: ['Proje Şablonları.xlsx → “7 RACI” ve “9 İletişim-Görünürlük”', 'Fon kuruluşunun görünürlük rehberi (ör. Erasmus+ logo ve ibare kuralları)'],
       akis: [
         ['0–10', 'Ekip dinamiği', 'Tuckman’ın 5 aşaması; vaka: “Koordinatör her işi kendisi yapıyor, ekip pasifleşti.” Ne yapılmalı?'],
-        ['10–25', 'Roller ve RACI', 'Herkes kendi okul projesindeki rolleri okulundaki kişilere unvanla dağıtır (koordinatör, bütçe, iletişim, izleme-değerlendirme, içerik/YZ), sonra 6–8 ana faaliyet için RACI matrisini doldurur; her faaliyette tek “A”.'],
+        ['10–25', 'Roller ve RACI', '“Sıfır Atık Okulum” örneğinin rolleri (koordinatör, bütçe, iletişim, izleme-değerlendirme, içerik/YZ, okul müdürü) ve RACI sayfası incelenir; hatalı satır düzeltilir, eksik faaliyetler eklenir; her faaliyette tek “A”.'],
         ['25–42', 'İletişim ve görünürlük', 'İç iletişim (toplantı ritmi, kanal, karar kaydı) ve dış iletişim (veli, paydaş, basın, sosyal medya). YZ ile 12 aylık plan + açılış duyurusu.'],
-        ['42–50', 'Gün kapanışı', 'Proje dosyası kontrolü: paydaş, sorun/amaç ağacı, MÇM, Gantt, bütçe, RACI, iletişim planı tamam mı?']
+        ['42–50', 'Gün kapanışı', 'Günün araçları tek tabloda: paydaş analizi, sorun/amaç ağacı, MÇM, Gantt, bütçe, RACI, iletişim planı. Hangisi hangi soruya cevap veriyor?']
       ],
       adimlar: [
         'Vakayı tartışın: koordinatör hangi Tuckman aşamasında nasıl davranmalıydı?',
-        'Kendi okul projenizde rolleri okulunuzdaki kişilere unvanla dağıtın (isim yazmadan): koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik/YZ sorumlusu.',
-        '“7 RACI” sayfasına faaliyetleri ve ekip üyelerini yazın; her hücreye R, A, C veya I girin.',
+        'Örnek projenin “7 RACI” sayfasını inceleyin: roller unvanla (isimsiz) yazılmıştır: koordinatör, bütçe sorumlusu, iletişim sorumlusu, izleme-değerlendirme sorumlusu, içerik/YZ sorumlusu, okul müdürü.',
+        'Önceki derste eklediğiniz iki faaliyeti “7 RACI” sayfasına ekleyin; her hücreye R, A, C veya I girin.',
         'Kontrol: Her satırda tam bir “A” var mı? Bir kişide çok fazla “R” birikmiş mi?',
         '“İletişim ve görünürlük planı” istemiyle taslak alın; “9 İletişim-Görünürlük” sayfasına uyarlayarak aktarın.',
         'Fon kuruluşunun görünürlük kurallarını okuyun (logo, ibare, yayın sorumluluk reddi) ve plana ekleyin.',
-        '“Açılış duyurusu” istemiyle web haberi ve sosyal medya metni üretin; Canva’da görselini 1. günün afiş görselinden uyarlayın.'
+        '“Açılış duyurusu” istemiyle örnek proje için web haberi ve sosyal medya metni üretin; Canva’da görselini hazırlayın.'
       ],
       istemler: [
-        { baslik: 'RACI matrisi', arac: 'ChatGPT / Gemini', metin: 'Projemizin ana faaliyetleri ve ekip rolleri aşağıda. Bir RACI matrisi oluştur (R: Sorumlu/yapan, A: Hesap veren/onaylayan, C: Danışılan, I: Bilgilendirilen). Her faaliyette yalnızca bir "A" olsun. İş yükü dengesizliği varsa uyar.\nFaaliyetler: [LİSTE]\nRoller: [ROLLER]' },
-        { baslik: 'İletişim ve görünürlük planı', arac: 'ChatGPT / Gemini', metin: 'Projemiz için [12] aylık iletişim ve görünürlük planı hazırla. Tablo: Hedef kitle | Ana mesaj | Kanal | Sıklık/zaman | Sorumlu rol | Başarı göstergesi. İç iletişim (ekip toplantıları, karar kaydı) ve dış iletişim (veliler, paydaşlar, yerel basın, sosyal medya) ayrı bölümler olsun. Öğrenci fotoğrafı/videosu paylaşımı için veli izni ve KVKK notunu, fon kuruluşunun görünürlük kurallarına uyma notunu ekle.\nProje özeti: [ÖZET]' },
-        { baslik: 'Açılış duyurusu', arac: 'ChatGPT / Gemini', metin: 'Projemizin açılışı için (1) okul web sitesi haberi (en fazla 120 kelime) ve (2) sosyal medya gönderisi (en fazla 40 kelime + 5 hashtag) yaz. Fon kuruluşu adı için [FON KURULUŞU] yer tutucusu kullan; öğrenci adı ve kişisel bilgi kullanma.\nProje özeti: [ÖZET]' },
-        { baslik: 'Ekip çatışması', arac: 'ChatGPT / Gemini', metin: 'Proje ekibimizde iki öğretmen faaliyet önceliği konusunda anlaşamıyor ve toplantılar gerginleşiyor. Tuckman modeline göre ekibin hangi aşamada olduğunu açıkla ve koordinatör için 5 somut, uygulanabilir adım öner (toplantı kuralları, karar alma yöntemi, rol netliği dahil).' }
+        { baslik: 'RACI matrisi', arac: 'ChatGPT / Gemini', metin: 'Örnek projenin (Sıfır Atık Okulum) ana faaliyetleri ve rolleri aşağıda. Bir RACI matrisi oluştur (R: Sorumlu/yapan, A: Hesap veren/onaylayan, C: Danışılan, I: Bilgilendirilen). Her faaliyette yalnızca bir "A" olsun. İş yükü dengesizliği varsa uyar.\nFaaliyetler: [LİSTE]\nRoller: [ROLLER]' },
+        { baslik: 'İletişim ve görünürlük planı', arac: 'ChatGPT / Gemini', metin: 'Örnek proje "Sıfır Atık Okulum: YZ Destekli Geri Dönüşüm Farkındalığı" (kurgusal örnek; bir ortaokulda 7. sınıf öğrencileriyle 12 ay) için 12 aylık iletişim ve görünürlük planı hazırla. Tablo: Hedef kitle | Ana mesaj | Kanal | Sıklık/zaman | Sorumlu rol | Başarı göstergesi. İç iletişim (ekip toplantıları, karar kaydı) ve dış iletişim (veliler, paydaşlar, yerel basın, sosyal medya) ayrı bölümler olsun. Öğrenci fotoğrafı/videosu paylaşımı için veli izni ve KVKK notunu, fon kuruluşunun görünürlük kurallarına uyma notunu ekle.\n' },
+        { baslik: 'Açılış duyurusu', arac: 'ChatGPT / Gemini', metin: 'Örnek proje "Sıfır Atık Okulum: YZ Destekli Geri Dönüşüm Farkındalığı" (kurgusal örnek; bir ortaokulda 7. sınıf öğrencileriyle 12 ay) açılışı için (1) okul web sitesi haberi (en fazla 120 kelime) ve (2) sosyal medya gönderisi (en fazla 40 kelime + 5 hashtag) yaz. Fon kuruluşu adı için [FON KURULUŞU] yer tutucusu kullan; öğrenci adı ve kişisel bilgi kullanma.' },
+        { baslik: 'Ekip çatışması', arac: 'ChatGPT / Gemini', metin: 'Bir okul proje ekibinde iki öğretmen faaliyet önceliği konusunda anlaşamıyor ve toplantılar gerginleşiyor. Tuckman modeline göre ekibin hangi aşamada olduğunu açıkla ve koordinatör için 5 somut, uygulanabilir adım öner (toplantı kuralları, karar alma yöntemi, rol netliği dahil).' }
       ],
-      urun: 'RACI matrisi ve 12 aylık iletişim-görünürlük planı; açılış duyurusu metni ve görseli.',
+      urun: 'Örnek projenin tamamlanmış RACI matrisi ve 12 aylık iletişim-görünürlük planı; açılış duyurusu metni ve görseli.',
       notlar: [
         '<strong>Tuckman:</strong> Oluşma (forming), Çatışma (storming), Normlaşma (norming), İşlevsellik/performans (performing) ve 1977’de eklenen Dağılma (adjourning). Lider oluşmada yönlendirir, çatışmada arabuluculuk yapar, normlaşmada yetki devreder, işlevsellikte destekler.',
         '<strong>RACI:</strong> Responsible (yapan/sorumlu), Accountable (hesap veren/onaylayan – her faaliyette tek kişi), Consulted (danışılan), Informed (bilgilendirilen).',
         '<strong>Görünürlük:</strong> Erasmus+ projelerinde AB amblemi ve “Avrupa Birliği tarafından finanse edilmektedir / Co-funded by the European Union” ifadesi kullanılır; TÜBİTAK ve kalkınma ajanslarının kendi görünürlük rehberleri vardır. Güncel kuralları ilgili kurumun sitesinden alın.',
         'Öğrenci görüntüsü paylaşımı: veli açık rızası, okul yönetimi onayı ve MEB’in sosyal medya/iletişim düzenlemeleri.',
-        'Gün sonu: Proje dosyasının eksiklerini Fikir Panosu’na yazdırın; yarın ilk iki derste risk ve izleme-değerlendirme ile dosya tamamlanacak.'
+        'Gün sonu: Günün araçlarından okulunda ilk hangisini kullanacağını herkes Fikir Panosu’na bir cümleyle yazar.'
       ],
       sorular: [
         ['Tuckman modelinde ekip içi çatışmaların yoğunlaştığı aşama hangisidir?', 'Çatışma (storming).'],
