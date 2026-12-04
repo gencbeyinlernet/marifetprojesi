@@ -143,7 +143,21 @@ Object.assign(window.KURS.konusma, {
       'Hatırlatma: “28 öğrencim var” yazabilirsiniz; öğrencinin adını yazamazsınız.'
     ],
     [
-      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Fikir Panosu; hangisini kullanırsanız. Başlık, istem türü, istem ve araç bilgisini yazın.',
+      'Bir oylama daha: Sizce yapay zekâya “kendi çıktını kontrol et ve gerekirse düzelt” dersek çıktı iyileşir mi?',
+      'Sonuçlara bakalım. Açık ve ölçülebilir bir ölçüt verirsek çoğu zaman iyileşir; ölçüt yoksa düzeltme yüzeysel kalabilir. Çünkü yapay zekâ kendi hatasını her zaman göremez.',
+      'Şimdiye kadar tek istem yazdık: bir kez soruyoruz, bir kez cevap geliyor, kontrol bize kalıyor. Döngüde ise yapay zekâ üretir, çıktısını kontrol eder, gerekirse düzeltir ve ölçüt sağlanana kadar tekrarlar. Bu iş akışını tasarlamaya döngü mühendisliği, İngilizcesiyle loop engineering diyoruz.',
+      'Bir döngünün beş parçası var: hedef, üret, kontrol ölçütü, düzelt ve durma koşulu. En çok unutulan son ikisi. Durma koşulu yazmazsak döngü ya hiç bitmez ya da ilk turda “oldu” der.',
+      'Katmanları düşünelim: İstem tek talimat. Bağlam, modelin bilmesi gerekenler. Çalışma ortamı, yapay zekânın kullanabildiği araçlar, dosyalar ve testler. Döngü de hepsini hedef ve ölçütle tekrar tekrar çalıştırmak.',
+      'Örneklere bakalım. Kodlama ajanı kodu yazar, testleri çalıştırır, hatayı düzeltir ve testler geçince durur. Ölçme sorusunda yapay zekâ soruyu kendisi çözer, cevap anahtarıyla karşılaştırır. Yazma geri bildiriminde öğrenci taslağını rubriğe göre düzeltir; notu yine öğretmen verir.',
+      'Bilimsel yöntem de bir döngü: deney öner, çalıştır, sonucu incele, yeniden dene. Aralık 2026’da duyurulan Discovery Loop girişimi bu keşif döngüsünü yapay zekâyla otomatikleştirmeyi hedefliyor; Jeff Dean ve eski Google araştırmacıları kurdu, 1,2 milyar dolar yatırım aldı. Ama ürün henüz açıklanmadı; rakamları temkinle okuyalım.',
+      'En önemli kural: “Bitti” kararını yapay zekâya bırakmıyoruz. Tur sınırı koyuyoruz, son onayı öğretmen veriyor; öğrenci notu ya da kişisel verisi döngüye girmiyor.',
+      '▸ “Döngü 1: Kendini düzelten soru” istemini ekranda canlı çalıştırın; tur tablosunu birlikte okuyun.',
+      'Şimdi siz deneyin: Kendini düzelten soru istemini çalıştırın ve tur tablosuna bakın. Hangi soru neden düzeltildi? Puanlara güvenmeyin, cevap anahtarını kendiniz kontrol edin.',
+      'Yazar ve eleştirmen isteminde yapay zekâ iki rol üstleniyor. Ölçütleri siz yazdığınız için kontrolü de siz yapabiliyorsunuz.',
+      'Son olarak döngü tasarım kartını branşınızda tekrar eden bir işe uyarlayın: Hedef ne, ölçüt ne, durma koşulu ne, insan onayı nerede?'
+    ],
+    [
+      'En iyi üç istemini kaydetmeyen kalmasın. Google Dokümanlar, Keep veya Fikir Panosu; hangisini kullanırsanız. Başlık, istem türü, istem ve araç bilgisini yazın. Döngü tasarım kartınızı da ekleyin.',
       'Kaydetmeden önce meta-istemle isteminizi yapay zekâya değerlendirtin. Bu kütüphane, ilinizde vereceğiniz eğitimde en çok işinize yarayacak şey olacak. Öğleden sonra görsellerle devam ediyoruz.'
     ]
   ],

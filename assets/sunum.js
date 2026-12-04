@@ -123,6 +123,18 @@
         sl.push(Object.assign(etkSlayti(e), { plan: pl }, ortak));
       });
     }
+    // Hazır istem slaytları; istemin `a` alanı varsa o aşamada, yoksa uygulama aşamasında gösterilir
+    function istemEkle(i, pl) {
+      var ist = istemler(s).filter(function (p) { return p.a == null ? i === uyg : Math.min(p.a, asamalar.length - 1) === i; });
+      ist.forEach(function (p, j) {
+        var kod = !!(p.kod || p.dosya);
+        sl.push(Object.assign({ tur: kod ? 'kod' : 'istem', etiket: (kod ? 'KOD / DOSYA' : 'HAZIR İSTEM') + (ist.length > 1 ? ' · ' + (j + 1) + '/' + ist.length : ''), baslik: p.baslik,
+          arac: p.arac || '', metin: p.metin, dosya: p.dosya || '', plan: pl,
+          amac: kod ? 'Kodu katılımcı sayfasından alıp çalıştırmak; tahtadan yazmamak.' : 'Hazır istemi kendi branşına uyarlayıp ' + (p.arac ? p.arac + ' ile ' : '') + 'çalıştırmak.',
+          not: [kod ? 'Kodu tahtadan yazmayın; katılımcı sayfanızdan Kopyala ya da İndir ile alın.' : 'Bu istemi katılımcı sayfanızdan kopyalayın; köşeli parantezleri kendi branşınıza göre doldurup çalıştırın.']
+            .concat(p.not ? ['▸ ' + duz(p.not)] : [kod ? '▸ Kodun tamamını katılımcı sayfasından kopyalatın veya indirtin.' : '▸ İstemi yüksek sesle okuyun; köşeli parantezleri birlikte doldurun.']) }, ortak));
+      });
+    }
     asamalar.forEach(function (x, i) {
       var buUyg = i === uyg, ia = sl.length, dk = x.b - x.a, cip = 'Bölüm ' + (i + 1) + '/' + asamalar.length + ' · ' + x.ad + ' · ' + dk + ' dk';
       sl.push(Object.assign({ tur: 'asama', etiket: 'AŞAMA ' + (i + 1) + ' / ' + asamalar.length + ' · ' + x.a + '–' + x.b + '. DAKİKA', baslik: x.ad, no: i + 1, metin: x.metin,
@@ -134,7 +146,7 @@
         sl.push(Object.assign({ tur: 'icerik', etiket: c.e || 'KONU', baslik: c.b, m: c.m || null, k: c.k || null, t: c.t || null, n: c.n || '', g: c.g || null, plan: plan(x.a, x.b),
           amac: '“' + c.b + '” konusunu tahtadaki ' + (c.t ? 'tablo' : 'maddeler') + ' üzerinden anlatmak.', mesaj: ana ? kisalt(ana, 150) : '', not: [] }, ortak));
       });
-      if (!buUyg) etkEkle(i, 'son', plan(x.a, x.b));
+      if (!buUyg) { istemEkle(i, plan(x.a, x.b)); etkEkle(i, 'son', plan(x.a, x.b)); }
       else {
         var pl = plan(x.a, x.b), dosyalar = dersDosyalari(s), araclar = dersAraclari(s);
         if (araclar.length || dosyalar.length) sl.push(Object.assign({ tur: 'araclar', etiket: 'ARAÇLAR VE DOSYALAR', baslik: 'Bu derste kullanacaklarımız', araclar: araclar,
@@ -151,15 +163,7 @@
         }
         if (ekMetin(s)) sl.push(Object.assign({ tur: 'materyal', etiket: 'MATERYAL', baslik: 'Çalışma metni', html: ekMetin(s), plan: pl, amac: 'Uygulamada kullanılacak çalışma metnini birlikte okumak.',
           not: ['Metni katılımcı sayfanızdan da okuyabilirsiniz.', '▸ Önemli yerleri birlikte okuyun; soruları uygulamaya bağlayın.'] }, ortak));
-        var ist = istemler(s);
-        ist.forEach(function (p, j) {
-          var kod = !!(p.kod || p.dosya);
-          sl.push(Object.assign({ tur: kod ? 'kod' : 'istem', etiket: (kod ? 'KOD / DOSYA' : 'HAZIR İSTEM') + (ist.length > 1 ? ' · ' + (j + 1) + '/' + ist.length : ''), baslik: p.baslik,
-            arac: p.arac || '', metin: p.metin, dosya: p.dosya || '', plan: pl,
-            amac: kod ? 'Kodu katılımcı sayfasından alıp çalıştırmak; tahtadan yazmamak.' : 'Hazır istemi kendi branşına uyarlayıp ' + (p.arac ? p.arac + ' ile ' : '') + 'çalıştırmak.',
-            not: [kod ? 'Kodu tahtadan yazmayın; katılımcı sayfanızdan Kopyala ya da İndir ile alın.' : 'Bu istemi katılımcı sayfanızdan kopyalayın; köşeli parantezleri kendi branşınıza göre doldurup çalıştırın.']
-              .concat(p.not ? ['▸ ' + duz(p.not)] : [kod ? '▸ Kodun tamamını katılımcı sayfasından kopyalatın veya indirtin.' : '▸ İstemi yüksek sesle okuyun; köşeli parantezleri birlikte doldurun.']) }, ortak));
-        });
+        istemEkle(i, pl);
         etkEkle(i, 'son', pl);
       }
       // Bu aşamanın slaytları: kılavuz çipi, tahtadaki "bu bölümde" listesi ve konuşma metninin dağıtımı

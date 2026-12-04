@@ -23,7 +23,8 @@ window.KURS.etkinlik = {
   ],
   g1s4: [
     { a: 0, tur: 'oylama', soru: 'Sizce YZ’den aldığınız cevabın kalitesini en çok ne belirler?', sec: ['Kullandığım YZ aracı', 'İstemi yazarken dili ne kadar açık ve ayrıntılı kullandığım', 'İstemi İngilizce yazmam', 'Ücretli sürüm kullanmam'], ipucu: 'Araç farkı vardır; ama aynı araçta bile zayıf ve güçlü istem arasındaki fark çok büyüktür. Az sonra canlı göreceğiz.' },
-    { a: 3, tur: 'pano', soru: 'En iyi isteminiz (tür + istem)' }
+    { a: 3, tur: 'oylama', soru: 'Sizce YZ’ye “kendi çıktını kontrol et ve gerekirse düzelt” dediğimizde çıktı iyileşir mi?', sec: ['Evet, her zaman iyileşir', 'Çoğu zaman; ama açık bir ölçüt verirsek', 'Hayır, aynı hataları tekrarlar', 'Emin değilim'], ipucu: 'Açık, ölçülebilir bir ölçüt ya da dış bir kontrol (cevap anahtarı, test, rubrik, öğretmen) varsa çoğu zaman iyileşir. Ölçüt yoksa düzeltme yüzeysel kalabilir; YZ kendi hatasını her zaman göremez.' },
+    { a: 4, tur: 'pano', soru: 'En iyi isteminiz (tür + istem)' }
   ],
   g1s5: [
     { a: 3, tur: 'pano', soru: 'Afişiniz: bağlantısı ve bir güçlü yönü' }

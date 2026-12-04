@@ -161,20 +161,22 @@ window.KURS.gunler.push({
     {
       id: 'g1s4', modul: 'M2', parca: '3/3', kisa: 'Prompt mühendisliği',
       baslik: 'Prompt Mühendisliği',
-      ozet: 'Dil becerisinin istem kalitesine etkisi tartışılır; zayıf ve güçlü istem canlı karşılaştırılır. 5S modeli (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) ve sekiz istem türü (sıfır örnek, rol, bağlam, çıktı formatı, örnekli, zincirleme düşünme, negatif, tersine) “deyimler” örneğiyle uygulanır; herkes kişisel istem kütüphanesini başlatır.',
+      ozet: 'Dil becerisinin istem kalitesine etkisi tartışılır; zayıf ve güçlü istem canlı karşılaştırılır. 5S modeli (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) ve sekiz istem türü (sıfır örnek, rol, bağlam, çıktı formatı, örnekli, zincirleme düşünme, negatif, tersine) “deyimler” örneğiyle uygulanır. Ardından tek istemden döngüye (loop) geçilir: YZ’nin üretip ölçüte göre kontrol ettiği, düzelttiği ve durma koşuluna kadar tekrarladığı iş akışı; kodlama, ölçme, yazma ve bilimsel keşif (Discovery Loop) örnekleriyle işlenir. Herkes kişisel istem kütüphanesini başlatır.',
       kazanimlar: [
         '5S modelinin beş adımını bir öğretim görevine uygular.',
         'İsteminde rol, ton, kısıtlama ve çıktı formatı ögelerini bilinçli kullanır.',
         'Sıfır örnek, rol, bağlam, çıktı formatı, örnekli (few-shot), zincirleme düşünme (adım adım), negatif ve tersine (YZ’ye soru sordurma) istem türlerini uygular.',
+        'Bir görevi hedef, kontrol ölçütü ve durma koşulu olan bir YZ döngüsü (loop) olarak tasarlar; son onayı insanda tutar.',
         'Zayıf bir istemi iyileştirir ve kişisel istem kütüphanesine kaydeder.'
       ],
       araclar: ['chatgpt', 'gemini', 'copilot'],
-      materyal: ['5S kartı (projeksiyonda kalsın)', '8 istem türü tablosu (slaytta)', 'Deyim örnekleri: etekleri zil çalmak, göz kulak olmak, kulak asmamak, ağzı kulaklarına varmak'],
+      materyal: ['5S kartı (projeksiyonda kalsın)', '8 istem türü tablosu (slaytta)', 'Deyim örnekleri: etekleri zil çalmak, göz kulak olmak, kulak asmamak, ağzı kulaklarına varmak', 'Döngü görselleri ve döngü tasarım kartı (slaytta)'],
       akis: [
-        ['0–8', 'Dil ve istem', 'Görüş oylaması: Cevabın kalitesini en çok ne belirler? Dil becerisi ile istem kalitesi ilişkisi; “Fotosentez hakkında bir şey yaz” ile 5S istemi yan yana çalıştırılır.'],
-        ['8–16', '5S ve 8 istem türü', '5S modeli; sekiz istem türü: sıfır örnek, rol, bağlam, çıktı formatı, örnekli (few-shot), zincirleme düşünme, negatif, tersine.'],
-        ['16–42', 'İstem türleri atölyesi', 'Herkes “deyimler” örneğiyle sekiz istem türünü sırayla kendisi çalıştırır, çıktıları karşılaştırır ve en az bir çıktıyı geri bildirimle iyileştirir.'],
-        ['42–50', 'İstem kütüphanesi', 'En iyi 3–5 istem kaydedilir: Başlık · Tür · İstem · Araç · Not; meta-istemle kontrol.']
+        ['0–7', 'Dil ve istem', 'Görüş oylaması: Cevabın kalitesini en çok ne belirler? Dil becerisi ile istem kalitesi ilişkisi; “Fotosentez hakkında bir şey yaz” ile 5S istemi yan yana çalıştırılır.'],
+        ['7–14', '5S ve 8 istem türü', '5S modeli; sekiz istem türü: sıfır örnek, rol, bağlam, çıktı formatı, örnekli (few-shot), zincirleme düşünme, negatif, tersine.'],
+        ['14–32', 'İstem türleri atölyesi', 'Herkes “deyimler” örneğiyle sekiz istem türünü sırayla kendisi çalıştırır, çıktıları karşılaştırır ve en az bir çıktıyı geri bildirimle iyileştirir.'],
+        ['32–44', 'Döngü (loop): istemden iş akışına', 'Görüş oylaması; tek istem ile döngü farkı, döngünün beş parçası (hedef, üret, kontrol ölçütü, düzelt, durma koşulu); kodlama, ölçme, yazma ve bilimsel keşif (Discovery Loop) örnekleri; “Kendini düzelten soru” döngüsü çalıştırılır.'],
+        ['44–50', 'İstem kütüphanesi', 'En iyi 3–5 istem ve döngü tasarım kartı kaydedilir: Başlık · Tür · İstem · Araç · Not; meta-istemle kontrol.']
       ],
       adimlar: [
         '“Zayıf istem” ile “5S ders planı” istemini aynı araçta çalıştırın; iki çıktının farkını not edin.',
@@ -200,9 +202,12 @@ window.KURS.gunler.push({
         { baslik: '7. Negatif istem', arac: 'ChatGPT / Gemini', metin: '"[Kulak asmamak]" deyimini [2. sınıf] öğrencisine açıkla.\nKurallar:\n- Sözlük tanımı verme.\n- "Mecaz" kelimesini kullanma.\n- 60 kelimeyi geçme.\n- Azar, ceza gibi olumsuz örnekler kullanma.', not: 'Ne istemediğinizi açıkça yazmak çıktıyı daraltır. Her kurala uyulmuş mu, tek tek kontrol edin.' },
         { baslik: '8. Tersine (reverse)', arac: 'ChatGPT / Gemini', metin: 'Öğrencilerim için deyimlerle ilgili bir sınıf etkinliği hazırlamak istiyorum. Etkinliği hemen yazma. Önce iyi bir etkinlik için ihtiyaç duyduğun bilgileri bana tek tek sor (sınıf düzeyi, süre, amaç, materyal…). Bütün cevaplarımı aldıktan sonra etkinliği yaz.', not: 'Diğer kullanım: Beğendiğiniz bir çıktıyı verip “Bu metni üretmek için nasıl bir istem yazılmalı?” diye sorun; çıkan istemi kütüphanenize ekleyin.' },
         { baslik: 'Geri bildirimle yineleme', arac: 'Aynı sohbette', metin: 'Etkinlik bölümü çok öğretmen merkezli oldu. Öğrencilerin 4’erli gruplarla çalıştığı, keşfe dayalı bir etkinlikle değiştir. Türkçeyi yeni öğrenen öğrenciler için görsel destek öner. Diğer bölümleri değiştirme.' },
-        { baslik: 'Meta-istem: istemimi değerlendir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki istemimi 5S modeline göre (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) değerlendir. Hangi ögeler eksik veya zayıf? Ardından iyileştirilmiş bir sürüm yaz.\nİstemim: "[İSTEMİNİZİ BURAYA YAPIŞTIRIN]"' }
+        { baslik: 'Meta-istem: istemimi değerlendir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki istemimi 5S modeline göre (Sahneyi kur, Spesifik ol, Sade dil, Sonucu yapılandır, Sürekli geri bildirim) değerlendir. Hangi ögeler eksik veya zayıf? Ardından iyileştirilmiş bir sürüm yaz.\nİstemim: "[İSTEMİNİZİ BURAYA YAPIŞTIRIN]"' },
+        { a: 3, baslik: 'Döngü 1: Kendini düzelten soru', arac: 'ChatGPT / Gemini', metin: 'Görev: [6. sınıf] öğrencileri için "[deyimler]" konusunda [3] çoktan seçmeli soru yaz.\nBu görevi bir döngü olarak yürüt:\n1) ÜRET: Soruları yaz.\n2) KONTROL ET: Her soruyu şu ölçütlere göre 1–4 puanla: (a) tek doğru cevap var, (b) çeldiriciler mantıklı ama yanlış, (c) dil sınıf düzeyine uygun.\n3) DÜZELT: Herhangi bir ölçütten 4 almayan soruyu gerekçesiyle yeniden yaz.\n4) TEKRAR ET: Bütün sorular her ölçütten 4 alana kadar ya da en fazla 3 tur devam et.\nHer turu tabloda göster: Tur | Soru | Puanlar | Ne değişti? En sonda soruların son hâlini ve cevap anahtarını ver.', not: 'Tabloda “Ne değişti?” sütunu boş kalıyorsa döngü gerçekten düzeltme yapmıyor demektir; ölçütleri daha somut yazın.' },
+        { a: 3, baslik: 'Döngü 2: Yazar ve eleştirmen', arac: 'ChatGPT / Gemini', metin: 'İki rol üstlen: YAZAR ve ELEŞTİRMEN.\nYAZAR: "[Kulak asmamak]" deyimini [4. sınıf] öğrencisine 80 kelimeyi geçmeden, günlük hayattan bir örnekle açıkla.\nELEŞTİRMEN: Metni şu ölçütlere göre "geçti / kaldı" diye değerlendir: anlam doğru mu, örnek yaşa uygun mu, 80 kelime sınırına uyulmuş mu, deyimin mecaz anlamı açık mı?\n"Kaldı" alan her ölçüt için YAZAR metni düzeltsin. Bütün ölçütler "geçti" olunca ya da en fazla 3 turda dur. Her turda eleştirmenin notlarını göster.', not: 'Eleştirmenin “geçti” dediği kelime sınırını kendiniz sayın; deyimin anlamını TDK Güncel Türkçe Sözlük’ten doğrulayın.' },
+        { a: 3, baslik: 'Döngü tasarım kartı', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki görevi bir YZ döngüsü olarak tasarlamama yardım et: "[Haftalık tekrar testi sorularını hazırlamak]".\nŞu tabloyu doldur: Hedef | Her turda YZ ne yapar? | Kontrol ölçütü (ölçülebilir) | Durma koşulu | İnsan onayı nerede? | Riskler\nKurallar: Öğrenci kişisel verisi kullanma. Not verme ve karar verme işini YZ’ye bırakma. En fazla 3 tur öner.', not: 'Köşeli parantezdeki görevi değiştirin: ödev geri bildirimi, yazılı sorusu hazırlama, ders planı kontrolü gibi.' }
       ],
-      urun: 'Kişisel <strong>istem kütüphanesi</strong> (en az 5 istem; başlık, tür, araç, not ile) ve “deyimler” örneğinde sekiz istem türünün çıktıları.',
+      urun: 'Kişisel <strong>istem kütüphanesi</strong> (en az 5 istem; başlık, tür, araç, not ile), “deyimler” örneğinde sekiz istem türünün çıktıları ve bir <strong>döngü tasarım kartı</strong>.',
       notlar: [
         '5S modeli, eğitim alanında yaygın kullanılan “5S Framework”ün (Set the scene, Be specific, Simplify language, Structure output, Share feedback) Türkçe uyarlamasıdır. Kursun resmî kazanımındaki “rol, ton, kısıtlama, çıktı formatı” ögeleri 5S içinde yer alır: rol → Sahne, kısıtlama → Spesifik, ton → Sade dil, format → Sonuç.',
         'İyi istem tek seferde yazılmaz; asıl beceri yinelemedir. Kursiyerlere “ilk çıktı taslaktır” cümlesini ezberletin.',
@@ -211,13 +216,17 @@ window.KURS.gunler.push({
         'Yaygın hata: “Bana harika bir plan yaz” gibi değer sözcükleri. Bunun yerine ölçülebilir ölçüt verin (süre, kelime sayısı, başlıklar).',
         'Sekiz istem türü, kazanımdaki “rol, ton, kısıtlama, çıktı formatı” ögelerini ve ileri teknikleri (örnekli, adım adım, ters istem) kapsar. Gerçek kullanımda türler birleştirilir.',
         'Deyimlerin anlamları: etekleri zil çalmak (çok sevinmek), göz kulak olmak (korumak, gözetmek), kulak asmamak (önemsememek), ağzı kulaklarına varmak (çok sevinmek). Çıktılardaki anlamları TDK Güncel Türkçe Sözlük’ten kontrol edin.',
-        'Dil ve YZ slaytının kaynakları: Zhao, D. (2025). Education and Information Technologies, 30, 8055–8086 · Moorhouse, B. L. ve Wong, K. M. (2025). Generative Artificial Intelligence and Language Teaching, Cambridge Elements · UNESCO, Artificial intelligence in education · meb.gov.tr, DİLİM tanıtım haberi (16.06.2026).'
+        'Dil ve YZ slaytının kaynakları: Zhao, D. (2025). Education and Information Technologies, 30, 8055–8086 · Moorhouse, B. L. ve Wong, K. M. (2025). Generative Artificial Intelligence and Language Teaching, Cambridge Elements · UNESCO, Artificial intelligence in education · meb.gov.tr, DİLİM tanıtım haberi (16.06.2026).',
+        'Döngü (loop) ve döngü mühendisliği: YZ’nin tek seferlik komut yerine üret → kontrol et → düzelt → dur akışında çalışması. Kaynaklar: IBM Think, “What is loop engineering?” · Machine Learning Mastery, “An Introduction to Loop Engineering” (2026).',
+        'Kendi kendini düzeltmenin sınırı: Dış geri bildirim (test, cevap anahtarı, rubrik) olmadan dil modelleri akıl yürütme hatalarını çoğu zaman kendileri bulamaz (Huang ve ark., 2024, “Large Language Models Cannot Self-Correct Reasoning Yet”, ICLR). Bu yüzden döngüye ölçülebilir ölçüt ve insan onayı konur.',
+        'Discovery Loop: Jeff Dean ve eski Google araştırmacılarının kurduğu girişim; 2 Aralık 2026’da 1,2 milyar dolarlık tohum yatırımını duyurdu (öncü yatırımcılar Radical Ventures ve Khosla Ventures). Kaynaklar: Axios ve TechCrunch, 02.12.2026. “5.000’den fazla otomatik iyileştirme turu” şirketin kendi beyanıdır.'
       ],
       sorular: [
         ['5S modelinin adımları nelerdir?', 'Sahneyi kur, Spesifik ol, Sade dil kullan, Sonucu yapılandır, Sürekli geri bildirim ver.'],
         ['Sıfır örnek ile örnekli (few-shot) istem arasındaki fark nedir?', 'Sıfır örnekte örnek verilmez; örnekli istemde istenen biçimi gösteren bir veya birkaç örnek verilir, çıktılar daha tutarlı olur.'],
         ['Zincirleme düşünme istemi neden işe yarar?', 'Modelin akıl yürütme adımlarını görünür kılar; her adımı ayrı ayrı kontrol edip hatanın nerede olduğunu görebiliriz.'],
-        ['“Tersine” istem hangi durumda işe yarar?', 'Ne vermeniz gerektiğinden emin olmadığınızda; YZ’nin eksik bilgileri size sormasını sağlayarak istemi tamamlar.']
+        ['“Tersine” istem hangi durumda işe yarar?', 'Ne vermeniz gerektiğinden emin olmadığınızda; YZ’nin eksik bilgileri size sormasını sağlayarak istemi tamamlar.'],
+        ['Bir YZ döngüsüne neden durma koşulu ve dış kontrol koyarız?', 'Durma koşulu yoksa döngü ya gereksiz uzar ya da ilk turda “oldu” der. YZ kendi hatasını her zaman göremediği için cevap anahtarı, test, rubrik veya öğretmen onayı gerekir.']
       ]
     },
 
