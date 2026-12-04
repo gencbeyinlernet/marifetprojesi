@@ -13,8 +13,9 @@ window.KURS.etkinlik = {
     { a: 4, tur: 'pano', soru: 'Okulunuz için YZ eylem önerileriniz' }
   ],
   g1s2: [
-    { a: 0, tur: 'oylama', soru: 'Ekrandaki metni/görseli kim üretti?', sec: ['İnsan', 'Yapay zekâ', 'Emin değilim'], ipucu: 'Her örnek için oylamayı sıfırlayıp yeniden açabilirsiniz.' },
-    { a: 1, yer: 'son', tur: 'test', soru: 'Halüsinasyon nedir?', sec: ['YZ’nin yavaş çalışması', 'YZ’nin gerçekte olmayan bilgiyi emin bir dille sunması', 'Modelin internete bağlanamaması', 'Görselin bulanık çıkması', 'İstemin çok uzun olması'], dogru: 1 },
+    { a: 0, tur: 'oylama', soru: 'ChatGPT gibi bir araç sorunuza cevap verirken sizce arka planda ne yapıyor?', sec: ['İnternette arayıp bulduğunu özetliyor', 'Büyük bir bilgi bankasından hazır cevabı getiriyor', 'Öğrendiği örüntülere göre en olası metni kelime kelime üretiyor', 'Soruyu bir insan gibi anlayıp akıl yürütüyor'], ipucu: 'Temel mekanizma üçüncüsüdür. Web araması yapan araçlar da bulduklarını bu yolla yeniden yazar; “akıl yürütme” izlenimi de olasılıklı üretimden doğar.' },
+    { a: 0, tur: 'oylama', soru: 'Bir dil modeli emin bir dille ve kaynak göstererek cevap verdiyse bu cevaba ne kadar güvenirsiniz?', sec: ['Kaynak gösterdiyse güvenirim', 'Konuya göre değişir', 'Kaynağı açıp kontrol etmeden güvenmem'], ipucu: 'Uydurma kaynak testinden sonra aynı soruya dönülür: Modeller var olmayan makaleleri yazar, yıl ve DOI ile üretebilir.' },
+    { a: 1, yer: 'son', tur: 'test', soru: 'Bir model var olmayan bir makaleyi yazar, yıl ve DOI numarasıyla önerdi. Bunu en iyi açıklayan hangisi?', sec: ['Model internette yanlış bir kayda rastladı', 'Model kaynak biçimine uyan en olası metni üretti; kaynağın varlığını denetlemedi', 'Modelin bilgi kesim tarihi geçmişti', 'İstem yeterince açık yazılmamıştı', 'Model kullanıcıyı bilerek yanıltıyor'], dogru: 1 },
     { a: 3, tur: 'pano', soru: 'YZ’ye ne zaman güvenmemeliyim? (bir madde yazın)' }
   ],
   g1s3: [

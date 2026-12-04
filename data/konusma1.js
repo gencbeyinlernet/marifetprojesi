@@ -56,15 +56,17 @@ Object.assign(window.KURS.konusma, {
 
   g1s2: [
     [
-      '▸ Hazırladığınız 4 metin/görseli sırayla gösterin; her biri için katılımcı sayfasındaki “İnsan mı, YZ mi?” oylamasını açın.',
-      'Size dört kısa metin ve görsel göstereceğim. Her biri için oy verin: Bunu bir insan mı yazdı, yoksa yapay zekâ mı?',
-      '▸ Sonuçları açıklayın.',
-      'Gördüğünüz gibi aramızda bile görüş birliği yok. Ayırt etmek artık çok zor. Bu yüzden öğrencilerimize “bunu YZ mi yaptı” sorusundan çok “bu doğru mu, kaynağı ne” sorusunu sordurmalıyız.'
+      'Bugün yapay zekânın nasıl çalıştığını ve nerede yanıldığını konuşacağız. Önce sizin deneyiminizle başlayalım; sonra araçları kendimiz test edeceğiz.',
+      'İlk soru: ChatGPT gibi bir araç sorunuza cevap verirken sizce arka planda ne yapıyor?',
+      '▸ Doğru cevabı henüz söylemeyin; “Kavramlar” bölümünde açılacak.',
+      'İkinci soru: Bir dil modeli emin bir dille ve kaynak göstererek cevap verdiyse bu cevaba ne kadar güvenirsiniz?',
+      '▸ Sonucu not edin; dersin sonunda aynı soruya döneceğiz.'
     ],
     [
       '▸ YZ ⊃ Makine öğrenmesi ⊃ Derin öğrenme ⊃ Üretken YZ şemasını çizin.',
       'Yapay zekâ en geniş şemsiye. Onun içinde makine öğrenmesi var: kuralları biz yazmıyoruz, makine örneklerden öğreniyor. Onun içinde derin öğrenme, onun içinde de bugün kullandığımız üretken yapay zekâ var.',
       'ChatGPT, Gemini gibi araçlar büyük dil modeli. Ne yaptıklarını tek cümleyle söyleyeyim: Bir sonraki kelime parçasını tahmin ediyorlar. Telefonunuzdaki otomatik tamamlamanın milyarlarca sayfa metinle eğitilmiş, çok gelişmiş hâli.',
+      'Baştaki ilk sorunun cevabı bu: Model hazır bir cevabı bir yerden getirmiyor; öğrendiği örüntülere göre en olası devamı kelime kelime üretiyor. Web araması yapan araçlar bile bulduklarını bu yolla yeniden yazar.',
       '▸ Tokenizer sayfasında Türkçe ve İngilizce cümleyi gösterin.',
       'Bakın, “Öğretmenlerimiz” kelimesi tek parça değil, birkaç parçaya bölündü. Model işte bu parçalarla, yani token’larla çalışıyor. Türkçe gibi eklemeli dillerde token sayısı daha fazla oluyor.',
       'Model bilmediği bir şeyi sorduğunuzda “bilmiyorum” demek yerine en olası kelimeleri dizebilir. Buna halüsinasyon diyoruz. Akıcı dil, doğru bilgi demek değildir.'
@@ -79,6 +81,7 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ 3–4 kişiden birer bulgu alın; Fikir Panosu’nda “YZ’ye ne zaman güvenmemeliyim?” listesi oluşturun.',
       'Kaç kişi uydurma kaynakla karşılaştı? Kaç kişide önyargılı bir hikâye çıktı?',
+      'Dersin başındaki soruya dönelim: Emin bir dille ve kaynak göstererek verilen cevaba şimdi ne kadar güveniyorsunuz? Kaynak göstermesi, kaynağın var olduğu anlamına gelmiyor.',
       'UNESCO 2024’te öğretmenler için bir yapay zekâ yetkinlik çerçevesi yayımladı. Beş boyutu var: insan merkezli zihniyet, yapay zekâ etiği, yapay zekâ temelleri ve uygulamaları, yapay zekâ pedagojisi ve mesleki gelişim için yapay zekâ.',
       'Bizim hedefimiz yapay zekâyı bilen değil, onu sorgulayarak kullanan öğretmenler yetiştirmek. Bir sonraki derste hangi işe hangi aracın uygun olduğuna bakacağız.'
     ]

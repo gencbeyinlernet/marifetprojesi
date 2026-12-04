@@ -75,9 +75,9 @@ window.KURS.gunler.push({
         'UNESCO Öğretmenler için YZ Yetkinlik Çerçevesi’nin beş boyutunu tanır.'
       ],
       araclar: ['chatgpt', 'gemini', 'copilot', 'tokenizer'],
-      materyal: ['Test istasyonu gözlem formu (herkese bir tane)', '“İnsan mı, YZ mi?” için 4 kısa metin/görsel (eğitmen hazırlar)'],
+      materyal: ['Test istasyonu gözlem formu (herkese bir tane)'],
       akis: [
-        ['0–8', 'Isınma: İnsan mı, YZ mi?', '4 metin/görsel gösterin; katılımcı sayfasındaki oylamayla tahmin. Sonuçları açıklayın: ayırt etmek zor.'],
+        ['0–8', 'Görüşlerimiz: Dil modeli nasıl cevap verir?', 'İki görüş sorusu oylanır: Dil modeli cevap verirken arka planda ne yapıyor? Kaynak gösteren emin bir cevaba ne kadar güvenirsiniz? Cevaplar kavramlar ve testlerden sonra açılır.'],
         ['8–20', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ Üretken YZ. LLM: eğitim verisi → örüntü → sonraki token tahmini; “telefonunuzdaki otomatik tamamlamanın çok gelişmiş hâli”. Tokenizer demosu.'],
         ['20–40', 'Sınırları test et (bireysel)', '4 istasyon istemi aynı anda 2 farklı araçta denenir; gözlem formuna yazılır.'],
         ['40–50', 'Paylaşım ve çerçeve', 'Bulgular; “YZ okuryazarı öğretmen” tanımı; UNESCO çerçevesinin 5 boyutu ve 3 düzeyi.']
