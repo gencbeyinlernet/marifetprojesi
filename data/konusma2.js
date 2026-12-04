@@ -58,30 +58,16 @@ Object.assign(window.KURS.konusma, {
       'Kural “parlaksa metaldir” diyordu; bu parlak ambalaj plastik, bu mat kutu ise metal. Kurallar her durumu kapsayamıyor. Makine öğrenmesinde kuralı biz yazmıyoruz; modele etiketli örnekler gösteriyoruz, kuralı model çıkarıyor. Aynı problemi Teachable Machine dersinde böyle çözeceğiz.'
     ],
     [
+      'Makine öğrenmesini aslında her gün kullanıyoruz. Telefonunuzu yüzünüzle açıyorsanız, e-postanız spamı ayırıyorsa, çeviri uygulaması cümlenizi çeviriyorsa, harita varış sürenizi tahmin ediyorsa; hepsinin arkasında örneklerden öğrenmiş bir model var.',
       'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Üç kavramla başlayalım: özellik, etiket, model.',
       'Atık Ayrıştırıcı neye bakıyor? Rengine, parlaklığına, şekline, saydamlığına. Bunlar özellik. “Bu atık metal” bilgisi doğru cevap; adı etiket. Yüzlerce etiketli fotoğraftan çıkarılan karar kuralı ise model.',
+      'İşlem basamakları sırayla: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme ve kullanım. Atık Ayrıştırıcıda: hangi kutu sorusu, fotoğraf çekmek, bulanık fotoğrafları ayıklamak, Teachable Machine’de eğitmek, yeni bir atıkla denemek ve sayfaya eklemek.',
       'Üç öğrenme türü var. Denetimli: doğru cevapları belli, etiketli örneklerden öğrenir; Atık Ayrıştırıcı ve spam filtresi gibi. Denetimsiz: etiket yok, benzerleri kendisi gruplar; kitapları konu benzerliğine göre ayırmak gibi. Pekiştirmeli: deneme-yanılmayla, ödül ve ceza alarak öğrenir; oyun oynayan programlar gibi.',
-      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme.',
-      '▸ Senaryo kartlarından ilk 6’sını dağıtın; tahtaya 4 sütun çizin.',
-      'Kartlarınızı sütunlara yerleştirin: Cevap bir ad mı, bir sayı mı, benzerleri gruplamak mı, yoksa deneyerek öğrenmek mi? Üç dakikanız var.',
-      'İşlem basamakları sırayla: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme ve kullanım. Atık Ayrıştırıcıda: hangi kutu sorusu, fotoğraf çekmek, bulanık fotoğrafları ayıklamak, Teachable Machine’de eğitmek, yeni bir atıkla denemek ve sayfaya eklemek.'
+      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma: Bu e-posta spam mı? “Kaç?” regresyon: Yarın kaç derece olacak? “Kimler benzer?” kümeleme: Benzer kitapları okuyanları gruplamak.'
     ],
     [
-      '▸ “Araç haritası” slaytını yansıtın.',
-      'Bu modülde beş araç kullanacağız. Önce ne işe yaradıklarını bilelim, sonra tek tek deneyelim.',
-      'GitHub: dosyalarımızı geçmişiyle saklayan çevrim içi bir dosya dolabı. İçindeki GitHub Pages ise o dolaptaki sayfayı herkesin açabileceği bir web adresinde yayımlıyor.',
-      'Antigravity: Google’ın yapay zekâ ajanı. Ona ne istediğimizi yazıyoruz; o önce bir plan çıkarıyor, biz onaylayınca dosyaları kendisi yazıyor.',
-      'Teachable Machine: kod yazmadan, örnek göstererek model eğitiyoruz. Kaggle: dünyanın her yerinden paylaşılmış açık veri setleri kütüphanesi. Colab: kurulum gerektirmeyen, tarayıcıda çalışan bir Python defteri.',
-      'Basamaklara bağlarsak: Kaggle veri toplamada, Colab veri ön işlemede, Teachable Machine eğitim ve değerlendirmede, GitHub kullanımda işe yarıyor. Bugün son basamaktan başlıyoruz: kendi web sayfamızı yayımlayacağız.'
-    ],
-    [
-      '▸ github.com/signup adresini yansıtın.',
-      'GitHub’a kayıt olun: e-posta, parola ve kullanıcı adı. Kullanıcı adınız yayın adresinizde görünecek; kısa ve kurumsal bir ad seçin.',
-      'E-postanıza bir doğrulama kodu gelecek; onu girin. Hesabı önceden açanlar yanındakilere yardım edebilir.',
-      'Şimdi sağ üstteki artı işaretine tıklayın, New repository. Adı ml-sayfam olsun. Public seçili kalsın, README eklemeyi açın ve Create repository deyin.',
-      'Public, herkese açık demek. Ücretsiz yayın yalnız böyle çalışıyor; bu yüzden depoya hiçbir zaman öğrenci adı ya da fotoğrafı koymuyoruz.'
-    ],
-    [
+      'Şimdi doğrudan uygulamaya geçiyoruz: Bu öğrendiklerimizi anlatan bir HTML ders sayfası üreteceğiz. HTML web sayfalarının dili; tek bir index.html dosyası telefonda da akıllı tahtada da açılır.',
+      'Kod yazmayacağız. Antigravity, Google’ın yapay zekâ ajanı: Ona ne istediğimizi yazıyoruz, o önce bir plan çıkarıyor, biz onaylayınca dosyayı kendisi yazıyor.',
       '▸ Antigravity’yi açıp ekranınızı yansıtın.',
       'Masaüstünde boş bir ml-sayfam klasörü oluşturun. Antigravity’yi açın, Open Folder ile bu klasörü seçin. Onay ayarı Request review olsun: ajan her adımda bize soracak.',
       '“ML ders sayfası” istemini kopyalayıp Agent Manager’a yapıştırın. İstemin sonunda “önce planı göster” diyoruz.',
@@ -93,10 +79,13 @@ Object.assign(window.KURS.konusma, {
       'Antigravity açılmayan arkadaşlar B planı istemini Gemini ya da ChatGPT’de kullanabilir; kodu Not Defteri’ne yapıştırıp index.html adıyla kaydedin. Ya da örnek sayfayı indirin.'
     ],
     [
-      '▸ GitHub’daki deponuzu yansıtın.',
+      'Sayfamız hazır; şimdi herkesin açabileceği bir adreste yayımlayacağız. Bunun için GitHub kullanıyoruz: dosyalarımızı geçmişiyle saklayan çevrim içi bir dosya dolabı. İçindeki GitHub Pages, o dolaptaki sayfayı web adresinde yayımlıyor.',
+      '▸ github.com/signup adresini yansıtın.',
+      'GitHub’a kayıt olun: e-posta, parola ve kullanıcı adı. Kullanıcı adınız yayın adresinizde görünecek; kısa ve kurumsal bir ad seçin. E-postanıza gelen doğrulama kodunu girin.',
+      'Sağ üstteki artı işaretine tıklayın, New repository. Adı ml-sayfam olsun. Public seçili kalsın, README eklemeyi açın ve Create repository deyin.',
+      'Public, herkese açık demek. Ücretsiz yayın yalnız böyle çalışıyor; bu yüzden depoya hiçbir zaman öğrenci adı ya da fotoğrafı koymuyoruz.',
       'Deponuzda Add file, Upload files. index.html dosyasını sürükleyin ve Commit changes deyin. Dosyanın adı mutlaka index.html olmalı.',
-      'Settings, sonra soldan Pages. Deploy from a branch seçin, dal olarak main ve kök klasörü seçip Save deyin.',
-      'Bir iki dakika bekleyin; sayfanın üstünde adresiniz görünecek: kullanıcı adınız nokta github nokta io eğik çizgi ml-sayfam.',
+      'Settings, sonra soldan Pages. Deploy from a branch seçin, dal olarak main ve kök klasörü seçip Save deyin. Bir iki dakika bekleyin; sayfanın üstünde adresiniz görünecek: kullanıcı adınız nokta github nokta io eğik çizgi ml-sayfam.',
       '▸ Birkaç kursiyerin sayfasını telefonda açıp herkese gösterin.',
       'Tebrikler, yapay zekâyla ürettiğiniz ve kendiniz kontrol ettiğiniz ilk sayfanız yayında. Adresi Fikir Panosu’na ekleyin. Sonraki derslerde Teachable Machine ile bir model eğitip bu sayfaya ekleyeceğiz.'
     ]
