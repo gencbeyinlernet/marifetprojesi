@@ -306,9 +306,9 @@
       (sl.alt ? '<p class="sl-altbaslik">' + esc(sl.alt) + '</p>' : '') + '</div><div class="sl-govde">' + ic + '</div>' +
       '<div class="sl-alt"><img src="assets/logo/marifet.png" alt="MARİFET"><span>' + esc(sl.altBilgi || '') + '</span><b class="sl-sayfa">' + (i + 1) + ' / ' + n + '</b><img class="sl-alt-meb" src="assets/logo/meb-dogm.png" alt="MEB"></div></div>';
   }
-  function satirlarT(liste) {
+  function satirlarT(liste, ikonlar) {
     return '<div class="sl-satirlar" data-sigdir="16">' + liste.map(function (r, i) {
-      return '<div class="sl-satir"><b>' + iki(i) + '</b><div><strong>' + esc(r[0]) + '</strong>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</div>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>';
+      return '<div class="sl-satir"><b>' + iki(i) + '</b>' + (ikonlar ? '<i class="ik-kap r' + (i % 4) + '">' + MI.svg(ikonlar[i]) + '</i>' : '') + '<div><strong>' + esc(r[0]) + '</strong>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</div>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>';
     }).join('') + '</div>';
   }
   function asamaYolu(sl, sinif) {
@@ -320,9 +320,10 @@
       return '<div class="slp-alan"><div class="sl-etiket">' + esc(a[0]) + '</div><div class="slp-deger ' + (a[2] || '') + '"' + (String(a[1]).length > 18 ? ' data-sigdir="15"' : '') + '>' + esc(a[1]) + '</div></div>';
     }).join('') + '</aside>';
   }
-  function tabloHtml(t, sinif) {
-    return '<table class="' + sinif + '"><thead><tr>' + t[0].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      t.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  function tabloHtml(t, sinif, ikonlu) {
+    var sat = t.slice(1), ik = ikonlu ? MI.liste(sat.map(function (r) { return '<strong>' + r[0] + '</strong> ' + r.slice(1).join(' '); })) : [];
+    return '<table class="' + sinif + (ikonlu ? ' ikonlu' : '') + '"><thead><tr>' + t[0].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      sat.map(function (r, k) { return '<tr>' + r.map(function (c, j) { return '<td' + (ikonlu && !j && String(c).replace(/<[^>]+>/g, '').length < 12 ? ' class="kisa"' : '') + '>' + (ikonlu && !j && c && c !== '…' ? '<i class="ik-td r' + (k % 4) + '">' + MI.svg(ik[k]) + '</i>' : '') + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   }
   /* Telefonda: 2 sütunlu tablo olduğu gibi; daha genişse her satır bir kart (sütun adları etiket olur) */
   function mobilTablo(t) {
@@ -333,6 +334,14 @@
       return '<div class="mk-kart">' + bas + r.slice(1).map(function (c, j) { return c && c !== '…' ? '<div class="mk-kart-satir"><small>' + t[0][j + 1] + '</small><span>' + c + '</span></div>' : ''; }).join('') + '</div>';
     }).join('') + '</div>';
   }
+  /* Konuya uygun ikonlar ve illüstrasyonlar (assets/ikon.js) */
+  var MI = window.MarifetIkon || { svg: function () { return ''; }, liste: function (l) { return l.map(function () { return ''; }); }, kahraman: function () { return ''; }, bul: function () { return null; }, eylem: function () { return null; } };
+  function ikonluLi(maddeler, kacis, ikonlar) {
+    var ik = ikonlar || MI.liste(maddeler);
+    return maddeler.map(function (x, k) { return '<li class="ikli"><i class="ik-kap r' + (k % 4) + '">' + MI.svg(ik[k]) + '</i><div>' + (kacis ? esc(x) : x) + '</div></li>'; }).join('');
+  }
+  function kahramanH(metinler, sec, sinif) { return '<div class="' + (sinif || 'sl-kahraman') + '">' + MI.kahraman(metinler, sec) + '</div>'; }
+  function slMetin(sl) { return [sl.baslik, sl.etiket, (sl.m || []).join(' '), sl.k ? sl.k.join(' ') : '', sl.t ? sl.t.map(function (r) { return r.join(' '); }).join(' ') : '']; }
   function gorselH(g, sinif) {
     return '<figure class="' + sinif + '"><img src="' + esc(g[0]) + '" alt="' + esc(g[1] || '') + '" loading="lazy">' + (g[1] ? '<figcaption>' + esc(g[1]) + '</figcaption>' : '') + '</figure>';
   }
@@ -340,17 +349,18 @@
     var not = sl.n ? '<p class="sl-icerik-not">' + sl.n + '</p>' : '';
     if (sl.g) {
       var sol = sl.t ? '<div class="sl-tablo-kap" data-sigdir="12">' + tabloHtml(sl.t, 'sl-tablo') + '</div>'
-        : '<ul class="sl-madde sl-icerik-madde" data-sigdir="14">' + (sl.m || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+        : '<ul class="sl-madde sl-icerik-madde" data-sigdir="14">' + ikonluLi(sl.m || []) + '</ul>';
       if (sl.k) sol += '<div class="sl-serit-kutu"><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="14">' + sl.k[1] + '</p></div>';
       return '<div class="sl-icerik-dikey"><div class="sl-gorselli"><div class="sl-kol sl-gor-metin">' + sol + '</div>' + gorselH(sl.g, 'sl-gorsel') + '</div>' + not + '</div>';
     }
     if (sl.t) {
-      return '<div class="sl-icerik-dikey"><div class="sl-kol sl-tablo-kap" data-sigdir="13">' + tabloHtml(sl.t, 'sl-tablo') + '</div>' +
-        (sl.k ? '<div class="sl-serit-kutu"><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="15">' + sl.k[1] + '</p></div>' : '') + not + '</div>';
+      return '<div class="sl-icerik-dikey"><div class="sl-kol sl-tablo-kap" data-sigdir="13">' + tabloHtml(sl.t, 'sl-tablo', true) + '</div>' +
+        (sl.k ? '<div class="sl-serit-kutu ikli"><i class="ik-kap buyuk">' + MI.svg(MI.bul(sl.k[0] + ' ' + sl.k[1], 'lightbulb')) + '</i><div><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="15">' + sl.k[1] + '</p></div></div>' : '') + not + '</div>';
     }
-    var madde = '<ul class="sl-madde sl-icerik-madde" data-sigdir="16">' + (sl.m || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    if (sl.k) return '<div class="sl-icerik-dikey"><div class="sl-iki"><div class="sl-kol">' + madde + '</div><aside class="sl-ipucu sl-kol"><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="15">' + sl.k[1] + '</p></aside></div>' + not + '</div>';
-    return '<div class="sl-icerik-dikey"><div class="sl-kol">' + madde + '</div>' + not + '</div>';
+    var madde = '<ul class="sl-madde sl-icerik-madde" data-sigdir="16">' + ikonluLi(sl.m || []) + '</ul>';
+    var gor = kahramanH(slMetin(sl), { ana: MI.bul(sl.baslik + ' ' + (sl.etiket || '')) });
+    if (sl.k) return '<div class="sl-icerik-dikey"><div class="sl-iki sl-iki-gor"><div class="sl-kol">' + madde + '</div><div class="sl-yigin">' + gor + '<aside class="sl-ipucu sl-kol"><div class="sl-etiket">' + esc(sl.k[0]) + '</div><p data-sigdir="15">' + sl.k[1] + '</p></aside></div></div>' + not + '</div>';
+    return '<div class="sl-icerik-dikey"><div class="sl-iki sl-iki-gor"><div class="sl-kol">' + madde + '</div><div class="sl-yigin">' + gor + '</div></div>' + not + '</div>';
   }
   function tahta(sl, i, n) {
     switch (sl.tur) {
@@ -358,9 +368,9 @@
         return '<div class="sl sl-kapak"><i class="sl-serit-ust"></i><div class="slk-sol"><div class="slk-no"><b>' + esc(sl.no) + '</b><span>' + esc(sl.kategori) + '</span></div>' +
           '<h1 data-sigdir="44">' + esc(sl.baslik) + '</h1><p class="slk-alt">' + esc(sl.alt) + '</p><i class="slk-cizgi"></i>' +
           (sl.egitmen ? '<div class="slk-etiket">EĞİTMEN</div><div class="slk-ad">' + esc(sl.egitmen) + '</div>' : '') + (sl.bilgi ? '<div class="slk-bilgi">' + esc(sl.bilgi) + '</div>' : '') +
-          '</div><div class="slk-sag">' + logolar(false) + '</div></div>';
+          '</div><div class="slk-sag">' + kahramanH([sl.baslik, sl.alt, sl.kategori], null, 'slk-kahraman') + '<div class="slk-logolar">' + logolar(false) + '</div></div></div>';
       case 'bolum':
-        return '<div class="sl sl-koyu sl-bolum"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slb-ic"><b class="slb-no">' + esc(sl.no) + '</b><h1 data-sigdir="48">' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="slb-ozet">' + esc(sl.ozet) + '</p>' : '') + '</div>' +
+        return '<div class="sl sl-koyu sl-bolum"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slb-ic"><b class="slb-no">' + esc(sl.no) + '</b><h1 data-sigdir="48">' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="slb-ozet">' + esc(sl.ozet) + '</p>' : '') + '</div>' + kahramanH([sl.baslik, sl.alt, sl.ozet], { koyu: true }, 'slb-kahraman') +
           '<div class="sl-koyu-alt">' + logolar(true) + '</div><i class="sl-serit-alt"></i></div>';
       case 'kapanis':
         return '<div class="sl sl-koyu sl-kapanis"><i class="slb-kare"></i><i class="slb-daire"></i><div class="slc-ic"><div class="sl-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1><div class="slc-kutular">' +
@@ -369,35 +379,37 @@
       case 'qr':
         return acik('<div class="sl-iki"><div class="sl-qr-metin sl-kol"><ul class="sl-madde"><li>Telefonunuzun kamerasıyla QR kodu okutun.</li><li><strong>Eğitmen modu</strong>nda ekranınız tahtayla birlikte değişir; <strong>bireysel mod</strong>da kendiniz geçersiniz.</li><li>İstemleri <strong>Kopyala</strong> ile alın, dosyaları <strong>İndir</strong> ile indirin.</li></ul><p class="sl-url">' + esc(sl.url) + '</p></div>' +
           '<div class="sl-qr">' + A.qrSvg(sl.url) + '</div></div>', sl, '', i, n);
-      case 'gundem': return acik(satirlarT(sl.satirlar), sl, '', i, n);
+      case 'gundem': return acik(satirlarT(sl.satirlar, MI.liste(sl.satirlar.map(function (r) { return '<strong>' + r[0] + '</strong> ' + r[1]; }), ['flag'])), sl, '', i, n);
       case 'kazanim':
-        return acik('<div class="sl-iki"><div class="sl-kol"><ul class="sl-madde" data-sigdir="18">' + sl.liste.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>' +
-          (sl.urun ? '<aside class="sl-ipucu sl-kol"><div class="sl-etiket">ÜRÜNÜMÜZ</div><p data-sigdir="15">' + esc(sl.urun) + '</p></aside>' : '') + '</div>', sl, '', i, n);
+        return acik('<div class="sl-iki sl-iki-gor"><div class="sl-kol"><ul class="sl-madde" data-sigdir="18">' + ikonluLi(sl.liste, true) + '</ul></div><div class="sl-yigin">' + kahramanH([sl.alt, sl.liste.join(' ')], { ana: 'target' }) +
+          (sl.urun ? '<aside class="sl-ipucu sl-kol"><div class="sl-etiket">ÜRÜNÜMÜZ</div><p data-sigdir="15">' + esc(sl.urun) + '</p></aside>' : '') + '</div></div>', sl, '', i, n);
       case 'akis':
         return acik('<div class="sl-adimlar">' + sl.asamalar.map(function (x, k) {
-          return (k ? '<i class="sl-ok">➜</i>' : '') + '<div class="sl-adim sl-kol"><b class="' + (k % 2 ? 'teal' : '') + '">' + (k + 1) + '</b><strong data-sigdir="15">' + esc(x.ad) + '</strong><small>' + x.a + '–' + x.b + '. dk' + (x.saat ? '<br>' + x.saat : '') + '</small></div>';
+          return (k ? '<i class="sl-ok">➜</i>' : '') + '<div class="sl-adim sl-kol"><div class="sl-adim-ust"><b class="' + (k % 2 ? 'teal' : '') + '">' + (k + 1) + '</b><i class="ik-kap buyuk r' + (k % 4) + '">' + MI.svg(MI.bul(x.ad, ['hand-heart', 'search', 'pen-line', 'share-2'][k % 4])) + '</i></div><strong data-sigdir="15">' + esc(x.ad) + '</strong><small>' + x.a + '–' + x.b + '. dk' + (x.saat ? '<br>' + x.saat : '') + '</small></div>';
         }).join('') + '</div>', sl, 'sl-akis', i, n);
       case 'asama':
-        return acik('<div class="sl-iki"><div class="sl-asama sl-kol"><b class="sl-asama-no">' + sl.no + '</b><div class="sl-asama-ic"><p data-sigdir="18">' + sl.metin + '</p>' +
+        return acik('<div class="sl-iki"><div class="sl-asama sl-kol"><div class="sl-asama-gor">' + MI.kahraman([sl.baslik, sl.metin, (sl.icinde || []).join(' '), sl.arac]) + '<b class="sl-asama-no">' + sl.no + '</b></div><div class="sl-asama-ic"><p data-sigdir="18">' + sl.metin + '</p>' +
           ((sl.icinde || []).length ? '<div class="sl-asama-icinde"><div class="sl-etiket">BU BÖLÜMDE</div><ul>' + sl.icinde.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
           (sl.uyg ? '<div class="sl-asama-sonra">▶ Araçlar, uygulama adımları ve hazır istemler katılımcı sayfanızda da var</div>' : '') + '</div></div>' +
           panelT([['SÜRE', sl.sure, 'buyuk'], ['SAAT', sl.saat], ['ARAÇ', sl.arac]]) + '</div>' + asamaYolu(sl, 'sl-asama-yol'), sl, 'sl-asama-sl', i, n);
       case 'araclar':
         return acik('<div class="sl-iki"><div class="sl-kol sl-arac-liste" data-sigdir="13">' +
-          sl.araclar.map(function (a) { return '<div class="sl-arac"><strong>' + esc(a.ad) + '</strong><span>' + esc(a.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span></div>'; }).join('') +
-          sl.dosyalar.map(function (d) { return '<div class="sl-arac sl-dosya"><strong>' + (d.ac ? '↗ ' : '⬇ ') + esc(d.ad) + '</strong><span>' + esc(d.ac ? 'Katılımcı sayfanızdan açın' : 'Katılımcı sayfanızdan indirin') + '</span></div>'; }).join('') +
+          sl.araclar.map(function (a) { return '<div class="sl-arac ikli"><i class="ik-kap">' + MI.svg(MI.bul(a.ad + ' ' + (a.aciklama || ''), 'wrench')) + '</i><div><strong>' + esc(a.ad) + '</strong><span>' + esc(a.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span></div></div>'; }).join('') +
+          sl.dosyalar.map(function (d) { return '<div class="sl-arac sl-dosya ikli"><i class="ik-kap r1">' + MI.svg(d.ac ? 'external-link' : 'file-down') + '</i><div><strong>' + esc(d.ad) + '</strong><span>' + esc(d.ac ? 'Katılımcı sayfanızdan açın' : 'Katılımcı sayfanızdan indirin') + '</span></div></div>'; }).join('') +
           '</div><aside class="sl-qr sl-qr-kucuk sl-kol"><div class="sl-etiket">BAĞLANTILAR VE DOSYALAR</div>' + A.qrSvg(S.qrUrl) + '<p>Hepsi katılımcı sayfanızda: tek dokunuşla açın, indirin.</p></aside></div>', sl, 'sl-araclar', i, n);
       case 'uygulama':
-        return acik('<div class="sl-iki"><div class="sl-kol"><ol class="sl-uyg" data-sigdir="15">' + sl.adimlar.map(function (a, j) { return '<li><b>' + (sl.bas + j + 1) + '</b><span>' + a + '</span></li>'; }).join('') + '</ol></div>' +
+        return acik('<div class="sl-iki"><div class="sl-kol"><ol class="sl-uyg" data-sigdir="15">' + sl.adimlar.map(function (a, j) { return '<li><b>' + (sl.bas + j + 1) + '</b><span>' + a + '</span><i class="ik-kap r' + (j % 4) + '">' + MI.svg(MI.eylem(a, 'circle-check')) + '</i></li>'; }).join('') + '</ol></div>' +
           panelT([['ARAÇ', sl.arac], ['SÜRE', sl.sure, 'buyuk'], ['ÇIKTI', sl.cikti]]) + '</div>', sl, '', i, n);
       case 'materyal': return acik('<div class="sl-materyal" data-sigdir="13">' + sl.html + '</div>', sl, '', i, n);
       case 'istem':
-        return acik('<div class="sl-istem sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.arac) + '</span></div><pre data-sigdir="13"' + (sl.metin.length > 700 ? ' class="iki-sutun"' : '') + '>' + istemRenkli(sl.metin) + '</pre></div>' +
+        var kisa = sl.metin.length <= 700;
+        return acik((kisa ? '<div class="sl-istem-sar">' : '') + '<div class="sl-istem sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.arac) + '</span></div><pre data-sigdir="13"' + (kisa ? '' : ' class="iki-sutun"') + '>' + istemRenkli(sl.metin) + '</pre></div>' +
+          (kisa ? '<div class="sl-istem-yan">' + kahramanH([sl.baslik, sl.metin, sl.arac], { ana: 'message-square-text' }) + '<ol class="sl-istem-akis"><li><i class="ik-kap">' + MI.svg('copy') + '</i>Kopyala</li><li><i class="ik-kap r1">' + MI.svg('clipboard-paste') + '</i>Yapıştır</li><li><i class="ik-kap r2">' + MI.svg('pencil') + '</i>Uyarla</li></ol></div></div>' : '') +
           '<p class="sl-istem-not">Köşeli parantezleri kendi bilgilerinizle değiştirin · İstemi katılımcı sayfanızdan kopyalayın</p>', sl, 'sl-istem-sl', i, n);
       case 'kod':
         return acik('<div class="sl-istem sl-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya ? sl.dosya.split('/').pop() : sl.arac) + '</span></div><pre data-sigdir="10" class="iki-sutun"' + (sl.dosya ? ' data-dosya="' + esc(sl.dosya) + '"' : '') + '>' + esc(sl.metin) + '</pre></div>' +
           '<p class="sl-istem-not">Kodun tamamını katılımcı sayfanızdan <strong>Kopyala</strong> veya <strong>İndir</strong> ile alın · tahtadan yazmayın</p>', sl, 'sl-istem-sl', i, n);
-      case 'sorular': return acik(satirlarT(sl.sorular.map(function (q) { return [q]; })), sl, 'sl-sorular', i, n);
+      case 'sorular': return acik('<div class="sl-iki sl-iki-gor"><div class="sl-kol">' + satirlarT(sl.sorular.map(function (q) { return [q]; })) + '</div><div class="sl-yigin">' + kahramanH([sl.sorular.join(' '), sl.altBilgi], { ana: 'circle-help' }) + '</div></div>', sl, 'sl-sorular', i, n);
       case 'icerik': return acik(icerikT(sl), sl, 'sl-icerik', i, n);
       case 'etkinlik': return etkTahta(sl, i, n);
     }
@@ -416,7 +428,7 @@
           (sl.egitmen ? '<div class="mk-etiket">EĞİTMEN</div><strong class="mk-ad">' + esc(sl.egitmen) + '</strong>' : '') + (sl.bilgi ? '<p class="mk-soluk">' + esc(sl.bilgi) + '</p>' : '') +
           '<div class="mk-logolar"><img src="assets/logo/marifet-koyu.png" alt="MARİFET"><img src="assets/logo/meb-dogm-koyu.png" alt="MEB"></div></article>';
       case 'bolum':
-        return '<article class="mk mk-koyu mk-bolum"><b class="mk-buyuk-no">' + esc(sl.no) + '</b><h1>' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="mk-soluk">' + esc(sl.ozet) + '</p>' : '') + '</article>';
+        return '<article class="mk mk-koyu mk-bolum">' + kahramanH([sl.baslik, sl.alt, sl.ozet], { koyu: true }, 'mk-kahraman') + '<b class="mk-buyuk-no">' + esc(sl.no) + '</b><h1>' + esc(sl.baslik) + '</h1><p>' + esc(sl.alt) + '</p>' + (sl.ozet ? '<p class="mk-soluk">' + esc(sl.ozet) + '</p>' : '') + '</article>';
       case 'kapanis':
         return '<article class="mk mk-koyu mk-kapanis"><div class="mk-etiket">' + esc(sl.etiket) + '</div><h1>Teşekkürler!</h1>' +
           '<div class="mk-kutu"><div class="mk-etiket">GÖREV</div><p>' + esc(sl.gorev) + '</p></div><div class="mk-kutu"><div class="mk-etiket">' + esc(sl.sonrakiEtiket) + '</div><p>' + esc(sl.sonraki) + '</p></div>' + gecDugmesi(sl, 'mk-btn birincil mk-gec') + '</article>';
@@ -428,7 +440,7 @@
         h = '<ol class="mk-satirlar">' + sl.satirlar.map(function (r, k) { return '<li><b>' + iki(k) + '</b><div><strong>' + esc(r[0]) + '</strong>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + (r[2] ? '<small class="mk-saat">' + esc(r[2]) + '</small>' : '') + '</div></li>'; }).join('') + '</ol>';
         break;
       case 'kazanim':
-        h = '<ul class="mk-madde">' + sl.liste.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' + (sl.urun ? '<div class="mk-panel"><div class="mk-etiket">ÜRÜNÜMÜZ</div><p>' + esc(sl.urun) + '</p></div>' : '');
+        h = '<ul class="mk-madde">' + ikonluLi(sl.liste, true) + '</ul>' + (sl.urun ? '<div class="mk-panel"><div class="mk-etiket">ÜRÜNÜMÜZ</div><p>' + esc(sl.urun) + '</p></div>' : '');
         break;
       case 'akis':
         h = '<ol class="mk-akis">' + sl.asamalar.map(function (x, k) { return '<li><b class="' + (k % 2 ? 'teal' : '') + '">' + (k + 1) + '</b><div><strong>' + esc(x.ad) + '</strong><small>' + x.a + '–' + x.b + '. dk' + (x.saat ? ' · ' + x.saat : '') + '</small></div></li>'; }).join('') + '</ol>';
@@ -459,7 +471,7 @@
         break;
       case 'etkinlik': h = etkMobil(sl); break;
       case 'icerik':
-        h = (sl.g ? gorselH(sl.g, 'mk-gorsel') : '') + (sl.m ? '<ul class="mk-madde">' + sl.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+        h = (sl.g ? gorselH(sl.g, 'mk-gorsel') : '') + (sl.m ? '<ul class="mk-madde">' + ikonluLi(sl.m) + '</ul>' : '') +
           (sl.t ? mobilTablo(sl.t) : '') +
           (sl.k ? '<div class="mk-panel"><div class="mk-etiket">' + esc(sl.k[0]) + '</div><p>' + sl.k[1] + '</p></div>' : '') +
           (sl.n ? '<p class="mk-soluk">' + sl.n + '</p>' : '');
