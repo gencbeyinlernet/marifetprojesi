@@ -59,11 +59,11 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Makine öğrenmesini aslında her gün kullanıyoruz. Telefonunuzu yüzünüzle açıyorsanız, e-postanız spamı ayırıyorsa, çeviri uygulaması cümlenizi çeviriyorsa, harita varış sürenizi tahmin ediyorsa; hepsinin arkasında örneklerden öğrenmiş bir model var.',
-      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Üç kavramla başlayalım: özellik, etiket, model.',
-      'Atık Ayrıştırıcı neye bakıyor? Rengine, parlaklığına, şekline, saydamlığına. Bunlar özellik. “Bu atık metal” bilgisi doğru cevap; adı etiket. Yüzlerce etiketli fotoğraftan çıkarılan karar kuralı ise model.',
-      'İşlem basamakları sırayla: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme ve kullanım. Atık Ayrıştırıcıda: hangi kutu sorusu, fotoğraf çekmek, bulanık fotoğrafları ayıklamak, Teachable Machine’de eğitmek, yeni bir atıkla denemek ve sayfaya eklemek.',
-      'Üç öğrenme türü var. Denetimli: doğru cevapları belli, etiketli örneklerden öğrenir; Atık Ayrıştırıcı ve spam filtresi gibi. Denetimsiz: etiket yok, benzerleri kendisi gruplar; kitapları konu benzerliğine göre ayırmak gibi. Pekiştirmeli: deneme-yanılmayla, ödül ve ceza alarak öğrenir; oyun oynayan programlar gibi.',
-      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma: Bu e-posta spam mı? “Kaç?” regresyon: Yarın kaç derece olacak? “Kimler benzer?” kümeleme: Benzer kitapları okuyanları gruplamak.'
+      'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Terimleri MEB ders kitabındaki basit bir örnekle görelim: ikinci el araç fiyatı.',
+      'Elimizde satılmış araçların listesi var: marka, yaş, kilometre, renk ve fiyat. Marka, yaş, kilometre özellik, yani bağımsız değişken. Fiyat tahmin etmek istediğimiz çıktı, yani bağımlı değişken. Algoritma öğrenme yöntemi; model ise algoritmanın bu listeden öğrendiği, özelliklerden fiyatı hesaplayan bağıntı.',
+      'Veriyi üçe ayırıyoruz: yüzde altmışı eğitim, yüzde yirmisi ayar için doğrulama, yüzde yirmisi son sınav için test. Modeli eğitimde gördüğü veriyle test edersek başarısı olduğundan yüksek görünür. Basamaklar: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme, kullanım; sonuç kötüyse veriye geri döneriz.',
+      'Dört öğrenme türü var. Denetimli: etiketli örneklerden öğrenir; spam filtresi ve araç fiyatı gibi. Denetimsiz: etiket yok, benzerleri gruplar; film önerisi ve market sepeti analizi gibi. Yarı denetimli: az etiketli, çok etiketsiz veriyle öğrenir. Pekiştirmeli: deneme-yanılmayla, ödül alarak öğrenir; labirentten çıkışı arayan robot gibi.',
+      'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma: Bu e-posta spam mı, bu iris çiçeği hangi tür? “Kaç?” regresyon: Bu araç kaç lira eder? “Kimler benzer?” kümeleme: Bankanın benzer harcama yapan müşterilerini gruplaması.'
     ],
     [
       'Şimdi doğrudan uygulamaya geçiyoruz: Bu öğrendiklerimizi anlatan bir HTML ders sayfası üreteceğiz. HTML web sayfalarının dili; tek bir index.html dosyası telefonda da akıllı tahtada da açılır.',
