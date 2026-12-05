@@ -564,7 +564,7 @@
     $$('[data-sigdir]', kap).forEach(function (el) {
       var min = +el.getAttribute('data-sigdir') || 14, fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
       var kutu = el.closest('.sl-kol') || el.closest('.sl-govde') || el.closest('.slk-sol') || el.closest('.slc-kutu') || el.closest('.slb-ic') || el;
-      function tasiyor() { return el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2 || kutu.scrollHeight > kutu.clientHeight + 2 || kutu.scrollWidth > kutu.clientWidth + 2; }
+      function tasiyor() { return el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2 || kutu.scrollHeight > kutu.clientHeight + 2 || kutu.scrollWidth > kutu.clientWidth + 2 || $$('pre.cok', el).some(function (p) { return p.scrollWidth > p.clientWidth + 2; }); }
       while (tasiyor() && fs > min && n++ < 80) { fs -= 1; el.style.fontSize = fs + 'px'; }
     });
   }

@@ -331,8 +331,8 @@ window.KURS.ekDersler = [
       { a: 4, adim: 19, baslik: 'Modeli doğrulayın', yer: 'Spyder · IPython Console',
         yap: ['İki parçayı sırayla konsola yapıştırıp Enter’a basın; çalışmazsa bir kez daha Enter.'],
         kodlar: [
-          ['', 'import mediapipe as mp\nfrom pathlib import Path\nprint(mp.__version__)\nmodel = Path.home() / "GoruntuIsleme/gesture_recognizer.task"\nprint(model.exists())'],
-          ['', 'ayarlar = mp.tasks.vision.GestureRecognizerOptions(\n    base_options=mp.tasks.BaseOptions(model_asset_buffer=model.read_bytes())\n)\ntanima = mp.tasks.vision.GestureRecognizer.create_from_options(ayarlar)\nprint("Yapay zeka modeli hazir")\ntanima.close()']
+          ['', 'import mediapipe as mp\nfrom pathlib import Path\nprint(mp.__version__)\nklasor = Path.home() / "GoruntuIsleme"\nmodel = klasor / "gesture_recognizer.task"\nprint(model.exists())'],
+          ['', 'gr = mp.tasks.vision\nayarlar = gr.GestureRecognizerOptions(\n    base_options=mp.tasks.BaseOptions(\n        model_asset_buffer=model.read_bytes()))\ntanima = gr.GestureRecognizer.create_from_options(ayarlar)\nprint("Yapay zeka modeli hazir")\ntanima.close()']
         ],
         sonuc: 'Sürüm numarası (<code>1.3.0</code>; Intel işlemcili Mac’te <code>0.10.21</code>), <code>True</code> ve <code>Yapay zeka modeli hazir</code>.',
         hata: '<code>False</code> ya da “No such file”: Model <code>GoruntuIsleme</code> klasöründe değil ya da adı farklı; 18. adıma dönün.' },
