@@ -110,7 +110,7 @@ Object.assign(window.KURS.konusma, {
       '▸ Oylamayı açın; sonuçları gösterin.',
       'Modeli sıfırdan eğitmek gerçekten uzun sürer; binlerce etiketli el görüntüsü gerekir. Biz modeli eğitmeyeceğiz: Google’ın hazır eğittiği MediaPipe modelini kendi kodumuzda kullanacağız. Bu yüzden bir ders saati yetiyor.',
       'İki uygulama yapacağız. Akıllı Yaya Geçidi: Kameraya açık avucunuzu gösterince ışık 30 saniye yeşil yanıyor. Virtual Paint: İşaret parmağınızla havada çiziyorsunuz.',
-      'Toplam 28 adım var. Bu derste 1’den 20’ye kadar: kurulum, Spyder bağlantısı, kamera ve el tanıma. Her adımı tahtada birlikte yapacağız; komutları kendi sayfanızdan tek tek kopyalayacaksınız.'
+      'Toplam 40 adım var. Bu derste 1’den 20’ye kadar: kurulum, Spyder bağlantısı, kamera ve el tanıma. Her adımı tahtada birlikte yapacağız; komutları kendi sayfanızdan tek tek kopyalayacaksınız.'
     ],
     [
       'Kurulum on adım: Önce Spyder ve Python, sonra Terminal’de proje klasörü, sanal ortam ve kütüphaneler.',
@@ -161,6 +161,46 @@ Object.assign(window.KURS.konusma, {
       'Bu projede makine öğrenmesi nerede? Eğitim verisi: Google’ın topladığı el görüntüleri. Model: indirdiğimiz dosya. Problem türü: sınıflandırma. Çıktı: etiket ve güven. Eşik ve kurallar ise bizim kodumuz.',
       'Hata aldığınızda yapay zekâdan yardım isteyebilirsiniz: Hata mesajının tamamını ve işletim sisteminizi yazın.',
       'Erken bitirenler uygulamayı geliştirebilir; örneğin araç çubuğuna turuncu renk ekletin. Yalnız değişen satırları isteyin; OpenCV renkleri mavi, yeşil, kırmızı sırasıyla yazar.'
+    ]
+  ],
+  x_py3: [
+    [
+      'Kurulum hazır; bugün aynı ortamda üç uygulama daha çalıştıracağız. Adımlar 29’dan 40’a kadar.',
+      'Bir tahmin: Yüz modeli bir yüzde kaç nokta buluyor?',
+      '478 nokta ve 52 yüz hareketi skoru. El modeli 21, vücut modeli 33 nokta veriyor. Üçünü de Google eğitti; biz kullanıyoruz ve hepsi bilgisayarda çalışıyor.',
+      'Yeni paket kurmuyoruz; yalnız iki model dosyası indireceğiz.'
+    ],
+    [
+      'İlk uygulama yüz ifadesi analizi. 29. adımda yüz modelini indiriyoruz, 30. adımda konsolda doğruluyoruz, 31. adımda kodu çalıştırıyoruz.',
+      'Model 52 skor veriyor: ağız köşesi ne kadar yukarıda, çene ne kadar açık, kaşlar ne kadar aşağıda. GULUMSEME gibi etiketi ise bizim eşiklerimiz veriyor.',
+      'Bir soru: Panelde “Gülümseme yüzde 80” yazıyor. Bu ne anlama geliyor?',
+      'Ağız köşelerinin hareketi gülümsemeye yüzde 80 benziyor. Kişinin mutlu olduğunu göstermez: Gülümseyen biri üzgün, kaşını çatan biri yalnızca dikkatli olabilir.',
+      'Bu yüzden bu uygulama öğrencinin duygusunu, dikkatini ya da başarısını değerlendirmek için kullanılmaz. AB Yapay Zekâ Yasası da eğitim kurumlarında duygu çıkarımı yapan sistemleri yasaklıyor; tıbbi ve güvenlik amaçları hariç.',
+      '▸ Tahtada gülümseyip kaş çatarak etiketlerin ve çubukların değişimini gösterin.',
+      '32. adımda hareketleri deneyin; durumunuzu işaretleyin.'
+    ],
+    [
+      'İkinci uygulama sanal piyano. 33. adımda ses çıkışını sınıyoruz, 34. adımda kodu çalıştırıyoruz.',
+      'İşaret parmağınızın ucu hangi tuşun içindeyse o tuş seçiliyor. Tuş önce sarı oluyor, kısa bir bekleyişten sonra yeşile dönüp nota çalıyor.',
+      'Bir soru: Bu bekleme süresi 0,10’dan 0,30 saniyeye çıkarılırsa ne olur?',
+      'Nota daha geç çalar; buna karşılık parmak tuşların üzerinden geçerken yanlışlıkla çalınan notalar azalır. Hız ile doğruluk arasında bir denge seçiyoruz.',
+      'Sesler kayıt değil; her notanın frekansından hesaplanıyor. Model iki eli ayrı izlediği için iki parmakla aynı anda iki nota çalabilirsiniz.',
+      '▸ Hoparlörün açık olduğunu kontrol ettirin; tahtada DO’dan DO’ya çalın.'
+    ],
+    [
+      'Üçüncü uygulama sanal prova kabini. 36. adımda vücut modelini indiriyoruz; listede üç model görünmeli.',
+      '37. adımdaki kod uzun: Tamamını kopyalayın ya da dosyayı indirin. Çalışınca kameradan biraz uzaklaşın; omuzlarınız görünmeli.',
+      'Bir soru: Uygulama gözlüğün genişliğini neye göre belirliyor?',
+      'İki gözün noktaları arasındaki mesafeye göre: Gözlük bu mesafenin 1,3 katı genişlikte ve aynı açıyla yerleşiyor. Başınızı eğince gözlük de eğiliyor. Şapka alna, tişört omuzlara göre yerleşiyor.',
+      'Sağdaki panelden kategori ve tasarım seçin; büyütüp küçültün. EKLE ile kendi görselinizi ekleyebilirsiniz; şeffaf fonlu bir PNG en iyi sonucu verir.',
+      'Fotoğraf çek düğmesi kombini Kombinler klasörüne kaydeder. Başka birinin görüntüsünü kaydetmeden önce izin alın.',
+      'Hangi adımdasınız? İşaretleyin; takılanlara önce geleceğim.'
+    ],
+    [
+      '40. adım her oturumda yapılacak kontrol: klasöre geçin, ortamı etkinleştirin, OK yazısını görün.',
+      'Bu projede makine öğrenmesi nerede? Üç hazır model noktaları ve skorları veriyor. Etiket, tuş ve kıyafet yerleşimi gibi kararları bizim kodumuz veriyor.',
+      'Yüz ve beden görüntüsü kişisel veridir. Öğrenciyle kullanmayı düşünüyorsanız amaç yalnızca öğretim olmalı; kayıt yapılacaksa izin, saklama süresi ve okulun kuralları belirlenmeli.',
+      'Karşılaştığınız bir hatayı ve çözümünü panoya yazın. Hata aldığınızda yapay zekâdan yardım isteyebilirsiniz: Hata mesajının tamamını ve işletim sisteminizi yazın.'
     ]
   ],
   x_ml1: [

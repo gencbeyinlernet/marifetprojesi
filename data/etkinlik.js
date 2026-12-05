@@ -189,6 +189,15 @@ window.KURS.etkinlik = {
     { a: 2, yer: 'son', tur: 'oylama', soru: 'Paint’te hangi adımdasınız?', sec: ['27. adım: Çizimim PNG olarak kaydedildi', '24. adım: Renk seçilmiyor', '25. adım: Çizgi başlamıyor', '23. adım: Kod hata verdi'], ipucu: 'Renk: parmak ucu kutunun ortasında 0,8 sn sabit. Çizgi: orta parmak tam kapalı. Kod hatası: 309 satırın tamamı yapışmamış; Dosyayı indir ile alınır.' },
     { a: 3, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
   ],
+  x_py3: [
+    { a: 0, tur: 'oylama', soru: 'Tahmin: Yüz modeli bir yüzde kaç nokta bulur?', sec: ['21', '68', '478', '1000’den fazla'], ipucu: 'Face Landmarker 478 nokta ve 52 yüz hareketi skoru verir; el modeli 21, vücut modeli 33 nokta.' },
+    { a: 1, tur: 'test', soru: 'Panelde “Gülümseme %80” yazıyor. Bu ne anlama gelir?', sec: ['Kişi %80 mutlu', 'Ağız köşelerinin hareketi gülümsemeye %80 benziyor', 'Model %80 olasılıkla doğru duyguyu buldu'], dogru: 1, ipucu: 'Skor yüz hareketini ölçer, duyguyu değil. Gülümseyen biri üzgün, kaşını çatan biri yalnızca dikkatli olabilir.' },
+    { a: 1, yer: 'son', tur: 'oylama', soru: 'Yüz analizinde hangi adımdasınız?', sec: ['32. adım: Etiketler değişiyor', '31. adım: Pencere açılmadı', '30. adım: False 0 yazdı', '29. adım: Model inmedi'], ipucu: 'False 0 ya da model inmediyse 29. adım; dosyayı tarayıcıdan da indirebilirler. Pencere görünmüyorsa Spyder’ın arkasında kalmıştır.' },
+    { a: 2, tur: 'test', soru: 'Piyanoda BEKLEME_SURESI 0,10’dan 0,30’a çıkarılırsa ne olur?', sec: ['Nota daha geç çalar, yanlışlıkla çalınan nota azalır', 'Nota daha hızlı çalar', 'Sesler kalınlaşır'], dogru: 0, ipucu: 'Parmak tuşta 0,30 sn kalmadan nota çalmaz: Tuşların üzerinden geçen parmak artık her notayı çalmaz ama hızlı çalmak zorlaşır.' },
+    { a: 3, tur: 'test', soru: 'Prova kabini gözlüğün genişliğini neye göre belirler?', sec: ['Ekranın genişliğine', 'İki göz noktası (33 ve 263) arasındaki mesafeye', 'Yüzün renk tonuna'], dogru: 1, ipucu: 'Gözlük, iki göz arası mesafenin 1,3 katı genişlikte ve iki gözü birleştiren çizginin açısıyla yerleştirilir: Başı eğince gözlük de eğilir.' },
+    { a: 3, yer: 'son', tur: 'oylama', soru: 'Prova kabininde hangi adımdasınız?', sec: ['39. adım: Kombin fotoğrafım kaydedildi', '38. adım: Görsel eklenmiyor', '37. adım: VUCUT: YOK yazıyor', '36. adım: Bir model eksik'], ipucu: 'VUCUT: YOK: omuzlar görünene kadar geri çekilin. Görsel eklenmiyorsa şeffaf PNG; Windows’ta seçim penceresi arkada kalmış olabilir.' },
+    { a: 4, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
+  ],
   x_ml1: [
     { a: 3, tur: 'pano', soru: 'Kaggle veri setiniz ve bulduğunuz bir sorun' }
   ],

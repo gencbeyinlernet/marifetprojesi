@@ -187,7 +187,7 @@ window.KURS.ekDersler = [
     araclar: ['spyder', 'mediapipe'],
     materyal: [
       'Web kameralı dizüstü bilgisayar (macOS ya da Windows 10/11 x64); kurulum için yönetici izni gerekebilir',
-      '<a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">Adım adım kılavuz</a> (28 adım, Mac/Windows komutları, tam kodlar) · <a href="dosyalar/spyder-proje.zip" download>spyder-proje.zip</a> (4 kod dosyası)',
+      '<a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">Adım adım kılavuz</a> (40 adım, Mac/Windows komutları, tam kodlar) · <a href="dosyalar/spyder-proje.zip" download>spyder-proje.zip</a> (7 kod dosyası)',
       'Ders öncesi: Spyder 6 ve Python 3.12.10 yükleyicileri indirilmiş olmalı (büyük dosyalar; sınıf ağında aynı anda indirmek yavaşlatır)'
     ],
     akis: [
@@ -352,7 +352,7 @@ window.KURS.ekDersler = [
       '<strong>Neden Python 3.12.10?</strong> Eğitimde bu sürümle çalışıldı; MediaPipe’ın desteklediği Python sürümleri zamanla değişir. 3.12.10, 3.12 dalının sonraki güvenlik yamalarını içermez.',
       '<strong>Hazır model:</strong> <code>gesture_recognizer.task</code> (≈8 MB), Google’ın MediaPipe ekibinin eğittiği el hareketi modelidir: 21 el noktası ve 7 hareket (Open_Palm, Closed_Fist, Pointing_Up, Thumb_Up, Thumb_Down, Victory, ILoveYou), tanınmayan için None. Biz modeli eğitmiyor, kullanıyoruz; ML modülünde sonra Teachable Machine’de kendi modelimizi eğitiyoruz.',
       '<strong>Gizlilik:</strong> Model bilgisayarda çalışır; kamera görüntüsü kaydedilmez ve bir yere gönderilmez. Öğrenciyle yapılacak uygulamalarda yine de okulun kamera kullanım kurallarına uyun.',
-      '<strong>Doğrulama:</strong> Akış eğitimde Mac üzerinde baştan sona (28 adım) çalıştırıldı. Kodlar ayrıca MediaPipe 1.3.0 ve Intel Mac’in kurduğu 0.10.21 sürümüyle, gerçek model dosyası, sahte kamera görüntüsü ve senaryolu el verisiyle denendi; Türkçe karakterli kullanıcı klasöründe de çalıştı. Windows’ta kamera uyumu gerçek cihazda denenmedi: CAP_DSHOW olmazsa CAP_MSMF ya da kamera numarası 1.',
+      '<strong>Doğrulama:</strong> Akış eğitimde Mac üzerinde baştan sona (1–28. adımlar) çalıştırıldı. Kodlar ayrıca MediaPipe 1.3.0 ve Intel Mac’in kurduğu 0.10.21 sürümüyle, gerçek model dosyası, sahte kamera görüntüsü ve senaryolu el verisiyle denendi; Türkçe karakterli kullanıcı klasöründe de çalıştı. Windows’ta kamera uyumu gerçek cihazda denenmedi: CAP_DSHOW olmazsa CAP_MSMF ya da kamera numarası 1.',
       'Bu ders, çizelgede ML konusuna verilen ek saatle modülün başına eklenmiştir; hazır eğitilmiş bir sınıflandırma modelini (dışa aktarılmış .task dosyası) kendi uygulamasında kullanmayı gösterir.'
     ],
     sorular: [
@@ -472,6 +472,143 @@ window.KURS.ekDersler = [
       ['Eli sürekli açık tutan kişi neden 30 saniyeyi tekrar tekrar başlatamaz?', 'hazir değişkeni ilk tetiklemede False olur; ancak el inince (açık avuç kaybolunca) yeniden True olur.'],
       ['Paint V2’de araç çubuğundan geçen parmak neden her rengi seçmez?', 'Seçim için parmağın aynı araç üzerinde 0,8 sn (TEMIZLE’de 1,5 sn) kalması gerekir; ilerleme çubuğu dolmadan seçim olmaz.'],
       ['Paint V2’de çizim ile serbest hareketi ne ayırır?', 'Parmak açıları: Yalnız işaret parmağı açıksa çizer; işaret ve orta parmak açıksa çizmeden imleç hareket eder.']
+    ]
+  },
+  {
+    id: 'x_py3', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
+    kisa: 'Spyder projesi 3: yüz, piyano, prova kabini',
+    baslik: 'Spyder ile Bilgisayarlı Görü 3: Yüz Analizi, Sanal Piyano ve Sanal Prova Kabini',
+    ozet: 'Aynı kurulumla üç hazır model daha kullanılır. Yüz ifadesi analizinde Face Landmarker yüzde 478 nokta ve 52 yüz hareketi skoru verir; bizim eşiklerimiz bunları GULUMSEME, KIZGIN IFADE gibi etiketlere çevirir. Bu skorların duygu ölçümü olmadığı ve öğrenci hakkında karar için kullanılamayacağı tartışılır. Sanal piyanoda işaret parmağının ucu tuşlara eşlenir ve sesler frekanstan hesaplanır. Sanal prova kabininde yüz ve vücut noktalarına göre şapka, gözlük ve tişört yerleştirilir; kendi görselini ekleyip kombin fotoğrafı kaydedilir.',
+    kazanimlar: [
+      'Yüz ve vücut noktası modellerini indirip doğrular; aynı Python ortamında üç farklı hazır modeli kullanır.',
+      'Yüz hareketi skorlarını eşiklerle etikete çeviren bir uygulamayı çalıştırır; bu skorların duygu ölçümü olmadığını ve eğitimde öğrenci hakkında karar için kullanılamayacağını açıklar.',
+      'Parmak ucu konumunu tuşlara eşleyen sanal piyanoyu çalar; bekleme süresinin yanlış basma ile hız arasındaki dengesini yorumlar.',
+      'Sanal prova kabininde aksesuar ve kıyafetleri noktalara göre hizalar, kendi görselini ekler ve kombin fotoğrafını kaydeder.'
+    ],
+    araclar: ['spyder', 'mediapipe', 'chatgpt'],
+    materyal: [
+      'Önceki derslerin <code>GoruntuIsleme</code> klasörü: .venv, <code>gesture_recognizer.task</code> ve çalışan uygulamalar',
+      '<a href="dosyalar/spyder-proje/index.html#yuz" target="_blank" rel="noopener">Adım adım kılavuz</a> · <a href="dosyalar/spyder-proje/yuz_ifade_analizi.py" download>yuz_ifade_analizi.py</a> · <a href="dosyalar/spyder-proje/sanal_piyano.py" download>sanal_piyano.py</a> · <a href="dosyalar/spyder-proje/sanal_prova_kabini.py" download>sanal_prova_kabini.py</a>',
+      'Hoparlör ya da kulaklık (piyano); isteğe bağlı olarak önden çekilmiş, şeffaf fonlu bir kıyafet görseli (PNG)'
+    ],
+    akis: [
+      ['0–3', 'Üç model, üç uygulama', 'Tahmin: Yüz modeli bir yüzde kaç nokta bulur? Yüz 478 nokta + 52 hareket skoru, el 21 nokta, vücut 33 nokta. Üçü de hazır eğitilmiş ve bilgisayarda çalışıyor.'],
+      ['3–17', 'Yüz ifadesi analizi', 'Adım 29–32: face_landmarker.task indir → konsolda doğrula → yuz_ifade_analizi.py → gülümse, kaş çat, göz kapat. “Gülümseme %80” ne demek? Skor yüz hareketidir, duygu değil; eğitimde öğrenciye uygulanmaz.'],
+      ['17–28', 'Sanal piyano', 'Adım 33–35: ses testi → sanal_piyano.py → işaret parmağıyla DO…DO’; iki elle iki nota. BEKLEME_SURESI 0,10 → yanlış basma ile hız dengesi.'],
+      ['28–42', 'Sanal prova kabini', 'Adım 36–39: pose_landmarker_lite.task → sanal_prova_kabini.py → şapka, gözlük, tişört; BUYUT, YUKARI; EKLE ile kendi görseli; FOTOGRAF CEK → Kombinler.'],
+      ['42–45', 'Kişisel veri ve kapanış', 'Adım 40: her oturumda kontrol. Yüz ve beden görüntüsü kişisel veridir: amaç, izin, saklama. Bu projede ML nerede?']
+    ],
+    adimlar: [
+      'Adım 29–32 · Yüz modelini indirin ve doğrulayın; yüz ifadesi analizini çalıştırıp hareketleri deneyin.',
+      'Adım 33–35 · Ses çıkışını sınayın; sanal piyanoyu çalıştırıp tek ve iki elle çalın.',
+      'Adım 36–37 · Vücut modelini indirin; sanal prova kabinini çalıştırın.',
+      'Adım 38–39 · Kıyafet seçin, hizalayın, kendi görselinizi ekleyin; kombin fotoğrafını kaydedin.',
+      'Adım 40 · Her oturumda yapılacak kontrol.'
+    ],
+    istemler: [
+      { a: 1, adim: 29, baslik: 'Yüz modelini indirin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+        yap: [
+          'Açık bir uygulama penceresi varsa <kbd>Q</kbd> ile kapatın.',
+          'Yeni paket gerekmez; yalnız model dosyası (yaklaşık 4 MB) indirilir. İki komutu sırayla çalıştırın.'
+        ],
+        kodlar: [['mac', 'cd ~/GoruntuIsleme'], ['mac', 'curl -fL "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" -o face_landmarker.task'], ['win', 'cd /d "%USERPROFILE%\\GoruntuIsleme"'], ['win', 'curl.exe -fL "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" -o face_landmarker.task']],
+        sonuc: 'İndirme çubuğu %100’e ulaşır, hata yazmaz. Klasörde <code>face_landmarker.task</code> oluşur.',
+        hata: 'İndirme hatası: Bağlantıyı tarayıcıda açıp dosyayı <code>GoruntuIsleme</code> klasörüne aynı adla (<code>face_landmarker.task</code>) kaydedin. Dosyayı açmayın, adını değiştirmeyin.' },
+      { a: 1, adim: 30, baslik: 'Yüz modelini doğrulayın', yer: 'Spyder · IPython Console',
+        yap: ['Kodu konsola yapıştırıp Enter’a basın; çalışmazsa bir kez daha Enter.'],
+        kodlar: [['', 'from pathlib import Path\nimport mediapipe as mp\nklasor = Path.home() / "GoruntuIsleme"\np = klasor / "face_landmarker.task"\nprint(p.is_file(), p.stat().st_size if p.is_file() else 0)\nprint(hasattr(mp.tasks.vision, "FaceLandmarker"))']],
+        sonuc: 'Önce <code>True</code> ve 0’dan büyük bir sayı (dosya boyutu), sonra <code>True</code>.',
+        hata: '<code>False 0</code>: Model indirilmemiş ya da adı farklı; 29. adıma dönün. İkinci satır <code>False</code> ya da hata veriyorsa Spyder .venv’e bağlı değildir; 11. adıma dönün.' },
+      { a: 1, adim: 31, baslik: 'yuz_ifade_analizi.py: yüz analizi paneli', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/yuz_ifade_analizi.py',
+        yap: [
+          '<strong>Tamamını kopyala</strong> → <strong>File → New file</strong> → yapıştırın → <code>yuz_ifade_analizi.py</code> adıyla kaydedin → <strong>Run ▶</strong>.',
+          'Yüzünüz kameraya dönük ve iyi aydınlatılmış olsun.'
+        ],
+        sonuc: 'Yüzünüzde yeşil noktalar ve renkli bir çerçeve; sağda <code>CANLI YUZ ANALIZI</code> paneli ve altı çubuk; üstte <code>FPS</code>.',
+        hata: '<code>FileNotFoundError: Yuz modeli bulunamadi</code>: 29. adım. Pencere görünmüyorsa Spyder’ın arkasında kalmıştır.' },
+      { a: 1, adim: 32, baslik: 'Yüz hareketlerini deneyin', yer: 'Kamera penceresi',
+        yap: [
+          'Gülümseyin → <code>GULUMSEME</code>; gülümseyip ağzınızı açın → <code>KAHKAHA BENZERI</code>.',
+          'Kaşlarınızı çatın → <code>KIZGIN IFADE</code>; dudak köşelerinizi indirin → <code>UZGUN IFADE</code>.',
+          'Gözlerinizi ve ağzınızı açın → <code>SASKIN IFADE</code>; gözlerinizi kapatın → <code>GOZLER KAPALI</code>.',
+          '<kbd>M</kbd> noktaları açar/kapatır; <kbd>Q</kbd> çıkış.'
+        ],
+        sonuc: 'Hareketi 0,25 saniye tuttuğunuzda etiket değişir; çubuklar hareketle birlikte dolup boşalır.',
+        hata: 'Etiket değişmiyorsa ışığı artırın, yüzü kameraya düz çevirin. Çubuklar yüz hareketinin skorudur, duygu ölçümü değildir.' },
+      { a: 2, adim: 33, baslik: 'Ses çıkışını sınayın', yer: 'Spyder · IPython Console',
+        yap: ['Hoparlörü düşük sesle açın; pygame 9. adımda kuruldu.', 'Kodu konsola yapıştırıp Enter’a basın.'],
+        kodlar: [['', 'import pygame\npygame.mixer.init(frequency=44100, size=-16, channels=2)\nprint(pygame.mixer.get_init())\npygame.mixer.quit()']],
+        sonuc: '<code>(44100, -16, 2)</code> ya da benzer üç sayı.',
+        hata: '<code>No module named pygame</code>: Terminal/CMD’de <code>(.venv)</code> görünürken <code>python -m pip install pygame</code>. Ses aygıtı hatası: Bilgisayarın ses çıkışını seçin, sesi açın.' },
+      { a: 2, adim: 34, baslik: 'sanal_piyano.py: sanal piyano', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/sanal_piyano.py',
+        yap: ['<strong>Tamamını kopyala</strong> → <strong>File → New file</strong> → yapıştırın → <code>sanal_piyano.py</code> adıyla kaydedin → <strong>Run ▶</strong>.'],
+        sonuc: 'Altta 8 beyaz, 5 siyah tuş; üstte <code>AI VIRTUAL PIANO PRO</code>, sağ altta <code>SES: ACIK</code>.',
+        hata: '<code>pygame.error</code>: Ses aygıtı yok ya da meşgul; ses çalan diğer uygulamaları kapatıp 33. adımı tekrarlayın.' },
+      { a: 2, adim: 35, baslik: 'Piyanoyu çalın', yer: 'Kamera penceresi',
+        yap: [
+          'İşaret parmağınızın ucunu bir tuşa getirin: <strong>sarı</strong> bekliyor, <strong>yeşil</strong> çaldı (0,10 sn).',
+          'Aynı notayı yeniden çalmak için parmağı tuştan çıkarıp geri getirin.',
+          'İki elle iki tuşa aynı anda basabilirsiniz; siyah tuşlar beyazların üst kısmındadır.',
+          '<kbd>M</kbd> iskelet · <kbd>S</kbd> ses aç/kapat · <kbd>R</kbd> sayacı sıfırla · <kbd>Q</kbd> çıkış.'
+        ],
+        sonuc: 'Nota duyulur; üstte <code>SON NOTA: MI</code> gibi notanın adı ve <code>Calinan nota</code> sayısı artar.',
+        hata: 'Ses yoksa sağ altta <code>SES: KAPALI</code> mı bakın (<kbd>S</kbd>). İsteğe bağlı: <code>BEKLEME_SURESI = .10</code> değerini .20 yaparsanız daha kontrollü, .05 yaparsanız daha hızlı çalar.' },
+      { a: 3, adim: 36, baslik: 'Vücut modelini indirin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+        yap: ['Yüz modeli 29. adımda indi; şimdi vücut modelini indirin.', 'Son komut klasördeki model dosyalarını listeler.'],
+        kodlar: [['mac', 'cd ~/GoruntuIsleme'], ['mac', 'curl -fL "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" -o pose_landmarker_lite.task'], ['mac', 'ls *.task'], ['win', 'cd /d "%USERPROFILE%\\GoruntuIsleme"'], ['win', 'curl.exe -fL "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" -o pose_landmarker_lite.task'], ['win', 'dir *.task']],
+        sonuc: 'Listede üç model: <code>face_landmarker.task</code>, <code>gesture_recognizer.task</code>, <code>pose_landmarker_lite.task</code>.',
+        hata: 'Biri eksikse: yüz modeli için 29. adım, el modeli için 18. adım.' },
+      { a: 3, adim: 37, baslik: 'sanal_prova_kabini.py: sanal prova kabini', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/sanal_prova_kabini.py',
+        yap: [
+          '<strong>Tamamını kopyala</strong> (362 satır) → <strong>File → New file</strong> → yapıştırın → <code>sanal_prova_kabini.py</code> adıyla kaydedin → <strong>Run ▶</strong>.',
+          'Editörde son satır <code>cv2.destroyAllWindows()</code> olmalı.',
+          'Kameradan biraz uzaklaşın: başınız, omuzlarınız ve mümkünse beliniz görünsün.'
+        ],
+        sonuc: 'Üzerinizde şapka, gözlük ve tişört; altta <code>YUZ: OK | VUCUT: OK</code>; sağda <code>SANAL DOLABIM</code> paneli.',
+        hata: '<code>Model bulunamadi</code>: 36. adım. <code>VUCUT: YOK</code>: Omuzlarınız görünene kadar geri çekilin. <code>IndentationError</code>: Kod eksik yapışmış; <strong>Dosyayı indir</strong> ile alın.' },
+      { a: 3, adim: 38, baslik: 'Kıyafet seçin, kendi görselinizi ekleyin', yer: 'Kamera penceresi (fare)',
+        yap: [
+          'Panelde <strong>SAPKA</strong>, <strong>GOZLUK</strong> ya da <strong>TISORT</strong> başlığına tıklayın; <strong>&lt;</strong> ve <strong>&gt;</strong> ile tasarımı değiştirin; <strong>KALDIR</strong> o kategoriyi kapatır.',
+          '<strong>BUYUT / KUCULT</strong> ve <strong>YUKARI / ASAGI</strong> ile hizalayın; <strong>RASTGELE KOMBIN</strong> hepsini değiştirir.',
+          '<strong>EKLE</strong> → önden çekilmiş, şeffaf fonlu bir PNG seçin (düz beyaz fonlu JPG de olur).',
+          'Klavye: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> kategori · <kbd>A</kbd> <kbd>D</kbd> önceki/sonraki · <kbd>I</kbd> ekle · <kbd>R</kbd> rastgele.'
+        ],
+        sonuc: 'Altta <code>Yeni kiyafet eklendi</code>; görsel seçtiğiniz kategoride kalır ve sonraki açılışta da gelir.',
+        hata: '<code>Karmasik fon: seffaf PNG kullanin</code>: Görselin fonu düz değil; şeffaf fonlu PNG seçin. Windows’ta seçim penceresi açılmazsa Python 3.12 yükleyicisini yeniden açın → <strong>Modify</strong> → <strong>tcl/tk and IDLE</strong> kutusunu işaretleyin.' },
+      { a: 3, adim: 39, baslik: 'Kombin fotoğrafı çekin, klasörleri açın', yer: 'Kamera penceresi · Terminal / CMD',
+        yap: [
+          '<strong>FOTOGRAF CEK</strong>’e tıklayın (ya da <kbd>P</kbd>). Başka birinin görüntüsünü kaydetmeden önce izin alın.',
+          'Uygulamayı <kbd>Q</kbd> ile kapatın; klasörleri açın:'
+        ],
+        kodlar: [['mac', 'open ~/GoruntuIsleme/Kombinler'], ['mac', 'open ~/GoruntuIsleme/SanalDolap'], ['win', 'explorer "%USERPROFILE%\\GoruntuIsleme\\Kombinler"'], ['win', 'explorer "%USERPROFILE%\\GoruntuIsleme\\SanalDolap"']],
+        sonuc: 'Ekranda <code>Kombin kaydedildi</code>. <code>Kombinler</code>’de <code>Kombin_tarih_saat.png</code>; <code>SanalDolap</code>’ta SAPKA, GOZLUK, TISORT klasörleri ve eklediğiniz görseller.' },
+      { a: 4, adim: 40, baslik: 'Her oturumda yapılacak kontrol', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+        yap: [
+          'Bir uygulama açıkken diğerini başlatmayın; önce <kbd>Q</kbd> ile kapatın.',
+          'Model ve paketler yeniden kurulmaz. Ortamı denetlemek için üç komutu sırayla çalıştırın:'
+        ],
+        kodlar: [['mac', 'cd ~/GoruntuIsleme'], ['mac', 'source .venv/bin/activate'], ['mac', 'python -c "import cv2, mediapipe, pygame, numpy; print(\'OK\')"'], ['win', 'cd /d "%USERPROFILE%\\GoruntuIsleme"'], ['win', '.venv\\Scripts\\activate.bat'], ['win', 'python -c "import cv2, mediapipe, pygame, numpy; print(\'OK\')"']],
+        sonuc: 'Son satırda <code>OK</code>.',
+        hata: '<code>ModuleNotFoundError</code>: Satır başında <code>(.venv)</code> yok; ikinci komutu tekrar çalıştırın.' },
+      { a: 4, baslik: 'Hatayı açıkla', arac: 'ChatGPT / Gemini', metin: 'Spyder’da Python 3.12, OpenCV ve MediaPipe ile bir kamera uygulaması çalıştırıyorum (yüz analizi / sanal piyano / sanal prova kabini). İşletim sistemim: [macOS / Windows]. Şu hatayı aldım:\n[HATA MESAJININ TAMAMI]\nHatanın nedenini yeni başlayan birine 3 cümleyle açıkla. Sonra denemem gereken çözümleri en olasıdan başlayarak sırala. Bir komut önerirsen hangi pencerede (Terminal/CMD mi, Spyder konsolu mu) çalıştıracağımı yaz.' },
+      { a: 4, baslik: 'Kişisel veri kontrolü', arac: 'ChatGPT / Gemini', metin: 'Sınıfta bir kamera uygulaması kullanmayı düşünüyorum: [uygulamayı ve ne amaçla kullanacağımı yaz]. Öğrencilerin yüz ve beden görüntüsü işlenecek. Bu kullanımın kişisel veri ve etik açısından risklerini listele. Hangi durumda kullanılmaması gerektiğini, kimden izin alınması gerektiğini, görüntülerin kaydedilip kaydedilmemesi ve saklama süresi için önerilerini madde madde yaz. Okulumun kurallarına ve mevzuata bakmam gereken noktaları ayrıca belirt; kesin hukuki görüş verme.' },
+      { a: 4, baslik: 'Piyanoyu geliştir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki Python kodu MediaPipe, OpenCV ve pygame ile çalışan bir sanal piyano. İsteğim: [tuşların altına ikinci bir oktav ekle / çalınan notaları ekranın üstünde bir satırda sırayla göster]. Yalnız değişen satırları, kodun hangi satırının altına ekleneceğini belirterek ver; kodun geri kalanını değiştirme. Nota frekanslarını yazarken hangi değerleri kullandığını açıkla.\n[KODUN TAMAMI]' }
+    ],
+    urun: 'Yüz hareketi skorlarını gösteren analiz paneli, iki elle çalınabilen sanal piyano ve Kombinler klasörüne kaydedilmiş bir prova kabini fotoğrafı.',
+    notlar: [
+      '<strong>Duygu değil, hareket:</strong> Face Landmarker’ın 52 skoru (blendshape) yüz kaslarının hareketini ölçer: <code>mouthSmileLeft</code>, <code>jawOpen</code>, <code>browDownLeft</code>, <code>eyeBlinkLeft</code>… Etiketi (GULUMSEME, KIZGIN IFADE) bizim eşiklerimiz verir. Gülümseyen biri üzgün, kaşını çatan biri yalnızca dikkatli olabilir.',
+      '<strong>Eğitimde sınır:</strong> Bu uygulama öğrencinin duygusunu, dikkatini ya da performansını değerlendirmek için kullanılmaz; yalnızca nasıl çalıştığını göstermek içindir. AB Yapay Zekâ Yasası, tıbbi ve güvenlik amaçları dışında eğitim kurumlarında duygu çıkarımı yapan sistemleri yasaklar.',
+      '<strong>Kişisel veri:</strong> Yüz analizi ve piyano görüntü kaydetmez. Prova kabini yalnız FOTOGRAF CEK ile <code>Kombinler</code> klasörüne kaydeder. Başkasının görüntüsünü kaydetmeden önce izin alınır; öğrenciyle kullanımda okulun kuralları ve veli izni gerekir.',
+      '<strong>Piyano mantığı:</strong> İşaret parmağı ucu (nokta 8) hangi tuşun dikdörtgenindeyse o tuş seçilir; siyah tuşlar önce kontrol edilir. Tuşta 0,10 sn kalınca nota çalar; aynı nota yeniden çalmak için parmak tuştan çıkmalıdır. Sesler kayıt değil, frekanstan (LA = 440 Hz) sinüs dalgalarıyla hesaplanır.',
+      '<strong>Prova kabini mantığı:</strong> Gözlük iki gözün (33, 263) ortasına, göz arası mesafenin 1,3 katı genişlikte; şapka alnın (10) üstüne, 1,9 katı; tişört iki omuz (11, 12) arasına, kalçalar görünürse boyu onlara göre. Görsel üç noktalı afin dönüşümle eğilir ve şeffaf kısmıyla birleştirilir. 2B bir prototiptir: kumaş, beden ölçüsü ya da 3B yoktur.',
+      '<strong>Doğrulama:</strong> Üç kod MediaPipe 1.3.0 ve 0.10.21 ile gerçek model dosyaları, sahte kamera görüntüsü ve senaryolu yüz, el ve vücut verisiyle denendi: ifade etiketleri sırayla değişti, piyano iki elle nota saydı, prova kabininde fare, klavye, Türkçe adlı görsel ekleme ve fotoğraf kaydetme çalıştı. Gerçek kamera, ses aygıtı ve Windows dosya seçici gerçek cihazda denenmedi.',
+      '<strong>Bu projede ML nerede?</strong> Üç hazır model (yüz, el, vücut) noktaları ve skorları verir; problem türü noktaların konumunu tahmin etmektir. Etiket, tuş ve kıyafet yerleşimi gibi kararları bizim kodumuz verir.'
+    ],
+    sorular: [
+      ['Yüz analizi panelinde “Gülümseme %80” görünüyor. Bu ne anlama gelir?', 'Ağız köşelerinin gülümseme hareketine benzerlik skoru 0,80’dir. Kişinin mutlu olduğunu ya da duygusunu göstermez.'],
+      ['Sanal piyanoda BEKLEME_SURESI 0,10’dan 0,30’a çıkarılırsa ne olur?', 'Nota daha geç çalar; buna karşılık parmak tuşların üzerinden geçerken yanlışlıkla çalınan notalar azalır.'],
+      ['Prova kabini gözlüğün boyutunu ve açısını nasıl belirler?', 'İki gözün (33 ve 263) noktaları arasındaki mesafeye ve eğime göre; gözlük bu mesafenin 1,3 katı genişlikte, aynı açıyla yerleştirilir.'],
+      ['Bu uygulamaları öğrencilerle kullanmadan önce nelere dikkat edilir?', 'Amaç yalnızca öğretim olmalı; duygu, dikkat ya da performans değerlendirmesi yapılmaz. Görüntü kaydedilecekse izin alınır, saklama süresi ve okulun kuralları belirlenir.']
     ]
   },
   {
