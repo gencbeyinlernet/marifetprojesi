@@ -3,9 +3,9 @@ window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
   no: 2, renk: 'g2', kisa: 'Üretken YZ, Makine Öğrenmesi, YSA',
   baslik: 'Metinden Sese, İçerik İş Akışı ve Portfolyo · Makine Öğrenmesi, Veri Analitiği ve Uygulamaları · Yapay Sinir Ağları',
-  ozet: 'Sabah üretken YZ modülü ses, müzik ve portfolyo ile tamamlanır. Ardından makine öğrenmesinin mantığı fişsiz etkinliklerle kurulur; kursiyerler Antigravity ile ürettikleri HTML ders sayfasını GitHub Pages’te yayımlar, Teachable Machine ile kendi sınıflandırma modelini eğitip bu sayfaya ekler, Kaggle ve Colab ile bir veri setini inceler, Orange ile veri ön işleme, görselleştirme ve karar ağacı uygular. Gün, yapay sinir ağlarının yapısıyla biter.',
-  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Kişisel dijital portfolyo (Fikir Panosu/Google Sites)', 'GitHub Pages’te yayımlanan HTML ders sayfası (Antigravity ile)', 'Veri temizleme günlüğü (Colab’da ön işleme kararları)', 'ML Problem Kanvası', 'Eğitilmiş ve dışa aktarılmış Teachable Machine modeli', 'Orange iş akışı (.ows): veri görselleştirme + karar ağacı', 'TensorFlow Playground deney notları'],
-  hazirlik: ['Antigravity tüm bilgisayarlarda kurulu (yönetici izni gerekir); kursiyerlerin kişisel Google hesabı (18+) var', 'Kursiyerler GitHub doğrulama kodu için e-postalarına erişebiliyor (mümkünse hesap kurstan önce açılır)', 'Orange tüm bilgisayarlarda kurulu ve açılıyor', 'Veri setleri (ogrenci_calisma_aliskanliklari.csv, piknik.csv) ortak klasörde', 'Atık nesneleri setleri (kâğıt, plastik şişe, metal kutu; herkesin ulaşabileceği kadar)', 'Web kameraları ve mikrofonlar test edildi', 'Yazdırılmış ML senaryo kartları (Dosyalar → Kartlar)'],
+  ozet: 'Sabah üretken YZ modülü ses, müzik ve portfolyo ile tamamlanır. Ardından makine öğrenmesinin mantığı günlük örneklerle kurulur; kursiyerler Antigravity ile ürettikleri HTML ders sayfasını GitHub Pages’te yayımlar, Teachable Machine ile kendi sınıflandırma modelini eğitip bu sayfaya ekler, Orange ile iris çiçekleri üzerinde veri görselleştirme ve karar ağacı uygular. Gün, yapay sinir ağlarının yapısıyla biter.',
+  urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Kişisel dijital portfolyo (Fikir Panosu/Google Sites)', 'GitHub Pages’te yayımlanan HTML ders sayfası (Antigravity ile)', 'Eğitilmiş ve ders sayfasına eklenmiş Teachable Machine modeli', 'Orange iş akışı (.ows): iris ile veri görselleştirme + karar ağacı', 'TensorFlow Playground görev notları'],
+  hazirlik: ['Antigravity tüm bilgisayarlarda kurulu (yönetici izni gerekir); kursiyerlerin kişisel Google hesabı (18+) var', 'Kursiyerler GitHub doğrulama kodu için e-postalarına erişebiliyor (mümkünse hesap kurstan önce açılır)', 'Orange tüm bilgisayarlarda kurulu ve açılıyor', 'piknik.csv ortak klasörde (iris veri seti Orange’la birlikte hazır gelir)', 'Atık nesneleri setleri (kâğıt, plastik şişe, metal kutu; herkesin ulaşabileceği kadar)', 'Web kameraları ve mikrofonlar test edildi'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
@@ -64,23 +64,23 @@ window.KURS.gunler.push({
       kazanimlar: [
         'Farklı YZ araçlarının çıktılarını tutarlı bir öğrenme materyali paketinde birleştirir.',
         '“Planla → Üret → Doğrula → Düzenle → Paylaş” iş akışını uygular ve belgeler.',
-        'İçerik doğrulama kontrol listesiyle materyalleri denetler.',
+        'Dört soruluk akran denetimiyle materyalleri denetler.',
         'YZ kullanım beyanı içeren bir dijital portfolyo oluşturur.'
       ],
       araclar: ['googlesites', 'canva', 'chatgpt', 'gemini'],
-      materyal: ['İçerik doğrulama kontrol listesi (aşağıda)', '3-2-1 yansıtma kâğıtları'],
+      materyal: ['Akran denetimi: dört soru (aşağıda)', '3-2-1 yansıtma kâğıtları'],
       akis: [
         ['0–8', 'İş akışı modeli', 'İnsan döngüde (human-in-the-loop): her üretimden sonra insan doğrular ve düzenler. Kim, hangi aracı, hangi amaçla kullandı?'],
         ['8–30', 'Materyal paketi + portfolyo', 'Afiş, infografik, kartlar, video, avatar, ses ve şarkı tek bir Fikir Panosu’nda veya Google Sites sayfasında; her ürün için “Üretim süreci” kartı.'],
-        ['30–42', 'Akran denetimi', 'Herkes yanındaki arkadaşının paketini kontrol listesiyle kendi inceler, en az 3 somut geri bildirim yazar.'],
+        ['30–42', 'Akran denetimi', 'Herkes yanındaki arkadaşının paketini dört soruyla inceler, en az 3 somut geri bildirim yazar.'],
         ['42–50', 'Modül yansıtması', 'Üretken YZ modülü (6 saat) için 3-2-1; en çok işe yarayan araç oylaması.']
       ],
       adimlar: [
-        'Her ürünü katılımcı sayfasındaki Fikir Panosu’na ayrı paylaşım olarak ekleyin; ürünün Canva/Drive paylaşım bağlantısını da yazın (isterseniz paketi Google Sites’ta tek sayfada da toplayın: “[Tema] – YZ Destekli Öğrenme Paketi”).',
+        'Her ürünü katılımcı sayfasındaki Fikir Panosu’na ayrı paylaşım olarak ekleyin; ürünün Canva/Drive paylaşım bağlantısını da yazın (isterseniz paketi Google Sites’ta tek sayfada da toplayın: “YZ Destekli Öğrenme Paketi”).',
         'Her ürünü ayrı kart olarak yükleyin; başlık + 1 cümlelik kullanım önerisi yazın.',
         '“Üretim süreci belgesi” istemiyle her ürün için tablo oluşturup panoya ekleyin.',
         '“YZ kullanım beyanı” istemiyle panonun en üstüne şeffaflık notu ekleyin.',
-        'Akran denetimi: aşağıdaki kontrol listesini kullanın – <strong>Doğruluk</strong> (resmî kaynakla karşılaştırıldı mı?), <strong>Düzey</strong> (yaşa uygun mu?), <strong>Kapsayıcılık</strong> (önyargı/kalıp yargı var mı?), <strong>Erişilebilirlik</strong> (altyazı, alt metin, kontrast), <strong>Telif/lisans</strong> (araç koşulları, kaynak gösterimi), <strong>Kişisel veri</strong> (yok mu?), <strong>YZ beyanı</strong> (var mı?).',
+        'Akran denetimi, dört soru: <strong>Uydurma bilgi</strong> var mı? <strong>Sınıf seviyesine</strong> uygun mu? <strong>Telifli içerik</strong> var mı? <strong>Kişisel veri</strong> sızmış mı?',
         'Geri bildirimleri yorum olarak yazın; herkes kendi paketinde 1 düzeltmeyi hemen yapsın.',
         'Kursiyerler kişisel portfolyolarına (Fikir Panosu/Sites) kendi ürünlerinin bağlantısını ekler.'
       ],
@@ -99,7 +99,7 @@ window.KURS.gunler.push({
       ],
       sorular: [
         ['“İnsan döngüde” ilkesi içerik üretiminde ne anlama gelir?', 'YZ çıktısının yayımlanmadan önce insan tarafından doğrulanması, düzenlenmesi ve sorumluluğunun üstlenilmesi.'],
-        ['İçerik doğrulama kontrol listesinin 4 ögesini sayın.', 'Doğruluk, yaş düzeyi, kapsayıcılık, erişilebilirlik, telif/lisans, kişisel veri, YZ beyanı.']
+        ['Akran denetiminin dört sorusu nedir?', 'Uydurma bilgi var mı? Sınıf seviyesine uygun mu? Telifli içerik var mı? Kişisel veri sızmış mı?']
       ]
     },
 
@@ -107,21 +107,21 @@ window.KURS.gunler.push({
     {
       id: 'g2s3', modul: 'M4', parca: '1/5', kisa: 'ML’ye temel giriş ve HTML ders sayfası',
       baslik: 'Problem Türleri ve Temel Veri Ön İşleme',
-      ozet: 'Önce yapay zekâ günlük örnekler ve kısa bir tarihçeyle (Turing, Cahit Arf, Deep Blue) tanıtılır. Ardından makine öğrenmesi çok temel düzeyde, günlük örneklerle anlatılır: Kural yazmak ile örnekten öğrenmek karşılaştırılır (Atık Ayrıştırıcı, spam filtresi); telefonda yüz tanıma, çeviri, öneri ve harita uygulamaları ile MEB ders materyalindeki örnekler (ikinci el araç fiyatı, öneri sistemleri, labirentteki robot) üzerinden temel terimler, dört öğrenme türü ve üç problem türü (Hangisi? Kaç? Kimler benzer?) gösterilir. Ardından doğrudan HTML tabanlı içeriğe geçilir: Her kursiyer Antigravity’ye “Makine Nasıl Öğrenir?” ders sayfasını (tek dosya, index.html) ürettirir, içeriği kontrol eder ve GitHub Pages’te yayımlar. Veri ön işleme uygulaması modülün Kaggle–Colab ve Orange derslerinde yapılır.',
+      ozet: 'Yapay zekâ günlük örneklerle tanıtılır. Makine öğrenmesi tek fikirle anlatılır: Kural yazmıyoruz, örnek gösteriyoruz. Hayatımızdaki örnekler, iç içe üç halka (yapay zekâ, makine öğrenmesi, derin öğrenme), üç problem türü (Hangisi? Kaç? Kimler benzer?) ve “Veri olmadan model olmaz” fikri işlenir. Ardından her kursiyer Antigravity’ye “Makine Nasıl Öğrenir?” ders sayfasını (index.html) ürettirir, içeriği kontrol eder ve GitHub Pages’te yayımlar.',
       kazanimlar: [
-        'Yapay zekâyı ve günlük hayattaki makine öğrenmesi uygulamalarını örneklerle açıklar; örneklerden öğrenme mantığını kural tabanlı programlamayla karşılaştırır.',
-        'Denetimli, denetimsiz, yarı denetimli ve pekiştirmeli öğrenmeyi; sınıflandırma, regresyon ve kümeleme problem türlerini örneklerle ayırt eder.',
-        'Makine öğrenmesinin temel işlem basamaklarını (problem tanımı → veri toplama → veri ön işleme → eğitim → değerlendirme → kullanım) bir örnek üzerinde sıralar.',
-        'Bir YZ ajanına (Antigravity) HTML tabanlı bir ders sayfası ürettirir, içeriği doğrular ve GitHub Pages’te yayımlar.'
+        'Yapay zekânın günlük hayattaki kullanımlarını örneklerle açıklar.',
+        'Kural yazmak ile örneklerden öğrenmeyi karşılaştırır.',
+        'Sınıflandırma, regresyon ve kümelemeyi “Hangisi? Kaç? Kimler benzer?” sorularıyla ayırt eder.',
+        'Bir YZ ajanına (Antigravity) HTML ders sayfası ürettirir, içeriği kontrol eder ve GitHub Pages’te yayımlar.'
       ],
       araclar: ['antigravity', 'github'],
       materyal: ['Atık örnekleri: kâğıt, plastik, metal; kuralı bozan örnekler için parlak plastik ambalaj ve boyalı (mat) metal kutu', 'Antigravity kurulu bilgisayarlar ve kişisel Google hesabı (18+)', 'Erişilebilir bir e-posta hesabı (GitHub doğrulama kodu için)', 'B planı: <a href="dosyalar/ml-sayfam/index.html" target="_blank" rel="noopener">örnek ders sayfası</a> (Antigravity açılmazsa indirilip kullanılır)'],
       akis: [
-        ['0–4', 'Yapay zekâ nedir?', 'Görüş oylaması: Yapay zekâ gerçekten “akıllı” mı? Günlük örnekler (gülümseyince çeken kamera, kamerayla anlık çeviri, röntgende zatüre tespiti, satranç) ve kısa tarih: Turing 1950, Cahit Arf 1958–59, Deep Blue 1997, derin öğrenme 2012, üretken YZ 2022.'],
-        ['4–8', 'Kural mı, örnek mi?', 'Görüş oylaması: Spam filtresi nasıl karar verir? Atık Ayrıştırıcı için yazılan kurallar (“Parlaksa metaldir.”) parlak plastik ambalajda ve mat metal kutuda bozulur; makine öğrenmesinde kuralı model etiketli örneklerden çıkarır.'],
-        ['8–14', 'Temel kavramlar ve örnekler', 'Hayatımızdaki makine öğrenmesi: yüz tanıma kilidi, spam filtresi, çeviri, öneri, harita. İkinci el araç örneğiyle özellik, çıktı, algoritma, model; eğitim, doğrulama ve test verisi; dört öğrenme türü; üç problem türü: “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme.'],
-        ['14–36', 'HTML ders sayfası (Antigravity)', 'Masaüstünde boş ml-sayfam klasörü → Antigravity → Open Folder → “ML ders sayfası” istemi → planı oku, düzelt, onayla → index.html’yi tarayıcıda aç ve içeriği kontrol et → gerekirse “Düzeltme” ve “Sayfayı denetlet” istemleri.'],
-        ['36–50', 'GitHub’da yayın', 'github.com/signup ile hesap → New repository: ml-sayfam (Public, README) → Add file → Upload files → index.html → Commit. Settings → Pages → main, /(root) → Save → kullaniciadi.github.io/ml-sayfam adresini telefonda aç; Fikir Panosu’na ekle.']
+        ['0–4', 'Yapay zekâ nedir?', 'Görüş oylaması: Yapay zekâ gerçekten “akıllı” mı? Günlük örnekler: gülümseyince çeken kamera, tabelayı çeviren kamera, satranç. Kısa tarih: Turing 1950, Cahit Arf 1959, Deep Blue 1997.'],
+        ['4–8', 'Kural mı, örnek mi?', 'Görüş oylaması: Spam filtresi nasıl karar verir? “Parlaksa metaldir.” kuralı parlak plastikte bozulur; makine öğrenmesinde kuralı model örneklerden çıkarır.'],
+        ['8–14', 'Hayatımızda ML ve problem türleri', 'Yüz tanıma kilidi, spam filtresi, çeviri, öneriler. İç içe üç halka: yapay zekâ, makine öğrenmesi, derin öğrenme. Üç soru: “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme. Veri olmadan model olmaz.'],
+        ['14–36', 'HTML ders sayfası (Antigravity)', 'Masaüstünde boş ml-sayfam klasörü → Antigravity → Open Folder → “ML ders sayfası” istemi → planı oku, onayla → index.html’yi tarayıcıda aç ve içeriği kontrol et → gerekirse “Düzeltme” istemi.'],
+        ['36–50', 'GitHub’da yayın', 'github.com/signup ile hesap → New repository: ml-sayfam (Public) → Add file → Upload files → index.html → Commit. Settings → Pages → main → Save → kullaniciadi.github.io/ml-sayfam adresini telefonda aç; Fikir Panosu’na ekle.']
       ],
       adimlar: [
         'Masaüstünde boş bir <code>ml-sayfam</code> klasörü oluşturun. Antigravity’yi açın (kişisel Google hesabı) → <strong>Open Folder</strong> → bu klasörü seçin. Onay ayarı <strong>Request review</strong> olsun.',
@@ -135,30 +135,27 @@ window.KURS.gunler.push({
       ],
       istemler: [
         { baslik: 'ML ders sayfası', arac: 'Antigravity – Agent Manager (Planning)', metin: 'GÖREV: Bu klasörde öğretmenler için tek dosyalık bir ders sayfası oluştur: index.html (CSS ve JavaScript aynı dosyada).\n\nİÇERİK:\n1) Başlık: "Makine Nasıl Öğrenir?" ve iki cümlelik giriş.\n2) "Kural mı, örnek mi?": Geleneksel programlama ile makine öğrenmesini yan yana iki kartta, atık ayrıştırma örneğiyle karşılaştır (kural: “Parlaksa metaldir.”; bozan örnek: parlak plastik ambalaj).\n3) "Üç soru, üç problem türü": Sınıflandırma (Hangisi?), regresyon (Kaç?), kümeleme (Kimler benzer?) için birer kart ve okul hayatından birer örnek.\n4) 3 soruluk mini test: Seçenek tıklanınca doğru/yanlış geri bildirimi versin.\n5) "Modelim" başlıklı boş bir bölüm bırak; içine yalnızca "Teachable Machine modelim yakında burada." yaz.\n\nKURALLAR:\n- Türkçe yazım kurallarına uy; bilgiler doğru ve sade olsun.\n- Telefonda da düzgün görünsün; dış kütüphane kullanma.\n- Kişisel veri, gerçek öğrenci adı veya fotoğraf kullanma.\n- Altbilgi: "Bu sayfa yapay zekâ desteğiyle hazırlandı ve öğretmen tarafından kontrol edildi."\n\nÖNCE: Uygulama planını göster ve onayımı bekle.' },
-        { baslik: 'Düzeltme', arac: 'Antigravity – Agent Manager', metin: 'index.html’de şu değişiklikleri yap: [ör. "Regresyon kartındaki örneği ‘okulun aylık elektrik tüketimi’ yap", "Mini testin 2. sorusunu denetimli öğrenme hakkında yap", "Renkleri daha koyu yap"]. Başka bir şeyi değiştirme; bittiğinde neyi değiştirdiğini maddeler hâlinde yaz.' },
+        { baslik: 'Düzeltme', arac: 'Antigravity – Agent Manager', metin: 'index.html’de şu değişiklikleri yap: [ör. "Regresyon kartındaki örneği ‘okulun aylık elektrik tüketimi’ yap", "Mini testin 2. sorusunu spam filtresi hakkında yap", "Renkleri daha koyu yap"]. Başka bir şeyi değiştirme; bittiğinde neyi değiştirdiğini maddeler hâlinde yaz.' },
         { baslik: 'Sayfayı denetlet', arac: 'Antigravity – Agent Manager', metin: 'index.html’yi baştan sona oku ve denetle: (1) Bilgi hatası var mı? (2) Türkçe yazım/noktalama hatası var mı? (3) Mini testin doğru cevapları gerçekten doğru mu? (4) Telefon genişliğinde taşan bir öğe var mı? Bulduklarını tablo hâlinde listele; düzeltmeden önce onayımı iste.' },
         { baslik: 'B planı: sohbet botuyla sayfa', arac: 'Gemini / ChatGPT', metin: 'Öğretmenler için tek dosyalık bir HTML ders sayfası yaz (CSS ve JavaScript aynı dosyada, dış kütüphane yok). Başlık "Makine Nasıl Öğrenir?". Bölümler: kural mı örnek mi (atık ayrıştırma örneği), sınıflandırma/regresyon/kümeleme kartları, tıklanınca geri bildirim veren 3 soruluk mini test, boş bir "Modelim" bölümü. Türkçe, telefonda düzgün görünsün, kişisel veri olmasın. Yalnızca kodu ver.', not: 'Kodu Not Defteri’ne yapıştırın → Farklı Kaydet → Kayıt türü: Tüm dosyalar → ad: index.html → Kodlama: UTF-8.' }
       ],
       urun: 'GitHub Pages’te yayımlanan, Antigravity ile üretilip kursiyerce kontrol edilmiş “Makine Nasıl Öğrenir?” ders sayfası (kullaniciadi.github.io/ml-sayfam).',
       notlar: [
         '<strong>Giriş tarihçesi:</strong> A. M. Turing, “Computing Machinery and Intelligence”, <em>Mind</em>, 1950 (“Makineler düşünebilir mi?”); Cahit Arf, “Makine Düşünebilir mi ve Nasıl Düşünebilir?”, Atatürk Üniversitesi 1958–1959 halk konferansları, Erzurum, 1959; IBM Deep Blue, Garri Kasparov’u Mayıs 1997’deki altı oyunluk maçta 3,5–2,5 yendi.',
-        '<strong>Kaynak kitap:</strong> MEB Mesleki ve Teknik Eğitim Genel Müdürlüğü, <em>Yapay Zekâ ve Makine Öğrenmesi 11-12 Ders Materyali</em> (Bilişim Teknolojileri Alanı; yazarlar M. Altun, M. Nacar, O. Çakar; ISBN 978-975-11-7116-0), 2. Öğrenme Birimi. Bu dersteki örnek fikirleri (spam filtresi, ikinci el araç fiyatı, öneri sistemleri ve market sepeti, labirentteki robot, eğitim-doğrulama-test ayrımı) bu kitaptan uyarlanmıştır; metin kitaptan alınmamıştır. <a href="https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YAPAY%20ZEK%C3%82%20VE%20MAK%C4%B0NE%20%C3%96%C4%9ERENMES%C4%B0%2011-12%20(Bili%C5%9Fim%20Teknolojileri).pdf" target="_blank" rel="noopener">PDF (meslek.meb.gov.tr)</a>',
-        '<strong>Yarı denetimli öğrenme:</strong> Etiketlemek zahmetli olduğunda az sayıda etiketli veriyle çok sayıda etiketsiz veri birlikte kullanılır; önce etiketsiz veri kümelenir, kümeler etiketli örneklerle adlandırılır, model yeniden eğitilir. Bilgisayarlı görü ve doğal dil işlemede yaygındır.',
-        '<strong>Eğitim, doğrulama, test:</strong> Eğitim verisiyle model kurulur, doğrulama verisiyle ayarları yapılır, test verisiyle son kez sınanır (yaygın oran %60 / %20 / %20). Model, eğitimde gördüğü veriyle test edilirse başarısı olduğundan yüksek görünür.',
+        '<strong>Kaynak kitap:</strong> MEB Mesleki ve Teknik Eğitim Genel Müdürlüğü, <em>Yapay Zekâ ve Makine Öğrenmesi 11-12 Ders Materyali</em> (Bilişim Teknolojileri Alanı; yazarlar M. Altun, M. Nacar, O. Çakar; ISBN 978-975-11-7116-0), 2. Öğrenme Birimi. Bu dersteki bazı örnek fikirleri (spam filtresi, öneri sistemleri) bu kitaptan uyarlanmıştır; metin kitaptan alınmamıştır. <a href="https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YAPAY%20ZEK%C3%82%20VE%20MAK%C4%B0NE%20%C3%96%C4%9ERENMES%C4%B0%2011-12%20(Bili%C5%9Fim%20Teknolojileri).pdf" target="_blank" rel="noopener">PDF (meslek.meb.gov.tr)</a>',
         '<strong>Araçları tek cümleyle anlatın:</strong> <em>GitHub</em> – dosyaların sürüm geçmişiyle saklandığı çevrim içi dosya dolabı; <em>GitHub Pages</em> – o dolaptaki <code>index.html</code>’yi herkesin açabileceği bir web adresinde yayımlar. <em>Antigravity</em> – istediğinizi planlayıp dosyaları kendisi yazan YZ ajanı; siz planı ve sonucu onaylarsınız. <em>HTML</em> – web sayfalarının dili; <code>index.html</code> tek dosyada yazı, biçim (CSS) ve etkileşimi (JavaScript) taşır. Teachable Machine, Kaggle ve Colab kendi derslerinde tanıtılır.',
         '<strong>GitHub:</strong> Ücretsizdir; kullanım koşullarında 13 yaş alt sınırı vardır. Kullanıcı adı yayın adresinde görünür (<code>kullaniciadi.github.io</code>). Hesap güvenliği için GitHub ileride iki adımlı doğrulama (2FA) isteyebilir; telefona bir doğrulama uygulaması kurmak yeterlidir.',
         '<strong>GitHub Pages:</strong> Ücretsiz planda yalnız <strong>Public</strong> depolarda çalışır; yani sayfa ve depodaki tüm dosyalar herkese açıktır. Öğrenci adı, fotoğrafı, not gibi kişisel veri koymayın. Ana dosyanın adı mutlaka <code>index.html</code> olmalıdır. İlk yayın 1–2 dakika sürer; sonraki güncellemeler de birkaç dakikada yansır (sayfayı yenileyin).',
         '<strong>Antigravity hazırlığı:</strong> Kurulum yönetici izni ister; laboratuvar bilgisayarlarına kurstan önce kurulmalı ve kişisel Google hesabıyla (18+) bir kez giriş denenmelidir. Okul/kurum hesaplarında kapalı olabilir. Ayrıntılı ayarlar (onay seçenekleri, Planning modu) 3. gün ajan derslerinde işlenir; bu derste yalnız <strong>Request review</strong> açık olsun.',
         '<strong>B planı:</strong> Antigravity açılmazsa “B planı: sohbet botuyla sayfa” istemini Gemini veya ChatGPT’de kullanın ya da <a href="dosyalar/ml-sayfam/index.html" target="_blank" rel="noopener">örnek ders sayfasını</a> indirip (tarayıcıda Ctrl+S, ad: <code>index.html</code>) GitHub’a yükleyin. Önemli olan yayın akışını yaşamaktır.',
         'Kurstan önce kursiyerlerden GitHub hesabını açmalarını istemek bu derste yaklaşık 8 dakika kazandırır.',
-        '<strong>Veri ön işleme</strong> (eksik veri, hatalı değer, sınıf dengesizliği, eğitim/test ayrımı) bu modülün <strong>Kaggle ve Colab</strong> dersinde uygulanır; Orange dersinde aynı kararlar görsel olarak tekrar edilir.',
-        '<strong>Örnek bankası (Atık Ayrıştırıcı):</strong> <em>Özellik</em> – renk, parlaklık, şekil, saydamlık; <em>etiket</em> – kâğıt / plastik / metal; <em>model</em> – yüzlerce etiketli fotoğraftan çıkarılan karar kuralı. <em>Denetimli</em> – etiketli atık fotoğraflarıyla eğitilen Teachable Machine modeli, spam filtresi. <em>Denetimsiz</em> – kütüphanedeki kitapları etiket vermeden konu benzerliğine göre gruplamak. <em>Pekiştirmeli</em> – oyun oynayan program, deneme-yanılmayla yürümeyi öğrenen robot.',
-        '<strong>Ek örnek bankası</strong> (soru sorulursa ya da yeni örnek gerekirse): 1) Spam e-posta → sınıflandırma (denetimli) · 2) Ev fiyatı tahmini → regresyon · 3) Müşterileri alışkanlıklarına göre gruplama → kümeleme (denetimsiz) · 4) Yaprak fotoğrafından hastalık tespiti → sınıflandırma · 5) Yarınki sıcaklık → regresyon · 6) Robotun deneme-yanılmayla yürümeyi öğrenmesi → pekiştirmeli · 7) Kitapları etiketsiz konu gruplarına ayırma → kümeleme · 8) El yazısı rakam tanıma → sınıflandırma · 9) Okulun aylık elektrik tüketimi tahmini → regresyon · 10) Satranç/oyun oynayan YZ → pekiştirmeli · 11) Sensör verisinde olağandışı durum bulma → denetimsiz (anomali tespiti) · 12) Şarkının türünü belirleme → sınıflandırma.',
+        'Veri ön işlemeyi (eksik ve hatalı değer) uygulamalı görmek isteyen kursiyerler Kaggle ve Colab ek dersindeki kurgusal veri setiyle çalışabilir.',
+        '<strong>Örnek bankası</strong> (soru sorulursa ya da yeni örnek gerekirse): 1) Spam e-posta → sınıflandırma · 2) Ev fiyatı tahmini → regresyon · 3) Müşterileri alışkanlıklarına göre gruplama → kümeleme · 4) Yaprak fotoğrafından hastalık tespiti → sınıflandırma · 5) Yarınki sıcaklık → regresyon · 6) Kitapları konu benzerliğine göre gruplama → kümeleme · 7) El yazısı rakam tanıma → sınıflandırma · 8) Okulun aylık elektrik tüketimi → regresyon.',
         'Sık yanılgı: “Sınıflandırma ile kümeleme aynı şey.” Fark: sınıflandırmada sınıflar (etiketler) önceden bellidir; kümelemede veri kendi benzerliğine göre gruplanır.'
       ],
       sorular: [
         ['Sınıflandırma ile regresyonun farkı nedir?', 'Sınıflandırma “Hangisi?” sorusunu (spam mı, değil mi?), regresyon “Kaç?” sorusunu (yarın kaç derece?) cevaplar.'],
-        ['Cevap anahtarıyla, yani etiketli örneklerle öğrenme hangi türdür?', 'Denetimli öğrenme.'],
+        ['Makine öğrenmesinde kuralı kim çıkarır?', 'Model; kendisine gösterilen etiketli örneklerden çıkarır. İnsan kural yazmaz, iyi örnek seçer.'],
         ['GitHub Pages ne işe yarar?', 'GitHub deposundaki index.html dosyasını herkesin açabileceği bir web adresinde (kullaniciadi.github.io/depo-adi) ücretsiz yayımlar.'],
         ['YZ ajanının ürettiği sayfayı yayımlamadan önce neyi kontrol edersiniz?', 'Bilgilerin doğruluğunu, Türkçe yazımı, etkileşimlerin (mini test) çalışmasını ve kişisel veri bulunmadığını; çünkü Pages sayfası herkese açıktır.']
       ]
@@ -168,42 +165,39 @@ window.KURS.gunler.push({
     {
       id: 'g2s4', modul: 'M4', parca: '2/5', kisa: 'Teachable Machine: model eğitimi',
       baslik: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi',
-      ozet: 'Teachable Machine’de kod yazmadan, web kamerasıyla bir “Atık Ayrıştırıcı” (Kâğıt, Plastik, Metal, Boş) eğitilir. Temel fikir basittir: Makine, gösterdiğimiz örnek kadar öğrenir. Az, tek tip ya da dengesiz örnek verince ne olduğu üç basit deneyle görülür; epoch, batch ve öğrenme oranı “kitabı kaç kez okumak, bir oturuşta kaç sayfa, her hatada ne kadar düzeltme” benzetmeleriyle anlatılır.',
+      ozet: 'Teachable Machine’de kod yazmadan, web kamerasıyla bir “Atık Ayrıştırıcı” (Kâğıt, Plastik, Metal, Boş) eğitilir. Dört adım: sınıf aç, örnek topla, eğit, dene. Ardından model üç basit deneyle (az örnek, zemin, ışık) “kırılır” ve hatalar veri açısından yorumlanır: Model veriyi yansıtır, gerçeği değil.',
       kazanimlar: [
         'Teachable Machine’de sınıf tanımlar ve web kamerasıyla örnek veri toplar.',
         'Veri miktarı, çeşitliliği ve dengesinin model başarısına etkisini deneyle gözlemler.',
-        'Eğitim parametrelerini (epoch, batch boyutu, öğrenme oranı) açıklar ve değiştirir.',
         'Modeli canlı test eder; hatalı tahminlerin nedenlerini veri açısından yorumlar.'
       ],
       araclar: ['teachable', 'chatgpt'],
       materyal: ['Web kameralı bilgisayarlar', 'Kâğıt/karton, plastik şişe, metal kutu (temiz; herkesin ulaşabileceği kadar)', 'Düz renkli arka plan (A3 karton)'],
       akis: [
-        ['0–8', 'Canlı demo', 'Eğitmen 2 sınıflı model (“el açık / el kapalı”) eğitir; 2 dakikada çalışan model. Mesaj: Kural yazmadık, örnek gösterdik.'],
-        ['8–30', 'Atık Ayrıştırıcı', '4 sınıf (4 kutu): Kâğıt, Plastik, Metal, Boş (yalnız arka plan). Her kutuya 150–300 görüntü; nesneyi çevir, yaklaştır, uzaklaştır. Eğit ve dene.'],
-        ['30–42', 'Üç basit deney', '(a) Bir sınıfa az örnek ver → tanıyor mu? (b) Zemini değiştir → model nesneye mi, zemine mi bakıyor? (c) Epoch 50 → 10 → 100: kitabı 10 kez mi, 100 kez mi okumalı?'],
-        ['42–50', 'Hata analizi', 'Model en çok neyi karıştırdı, neden? 100 kâğıt, 3 plastik fotoğrafıyla eğitilen model: az örnek = zayıf tanıma = veri önyargısı.']
+        ['0–8', 'Dört adımda model', 'Eğitmen 2 sınıflı model (“el açık / el kapalı”) eğitir; 2 dakikada çalışan model. Dört adım: sınıf aç, örnek topla, eğit, dene. Mesaj: Kural yazmadık, örnek gösterdik.'],
+        ['8–30', 'Atık Ayrıştırıcı', '4 sınıf (4 kutu): Kâğıt, Plastik, Metal, Boş (yalnız arka plan). Her kutuya en az 30, mümkünse 100–150 fotoğraf; nesneyi çevir, yaklaştır, uzaklaştır. Zayıf set – iyi set karşılaştırması. Eğit ve dene.'],
+        ['30–42', 'Modeli kır: üç deney', '(a) Az örnek: Plastikte 20 fotoğraf bırak. (b) Zemin: Nesneyi başka renkte zeminde göster. (c) Işık: Nesneyi karanlıkta göster.'],
+        ['42–50', 'Hata analizi', 'Model neden yanıldı? Eksik örnek, yanlış ipucu (zemin), dengesiz veri. Model veriyi yansıtır, gerçeği değil.']
       ],
       adimlar: [
         '<a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">teachablemachine.withgoogle.com</a> → <strong>Get Started</strong> → <strong>Image Project</strong> → <strong>Standard image model</strong>.',
-        '“Class 1” adını <strong>Kâğıt</strong> yapın → <strong>Webcam</strong> → kamera izni verin → <strong>Hold to Record</strong> düğmesini basılı tutarak nesneyi döndürüp yaklaştırarak ~200 görüntü toplayın.',
+        '“Class 1” adını <strong>Kâğıt</strong> yapın → <strong>Webcam</strong> → kamera izni verin → <strong>Hold to Record</strong> düğmesini basılı tutarak nesneyi döndürüp yaklaştırarak en az 30 (mümkünse 100–150) görüntü toplayın.',
         '“Class 2” → <strong>Plastik</strong>; <strong>Add a class</strong> ile <strong>Metal</strong> ve <strong>Boş</strong> (yalnızca arka plan) sınıflarını ekleyip aynı şekilde veri toplayın.',
         '<strong>Train Model</strong>’e basın. Eğitim tarayıcıda yapılır: <strong>sekmeyi değiştirmeyin</strong>.',
         '<strong>Preview</strong> bölümünde nesneleri gösterin. Çubuklardaki yüzdeler, modelin her sınıftan “ne kadar emin” olduğunu gösterir.',
         '<strong>Deney (a):</strong> Plastik sınıfındaki örneklerin çoğunu silin (yaklaşık 20 kalsın) ve yeniden eğitin. Plastiği hâlâ tanıyor mu?',
         '<strong>Deney (b):</strong> Nesneyi farklı renkte bir zeminde gösterin. Tahmin değişiyorsa model nesneye değil zemine bakıyordur.',
-        '<strong>Deney (c):</strong> Training → <strong>Advanced</strong> → Epochs değerini 10, sonra 100 yapıp yeniden eğitin. (<em>Epoch</em>: örneklere baştan sona kaç kez baktığı · <em>Batch size</em>: bir seferde kaç örneğe baktığı · <em>Learning rate</em>: her hatada ne kadar büyük düzeltme yaptığı.)',
-        'Advanced → <strong>Under the hood</strong>: “Accuracy per class” (her sınıfın başarısı) ve “Confusion Matrix” (hangi sınıf neyle karıştı) tablolarına bakın; test verisini Teachable Machine kendisi ayırır.',
+        '<strong>Deney (c):</strong> Işığı azaltın ya da nesneyi gölgede gösterin. Model karanlıkta da doğru tahmin ediyor mu? Karanlıkta çekilmiş örnek yoksa yanılması normaldir.',
         'Projeyi kaydedin: menü (☰) → <strong>Save project to Drive</strong> veya <strong>Download project as file</strong>. Sonraki derste kullanılacak.'
       ],
       istemler: [
         { baslik: 'Karışan sınıflar için öneri', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine’de "Kâğıt, Plastik, Metal, Boş" sınıflı bir görüntü modeli eğittim. Kâğıt ve plastik sık karışıyor. Veri toplama açısından olası 5 nedeni ve her biri için uygulanabilir bir çözüm öner. Kısa ve maddeli yaz.' },
-        { baslik: 'Parametreleri benzetmeyle anlat', arac: 'ChatGPT / Gemini', metin: 'Epoch, batch size (yığın boyutu) ve learning rate (öğrenme oranı) kavramlarını öğretmenlere bir "sınava ders kitabından çalışma" benzetmesiyle açıkla. Her biri artırılır veya azaltılırsa ne olur? Tablo olarak göster.' },
         { baslik: 'Öğrenci etkinliğine dönüştür', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle Teachable Machine kullanarak 40 dakikalık bir "[Atık Ayrıştırıcı]" etkinliği planla. Öğrenci yüzünün kameraya girmemesi için önlem, veri çeşitliliği deneyi ve "model neden yanıldı?" tartışma soruları içersin.' }
       ],
       urun: 'Her kursiyerin kendi eğittiği Atık Ayrıştırıcı modeli (Drive’a kaydedilmiş) ve “deney notları”: veri sayısı, doğruluk, karışan sınıflar.',
       notlar: [
-        '<strong>Basit benzetmeler:</strong> <em>Sınıf</em> = kutu etiketi (Kâğıt, Plastik…); <em>örnek</em> = kutuya atılan fotoğraf. <em>Epoch</em> = ders kitabını baştan sona kaç kez okuduğu (az: öğrenemez, çok fazla: ezberleyebilir). <em>Batch size</em> = bir oturuşta kaç sayfa okuduğu. <em>Learning rate</em> = her hatadan sonra ne kadar büyük düzeltme yaptığı (çok büyük: savrulur, çok küçük: çok yavaş öğrenir). <em>Dengesiz veri</em> = modele 100 kâğıt, 3 plastik fotoğrafı göstermek: kararsız kaldığı her atığa “kâğıt” der. <em>Boş sınıfı</em> = “burada bir şey yok” cevabını da öğretmek.',
-        'Teachable Machine varsayılan eğitim ayarları: <strong>Epochs 50, Batch Size 16, Learning Rate 0.001</strong>. Eğitim tamamen tarayıcıda yapılır; görüntüler kaydetmedikçe sunucuya gitmez.',
+        '<strong>Basit benzetmeler:</strong> <em>Sınıf</em> = kutu etiketi (Kâğıt, Plastik…); <em>örnek</em> = kutuya atılan fotoğraf. <em>Dengesiz veri</em> = modele 100 kâğıt, 3 plastik fotoğrafı göstermek: kararsız kaldığı her atığa “kâğıt” der. <em>Boş sınıfı</em> = “burada bir şey yok” cevabını da öğretmek.',
+        'Eğitim ayarlarını (Advanced) değiştirmeye gerek yoktur; varsayılanlar yeterlidir. Eğitim tamamen tarayıcıda yapılır; görüntüler kaydetmedikçe sunucuya gitmez.',
         '“Boş” (arka plan) sınıfı önemlidir: yoksa model kamerada hiçbir şey yokken bile bir atık türü “uydurur”.',
         'Kameraya yüz girmemesine dikkat edin (kişisel veri). Nesneyi düz kartonun önünde tutun.',
         'Dengesiz veri deneyinde model çoğunluk sınıfına kayar; bu, gerçek hayattaki <strong>veri önyargısının</strong> en somut gösterimidir.',
@@ -211,7 +205,7 @@ window.KURS.gunler.push({
         'Eğitim yavaşsa: görüntü sayısını sınıf başına 100’e düşürün; eski bilgisayarlarda tarayıcıda başka sekme açık olmasın.'
       ],
       sorular: [
-        ['Epoch nedir?', 'Modelin bütün örneklere baştan sona bir kez bakması; kitabı bir kez baştan sona okumak gibi.'],
+        ['Nesneyi başka renkte zeminde gösterince tahmin değişiyorsa ne anlarsınız?', 'Model nesneye değil zemine bakıyordur; aynı nesneyi farklı zeminlerde, elde ve masada çekip yeniden eğitmek gerekir.'],
         ['“Boş/arka plan” sınıfı neden eklenir?', 'Kamerada nesne yokken modelin bir atık türü “uydurmaması” için; “burada bir şey yok” cevabını da öğretiriz.'],
         ['Dengesiz veri modele nasıl yansır?', 'Model çok örneği olan sınıfa kayar, az örnekli sınıfı zayıf tanır: 100 kâğıt, 3 plastik fotoğrafıyla eğitilen model kararsız kaldığı atığa “kâğıt” der.']
       ]
@@ -221,26 +215,26 @@ window.KURS.gunler.push({
     {
       id: 'g2s5', modul: 'M4', parca: '3/5', kisa: 'Teachable Machine: test ve dışa aktarım',
       baslik: 'Teachable Machine ile Sınıflandırma Modelinin Test Edilmesi ve Dışa Aktarımı',
-      ozet: 'Eğitilen Atık Ayrıştırıcı’ya sınav yapılır: Modelin hiç görmediği 20 nesne gösterilir, doğrular sayılır (ör. 17/20 = %85) ve “kim kimi karıştırdı?” tablosu (karışıklık matrisi) okunur. Karışan sınıflara yeni örnek eklenip model yeniden eğitilir. Sonra model dışa aktarılıp indirilir, Antigravity ile kursiyerin 1. derste yayımladığı ders sayfasına eklenir ve GitHub Pages’te güncellenir; telefon kamerasıyla denenir. Ders “göz, beyin, el” benzetmesiyle akıllı geri dönüşüm kutusu fikrine bağlanır.',
+      ozet: 'Eğitilen Atık Ayrıştırıcı’ya sınav yapılır: Modelin hiç görmediği 20 nesne gösterilir, doğrular sayılır (ör. 17/20 = %85) ve yanlışlar sayılarak en çok karışan sınıflar bulunur. Karışan sınıflara yeni örnek eklenip model yeniden eğitilir. Sonra model indirilir, Antigravity ile 1. derste yayımlanan ders sayfasına eklenir ve GitHub Pages’te telefon kamerasıyla denenir. Ders, modelin sınıfta doğru ve yanlış kullanımıyla biter.',
       kazanimlar: [
-        'Modeli eğitimde kullanılmayan örneklerle test eder; doğruluğu hesaplar ve karışıklık matrisini yorumlar.',
-        'Test sonuçlarına göre veriyi iyileştirip (örnek ekleme, sınıfları dengeleme, arka plan çeşitliliği) modeli yeniden eğitir.',
-        'Modeli dışa aktarır (TensorFlow.js / TensorFlow / TensorFlow Lite); bir YZ ajanıyla kendi web sayfasına ekleyip yayımlar ve çalıştırır.',
-        'Dışa aktarılan modelin gerçek bir STEM ürününe (ör. akıllı geri dönüşüm kutusu) dönüşmesi için gerekenleri açıklar.'
+        'Modeli eğitimde kullanılmayan örneklerle test eder; doğruluğu hesaplar ve en çok karışan sınıfları bulur.',
+        'Test sonuçlarına göre veriyi iyileştirip modeli yeniden eğitir.',
+        'Modeli dışa aktarır; bir YZ ajanıyla kendi web sayfasına ekleyip yayımlar ve çalıştırır.',
+        'Görüntü sınıflandırma modelinin sınıftaki doğru ve yanlış kullanımlarını ayırt eder.'
       ],
-      araclar: ['teachable', 'antigravity', 'github', 'stretch3'],
-      materyal: ['Önceki dersin modeli (Drive’a kayıtlı proje)', 'Eğitimde kullanılmamış yeni atık nesneleri', 'Test tablosu (20 deneme)', 'Kursiyerin ml-sayfam klasörü ve GitHub deposu (1. ML dersi)', 'B planı: Model Test Sayfası (Dosyalar)', 'ML Problem Kanvası (Dosyalar → Kartlar)'],
+      araclar: ['teachable', 'antigravity', 'github'],
+      materyal: ['Önceki dersin modeli (Drive’a kayıtlı proje)', 'Eğitimde kullanılmamış yeni atık nesneleri', 'Test tablosu (20 deneme)', 'Kursiyerin ml-sayfam klasörü ve GitHub deposu (1. ML dersi)', 'B planı: Model Test Sayfası (Dosyalar)'],
       akis: [
-        ['0–12', 'Modele sınav', 'Modelin hiç görmediği 20 nesne/açı; tabloya “gerçekte ne? / model ne dedi?” yazılır → doğruluk = doğru ÷ 20. Karışıklık matrisi: “Kim kimi karıştırdı?” tablosu (mini örnekle).'],
+        ['0–12', 'Modele sınav', 'Modelin hiç görmediği 20 nesne; tabloya “Gerçekte ne? / Model ne dedi?” yazılır → doğruluk = doğru ÷ 20. Yanlışlar sayılır: Hangi sınıf hangisiyle karıştı?'],
         ['12–20', 'Eksiği tamamla, tekrar sına', 'En çok karışan sınıfa farklı açı ve zeminde yeni örnekler; sınıf sayılarını yaklaştır; yeniden eğit, aynı 20 soruyla tekrar sına.'],
-        ['20–42', 'Modeli kendi sayfana ekle ve yayımla', 'Export Model → Tensorflow.js → Download my model → zip’i aç (model.json, metadata.json, weights.bin) → ml-sayfam/model klasörüne koy → Antigravity’de “Modelimi sayfaya ekle” → GitHub’a index.html ve model klasörünü yükle → telefonda HTTPS adresinden kamerayla dene. B planı: Upload (paylaşılabilir bağlantı) + Model Test Sayfası.'],
-        ['42–50', 'STEM bağlantısı', 'Akıllı geri dönüşüm kutusu: göz (kamera) + beyin (model ve mikrodenetleyici) + el (servo motor). ML Problem Kanvası’nı doldur.']
+        ['20–42', 'Modeli kendi sayfana ekle ve yayımla', 'Export Model → Tensorflow.js → Download my model → zip’i aç (model.json, metadata.json, weights.bin) → ml-sayfam/model klasörüne koy → Antigravity’de “Modelimi sayfaya ekle” → GitHub’a index.html ve model klasörünü yükle → telefonda kamerayla dene. B planı: Upload (bağlantı) + Model Test Sayfası.'],
+        ['42–50', 'Doğru kullanım ve sınıfta', 'Hangi model sınıfa girer? Nesne ve yaprak türü evet; öğrenci başarısı, davranışı ve fotoğrafı hayır. Öğrenciyle: Modeli öğrenci kurar, yanılan model tartışılır.']
       ],
       adimlar: [
         'Drive’a kaydettiğiniz Teachable Machine projesini açın (☰ → <strong>Open project from Drive</strong>) ve modeli yeniden eğitin.',
         '<strong>Modele sınav yapın:</strong> Eğitimde hiç kullanmadığınız 20 nesne veya açı gösterin. Test tablosuna her deneme için “gerçekte ne?” ve “model ne dedi?” yazın.',
         '<strong>Doğruluğu hesaplayın:</strong> doğru tahmin sayısı ÷ 20. Örnek: 17 doğru → 17 ÷ 20 = %85.',
-        '<strong>Training → Advanced → Under the hood</strong> → <strong>Confusion Matrix</strong>: Satırlar “gerçekte ne”, sütunlar “model ne dedi”. Çapraz çizgideki sayılar doğrulardır, dışındakiler karışıklıktır. En çok karışan sınıf çiftini bulun.',
+        '<strong>Yanlışları sayın:</strong> Test tablosundaki yanlış tahminleri “Gerçekte → Model dedi” biçiminde yazın (ör. Plastik → Kâğıt: 2). En çok karışan sınıf çiftini bulun.',
         'Karışan sınıflar için farklı açı, ışık ve zeminde yeni örnekler ekleyin; sınıflardaki örnek sayılarını birbirine yaklaştırın; yeniden eğitip <strong>aynı 20 testi</strong> tekrarlayın. Doğruluk değişti mi?',
         '<strong>Export Model</strong> → <strong>Tensorflow.js</strong> sekmesi → <strong>Download</strong> → <strong>Download my model</strong>. İnen zip’i açın: <code>model.json</code>, <code>metadata.json</code>, <code>weights.bin</code>.',
         'Masaüstündeki <code>ml-sayfam</code> klasöründe <code>model</code> adlı bir klasör açın ve bu üç dosyayı içine koyun.',
@@ -248,33 +242,30 @@ window.KURS.gunler.push({
         'GitHub’da <code>ml-sayfam</code> deposu → <strong>Add file → Upload files</strong> → yeni <code>index.html</code>’yi ve <strong>model klasörünü</strong> birlikte sürükleyin → <strong>Commit changes</strong>. 1–2 dakika bekleyin.',
         'Sayfanızı telefonda açın (<code>https://kullaniciadi.github.io/ml-sayfam/</code>) → <strong>Modeli yükle ve kamerayı aç</strong> → kamera izni verin → bir atığı gösterin. Modeliniz artık sizin sayfanızda çalışıyor.',
         '<strong>B planı:</strong> Export Model → Tensorflow.js → <strong>Upload my model</strong> → bağlantıyı kopyalayın → <a href="araclar/tm-test.html" target="_blank" rel="noopener">Model Test Sayfası</a>’na yapıştırın → <strong>Modeli yükle ve kamerayı başlat</strong>.',
-        'Diğer iki biçim: <strong>Tensorflow</strong> (bilgisayarda Python ile kullanım) ve <strong>Tensorflow Lite</strong> (telefon ve mikrodenetleyiciler için küçük sürüm).',
-        'İsteğe bağlı: <a href="https://stretch3.github.io" target="_blank" rel="noopener">Stretch3</a> → Uzantı ekle → <strong>TM2Scratch</strong> → model bağlantısını girin → “Plastik görüldüğünde ‘Mavi kutuya at’ de” bloğunu kurun.',
-        '<a href="araclar/kartlar.html#mlk" target="_blank" rel="noopener">ML Problem Kanvası</a>’nı “akıllı geri dönüşüm kutusu” için doldurun ve Fikir Panosu’na yükleyin.'
+        'Tartışın: Bu model sınıfta neyle eğitilir, neyle eğitilmez? Nesne ve yaprak fotoğrafı evet; öğrenci fotoğrafı, başarısı ve davranışı hayır.'
       ],
       istemler: [
         { baslik: 'Test sonuçlarını yorumla', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine modelimin 20 testlik sonuçları: Kâğıt 6/7 doğru, Plastik 5/7 doğru, Metal 6/6 doğru. Genel doğruluğu hesapla, en zayıf sınıfı belirt ve modeli iyileştirmek için veri toplama açısından 3 öneri ver.', not: 'Doğru cevap: 17/20 = %85; en zayıf sınıf Plastik (%71).' },
         { baslik: 'Modelimi sayfaya ekle', arac: 'Antigravity – Agent Manager (Planning)', metin: 'GÖREV: index.html’deki "Modelim" bölümüne Teachable Machine görüntü modelimi ekle.\n\nMODEL: Bu klasördeki model/ klasöründe (model.json, metadata.json, weights.bin). Sınıflar: [Kâğıt, Plastik, Metal, Boş].\n\nİSTENEN:\n- TensorFlow.js ve @teachablemachine/image kütüphanelerini jsDelivr’den sürüm numarasıyla yükle.\n- "Modeli yükle ve kamerayı aç" düğmesi: Model ./model/ klasöründen yüklensin, web kamerası açılsın.\n- Her karede tahmin yap; en olası sınıfı büyük harfle ve yüzdesiyle, tüm sınıfları da yüzde çubuklarıyla göster.\n- Model veya kamera açılmazsa Türkçe, anlaşılır bir uyarı göster.\n- Sayfanın geri kalanını değiştirme; telefonda düzgün görünsün.\n\nÖNCE: Planını göster ve onayımı bekle. Bittiğinde neyi değiştirdiğini maddeler hâlinde yaz.', not: 'Örnek sonuç: Dosyalar → ml-sayfam/index.html (Modelim bölümü). Kamera ve model yükleme yalnız https:// adresinde çalışır; denemeyi yayından sonra yapın.' },
-        { baslik: 'STEM ürün tasarımı', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine ile eğittiğim atık sınıflandırma modelini okulda kullanılabilecek bir "akıllı geri dönüşüm kutusu" prototipine dönüştürmek istiyorum. Gerekli donanımı, yazılım akışını (kamera → model → karar → motor), tahmini maliyet kalemlerini ([DOĞRULANACAK] işaretli) ve öğrencilerin üstlenebileceği görevleri adım adım yaz.' }
+        { baslik: 'Sınıfta tartışma soruları', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine ile atık ayıran bir model eğittik. [Ortaokul] öğrencileriyle "Model neden yanıldı?" ve "Bu model nerede kullanılmamalı?" konularında 5 tartışma sorusu yaz. Sorulardan biri öğrenci fotoğrafı ve kişisel veriyle model eğitilmemesi gerektiğini tartıştırsın. Kısa ve sade yaz.' }
       ],
-      urun: 'İki turluk test tablosu (iyileştirme öncesi/sonrası doğruluk), kursiyerin GitHub Pages’teki ders sayfasında çalışan kendi modeli ve doldurulmuş ML Problem Kanvası.',
+      urun: 'İki turluk test tablosu (iyileştirme öncesi/sonrası doğruluk) ve kursiyerin GitHub Pages’teki ders sayfasında çalışan kendi modeli.',
       notlar: [
-        '<strong>Basit anlatım:</strong> <em>Test</em> = modele sınav; sorular, çalışırken görmediği nesnelerdir. <em>Doğruluk</em> = doğru sayısı ÷ soru sayısı (17/20 = %85). <em>Karışıklık matrisi</em> = “kim kimi karıştırdı?” tablosu: 7 plastikten 2’sine “kâğıt” dediyse Plastik satırındaki Kâğıt sütununa 2 yazılır. <em>İyileştirme</em> = öğrencinin eksik konusunu tekrar çalışması gibi, karışan sınıfa yeni örnek eklemek. <em>Dışa aktarım</em> = modeli Teachable Machine’den alıp başka bir sayfada ya da cihazda kullanmak; bir belgeyi bağlantıyla paylaşmak gibi.',
+        '<strong>Basit anlatım:</strong> <em>Test</em> = modele sınav; sorular, çalışırken görmediği nesnelerdir. <em>Doğruluk</em> = doğru sayısı ÷ soru sayısı (17/20 = %85). <em>Yanlışları saymak</em> = 7 plastikten 2’sine “kâğıt” dediyse tabloya “Plastik → Kâğıt: 2” yazılır. <em>İyileştirme</em> = öğrencinin eksik konusunu tekrar çalışması gibi, karışan sınıfa yeni örnek eklemek. <em>Dışa aktarım</em> = modeli Teachable Machine’den alıp başka bir sayfada ya da cihazda kullanmak; bir belgeyi bağlantıyla paylaşmak gibi.',
         'Program bu konuda <strong>tek bir örnek sınıflandırma modelinin eğitimi ve dışa aktarımını</strong> ister; bu yüzden iki ders aynı model üzerinde ilerler (4. ders eğitim, 5. ders test-iyileştirme-dışa aktarım).',
-        'Dışa aktarım seçenekleri: <strong>Tensorflow.js</strong> (Upload ile paylaşılabilir bağlantı veya Download), <strong>Tensorflow</strong> (Keras/SavedModel), <strong>Tensorflow Lite</strong> (Floating point, Quantized, Edge TPU). Download ile model dosyaları sizde kalır ve kendi sayfanızla birlikte yayımlanır.',
+        'Bu derste yalnız <strong>Tensorflow.js</strong> sekmesi kullanılır: Upload bağlantı verir, Download dosyaları indirir. Download ile model dosyaları sizde kalır ve kendi sayfanızla birlikte yayımlanır.',
         '<strong>Neden önce yayın, sonra deneme?</strong> Tarayıcılar kamerayı yalnız güvenli (<code>https://</code>) sayfalarda açar ve model dosyaları <code>file://</code> ile çift tıklanarak açılan sayfadan yüklenemez. Bu yüzden deneme GitHub Pages adresinde yapılır. Bilgisayardaki yerel deneme hata verirse bu normaldir.',
         'İndirilen model küçüktür (<code>weights.bin</code> genellikle birkaç MB); GitHub’ın web yüklemesi için uygundur. Klasör adı tam olarak <code>model</code> olmalı ve üç dosya doğrudan içinde durmalıdır.',
         'Model Test Sayfası (B planı) yalnızca <strong>görüntü</strong> modelleriyle çalışır. Upload ile model Google sunucusunda barındırılır; bağlantıya sahip herkes kullanabilir.',
-        'Teachable Machine doğruluğu, kendi ayırdığı test verisiyle hesaplanır; gerçek ortamda başarı daha düşük olabilir. Bu nedenle “yeni örneklerle test” adımı kritik önemdedir.',
-        'Süre kalırsa genişletme (programın zorunlu kısmı değildir): Teachable Machine’in ses (Audio) ve poz (Pose) projeleri. Ses projesinde “Background Noise” sınıfı en az 20 örnek ister.',
-        'TM2Scratch üçüncü taraf bir uzantıdır; erişilemezse bu adımı atlayın, Model Test Sayfası yeterlidir.'
+        'Eğitim ekranında görülen başarı, gerçek ortamdakinden yüksek olabilir; bu yüzden “hiç görmediği nesnelerle sınav” adımı önemlidir.',
+        '<strong>Doğru kullanım:</strong> Nesne, yaprak ya da atık türünü ayıran model sınıfa girer. Öğrencinin başarısını ya da davranışını tahmin eden, öğrenci fotoğrafıyla eğitilen model girmez. Tereddütte kurumunuza danışın.'
       ],
       sorular: [
         ['20 testten 17’si doğruysa doğruluk kaçtır?', '%85 (17 ÷ 20).'],
-        ['Karışıklık matrisinde çapraz çizginin dışındaki sayılar neyi gösterir?', 'Modelin bir sınıfı başka bir sınıf sandığı (karıştırdığı) örnekleri.'],
-        ['Modeli iyileştirmek için veri açısından ne yapılabilir?', 'Karışan sınıflara farklı açı, ışık ve zeminde yeni örnekler eklemek ve sınıfları dengelemek.'],
-        ['Teachable Machine modelini bir web sayfasında kullanmak için hangi dışa aktarım seçilir?', 'TensorFlow.js (Download ile sayfayla birlikte yayımlanır; Upload ile bağlantı alınır). Mobil ve mikrodenetleyici için TensorFlow Lite.'],
-        ['Modeli eklediğiniz sayfayı neden bilgisayarda çift tıklayarak değil, GitHub Pages adresinde denersiniz?', 'Kamera yalnız https:// sayfalarda açılır ve model dosyaları file:// ile açılan sayfadan yüklenemez.']
+        ['Test tablosunda “Plastik → Kâğıt: 2” ne demektir?', 'Model 2 plastiği kâğıt sandı; iyileştirmeye plastiğe yeni ve çeşitli örnekler ekleyerek başlanır.'],
+        ['Modeli kendi sayfanıza eklemek için hangi yol seçilir?', 'Export Model → Tensorflow.js → Download. Üç dosya (model.json, metadata.json, weights.bin) sayfayla birlikte yayımlanır.'],
+        ['Modeli eklediğiniz sayfayı neden bilgisayarda çift tıklayarak değil, GitHub Pages adresinde denersiniz?', 'Kamera yalnız https:// sayfalarda açılır ve model dosyaları file:// ile açılan sayfadan yüklenemez.'],
+        ['Öğrenci fotoğraflarıyla model eğitilir mi?', 'Hayır. Öğrenci verisiyle model eğitilmez; nesne fotoğrafları kullanılır.']
       ]
     },
 
@@ -282,52 +273,49 @@ window.KURS.gunler.push({
     {
       id: 'g2s6', modul: 'M4', parca: '4/5', kisa: 'Orange ile veri görselleştirme',
       baslik: 'Orange ile Veri Görselleştirme',
-      ozet: 'Orange, kod yazmadan kutucukları (widget) birbirine bağlayarak çalışır: Veri, borudan akan su gibi soldan sağa akar. Veri temizleme kararları (eksik ve hatalı değerler) uygulanır; ardından üç basit grafikle verinin “resmi” çekilir: dağılım (değerler nerede toplanmış?), kutu grafiği (iki grubun ortası farklı mı?) ve saçılım grafiği (iki şey birlikte artıyor mu?). “Yazın dondurma ve güneş gözlüğü satışı birlikte artar ama biri diğerine neden olmaz” örneğiyle korelasyon–nedensellik farkı tartışılır.',
+      ozet: 'Orange, kod yazmadan kutucukları (widget) borularla bağlayarak çalışır: Veri soldan sağa akar. Orange’ın hazır iris veri seti kullanılır: 150 çiçek, 3 tür, 4 ölçü. Önce tabloya bakılır, sonra iki grafikle verinin resmi çekilir: dağılım (değerler nerede toplanmış?) ve saçılım (iki ölçü birlikte artıyor mu?). Ders, “Birlikte artmak, neden olmak değildir” fikriyle biter.',
       kazanimlar: [
-        'Orange’da widget’ları bağlayarak veri yükler; özellik (feature), hedef (target) ve meta rollerini belirler.',
-        'Önceki derste belirlenen ön işleme kararlarını Orange’da uygular (Feature Statistics, Select Rows, Impute).',
-        'Dağılım, kutu ve saçılım grafikleriyle verideki örüntüleri görselleştirir ve yorumlar.',
-        'Grafik bulgularında korelasyon ile nedenselliği ayırt eder.'
+        'Orange’da widget’ları bağlayarak hazır bir veri setini yükler ve tabloda inceler.',
+        'Feature Statistics ile veride boş ya da hatalı değer olup olmadığını kontrol eder.',
+        'Dağılım ve saçılım grafikleriyle verideki örüntüleri görselleştirir ve yorumlar.',
+        'Grafik bulgularında ilişki (korelasyon) ile neden-sonucu (nedensellik) ayırt eder.'
       ],
       araclar: ['orange', 'chatgpt'],
-      materyal: ['ogrenci_calisma_aliskanliklari.csv (Dosyalar)', 'Veri temizleme günlüğü (Kaggle–Colab dersinde yazıldıysa)', 'Orange kurulu bilgisayarlar'],
+      materyal: ['Orange kurulu bilgisayarlar', 'Orange’ın hazır iris veri seti (File widget’ında ilk sırada; indirme gerekmez)'],
       akis: [
-        ['0–8', 'Orange’ı tanı', 'Kutucuklar ve borular: veri soldan sağa akar. Kurgusal veri seti: 240 satır, 8 sütun (<code>kayit_no</code> sıra numarası = meta, 6 ipucu sütunu, <code>sonuc</code> = doğru cevap / hedef).'],
-        ['8–18', 'Veriyi yükle ve temizle', 'File → Data Table → Feature Statistics; temizleme kararları Orange’da: “sonuc” = target, Select Rows (uyku_saati 4–12 → 229 satır), Impute (boşları doldur).'],
-        ['18–40', 'Üç grafik, üç soru', 'Distributions: “Çalışma saatleri nerede toplanmış?” · Box Plot: “İki grubun ekran süresi ortası farklı mı?” · Scatter Plot: “Çalışma saati arttıkça ödev oranı da artıyor mu?”'],
-        ['40–50', 'Grafik okuma ve yorum', 'Her grafik için bir bulgu cümlesi. Dondurma–güneş gözlüğü örneği: Birlikte artmak, neden olmak demek değildir.']
+        ['0–8', 'Orange’ı tanı', 'Kutucuklar ve borular: Veri soldan sağa akar. Hazır veri: iris – 150 çiçek, 3 tür (setosa, versicolor, virginica), 4 ölçü (çanak ve taç yaprağın boyu ve eni, cm).'],
+        ['8–18', 'Veriye bak', 'File (iris) → Data Table → Feature Statistics: Sütunlar ne anlatıyor? Boş ya da hatalı değer var mı? (Yok; bu veri temiz.)'],
+        ['18–40', 'İki grafik', 'Distributions: “Taç yaprak boyları nerede toplanmış?” (Split by: iris) · Scatter Plot: “Taç yaprak boyu arttıkça eni de artıyor mu?” (Color: iris)'],
+        ['40–50', 'Grafik okuma ve yorum', 'Her grafik için bir bulgu cümlesi. Dondurma–güneş gözlüğü örneği: Birlikte artmak, neden olmak değildir.']
       ],
       adimlar: [
-        'Orange’ı açın → <strong>New</strong>. Soldaki <strong>Data</strong> grubundan <strong>File</strong> widget’ını kanvasa sürükleyin; çift tıklayın → klasör simgesi → <code>ogrenci_calisma_aliskanliklari.csv</code>.',
-        'File penceresindeki sütun listesinde <strong>sonuc</strong> satırının <strong>Role</strong> değerini <strong>target</strong> yapın → <strong>Apply</strong>. (Böylece “doğru cevap bu sütun” demiş olursunuz.)',
-        'File’a <strong>Data Table</strong> (tabloyu gösterir) ve <strong>Feature Statistics</strong> (her sütunun özetini gösterir) bağlayın. <strong>Missing</strong> (boş), <strong>Min</strong> (en küçük) ve <strong>Max</strong> (en büyük) değerlerinde sabah bulduğunuz sorunları görün.',
-        'File’a <strong>Select Rows</strong> bağlayın → koşul: <code>uyku_saati</code> <strong>is between</strong> <code>4</code> ve <code>12</code>. Böylece hatalı kayıtlar (0, 25, 30) ve uyku değeri boş 8 satır ayrılır: <strong>Matching Data</strong> çıkışında <strong>229</strong> satır kalmalıdır.',
-        'Select Rows → <strong>Impute</strong> (Transform grubu) → <strong>Average/Most frequent</strong>: Kalan boşlar ortalamayla doldurulur. Impute’a yeni bir <strong>Data Table</strong> bağlayın; boş hücre kaldı mı?',
-        '<strong>Grafik 1</strong> – Impute → <strong>Distributions</strong>: değişken <code>calisma_saati</code>, <strong>Split by</strong> = <code>sonuc</code>. Soru: Başarılı grubun çalışma saatleri nerede toplanmış?',
-        '<strong>Grafik 2</strong> – Impute → <strong>Box Plot</strong>: değişken <code>ekran_suresi</code>, <strong>Subgroups</strong> = <code>sonuc</code>. Soru: İki kutunun ortasındaki çizgi (medyan) farklı mı?',
-        '<strong>Grafik 3</strong> – Impute → <strong>Scatter Plot</strong>: X = <code>calisma_saati</code>, Y = <code>odev_orani</code>, <strong>Color</strong> = <code>sonuc</code>. Soru: Noktalar sağa doğru yukarı mı çıkıyor? <strong>Find Informative Projections</strong> düğmesini deneyin.',
-        'Her grafik için bir bulgu cümlesi yazın; birini “Bu bir korelasyondur çünkü…” diye başlatın.',
+        'Orange’ı açın → <strong>New</strong>. Soldaki <strong>Data</strong> grubundan <strong>File</strong> widget’ını kanvasa sürükleyin ve çift tıklayın. Açılır listede <code>iris.tab</code> seçili olmalı; değilse listeden seçin ya da <strong>Browse documentation datasets</strong> düğmesiyle bulun.',
+        'File’a <strong>Data Table</strong> bağlayın: 150 satır, 4 ölçü sütunu ve <code>iris</code> (tür) sütunu. Tür sütunu Orange’da zaten <strong>hedef</strong> (target) olarak işaretlidir.',
+        'File’a <strong>Feature Statistics</strong> bağlayın. <strong>Missing</strong> (boş), <strong>Min</strong> (en küçük) ve <strong>Max</strong> (en büyük) sütunlarına bakın: Boş ya da olamayacak bir değer var mı?',
+        '<strong>Grafik 1</strong> – File → <strong>Distributions</strong>: değişken <code>petal length</code>, <strong>Split by</strong> = <code>iris</code>. Soru: Hangi türün taç yaprakları ötekilerden belirgin biçimde kısa?',
+        '<strong>Grafik 2</strong> – File → <strong>Scatter Plot</strong>: X = <code>petal length</code>, Y = <code>petal width</code>, <strong>Color</strong> = <code>iris</code>. Soru: Noktalar sağa doğru yukarı çıkıyor mu? Hangi iki tür birbirine yakın?',
+        'Her grafik için bir bulgu cümlesi yazın; birini “Grafikte … görülüyor; bu bir ilişkidir, neden olduğunu göstermez.” kalıbıyla yazın.',
         'İş akışını kaydedin: <strong>File → Save As</strong> → <code>adiniz.ows</code> (karar ağacı dersinde devam edilecek).'
       ],
       istemler: [
-        { baslik: 'Grafiği yorumla', arac: 'ChatGPT / Gemini', metin: 'Orange’da çizdiğim grafiğin açıklaması: [ör. Box Plot – ekran_suresi, "Başarılı" grubunun medyanı yaklaşık 3, "Destek Gerekli" grubunun medyanı yaklaşık 4,5 saat]. Bu grafikten çıkarılabilecek 3 bulguyu ve çıkarılamayacak 2 yargıyı yaz; grafiği öğrencilere okuturken sorulacak 3 soru öner.' },
-        { baslik: 'Korelasyon mu, nedensellik mi?', arac: 'ChatGPT / Gemini', metin: 'Box Plot’ta "Destek Gerekli" grubundaki öğrencilerin ekran süresi medyanı "Başarılı" gruptan daha yüksek çıktı. Bu bulgudan hangi sonuçları çıkarabilirim, hangilerini çıkaramam? Korelasyon ile nedensellik farkını ve olası karıştırıcı değişkenleri öğretmenlere örnekle açıkla.' },
+        { baslik: 'Grafiği yorumla', arac: 'ChatGPT / Gemini', metin: 'Orange’da iris veri setiyle bir saçılım grafiği çizdim: X = taç yaprak boyu, Y = taç yaprak eni, renkler türü gösteriyor. Setosa noktaları sol altta ayrı bir grup; versicolor ve virginica sağ üstte birbirine yakın. Bu grafikten çıkarılabilecek 3 bulguyu ve çıkarılamayacak 2 yargıyı yaz; grafiği öğrencilere okuturken sorulacak 3 soru öner.' },
+        { baslik: 'Korelasyon mu, nedensellik mi?', arac: 'ChatGPT / Gemini', metin: 'Yazın dondurma ve güneş gözlüğü satışlarının birlikte arttığını gösteren bir grafik var. Bu grafikten hangi sonucu çıkarabilirim, hangisini çıkaramam? İlişki (korelasyon) ile neden-sonuç (nedensellik) farkını öğretmenlere 2 günlük hayat örneğiyle, kısa ve sade açıkla.' },
         { baslik: 'Veri setini öğrencilerle kullan', arac: 'ChatGPT / Gemini', metin: '[Lise] öğrencileriyle Orange kullanarak 2 ders saatlik bir veri görselleştirme etkinliği planla. Kişisel veri içermeyen, açık bir veri seti öner (ör. hava durumu, enerji tüketimi, nüfus) ve öğrencilerin grafiklerle cevaplayacağı 5 araştırma sorusu yaz.' }
       ],
-      urun: 'Ön işlenmiş veri ve 3 grafik içeren Orange iş akışı (.ows) + kendi 3 bulgu cümleniz (biri “Bu bir korelasyondur çünkü…” ile başlayan).',
+      urun: 'İris veri seti, tablo ve iki grafik içeren Orange iş akışı (.ows) + kendi iki bulgu cümleniz (biri “bu bir ilişkidir” kalıbıyla).',
       notlar: [
-        '<strong>Basit örnekler:</strong> <em>Dağılım (histogram)</em> – sınıftaki ayakkabı numaraları: çoğu 38–40 arasında toplanır. <em>Kutu grafiği</em> – iki sınıfın boy uzunluklarını karşılaştırmak; ortadaki çizgi, herkes boyuna göre dizilince tam ortadaki kişinin boyudur (medyan). <em>Saçılım grafiği</em> – her nokta bir gün: sıcaklık arttıkça dondurma satışı da artıyor mu? <em>Korelasyon ≠ nedensellik</em> – yazın hem dondurma hem güneş gözlüğü satışı artar; biri diğerine neden olmaz, ikisinin ortak nedeni sıcak havadır.',
-        'Veri seti <strong>sentetiktir</strong>: bilerek eksik değerler (uyku_saati 8, odev_orani 10, ekran_suresi 6 hücre) ve 3 hatalı kayıt (uyku_saati = 25, 30, 0) içerir. <code>kayit_no</code> metin olduğu için Orange onu otomatik olarak <strong>meta</strong> rolüne atar; <code>sonuc</code> sütununu ise elle <strong>target</strong> yapmak gerekir (Orange hedefi kendiliğinden seçmez). Gerçek öğrenci verisiyle böyle bir analiz KVKK ve MEB etik düzenlemeleri açısından izin ve önlem gerektirir; 3. gün etik derste dönülecek.',
-        'Bu ders programdaki “Orange ile Veri Görselleştirme” konusudur; ön işleme kısmı temel temizleme kararlarının (Kaggle–Colab dersinde ayrıntılı işlenir) uygulanmasıyla sınırlı tutulur (10 dk), ağırlık görselleştirmededir.',
-        'Orange arayüzü İngilizcedir. Widget adlarını tahtaya Türkçe karşılıklarıyla yazın: File (Dosya), Data Table (Veri tablosu), Feature Statistics (Özellik istatistikleri), Select Rows (Satır seç), Impute (Eksik doldur), Distributions (Dağılımlar), Box Plot (Kutu grafiği), Scatter Plot (Saçılım grafiği).',
-        'Hızlı kursiyerler için ek görev: <strong>Data → Datasets</strong> widget’ından “Titanic” veya “Heart disease” veri setini açıp aynı grafikleri çizmek.',
-        'Orange açılmazsa B planı: Google E-Tablolar’da <strong>Ekle → Grafik</strong> ile histogram ve dağılım grafiği çizip aynı soruları yanıtlayın.'
+        '<strong>Basit örnekler:</strong> <em>Dağılım</em> – sınıftaki ayakkabı numaraları: Çoğu 38–40 arasında toplanır. <em>Saçılım grafiği</em> – her nokta bir çiçek: Taç yaprak uzadıkça genişliyor mu? <em>Korelasyon ≠ nedensellik</em> – yazın hem dondurma hem güneş gözlüğü satışı artar; biri diğerine neden olmaz, ikisinin ortak nedeni sıcak havadır.',
+        '<strong>İris veri seti:</strong> İstatistik ve makine öğrenmesi derslerinde en çok kullanılan klasik veri setidir (R. A. Fisher, 1936; ölçümler Edgar Anderson’a aittir). Üç iris türünden 50’şer çiçeğin çanak yaprak (sepal) ve taç yaprak (petal) boyu ve eni santimetre olarak ölçülmüştür. Kişisel veri içermez, boş değer yoktur; bu yüzden temizlemeye gerek kalmadan grafiklere geçilir.',
+        '<strong>Beklenen bulgular:</strong> Setosa’nın taç yaprakları çok kısadır (1–1,9 cm) ve grafikte ayrı durur; versicolor ile virginica birbirine yakındır, bir kısmı üst üste biner. Taç yaprak boyu arttıkça eni de artar (güçlü ilişki).',
+        'Orange arayüzü İngilizcedir. Widget adlarını tahtaya Türkçe karşılıklarıyla yazın: File (Dosya), Data Table (Veri tablosu), Feature Statistics (Özellik istatistikleri), Distributions (Dağılım), Scatter Plot (Saçılım grafiği).',
+        'Hızlı kursiyerler için ek görev: File’daki listeden <code>titanic.tab</code> ya da <code>zoo.tab</code> veri setini açıp aynı iki grafiği çizmek.',
+        'Veri temizlemeyi (eksik ve hatalı değer) uygulamalı görmek isteyen kursiyerler Kaggle ve Colab ek dersindeki kurgusal veri setiyle çalışabilir.',
+        'Orange açılmazsa B planı: Eğitmen ekranından adımları yansıtın; kursiyerler grafikleri birlikte yorumlar ve bulgu cümlelerini yazar.'
       ],
       sorular: [
-        ['Hedef (target) değişken nedir?', 'Modelin tahmin etmeye çalıştığı doğru cevap sütunu (burada “sonuc”).'],
-        ['Kutu grafiğinde ortadaki çizgi neyi gösterir?', 'Medyanı: değerler sıraya dizildiğinde tam ortadaki değer.'],
-        ['Yazın dondurma ve güneş gözlüğü satışları birlikte artıyor. Biri diğerine mi neden oluyor?', 'Hayır; bu bir korelasyondur. İkisinin ortak nedeni sıcak havadır.'],
-        ['“Ekran süresi yüksek olanların başarısı düşük” bulgusu ekran süresinin başarıyı düşürdüğünü kanıtlar mı?', 'Hayır; bu bir korelasyondur, nedensellik için deney gerekir; başka etkenler (ör. uyku düzeni) rol oynayabilir.']
+        ['Feature Statistics’te neye bakarız?', 'Her sütunun özetine: Boş (Missing) değer var mı, en küçük ve en büyük değerler mantıklı mı?'],
+        ['İris saçılım grafiğinde hangi tür ötekilerden ayrı durur?', 'Setosa; taç yaprakları çok küçük olduğu için sol altta ayrı bir grup oluşturur.'],
+        ['Yazın dondurma ve güneş gözlüğü satışları birlikte artıyor. Biri diğerine mi neden oluyor?', 'Hayır; bu bir ilişkidir (korelasyon). İkisinin ortak nedeni sıcak havadır.']
       ]
     },
 
@@ -335,53 +323,50 @@ window.KURS.gunler.push({
     {
       id: 'g2s7', modul: 'M4', parca: '5/5', kisa: 'Orange ile karar ağacı',
       baslik: 'Orange ile Karar Ağacı Uygulaması',
-      ozet: 'Karar ağacı “Aklımdaki hayvanı bul” oyunu gibi çalışır: En çok eleyen soruyu önce sorar, cevaba göre dallanır. Önce kâğıt üzerinde 14 günlük “piknik” tablosuyla elle ağaç kurulur, sonra Orange’da aynı veri ve kurgusal öğrenci verisiyle model eğitilir. Başarı, yangın alarmı örneğiyle okunur (alarm çaldığında gerçekten yangın var mıydı? gerçek yangınların kaçında çaldı?); ezberleyen model “çıkmış soruları ezberleyen öğrenci” benzetmesiyle gösterilir; etik kullanım tartışılır.',
+      ozet: 'Karar ağacı “Aklımdaki hayvanı bul” oyunu gibi çalışır: En çok eleyen soruyu önce sorar, cevaba göre dallanır. Önce kâğıt üzerinde 14 günlük “piknik” tablosuyla elle ağaç kurulur, sonra Orange’da aynı veriyle ve iris çiçekleriyle ağaç eğitilir. Predictions ile gerçek tür ve tahmin yan yana okunur: Kaç doğru değil, hangileri yanlış? Ders, modelin öğrencileri etiketlemesinin neden doğru olmadığı tartışmasıyla biter.',
       kazanimlar: [
-        'Karar ağacının “en ayırt edici soruyu sorarak bölme” mantığını açıklar.',
+        'Karar ağacının “en çok eleyen soruyu önce sorma” mantığını açıklar.',
         'Orange’da Tree widget’ı ile model eğitir ve Tree Viewer ile ağacı yorumlar.',
-        'Test and Score ile çapraz doğrulama yapar; doğruluk (CA), kesinlik (Precision) ve duyarlılık (Recall) ölçütlerini yorumlar.',
-        'Confusion Matrix ve Predictions ile hataları analiz eder; aşırı öğrenmeyi (overfitting) fark eder.'
+        'Predictions ile tahminleri gerçek değerlerle karşılaştırır; hangi sınıfların karıştığını bulur.',
+        'Sınıflandırma modellerinin okulda doğru ve yanlış kullanımlarını ayırt eder.'
       ],
       araclar: ['orange', 'chatgpt'],
-      materyal: ['piknik.csv ve önceki dersin .ows dosyası', 'Piknik veri tablosunun çıktısı (kâğıt)'],
+      materyal: ['piknik.csv (Dosyalar) ve önceki dersin .ows dosyası (iris)', 'Piknik veri tablosunun çıktısı (kâğıt)'],
       akis: [
         ['0–10', 'Fişsiz karar ağacı', '“Aklımdaki hayvanı bul” oyunu gibi: Piknik tablosu (14 gün). “Tek soru sorabilsek hangisini sorardık?” Herkes kâğıda kendi ağacını çizer.'],
-        ['10–22', 'Orange’da piknik ağacı', 'File (piknik.csv) → Tree → Tree Viewer. Orange’ın ağacı kâğıttakiyle aynı mı? Hangi sütun hiç kullanılmadı?'],
-        ['22–38', 'Öğrenci verisi + değerlendirme', 'Impute → Tree (derinlik 3) → Tree Viewer; Test and Score (Tree + Logistic Regression, 10 katlı çapraz doğrulama) → Confusion Matrix. CA, Precision, Recall yangın alarmı örneğiyle okunur.'],
-        ['38–45', 'Ezber (aşırı öğrenme) deneyi', 'Ağacın sınırını kaldır; “Test on train data” (çalıştığı sorular) ile “Cross validation” (yeni sorular) sonucunu karşılaştır.'],
-        ['45–50', 'Tahmin ve etik', 'Predictions ile hayalî profiller; “Bu model gerçek öğrencileri etiketlerse ne olur?”']
+        ['10–20', 'Orange’da piknik ağacı', 'File (piknik.csv) → Tree → Tree Viewer. Orange’ın ağacı kâğıttakiyle aynı mı? Hangi sütun hiç kullanılmadı?'],
+        ['20–35', 'İris ağacı', 'File (iris) → Tree → Tree Viewer. Kök soru: taç yaprak boyu 1,9 cm’den kısa mı? Çanak yaprak ölçüleri neden üstte yok?'],
+        ['35–45', 'Tahmin', 'Tree → Predictions; File → Predictions. Gerçek tür ile tahmin yan yana: 150 çiçekten 147’si doğru; yanlışlar versicolor ile virginica arasında.'],
+        ['45–50', 'Etik', 'Model öğrencileri etiketlerse ne olur? Çiçek türünü ayırmak doğru kullanım; öğrenci başarısını tahmin etmek değil. Karar her zaman öğretmendedir.']
       ],
       adimlar: [
         '<strong>Piknik:</strong> yeni kanvas → File → <code>piknik.csv</code> → <code>piknik</code> sütununun Role’ü <strong>target</strong> → Apply.',
         'File → <strong>Tree</strong> (Model grubu). Veri çok küçük olduğu için Tree ayarlarında: <strong>Induce binary tree</strong> işaretini kaldırın; <strong>Min. number of instances in leaves</strong> = 1; <strong>Do not split subsets smaller than</strong> = 2 → Apply.',
         'Tree → <strong>Tree Viewer</strong>. En üstteki soru (kök) hangi değişken? Kâğıttaki ağacınızla aynı mı?',
-        '<strong>Öğrenci verisi:</strong> önceki .ows dosyasını açın → Impute → <strong>Tree</strong> (Limit the maximal tree depth = 3, yani en fazla 3 soru) → Tree Viewer. Hangi değişkenler üstte?',
-        'Impute → <strong>Test and Score</strong>; Tree ve <strong>Logistic Regression</strong> widget’larını da Test and Score’a bağlayın → <strong>Cross validation, Number of folds: 10</strong>. <strong>CA</strong> (doğru tahmin oranı), <strong>Precision</strong> (“destek gerekli” dediklerinin ne kadarı doğru) ve <strong>Recall</strong> (gerçekten destek gerekenlerin ne kadarını yakaladı) değerlerini not edin.',
-        'Test and Score → <strong>Confusion Matrix</strong>. Yanlış sınıflanan hücreye tıklayın → çıkışa <strong>Data Table</strong> bağlayıp bu kayıtların özelliklerine bakın.',
-        '<strong>Ezber deneyi:</strong> Tree’de derinlik sınırını kaldırın, Min. instances in leaves = 1 yapın; Test and Score’da önce <strong>Test on train data</strong>, sonra <strong>Cross validation</strong> sonucunu karşılaştırın. Çıkmış soruları ezberleyen öğrenci gibi mi?',
-        '<strong>Predictions:</strong> Tree → Predictions; veri girişi olarak elle oluşturduğunuz 3 hayalî profili (Data → <strong>Create Table</strong> ile) bağlayın ve tahminleri yorumlayın.'
+        '<strong>İris:</strong> Önceki dersin .ows dosyasını açın → File (iris) → <strong>Tree</strong> (ayarlara dokunmayın) → <strong>Tree Viewer</strong>.',
+        'Tree Viewer’da en üstteki soru (kök) hangi ölçü? İkinci soru hangisi? Çanak yaprak (sepal) ölçüleri ağacın neresinde?',
+        '<strong>Predictions:</strong> Tree → <strong>Predictions</strong>; File’ı da Predictions’a bağlayın. Tabloda gerçek tür (<code>iris</code>) ile tahmin yan yana görünür; alttaki <strong>CA</strong> değeri doğru tahmin oranıdır.',
+        'Yanlış tahminleri bulun: Sütun başlığına tıklayarak sıralayın. Hangi türler karışmış? Setosa hiç karıştı mı?',
+        'Tartışın: Aynı yöntemle öğrencilerin başarısını tahmin eden bir model kurulsa ne olur?'
       ],
       istemler: [
-        { baslik: 'Karar ağacını sade dille açıkla', arac: 'ChatGPT / Gemini', metin: 'Orange’da bir karar ağacı eğittim. Tree Viewer’da kök düğüm "[calisma_saati ≤ 1.6]", ikinci düzeyde "[odev_orani]" var. Bu ağacın nasıl karar verdiğini öğretmenlere 5 cümlede açıkla ve ağacın bu yapısının veri hakkında ne söylediğini, neyi söylemediğini belirt.' },
-        { baslik: 'Değerlendirme ölçütlerini yorumla', arac: 'ChatGPT / Gemini', metin: 'Test and Score sonuçlarım: Tree → CA [0.85], Precision [0.85], Recall [0.85]; Logistic Regression → CA [0.91], Precision [0.91], Recall [0.91]. Karışıklık matrisinde gerçekte "Destek Gerekli" olan [22] öğrenci "Başarılı" tahmin edilmiş. Bu sonuçları yorumla: hangi hata türü bu bağlamda daha risklidir ve neden?' },
+        { baslik: 'Karar ağacını sade dille açıkla', arac: 'ChatGPT / Gemini', metin: 'Orange’da iris veri setiyle bir karar ağacı eğittim. Tree Viewer’da kök soru "petal length ≤ 1.9" (evet → setosa), ikinci soru "petal width ≤ 1.7" (evet → çoğu versicolor, hayır → çoğu virginica). Bu ağacın nasıl karar verdiğini öğretmenlere 5 sade cümleyle açıkla; çanak yaprak ölçülerinin neden üstte olmadığını da yorumla.' },
+        { baslik: 'Yanlışları yorumla', arac: 'ChatGPT / Gemini', metin: 'Karar ağacım 150 iris çiçeğinden 147’sini doğru tahmin etti. Yanlışların hepsi versicolor ile virginica arasında; setosa hiç karışmadı. Bunun nedenini sade dille açıkla ve modeli iyileştirmek için veri açısından 2 öneri ver.' },
         { baslik: 'Etik tartışma', arac: 'ChatGPT / Gemini', metin: 'Okulda öğrencilerin çalışma alışkanlıklarından "Destek Gerekli" tahmini yapan bir model kullanılması önerildi. KVKK, MEB YZ etik ilkeleri (insan merkezlilik, şeffaflık, hesap verebilirlik, ayrımcılık yasağı) ve etiketlemenin öğrenci üzerindeki etkisi açısından 3 risk ve her biri için bir önlem yaz. Nihai kararın kimde olması gerektiğini belirt.' }
       ],
-      urun: 'Piknik ve öğrenci veri setleri için karar ağaçları, Test and Score tablosu, karışıklık matrisi yorumu ve aşırı öğrenme deney notu (.ows dosyası).',
+      urun: 'Piknik ve iris için karar ağaçları ile Predictions tablosu içeren Orange iş akışı (.ows) + yanlış tahminler üzerine kısa not.',
       notlar: [
-        '<strong>Doğruluk tek başına yanıltabilir</strong> (MEB Yapay Zekâ ve Makine Öğrenmesi 11-12 ders materyali, 2.1.5’ten uyarlanmıştır): 1.000 kişiden 10’unda görülen bir durumda herkese “yok” diyen model %99 doğru görünür ama tek vakayı bile yakalamaz. Bu yüzden kaçırmanın pahalı olduğu durumlarda duyarlılığa (recall) bakılır.',
-        '<strong>Basit örnekler:</strong> <em>Karar ağacı</em> – “Aklımdaki hayvanı bul” oyunu: “Uçar mı?” gibi en çok eleyen soru önce sorulur. <em>Kök, dal, yaprak</em> – ilk soru, cevaplar, son karar. <em>CA</em> – 10 sorudan 8’ini doğru bilmek: %80. <em>Precision ve Recall</em> – yangın alarmı: Precision “Alarm çaldığında gerçekten yangın var mıydı?” (boşuna çalıyor mu?); Recall “Gerçek yangınların kaçında alarm çaldı?” (yangını kaçırıyor mu?). Okulda destek gereken öğrenciyi kaçırmak, yangını kaçırmak gibidir. <em>Çapraz doğrulama</em> – 10 farklı deneme sınavı yapıp ortalamasını almak. <em>Aşırı öğrenme</em> – çıkmış soruları ezberleyen öğrenci.',
+        '<strong>Basit örnekler:</strong> <em>Karar ağacı</em> – “Aklımdaki hayvanı bul” oyunu: “Uçar mı?” gibi en çok eleyen soru önce sorulur. <em>Kök, dal, yaprak</em> – ilk soru, cevaplar, son karar.',
         '<strong>Piknik ağacının beklenen yapısı:</strong> Kök = hava. Bulutlu → evet. Güneşli → nem (yüksek → hayır, normal → evet). Yağmurlu → rüzgâr (var → hayır, yok → evet). Sıcaklık sütunu ağaçta yer almaz – “her özellik işe yaramaz” mesajı.',
-        'Tree widget’ının varsayılanı ikili (binary) ağaçtır ve küçük alt kümeleri bölmez; 14 satırlık piknik verisinde bu nedenle ayarları değiştirmek gerekir.',
-        'Ölçütler: <strong>CA</strong> (sınıflandırma doğruluğu) = doğru tahmin oranı; <strong>Precision</strong> (kesinlik) = “Destek gerekli” dediklerimizin ne kadarı gerçekten öyle; <strong>Recall</strong> (duyarlılık) = gerçekten destek gerekenlerin ne kadarını yakaladık. Eğitimde “destek gereken öğrenciyi kaçırmak” genellikle daha risklidir.',
-        'Aşırı öğrenme: “Test on train data” neredeyse %100 verirken çapraz doğrulama daha düşük kalır → model ezberlemiştir.',
-        'Bu sentetik veride çalışma saati ve ödev tamamlama oranı en güçlü belirleyicilerdir (veri bu şekilde üretildi); gerçek hayatta durum çok daha karmaşıktır.',
-        '<strong>Eğitmen için referans sonuçlar</strong> (Orange kütüphanesiyle doğrulandı; 229 satır, Impute sonrası, 10 katlı çapraz doğrulama): Tree (derinlik 3) CA ≈ 0,85; Logistic Regression CA ≈ 0,91; sınırsız ağaç CA ≈ 0,82 iken aynı ağacın “Test on train data” sonucu ≈ 0,99 → aşırı öğrenme. Derinlik 3 ağacında kök <code>calisma_saati ≤ 1.6</code>, ikinci düzey <code>odev_orani</code>. Rastgele bölmeler nedeniyle sizin değerleriniz birkaç puan farklı çıkabilir.'
+        'Piknik verisinde Tree ayarları değişir (Induce binary tree kapalı, Min. number of instances in leaves = 1, Do not split subsets smaller than = 2); çünkü varsayılan ayarlar 14 satırlık küçük veride bölme yapmaz. İris için varsayılan ayarlar kullanılır.',
+        '<strong>İris ağacı (eğitmen için referans; Orange 3.41, Tree varsayılan ayarları):</strong> Kök <code>petal length ≤ 1.9</code> → 50 setosa. Ardından <code>petal width ≤ 1.7</code>: 54 çiçeğin 49’u versicolor; öteki 46 çiçeğin 45’i virginica. Ağaç birkaç küçük dal daha açar. Predictions’ta 150 çiçekten 147’si doğru (CA ≈ 0,98); 3 yanlışın hepsi versicolor ile virginica arasındadır.',
+        'Bu başarı, modelin eğitimde gördüğü çiçeklerle ölçüldü; yeni çiçeklerde biraz düşük olabilir. Teachable Machine dersindeki “hiç görmediği nesnelerle sınav” fikrinin aynısıdır.',
+        '<strong>Etik:</strong> Çiçek türünü ayırmak doğru kullanımdır; öğrencinin başarısını ya da davranışını tahmin edip etiketlemek değildir. Etiketlenen öğrenci kendini o etikete göre görebilir; yanlış tahminin bedelini gerçek bir öğrenci öder. Karar her zaman öğretmendedir.'
       ],
       sorular: [
-        ['Piknik ağacında kök düğüm hangi değişkendir ve neden?', 'Hava; günleri en iyi ayıran, “Aklımdaki hayvanı bul” oyunundaki en akıllı ilk sorudur (bilgi kazancı en yüksek).'],
-        ['“Test on train data” yüksek, çapraz doğrulama düşükse ne düşünürsünüz?', 'Model ezberlemiştir (aşırı öğrenme): Çıkmış soruları ezberleyen öğrenci gibi yeni soruda zorlanır.'],
-        ['Recall (duyarlılık) neyi ölçer?', 'Gerçekten pozitif olanların ne kadarının yakalandığını; yangın alarmı örneğinde gerçek yangınların kaçında alarmın çaldığını.'],
-        ['Precision (kesinlik) neyi ölçer?', 'Modelin “evet” dediklerinin ne kadarının gerçekten “evet” olduğunu; alarm çaldığında gerçekten yangın olup olmadığını.']
+        ['Piknik ağacında kök düğüm hangi değişkendir ve neden?', 'Hava; günleri en iyi ayıran, “Aklımdaki hayvanı bul” oyunundaki en akıllı ilk sorudur.'],
+        ['İris ağacının kök sorusu nedir?', 'Taç yaprak boyu 1,9 cm’den kısa mı? Evet ise çiçek setosadır.'],
+        ['İris modelinde hangi türler karıştı, neden?', 'Versicolor ile virginica; ölçüleri birbirine çok yakındır. Setosa ayrı durduğu için hiç karışmadı.']
       ]
     },
 
@@ -389,49 +374,46 @@ window.KURS.gunler.push({
     {
       id: 'g2s8', modul: 'M5', parca: '1/2', kisa: 'Yapay sinir ağlarının temel yapısı',
       baslik: 'Yapay Sinir Ağlarının Temel Yapısı',
-      ozet: '“İnsan sinir ağı” etkinliğiyle yapay nöronun girdi–ağırlık–toplam–aktivasyon mantığı kâğıt üzerinde hesaplanır. TensorFlow Playground’da katman, nöron, öğrenme oranı ve aktivasyonun öğrenmeye etkisi görev kartlarıyla keşfedilir.',
+      ozet: '“İnsan nöron” etkinliğiyle yapay nöronun girdi–ağırlık–toplam–karar mantığı kâğıt üzerinde hesaplanır. Nöronların katman katman dizilmesi ve ağın “tahmin et, hatana bak, düzelt” döngüsüyle öğrenmesi anlatılır. TensorFlow Playground’da üç görevle veri zorlaştıkça katman ve nöron ihtiyacının arttığı görülür.',
       kazanimlar: [
-        'Yapay nöronun girdi, ağırlık, toplama, eşik/aktivasyon ve çıktı bileşenlerini açıklar.',
+        'Yapay nöronun girdi, ağırlık, toplama, eşik ve çıktı bileşenlerini açıklar.',
         'Girdi, gizli ve çıktı katmanlarından oluşan ağ yapısını çizer.',
-        'TensorFlow Playground’da katman/nöron sayısı, öğrenme oranı ve aktivasyon fonksiyonunun öğrenmeye etkisini deneyimler.',
-        'Kayıp (loss), epoch ve aşırı öğrenme kavramlarını ilişkilendirir.'
+        'TensorFlow Playground’da katman ve nöron sayısının öğrenmeye etkisini deneyimler.',
+        'Derin öğrenmeyi çok katmanlı yapay sinir ağı olarak tanımlar.'
       ],
       araclar: ['tfplayground', 'chatgpt'],
       materyal: ['Nöron hesap kartları (girdi değerleri, ağırlıklar)', 'Playground görev kartı (aşağıdaki adımlar)'],
       akis: [
-        ['0–12', 'İnsan nöron', 'Piknik kararı: x1 güneşli (1/0), x2 rüzgârlı (1/0), x3 hafta sonu (1/0); ağırlıklar w1=+2, w2=−3, w3=+2; eşik 2. Toplam ≥ 2 → “Git”. Herkes 4 durumu kendi hesaplar; sonra ağırlıkları değiştirerek “öğrenme”yi simüle eder.'],
-        ['12–20', 'Kavramlar', 'Katmanlar, aktivasyon (ReLU, sigmoid, tanh), ileri yayılım, kayıp, geri yayılım (sezgisel: hatayı geriye doğru dağıtıp ağırlıkları azar azar düzeltme), epoch.'],
-        ['20–42', 'Playground görevleri', '5 görev: Gaussian → Circle → XOR → Spiral → Gürültü ve aşırı öğrenme.'],
-        ['42–50', 'Toparlama', '“Derin” öğrenme = çok sayıda gizli katman. Yarın: CNN ve STEM uygulamaları.']
+        ['0–12', 'İnsan nöron', 'Piknik kararı: x1 güneşli (1/0), x2 rüzgârlı (1/0), x3 hafta sonu (1/0); ağırlıklar w1=+2, w2=−3, w3=+2; eşik 2. Toplam ≥ 2 → “Git”. Herkes 4 durumu kendi hesaplar; sonra ağırlıkları değiştirerek “öğrenme”yi canlandırır.'],
+        ['12–20', 'Katmanlar', 'Nöronlar katman katman dizilir: girdi → gizli katmanlar → çıktı. Ağ tahmin eder, hatasına bakar, ağırlıkları biraz düzeltir; bunu binlerce kez tekrarlar.'],
+        ['20–42', 'Playground görevleri', '3 görev: İki ayrı küme → Daire → Sarmal. Veri zorlaştıkça katman ve nöron artar.'],
+        ['42–50', 'Toparlama', '“Derin” öğrenme = çok sayıda gizli katman. Yarın: Derin öğrenmeyle çalışan STEM örnekleri.']
       ],
       adimlar: [
         'Nöron hesabı: Güneşli + rüzgârsız + hafta sonu → 2 + 0 + 2 = 4 ≥ 2 → <strong>Git</strong>. Güneşli + rüzgârlı + hafta içi → 2 − 3 + 0 = −1 → <strong>Gitme</strong>. Diğer 2 durumu herkes kendi hesaplar.',
         '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> → Problem type: Classification.',
-        '<strong>Görev 1:</strong> Veri = Gaussian (iki ayrık küme); tüm gizli katmanları silin (0 katman) → ▶. Çözülüyor mu? (Evet – doğrusal ayrılabilir.)',
-        '<strong>Görev 2:</strong> Veri = Circle; 0 katmanla deneyin (çözülmez) → 1 gizli katman, 4 nöron ekleyin → ▶. Test loss ne oldu?',
-        '<strong>Görev 3:</strong> Veri = Exclusive or (XOR); en az kaç nöronla çözebiliyorsunuz? Alternatif: girdi olarak x1x2 özelliğini işaretleyin.',
-        '<strong>Görev 4:</strong> Veri = Spiral; 2–3 gizli katman, 6–8 nöron, isterseniz sin(x1), sin(x2) özellikleri. Learning rate’i 0.03 → 3 yapın: ne oluyor? (Kayıp zıplar/patlar.) 0.003: yavaş öğrenir.',
-        '<strong>Görev 5:</strong> Noise = 50, “Show test data” işaretli, çok katmanlı büyük ağ → uzun süre eğitin: training loss düşerken test loss artıyor mu? Regularization = L2 deneyin.',
+        '<strong>Görev 1 – İki ayrı küme:</strong> Veri = <strong>Gaussian</strong> (iki ayrı küme); gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
+        '<strong>Görev 2 – Daire:</strong> Veri = <strong>Circle</strong>; önce gizli katmansız deneyin (ayıramaz) → 1 gizli katman, 4 nöron ekleyin → ▶. Mavi ve turuncu noktalar ayrıldı mı?',
+        '<strong>Görev 3 – Sarmal:</strong> Veri = <strong>Spiral</strong>; 2–3 gizli katman, 6–8 nöron ekleyin → ▶ ve bir süre bekleyin. Kaç katman ve nöron gerekti?',
         'Her görev için bulguyu tek cümleyle not edin.'
       ],
       istemler: [
         { baslik: 'Nöronu sayısal örnekle açıkla', arac: 'ChatGPT / Gemini', metin: 'Bir yapay nöronun nasıl çalıştığını "pikniğe gidelim mi?" örneğiyle açıkla: 3 girdi (güneşli, rüzgârlı, hafta sonu – 1/0), ağırlıklar (+2, −3, +2) ve eşik 2. Dört farklı durum için hesabı tablo olarak göster. Ardından ağırlıklar değişince kararın nasıl değiştiğini gösteren 2 örnek ver ve bunun "öğrenme" ile ilişkisini açıkla.' },
-        { baslik: 'Playground sorun giderme', arac: 'ChatGPT / Gemini', metin: 'TensorFlow Playground’da spiral veri setinde test kaybım 0.45 civarında takıldı. Ayarlarım: [1 gizli katman, 2 nöron, öğrenme oranı 0.03, aktivasyon tanh, yalnızca x1 ve x2 özellikleri]. Kaybı düşürmek için deneyebileceğim değişiklikleri öncelik sırasıyla öner ve her birinin nedenini tek cümleyle açıkla.' },
+        { baslik: 'Playground sorun giderme', arac: 'ChatGPT / Gemini', metin: 'TensorFlow Playground’da sarmal (spiral) veriyi ayıramadım. Ayarlarım: [1 gizli katman, 2 nöron]. Ne değiştirmeliyim? 3 öneriyi sade dille, her birini tek cümleyle açıkla.' },
         { baslik: 'Öğrenciler için fişsiz etkinlik', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle bilgisayarsız yapılabilecek, öğrencilerin "nöron" rolüne girdiği 20 dakikalık bir yapay sinir ağı etkinliği tasarla. Malzeme listesi, roller, adımlar ve etkinlik sonunda sorulacak 3 soru olsun.' }
       ],
-      urun: 'Nöron hesap tablosu ve 5 Playground görevinin tek cümlelik bulguları (Fikir Panosu).',
+      urun: 'Nöron hesap tablosu ve 3 Playground görevinin tek cümlelik bulguları (Fikir Panosu).',
       notlar: [
-        '<strong>Kaynak:</strong> Biyolojik–yapay nöron karşılıkları ve yapay sinir ağlarının kullanım alanları (tahmin, sınıflandırma, veri filtreleme, veri yorumlama, ilişkilendirme) MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
+        '<strong>Kaynak:</strong> Yapay sinir ağlarının temel yapısı ve kullanım alanları MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
         'Yapay nöron biyolojik nörondan <strong>esinlenmiştir</strong>, onun kopyası değildir; “YZ beyin gibi düşünür” yanılgısını düzeltin.',
-        'Aktivasyon fonksiyonu doğrusal olmayanlığı sağlar; aktivasyon olmasaydı çok katmanlı ağ da tek katmanlı doğrusal bir model gibi davranırdı.',
-        'Öğrenme oranı çok büyükse kayıp zıplar/ıraksar, çok küçükse öğrenme çok yavaşlar – Playground’da bunu gözle görmek kalıcı öğrenme sağlar.',
-        'Playground tamamen tarayıcıda çalışır; kurulum ve hesap gerekmez. Bağlantı açılmazsa CNN Explainer’a (yarın) geçebilirsiniz.',
+        'Playground görevlerinde amaç ayarları ezberlemek değil, şunu görmektir: Veri zorlaştıkça ağın katmanı ve nöronu artar.',
+        'Playground tamamen tarayıcıda çalışır; kurulum ve hesap gerekmez. Bağlantı açılmazsa görevleri eğitmen ekranından gösterin.',
         'Gün sonu 3-2-1 yansıtmasını toplayın. Yarın sabah ilk 5 dakikada en çok sorulan soruyu yanıtlayın.'
       ],
       sorular: [
-        ['Yapay nöronun bileşenleri nelerdir?', 'Girdiler, ağırlıklar, toplama (ve sapma/bias), aktivasyon fonksiyonu, çıktı.'],
-        ['Spiral veri seti neden gizli katmansız ağla sınıflandırılamaz?', 'Veri doğrusal olarak ayrılabilir değildir; doğrusal olmayan karar sınırı için gizli katman/özellik gerekir.'],
-        ['Öğrenme oranı çok büyük seçilirse ne olur?', 'Kayıp kararsızlaşır, zıplar veya ıraksar; model iyi bir çözüme yerleşemez.']
+        ['Yapay nöronun bileşenleri nelerdir?', 'Girdiler, ağırlıklar, toplama, eşik (karar kuralı) ve çıktı.'],
+        ['Daire verisi neden gizli katmansız ağla ayrılamaz?', 'Düz bir çizgi daireyi ayıramaz; eğri bir sınır için gizli katman gerekir.'],
+        ['“Derin” öğrenmedeki “derin” ne anlama gelir?', 'Ağda çok sayıda gizli katman olması.']
       ]
     }
   ]

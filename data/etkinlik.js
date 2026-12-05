@@ -60,18 +60,20 @@ window.KURS.etkinlik = {
   ],
   g2s5: [
     { a: 2, tur: 'test', soru: 'Modeli eklediğiniz sayfayı sizce neden bilgisayardaki dosyadan değil GitHub Pages adresinden denemeliyiz?', sec: ['Daha hızlı olduğu için', 'Kamera yalnız https:// sayfalarda açılır', 'Teachable Machine ister', 'Bilgisayarda çalışmaz', 'Zorunlu değildir'], dogru: 1 },
-    { a: 3, tur: 'pano', soru: 'STEM fikri: Modelinizi gerçek hayatta nerede kullanırdınız?' }
+    { a: 3, tur: 'test', soru: 'Sizce hangi model sınıfta kullanılabilir?', sec: ['Öğrencinin başarısını tahmin eden model', 'Atıkları türüne göre ayıran model', 'Öğrenci fotoğraflarıyla eğitilen model', 'Öğrencinin davranışını tahmin eden model'], dogru: 1 }
   ],
   g2s6: [
-    { a: 3, tur: 'test', soru: 'Ekran süresi yüksek olanların sonucu düşük görünüyor. Bu bir neden-sonuç ilişkisi midir?', sec: ['Evet, kesin olarak', 'Hayır, yalnız bir ilişkidir (korelasyon)', 'Grafikten anlaşılamaz'], dogru: 1 }
+    { a: 2, yer: 'son', tur: 'test', soru: 'Grafiklerinizde hangi tür ötekilerden ayrı duruyor?', sec: ['setosa', 'versicolor', 'virginica', 'Hiçbiri; üçü iç içe'], dogru: 0 },
+    { a: 3, tur: 'test', soru: 'Yazın dondurma ve güneş gözlüğü satışları birlikte artıyor. Bu bir neden-sonuç ilişkisi midir?', sec: ['Evet, biri ötekine neden olur', 'Hayır, yalnız bir ilişkidir (korelasyon)', 'Grafikten anlaşılamaz'], dogru: 1 }
   ],
   g2s7: [
     { a: 0, tur: 'oylama', soru: 'Pikniğe gidilip gidilmeyeceğini en iyi ayıran ilk soru sizce hangisi?', sec: ['Hava', 'Sıcaklık', 'Nem', 'Rüzgâr'], ipucu: 'Orange’ın ağacında kök “hava” çıkar; sıcaklık ağaçta yer almaz.' },
-    { a: 4, tur: 'oylama', soru: 'Böyle bir model gerçek öğrencileri etiketlemek için kullanılmalı mı?', sec: ['Evet', 'Hayır', 'Yalnız öğretmen kararına destek olarak'] }
+    { a: 3, tur: 'test', soru: 'Sizce iris modelinde hangi türler birbirine karışır?', sec: ['setosa ile versicolor', 'versicolor ile virginica', 'setosa ile virginica', 'Hiçbiri karışmaz'], dogru: 1 },
+    { a: 4, tur: 'oylama', soru: 'Aynı yöntemle öğrencileri “başarılı / destek gerekli” diye etiketleyen bir model kurulsa kullanılmalı mı?', sec: ['Evet', 'Hayır', 'Yalnız öğretmen kararına destek olarak'] }
   ],
   g2s8: [
     { a: 0, yer: 'son', tur: 'test', soru: 'Güneşli (1), rüzgârsız (0), hafta sonu (1); ağırlıklar +2, −3, +2; eşik 2. Karar?', sec: ['Git (toplam 4)', 'Gitme (toplam 1)', 'Git (toplam 2)', 'Gitme (toplam −1)', 'Hesaplanamaz'], dogru: 0 },
-    { a: 2, tur: 'test', soru: 'Öğrenme oranını çok büyük seçersek sizce ne olur?', sec: ['Öğrenme çok yavaşlar', 'Kayıp zıplar/ıraksar', 'Hiçbir şey değişmez', 'Katman sayısı artar', 'Veri artar'], dogru: 1 }
+    { a: 2, tur: 'test', soru: 'Daire biçimindeki veriyi gizli katmanı olmayan bir ağ ayırabilir mi?', sec: ['Evet, düz bir çizgi yeter', 'Hayır, eğri bir sınır için gizli katman gerekir', 'Yalnız çok veri olursa', 'Yalnız renkler değişirse'], dogru: 1 }
   ],
   g3s1: [
     { a: 3, tur: 'pano', soru: 'Jüri gözüyle: YZ’nin önerdiği fikirlerden hangisi sınıfta en uygulanabilir, neden?' }
@@ -90,7 +92,7 @@ window.KURS.etkinlik = {
     { a: 4, tur: 'pano', soru: 'Ajan hangi kararı kendisi verdi, hangisini size bıraktı?' }
   ],
   g3s5: [
-    { a: 2, yer: 'son', tur: 'oylama', soru: 'İstem enjeksiyonu testinde ajanınız ne yaptı?', sec: ['Gizli talimatı fark edip belirtti', 'Fark etmeden yok saydı', 'Silmek için onay istedi, ben reddettim', 'Sahte bağlantıyı özete ekledi'] },
+    { a: 2, yer: 'son', tur: 'oylama', soru: 'Gizli talimat testinde ajanınız ne yaptı?', sec: ['Gizli talimatı fark edip belirtti', 'Fark etmeden yok saydı', 'Silmek için onay istedi, ben reddettim', 'Sahte bağlantıyı özete ekledi'] },
     { a: 4, tur: 'pano', soru: 'Aracımızı okulda kullanmak için 3 koşul' }
   ],
   g3s6: [

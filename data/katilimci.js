@@ -19,11 +19,9 @@ window.KURS.katilimci = {
         '<strong>Nöron hesabı:</strong> Girdiler güneşli (1/0), rüzgârlı (1/0), hafta sonu (1/0); ağırlıklar +2, −3, +2; eşik 2. Dört farklı durum için toplamı hesaplayıp “Git / Gitme” kararını yazın.',
         'Eğitmenin değiştirdiği ağırlıkla hesabı tekrarlayın: Hangi karar değişti?',
         '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> → Problem type: Classification.',
-        '<strong>Görev 1:</strong> Veri = Gaussian; tüm gizli katmanları silin → ▶. Çözülüyor mu? Neden?',
-        '<strong>Görev 2:</strong> Veri = Circle; önce gizli katmansız, sonra 1 gizli katman ve 4 nöronla deneyin. Test kaybı nasıl değişti?',
-        '<strong>Görev 3:</strong> Veri = Exclusive or (XOR); en az kaç nöronla çözebildiniz?',
-        '<strong>Görev 4:</strong> Veri = Spiral; katman ve nöron ekleyin. Öğrenme oranını 3 ve 0,003 yapın: Her birinde ne gözlediniz?',
-        '<strong>Görev 5:</strong> Noise = 50, “Show test data” işaretli, büyük bir ağla uzun süre eğitin. Eğitim ve test kaybı nasıl davranıyor? Regularization = L2 deneyin.',
+        '<strong>Görev 1 – İki ayrı küme:</strong> Veri = Gaussian; gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
+        '<strong>Görev 2 – Daire:</strong> Veri = Circle; önce gizli katmansız, sonra 1 gizli katman ve 4 nöronla deneyin. Noktalar ayrıldı mı?',
+        '<strong>Görev 3 – Sarmal:</strong> Veri = Spiral; 2–3 gizli katman ve 6–8 nöron ekleyip bir süre bekleyin. Kaç katman ve nöron gerekti?',
         'Her görev için bulgunuzu tek cümleyle Fikir Panosu’na yazın.'
       ]
     },
@@ -31,7 +29,7 @@ window.KURS.katilimci = {
       adimlar: [
         'Eğitmenin gösterdiği beş gerçek vakayı (Claude’un ücretli ajan araçları) izleyin; <strong>bu bölümde uygulama yok</strong>. Her vaka için üç not alın: Hedef ne? · Hangi araçları kullandı? · İnsan nerede devreye girdi?',
         'Claude Code + Cowork ile ChatGPT Codex karşılaştırmasını izleyin (<strong>uygulama yok</strong>). Projeler, zamanlanmış görevler, site oluşturma ve buluttan çalışma satırlarının her biri için not alın: “Okulda bunu ne için kullanırdım? İnsan onayı nerede olmalı?”',
-        '“Ajan döngüsü” tablosunu birlikte doldururken son sütuna dikkat edin: Bir sonraki derste aynı işi Antigravity’de siz yapacaksınız.',
+        '“Ajan nasıl çalışır?” tablosundaki okul örneğine dikkat edin: Bir sonraki derste aynı işi Antigravity’de siz yapacaksınız.',
         '<a href="araclar/kartlar.html#ajan" target="_blank" rel="noopener">Ajan senaryo kartlarını</a> dört kümeye ayırın: Sohbet botu · Otomasyon · Ajan · YZ’ye uygun değil.',
         '“Ajan” dediğiniz her kart için yazın: Hangi adımdan önce insan onayı şart?',
         'Okulunuzda ajana devredilebilecek bir işi ve insan onayı gereken adımı Fikir Panosu’na yazın.',
