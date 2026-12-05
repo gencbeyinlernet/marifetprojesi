@@ -65,10 +65,19 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Makine öğrenmesini her gün kullanıyoruz: Telefonu yüzünüzle açıyorsanız, e-postanız spamı ayırıyorsa, çeviri cümlenizi çeviriyorsa, size beğenebileceğiniz bir video öneriliyorsa; arkasında örneklerden öğrenmiş bir model var.',
-      'Dün gördüğümüz üç halkayı hatırlayalım: En geniş halka yapay zekâ. İçinde örneklerden öğrenen makine öğrenmesi. En içte çok katmanlı ağlarla öğrenen derin öğrenme.',
-      'Makine öğrenmesi üç tür soruya cevap verir. “Hangisi?” sınıflandırma: Bu atık kâğıt mı, plastik mi? “Kaç?” regresyon: Yarın hava kaç derece olacak? “Kimler benzer?” kümeleme: Benzer kitapları gruplamak.',
-      'Atölyede sınıflandırma yapacağız: Teachable Machine’de atıkları, Orange’da çiçekleri ayıracağız.',
-      'Son kural: Veri olmadan model olmaz. Boş hücreler ya da “günde 30 saat uyku” gibi olamayacak değerler varsa model yanlış öğrenir. Çöp veri, çöp model.'
+      'Dün gördüğümüz üç halkayı hatırlayalım: En geniş halka yapay zekâ. İçinde örneklerden öğrenen makine öğrenmesi. En içte çok katmanlı ağlarla öğrenen derin öğrenme.'
+    ],
+    [
+      'Önce bir tahmin: Sizce “Bu ev kaç lira eder?” sorusunun cevabı nasıl bir şeydir?',
+      'Sonuçlara bakalım. Cevap bir sayı. Makine öğrenmesi dört tür soruya cevap verir; tahtadaki dört kart bunlar. İlk ikisinde doğru cevabı bilinen, yani etiketli örnekler var; son ikisinde etiket yok.',
+      'Birincisi sınıflandırma, İngilizcesi classification: “Hangisi?” sorusu. Cevap bir sınıftır: Bu e-posta spam mı, normal mi? Fotoğrafta kedi mi var? Bu abone aboneliğini bırakacak mı? Karar ağacı, rastgele orman ve en yakın komşular bu işte kullanılan algoritmalardan.',
+      'İkincisi regresyon: “Kaç?” sorusu. Cevap bir sayıdır: Bu ev kaç lira eder? Kantin yarın kaç tost satar? En bilineni doğrusal regresyon: Noktalara en uygun çizgiyi çeker, yeni değeri bu çizgiden okur. Grafikte 140 metrekarelik evin fiyatını böyle okuyoruz.',
+      'Üçüncüsü kümeleme: “Kimler benzer?” sorusu. Burada etiket yok. Model, alışverişi birbirine benzeyen müşterileri kendisi gruplar; grupların adını sonra insan koyar. Hiçbir gruba uymayan şüpheli bir kart harcaması da böyle fark edilir; buna anomali tespiti denir. En bilinen algoritma K-Means.',
+      'Dördüncüsü boyut azaltma: Çok sütunlu veriyi az sütuna indirir. İris çiçeğinin dört ölçüsü var; dört sütunu tek grafikte çizemeyiz. PCA bu dört sütunu iki eksene indiriyor ve üç tür yine ayrı görünüyor. Karnedeki notların tek ortalamaya inmesi de böyle: Ayrıntı azalır, genel tablo görünür.',
+      'Algoritma adlarını ezberlemek gerekmiyor; önemli olan sorunun türünü tanımak. Atölyede sınıflandırma yapacağız: Teachable Machine’de atıkları, Orange’da çiçekleri ayıracağız.',
+      'Son kural: Veri olmadan model olmaz. Boş hücreler ya da “günde 30 saat uyku” gibi olamayacak değerler varsa model yanlış öğrenir. Çöp veri, çöp model.',
+      'Son bir soru: Kütüphanede etiketsiz binlerce kitap var; model benzer kitapları kendisi gruplayacak. Sizce bu hangi tür?',
+      '▸ Cevaplar gelince doğruyu gösterin: Kümeleme; etiket yok, grupları model buluyor.'
     ],
     [
       'Şimdi doğrudan uygulamaya geçiyoruz: Bu öğrendiklerimizi anlatan bir HTML ders sayfası üreteceğiz. HTML web sayfalarının dili; tek bir index.html dosyası telefonda da akıllı tahtada da açılır.',
