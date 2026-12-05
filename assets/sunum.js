@@ -95,6 +95,38 @@
     n.push('Buraya kadar sorusu olan var mı?');
     return n;
   }
+  // Adım adım uygulama: her adım ayrı slayt (nerede, ne yapılır, komutlar, doğru sonuç, olmazsa)
+  var ADIM_TOP = 0;
+  function adimToplam() {
+    if (!ADIM_TOP) (A.K.ekDersler || []).forEach(function (d) { (d.istemler || []).forEach(function (p) { if (p.adim > ADIM_TOP) ADIM_TOP = p.adim; }); });
+    return ADIM_TOP;
+  }
+  var OS_AD = { mac: 'macOS', win: 'Windows' };
+  function adimYap(y) { return Array.isArray(y) ? { os: y[0], t: y[1] } : { os: '', t: y }; }
+  function adimSlayti(p) {
+    var not = ['Adım ' + p.adim + ': ' + p.baslik + '. Nerede: ' + p.yer + '.'].concat((p.yap || []).map(function (y) { y = adimYap(y); return '◦ ' + (y.os ? OS_AD[y.os] + ': ' : '') + duz(y.t); }));
+    not.push('▸ Adımı tahtadan okuyun; komutları kursiyerler katılımcı sayfasından tek tek kopyalasın. Doğru sonucu gören el kaldırsın.');
+    not.push('Doğru sonuç: ' + duz(p.sonuc || ''));
+    if (p.hata) not.push('ℹ Olmazsa: ' + duz(p.hata));
+    return { tur: 'adim', etiket: 'ADIM ' + p.adim + ' / ' + adimToplam(), adim: p.adim, baslik: p.baslik, yer: p.yer || '', yap: p.yap || [], kodlar: p.kodlar || [],
+      sonuc: p.sonuc || '', hata: p.hata || '', dosya: p.dosya || '', g: p.g || null, metin: p.metin || '',
+      amac: 'Herkesin ' + p.adim + '. adımı tamamlayıp doğru sonucu görmesi.', not: not };
+  }
+  function adimYapH(sl, liSinif) {
+    return (sl.yap || []).map(function (y) { y = adimYap(y); return '<li' + (y.os ? ' data-os="' + y.os + '"' : '') + (liSinif ? ' class="' + liSinif + '"' : '') + '>' + (y.os ? '<em class="os-rozet ' + y.os + '">' + OS_AD[y.os] + '</em> ' : '') + y.t + '</li>'; }).join('');
+  }
+  function adimOsVar(sl) { return (sl.kodlar || []).some(function (k) { return k[0]; }) || (sl.yap || []).some(function (y) { return Array.isArray(y) && y[0]; }); }
+  function osSecH() { return '<div class="os-sec" role="group" aria-label="İşletim sistemi"><span>Bilgisayarım:</span><button type="button" data-kos-sec="mac">macOS</button><button type="button" data-kos-sec="win">Windows</button></div>'; }
+  // Komutları işletim sistemine göre gruplar; kopya=true ise her komutun yanına Kopyala düğmesi konur
+  function adimKodH(kodlar, kopya, btnSinif) {
+    var h = '', son = null;
+    kodlar.forEach(function (k) {
+      if (k[0] !== son) { if (son !== null) h += '</div>'; h += '<div class="adim-grup"' + (k[0] ? ' data-os="' + k[0] + '"' : '') + '>' + (k[0] ? '<div class="adim-grup-ad">' + OS_AD[k[0]] + '</div>' : ''); son = k[0]; }
+      var pre = '<pre' + (k[1].indexOf('\n') >= 0 ? ' class="cok"' : '') + '>' + esc(k[1]) + '</pre>';
+      h += kopya ? '<div class="adim-komut">' + pre + '<button type="button" class="' + btnSinif + '" data-kopyala-metin="' + esc(k[1]) + '">📋 Kopyala</button></div>' : pre;
+    });
+    return h + (son !== null ? '</div>' : '');
+  }
   function dersDestesi(s, c) {
     var sl = [], olc = c.olcek || 1, sure = c.sure, ab = c.altBilgi;
     var konus = (A.K.konusma || {})[s.id] || [];
@@ -126,9 +158,11 @@
     // Hazır istem slaytları; istemin `a` alanı varsa o aşamada, yoksa uygulama aşamasında gösterilir
     function istemEkle(i, pl) {
       var ist = istemler(s).filter(function (p) { return p.a == null ? i === uyg : Math.min(p.a, asamalar.length - 1) === i; });
-      ist.forEach(function (p, j) {
-        var kod = !!(p.kod || p.dosya);
-        sl.push(Object.assign({ tur: kod ? 'kod' : 'istem', etiket: (kod ? 'KOD / DOSYA' : 'HAZIR İSTEM') + (ist.length > 1 ? ' · ' + (j + 1) + '/' + ist.length : ''), baslik: p.baslik,
+      var normal = ist.filter(function (p) { return !p.adim; });
+      ist.forEach(function (p) {
+        if (p.adim) { sl.push(Object.assign(adimSlayti(p), { plan: pl }, ortak)); return; }
+        var kod = !!(p.kod || p.dosya), j = normal.indexOf(p);
+        sl.push(Object.assign({ tur: kod ? 'kod' : 'istem', etiket: (kod ? 'KOD / DOSYA' : 'HAZIR İSTEM') + (normal.length > 1 ? ' · ' + (j + 1) + '/' + normal.length : ''), baslik: p.baslik,
           arac: p.arac || '', metin: p.metin, dosya: p.dosya || '', plan: pl,
           amac: kod ? 'Kodu katılımcı sayfasından alıp çalıştırmak; tahtadan yazmamak.' : 'Hazır istemi kendi branşına uyarlayıp ' + (p.arac ? p.arac + ' ile ' : '') + 'çalıştırmak.',
           not: [kod ? 'Kodu tahtadan yazmayın; katılımcı sayfanızdan Kopyala ya da İndir ile alın.' : 'Bu istemi katılımcı sayfanızdan kopyalayın; köşeli parantezleri kendi branşınıza göre doldurup çalıştırın.']
@@ -169,7 +203,9 @@
       // Bu aşamanın slaytları: kılavuz çipi, tahtadaki "bu bölümde" listesi ve konuşma metninin dağıtımı
       var grup = sl.slice(ia + 1), asl = sl[ia];
       sl.slice(ia).forEach(function (y) { y.bolumCip = cip; });
-      asl.icinde = grup.map(function (y) { return y.tur === 'etkinlik' ? (y.etiket === 'TAHMİN' ? '🎯 Tahmin' : y.et.tur === 'test' || !y.baslik ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.baslik) : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
+      var adN = grup.filter(function (y) { return y.tur === 'adim'; }).map(function (y) { return y.adim; });
+      var adAr = adN.length ? '👣 Adım ' + (adN.length > 1 ? Math.min.apply(null, adN) + '–' + Math.max.apply(null, adN) : adN[0]) : '';
+      asl.icinde = grup.map(function (y) { return y.tur === 'adim' ? adAr : y.tur === 'etkinlik' ? (y.etiket === 'TAHMİN' ? '🎯 Tahmin' : y.et.tur === 'test' || !y.baslik ? (ETK_KISA[y.et.tur] || '📊 Etkinlik') : y.baslik) : y.tur === 'uygulama' ? (y.bas ? '' : '🛠 Uygulama') : y.tur === 'istem' ? '💬 Hazır istem' : y.tur === 'kod' ? '💻 Kod' : y.tur === 'araclar' ? '🧰 Araçlar ve dosyalar' : y.tur === 'materyal' ? '📄 Çalışma metni' : y.baslik; })
         .filter(function (t, j, d) { return t && d.indexOf(t) === j; }).slice(0, 6);
       var satir = (konus[i] || []).slice(), hedef = grup.filter(function (y) { return y.tur === 'icerik' || (y.tur === 'etkinlik' && y.et.tur !== 'olcek') || (y.tur === 'uygulama' && !y.bas) || y.tur === 'istem'; });
       var gecis = (i ? 'Şimdi ' + (i + 1) + '. bölüme geçiyoruz: ' : 'İlk bölümle başlıyoruz: ') + x.ad + '. Yaklaşık ' + dk + ' dakika sürecek.';
@@ -420,6 +456,15 @@
         return acik((kisa ? '<div class="sl-istem-sar">' : '') + '<div class="sl-istem sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.arac) + '</span></div><pre data-sigdir="13"' + (kisa ? '' : ' class="iki-sutun"') + '>' + istemRenkli(sl.metin) + '</pre></div>' +
           (kisa ? '<div class="sl-istem-yan">' + kahramanH([sl.baslik, sl.metin, sl.arac], { ana: 'message-square-text' }) + '<ol class="sl-istem-akis"><li><i class="ik-kap">' + MI.svg('copy') + '</i>Kopyala</li><li><i class="ik-kap r1">' + MI.svg('clipboard-paste') + '</i>Yapıştır</li><li><i class="ik-kap r2">' + MI.svg('pencil') + '</i>Uyarla</li></ol></div></div>' : '') +
           '<p class="sl-istem-not">Köşeli parantezleri kendi bilgilerinizle değiştirin · İstemi katılımcı sayfanızdan kopyalayın</p>', sl, 'sl-istem-sl', i, n);
+      case 'adim':
+        var sag = sl.kodlar.length ? '<div class="sl-istem sla-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.yer) + '</span></div><div class="sla-kodlar" data-sigdir="12">' + adimKodH(sl.kodlar) + '</div></div>'
+          : sl.dosya ? '<div class="sl-istem sl-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya.split('/').pop()) + '</span></div><pre data-sigdir="10" class="iki-sutun" data-dosya="' + esc(sl.dosya) + '">' + esc(sl.metin) + '</pre></div>'
+          : sl.g ? gorselH(sl.g, 'sl-gorsel') : kahramanH([sl.baslik, sl.yer, sl.sonuc], { ana: 'list-checks' });
+        return acik('<div class="sla-iki' + (sl.kodlar.length || sl.dosya ? ' kodlu' : '') + '"><div class="sl-kol sla-sol"><div class="sla-ic" data-sigdir="13">' +
+          '<div class="sla-yer"><i class="ik-kap r1">' + MI.svg(MI.bul(sl.yer, 'monitor')) + '</i><span>' + esc(sl.yer) + '</span></div>' +
+          (sl.yap.length ? '<ol class="sla-yap">' + adimYapH(sl) + '</ol>' : '') +
+          '<div class="sla-sonuc"><b>✓ Doğru sonuç</b><p>' + sl.sonuc + '</p></div>' + (sl.hata ? '<div class="sla-hata"><b>Olmazsa</b><p>' + sl.hata + '</p></div>' : '') +
+          '</div></div>' + sag + '</div>', sl, 'sl-adim-sl', i, n);
       case 'kod':
         return acik('<div class="sl-istem sl-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya ? sl.dosya.split('/').pop() : sl.arac) + '</span></div><pre data-sigdir="10" class="' + (!sl.dosya && sl.metin.split('\n').length <= 14 ? 'kisa' : 'iki-sutun') + '"' + (sl.dosya ? ' data-dosya="' + esc(sl.dosya) + '"' : '') + '>' + esc(sl.metin) + '</pre></div>' +
           '<p class="sl-istem-not">Kodun tamamını katılımcı sayfanızdan <strong>Kopyala</strong> veya <strong>İndir</strong> ile alın · tahtadan yazmayın</p>', sl, 'sl-istem-sl', i, n);
@@ -475,6 +520,15 @@
       case 'istem':
         h = '<div class="mk-istem"><div class="mk-istem-bas"><i></i><i></i><i></i><span>' + esc(sl.arac) + '</span></div><pre>' + istemRenkli(sl.metin) + '</pre></div>' +
           '<div class="mk-eylem"><button class="mk-btn birincil" data-mk="kopya">📋 İstemi kopyala</button></div><p class="mk-soluk">Köşeli parantezleri kendi bilgilerinizle değiştirin.</p>';
+        break;
+      case 'adim':
+        h = '<div class="os-filtre"><div class="mk-adim-yer">📍 ' + esc(sl.yer) + '</div>' + (adimOsVar(sl) ? osSecH() : '') +
+          (sl.yap.length ? '<ol class="mk-adim-yap">' + adimYapH(sl) + '</ol>' : '') +
+          (sl.kodlar.length ? '<div class="mk-adim-kod">' + adimKodH(sl.kodlar, true, 'mk-btn kucuk') + '</div>' : '') +
+          (sl.dosya ? '<div class="mk-istem mk-kod"><div class="mk-istem-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya.split('/').pop()) + '</span></div><pre data-dosya="' + esc(sl.dosya) + '">' + esc(sl.metin) + '</pre></div>' +
+            '<div class="mk-eylem"><button class="mk-btn birincil" data-mk="kopya">📋 Tamamını kopyala</button><a class="mk-btn" href="' + esc(sl.dosya) + '" download>⬇ Dosyayı indir</a></div>' : '') +
+          '<div class="mk-panel mk-sonuc"><div class="mk-etiket">✓ DOĞRU SONUÇ</div><p>' + sl.sonuc + '</p></div>' +
+          (sl.hata ? '<div class="mk-panel mk-hata"><div class="mk-etiket">OLMAZSA</div><p>' + sl.hata + '</p></div>' : '') + '</div>';
         break;
       case 'kod':
         h = '<div class="mk-istem mk-kod"><div class="mk-istem-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya ? sl.dosya.split('/').pop() : sl.arac) + '</span></div><pre' + (sl.dosya ? ' data-dosya="' + esc(sl.dosya) + '"' : '') + '>' + esc(sl.metin) + '</pre></div>' +
@@ -822,7 +876,7 @@
     KOK.setAttribute('role', 'dialog');
     var nav = '<button class="sn-btn" data-sn="geri" aria-label="Önceki">◀</button><span class="sn-sayac-yazi"></span><button class="sn-btn" data-sn="ileri" aria-label="Sonraki">▶</button>';
     var liste = '<div class="sn-cekmece" id="snCekmece" hidden><div class="sn-cekmece-ic"><div class="sn-cekmece-bas"><strong>Slaytlar</strong><button class="sn-btn" data-sn="liste" aria-label="Kapat">✕</button></div><ol>' +
-      S.deste.map(function (s, i) { return '<li><button data-sn-git="' + i + '"' + (s.tur === 'bolum' || s.tur === 'kapak' || s.tur === 'kapanis' ? ' class="ana"' : '') + '><span>' + (i + 1) + '</span>' + esc((s.tur === 'istem' || s.tur === 'kod' ? '💬 ' : s.tur === 'icerik' ? '📘 ' : s.tur === 'etkinlik' ? '🗳️ ' : '') + s.baslik) + '</button></li>'; }).join('') + '</ol></div></div>';
+      S.deste.map(function (s, i) { return '<li><button data-sn-git="' + i + '"' + (s.tur === 'bolum' || s.tur === 'kapak' || s.tur === 'kapanis' ? ' class="ana"' : '') + '><span>' + (i + 1) + '</span>' + esc((s.tur === 'adim' ? '👣 ' : s.tur === 'istem' || s.tur === 'kod' ? '💬 ' : s.tur === 'icerik' ? '📘 ' : s.tur === 'etkinlik' ? '🗳️ ' : '') + s.baslik) + '</button></li>'; }).join('') + '</ol></div></div>';
     if (S.mod === 'sunum') {
       KOK.setAttribute('aria-label', 'Ders sunumu');
       KOK.innerHTML = '<div class="sn-cerceve tam" data-sahne="ana"></div><div class="sn-siyah" hidden></div>' +

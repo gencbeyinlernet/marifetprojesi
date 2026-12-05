@@ -6,7 +6,7 @@ from pathlib import Path
 model = Path.home() / "GoruntuIsleme/gesture_recognizer.task"
 vision = mp.tasks.vision
 ayarlar = vision.GestureRecognizerOptions(
-    base_options=mp.tasks.BaseOptions(model_asset_path=str(model)),
+    base_options=mp.tasks.BaseOptions(model_asset_buffer=model.read_bytes()),
     num_hands=2
 )
 tanima = vision.GestureRecognizer.create_from_options(ayarlar)

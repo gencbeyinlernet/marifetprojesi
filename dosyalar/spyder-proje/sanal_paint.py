@@ -6,7 +6,7 @@ from pathlib import Path
 model = Path.home() / "GoruntuIsleme/gesture_recognizer.task"
 vision = mp.tasks.vision
 ayarlar = vision.GestureRecognizerOptions(
-    base_options=mp.tasks.BaseOptions(model_asset_path=str(model)),
+    base_options=mp.tasks.BaseOptions(model_asset_buffer=model.read_bytes()),
     num_hands=1
 )
 tanima = vision.GestureRecognizer.create_from_options(ayarlar)
@@ -97,7 +97,7 @@ def kaydet():
     klasor.mkdir(parents=True, exist_ok=True)
     tarih = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     dosya = klasor / f"Cizim_{tarih}.png"
-    if cv2.imwrite(str(dosya), resim[UST:ALT]):
+    if dosya.write_bytes(cv2.imencode(".png", resim[UST:ALT])[1].tobytes()):
         bildirim("CIZIM KAYDEDILDI")
         print("Kaydedildi:", dosya)
     else:

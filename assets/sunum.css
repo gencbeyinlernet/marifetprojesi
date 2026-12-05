@@ -741,3 +741,45 @@ body.sunum-acik { overflow: hidden; }
 .sl-asama-sl .sl-asama-sonra { font-size: 19px; padding: 9px 15px; }
 /* Koyu kutularda satır içi kod okunur kalsın */
 .sl-ipucu code, .sl-serit-kutu code { background: rgba(255,255,255,.14); color: inherit; padding: 0 .3em; border-radius: 5px; font-size: .92em; word-break: break-word; }
+
+/* Adım slaytı (tahta): solda nerede/ne yapılır/doğru sonuç, sağda komutlar ya da dosya */
+.sla-iki { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: stretch; }
+.sla-iki.kodlu { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.sla-iki > .sl-gorsel, .sla-iki > .sl-kahraman { align-self: center; }
+.sla-sol { display: flex; flex-direction: column; }
+.sla-ic { height: 100%; min-height: 0; overflow: hidden; font-size: 25px; line-height: 1.4; color: #0E2551; display: flex; flex-direction: column; gap: .55em; }
+.sla-yer { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: .84em; color: #0E8FA2; }
+.sla-yap { margin: 0; padding: 0 0 0 1.25em; display: grid; gap: .3em; }
+.sla-yap li::marker { color: #0E8FA2; font-weight: 800; }
+.sla-sonuc, .sla-hata { border-radius: 10px; padding: .4em .75em; }
+.sla-sonuc { background: #E8F6EE; border-left: 6px solid #1E9E5A; }
+.sla-hata { background: #FFF5E0; border-left: 6px solid #E0A100; }
+.sla-sonuc b, .sla-hata b { font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: #1E7A47; }
+.sla-hata b { color: #8A6100; }
+.sla-sonuc p, .sla-hata p { margin: .1em 0 0; }
+.sla-ic code { font-family: "JetBrains Mono", monospace; font-size: .85em; background: #EEF2F8; padding: 0 .25em; border-radius: 4px; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.sla-ic kbd { font: inherit; font-size: .85em; font-weight: 600; border: 1px solid #C9D3E3; border-bottom-width: 3px; border-radius: 6px; padding: 0 .3em; background: #fff; }
+.sla-ic a { color: #0E8FA2; }
+.sla-kod { padding: 26px 30px 30px; }
+.sla-kodlar { flex: 1; min-height: 0; overflow: hidden; font-size: 24px; display: flex; flex-direction: column; gap: 14px; }
+.sla-kodlar .adim-grup { display: flex; flex-direction: column; gap: 8px; }
+.sla-kodlar .adim-grup-ad { color: #7FD3E0; font-size: .66em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.sl-istem .sla-kodlar pre { flex: none; margin: 0; font-size: 1em; line-height: 1.4; background: #16315F; border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font-variant-ligatures: none; }
+
+/* Adım slaytı (katılımcı) */
+.mk-adim-yer { font-weight: 700; color: #0E8FA2; margin: 0 0 10px; overflow-wrap: anywhere; }
+.mk-adim-yap { margin: 0 0 10px; padding-left: 1.3em; display: grid; gap: 6px; }
+.mk-adim-yap li { overflow-wrap: anywhere; }
+.mk-adim-yap code, .mk-sonuc code, .mk-hata code { overflow-wrap: anywhere; }
+.mk-adim-kod { display: grid; gap: 12px; margin: 10px 0; }
+.mk-adim-kod .adim-grup { display: grid; gap: 8px; }
+.mk-adim-kod .adim-komut { display: grid; gap: 8px; background: #0E2551; border-radius: 10px; padding: 10px 12px; }
+.mk-adim-kod .adim-komut pre { margin: 0; color: #F4F6FA; font-family: "JetBrains Mono", monospace; font-size: .84rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.mk-adim-kod .adim-komut .mk-btn { justify-self: start; }
+.mk-panel.mk-sonuc { background: #E8F6EE; border-left: 5px solid #1E9E5A; }
+.mk-panel.mk-hata { background: #FFF5E0; border-left: 5px solid #E0A100; }
+.mk-panel.mk-sonuc .mk-etiket { color: #1E7A47; } .mk-panel.mk-hata .mk-etiket { color: #8A6100; }
+.mk-panel.mk-sonuc p, .mk-panel.mk-hata p { color: #0E2551; }
+/* Çok satırlı Python kodu kırılmaz (girinti korunur); tahtada yazı küçülerek sığar, katılımcıda yatay kaydırılır */
+.sl-istem .sla-kodlar pre.cok { white-space: pre; overflow-wrap: normal; }
+.mk-adim-kod .adim-komut pre.cok { white-space: pre; overflow-wrap: normal; overflow-x: auto; }

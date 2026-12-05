@@ -137,6 +137,8 @@
       if (!p.ref) return p;
       var kay = saatBul(p.ref[0]); return kay && kay.istemler[p.ref[1]] ? kay.istemler[p.ref[1]] : null;
     }).filter(Boolean);
+    // Adım istemleri: kopyalama ve arama için düz metin
+    d.istemler.forEach(function (p) { if (p.adim && p.metin == null) p.metin = p.kodlar ? p.kodlar.map(function (k) { return k[1]; }).join('\n\n') : p.dosya ? '# ' + p.dosya.split('/').pop() + ' yükleniyor…' : ''; });
     if (d.ekRef && !d.ek) { var er = saatBul(d.ekRef); if (er) d.ek = er.ek; }
     var kz = [], yn = [];
     (d.kaynak || []).forEach(function (id) {
@@ -479,7 +481,25 @@
   }
 
   /* ---------- Ders kartı ---------- */
+  // Adım adım uygulama kutusu: nerede, ne yapılır, tek tek kopyalanan komutlar, doğru sonuç, olmazsa
+  var OS_AD = { mac: 'macOS', win: 'Windows' };
+  function adimKutusu(p) {
+    var osVar = (p.kodlar || []).some(function (k) { return k[0]; }) || (p.yap || []).some(function (y) { return Array.isArray(y) && y[0]; });
+    var h = '<div class="istem kod istem-adim os-filtre"><div class="istem-bas"><b class="adim-no">' + p.adim + '</b><strong>' + esc(p.baslik) + '</strong><span class="istem-arac">📍 ' + esc(p.yer || '') + '</span></div><div class="adim-ic">';
+    if (osVar) h += '<div class="os-sec" role="group" aria-label="İşletim sistemi"><span>Bilgisayarım:</span><button type="button" data-kos-sec="mac">macOS</button><button type="button" data-kos-sec="win">Windows</button></div>';
+    if ((p.yap || []).length) h += '<ol class="adim-yap">' + p.yap.map(function (y) { var os = Array.isArray(y) ? y[0] : '', t = Array.isArray(y) ? y[1] : y; return '<li' + (os ? ' data-os="' + os + '"' : '') + '>' + (os ? '<em class="os-rozet ' + os + '">' + OS_AD[os] + '</em> ' : '') + t + '</li>'; }).join('') + '</ol>';
+    var son = null;
+    (p.kodlar || []).forEach(function (k) {
+      if (k[0] !== son) { if (son !== null) h += '</div>'; h += '<div class="adim-grup"' + (k[0] ? ' data-os="' + k[0] + '"' : '') + '>' + (k[0] ? '<div class="adim-grup-ad">' + OS_AD[k[0]] + '</div>' : ''); son = k[0]; }
+      h += '<div class="adim-komut"><pre' + (k[1].indexOf('\n') >= 0 ? ' class="cok"' : '') + '>' + esc(k[1]) + '</pre><button class="btn kucuk" data-kopyala-metin="' + esc(k[1]) + '">Kopyala</button></div>';
+    });
+    if (son !== null) h += '</div>';
+    if (p.dosya) h += '<div class="adim-dosya"><div class="btn-satir"><button class="btn birincil kucuk" data-kopyala>📋 Tamamını kopyala</button><a class="btn kucuk" href="' + esc(p.dosya) + '" download>⬇ Dosyayı indir</a></div><pre data-dosya="' + esc(p.dosya) + '">' + esc(p.metin) + '</pre></div>';
+    h += '<p class="adim-sonuc"><b>✓ Doğru sonuç:</b> ' + (p.sonuc || '') + '</p>' + (p.hata ? '<p class="adim-hata"><b>Olmazsa:</b> ' + p.hata + '</p>' : '');
+    return h + '</div></div>';
+  }
   function istemKutusu(p, kaynak) {
+    if (p.adim) return adimKutusu(p);
     var sinif = 'istem' + (p.kod ? ' kod' : '');
     var h = '<div class="' + sinif + '"><div class="istem-bas"><strong>' + esc(p.baslik) + '</strong>' +
       (p.arac ? '<span class="istem-arac">' + esc(p.arac) + '</span>' : '') +
@@ -575,7 +595,9 @@
     }
     if (kd(s).ek) h += '<section class="bolum">' + kd(s).ek + '</section>';
     if (s.ek) h += '<section class="bolum">' + s.ek + '</section>';
-    var ist = gIstemler(s);
+    var ist = gIstemler(s), adimI = ist.filter(function (p) { return p.adim; });
+    ist = ist.filter(function (p) { return !p.adim; });
+    if (adimI.length) h += '<section class="bolum"><h4><span class="b-ikon">👣</span> Adım adım uygulama (komutları tek tek kopyalayın)</h4>' + adimI.map(adimKutusu).join('') + '</section>';
     if (ist.length) {
       h += '<section class="bolum"><h4><span class="b-ikon">💬</span> Hazır istemler (köşeli parantezleri kendi bilgilerinizle değiştirin)</h4>' +
         ist.map(function (p) { return istemKutusu(p); }).join('') + '</section>';
@@ -1243,6 +1265,18 @@
     }, 50);
   }
 
+  /* ---------- İşletim sistemi seçimi (adım adım uygulamada yalnız seçilen sistemin komutları) ---------- */
+  function kosAyarla(os) {
+    if (os !== 'mac' && os !== 'win') os = '';
+    if (os) document.documentElement.setAttribute('data-kos', os); else document.documentElement.removeAttribute('data-kos');
+    try { localStorage.setItem('marifet-kos', os); } catch (e) {}
+  }
+  (function () {
+    var os = null; try { os = localStorage.getItem('marifet-kos'); } catch (e) {}
+    if (os == null) { var pl = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''; os = /mac/i.test(pl) ? 'mac' : /win/i.test(pl) ? 'win' : ''; }
+    if (os) document.documentElement.setAttribute('data-kos', os);
+  })();
+
   /* ---------- Olaylar ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -1259,6 +1293,7 @@
     if (t.closest('#cevapGoster')) { var l = $('#sinavListe'); l.classList.toggle('goster-cevap'); t.closest('#cevapGoster').textContent = l.classList.contains('goster-cevap') ? 'Cevapları gizle' : 'Tüm cevapları göster'; return; }
     if (t.closest('#sinavYansit')) { yansitAc(sinavSlaytlari(), 0, { sinav: true }); return; }
     if (t.closest('#kitapcikYazdir')) { var sl = $('#sinavListe'); sl.classList.remove('goster-cevap'); $$('.soru.acik').forEach(function (x) { x.classList.remove('acik'); }); window.print(); return; }
+    var ks = t.closest('[data-kos-sec]'); if (ks) { kosAyarla(ks.getAttribute('data-kos-sec')); return; }
     var km = t.closest('[data-kopyala-metin]'); if (km) { kopyala(km.getAttribute('data-kopyala-metin')); return; }
     var ka = t.closest('[data-kopyala-alan]'); if (ka) { var alan = document.getElementById(ka.getAttribute('data-kopyala-alan')); if (alan) kopyala(alan.value); return; }
     var cx = t.closest('[data-cikis]'); if (cx) { e.preventDefault(); depo.sil('oturum'); depo.sil('kontrol'); location.hash = '#/'; girisEkrani(); bildir('Çıkış yapıldı'); return; }

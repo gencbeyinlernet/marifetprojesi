@@ -783,3 +783,32 @@ h1 { font-weight: 800; } h2, h3 { font-weight: 700; }
 .iki-ekran .ie-kutu p { margin: 6px 0 10px; font-size: .92rem; }
 .cihaz-sec.ikincil { opacity: .85; }
 .cihaz-sec.ikincil b { font-weight: 600; }
+
+/* Adım adım uygulama (Spyder projesi): işletim sistemi seçimi ve adım kutusu */
+html[data-kos="mac"] .os-filtre [data-os="win"], html[data-kos="win"] .os-filtre [data-os="mac"] { display: none !important; }
+.os-sec { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; font-size: .85rem; }
+.os-sec span { color: #55657E; font-weight: 600; margin-right: 2px; }
+.os-sec button { font: inherit; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid #C9D3E3; background: #fff; color: #0E2551; cursor: pointer; }
+html[data-kos="mac"] .os-sec [data-kos-sec="mac"], html[data-kos="win"] .os-sec [data-kos-sec="win"] { background: #0E8FA2; border-color: #0E8FA2; color: #fff; }
+.os-rozet { display: inline-block; font-style: normal; font-size: .72em; font-weight: 800; letter-spacing: .03em; padding: .08em .5em; border-radius: 6px; background: #E8EEF7; color: #0E2551; vertical-align: .1em; }
+.os-rozet.win { background: #E1F0FB; color: #0B5394; }
+.istem.istem-adim { background: #fff; border: 1px solid #DCE2EC; }
+.istem-adim .istem-bas { padding-left: 12px; }
+.istem-adim .istem-bas::before { display: none; }
+.adim-no { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 999px; background: #0E8FA2; color: #fff; font-size: .85rem; }
+.adim-ic { padding: 12px 14px 14px; display: grid; gap: 10px; color: #0E2551; }
+.adim-ic .os-sec { margin: 0; }
+.adim-yap { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: .92rem; }
+.adim-yap li { overflow-wrap: anywhere; }
+.adim-grup { display: grid; gap: 6px; }
+.adim-grup-ad { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #55657E; }
+.adim-komut { display: flex; gap: 8px; align-items: flex-start; }
+.istem .adim-komut pre, .istem .adim-dosya pre { flex: 1; min-width: 0; margin: 0; padding: 8px 12px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: none; font-variant-ligatures: none; }
+.istem .adim-dosya pre { white-space: pre; max-height: 320px; overflow: auto; margin-top: 8px; }
+.adim-komut .btn { flex: none; }
+.adim-sonuc, .adim-hata { margin: 0; font-size: .9rem; padding: 8px 12px; border-radius: 8px; overflow-wrap: anywhere; }
+.adim-sonuc { background: #E8F6EE; border-left: 4px solid #1E9E5A; }
+.adim-hata { background: #FFF5E0; border-left: 4px solid #E0A100; }
+.adim-ic code { overflow-wrap: anywhere; }
+.adim-ic kbd, .mk-adim-yap kbd { font: inherit; font-size: .85em; font-weight: 600; border: 1px solid #C9D3E3; border-bottom-width: 2px; border-radius: 5px; padding: 0 .3em; background: #fff; }
+.istem .adim-komut pre.cok { white-space: pre; overflow-wrap: normal; overflow-x: auto; }

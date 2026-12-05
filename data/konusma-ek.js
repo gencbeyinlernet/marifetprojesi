@@ -110,63 +110,49 @@ Object.assign(window.KURS.konusma, {
       '▸ Oylamayı açın; sonuçları gösterin.',
       'Modeli sıfırdan eğitmek gerçekten uzun sürer; binlerce etiketli el görüntüsü gerekir. Biz modeli eğitmeyeceğiz: Google’ın hazır eğittiği MediaPipe modelini kendi kodumuzda kullanacağız. Bu yüzden bir ders saati yetiyor.',
       'İki uygulama yapacağız. Akıllı Yaya Geçidi: Kameraya açık avucunuzu gösterince ışık 30 saniye yeşil yanıyor. Virtual Paint: İşaret parmağınızla havada çiziyorsunuz.',
-      'Bu derste altyapıyı kuruyoruz: Python, Spyder, kütüphaneler, kamera ve el tanıma. Sonraki derste iki uygulamayı çalıştıracağız.'
+      'Toplam 28 adım var. Bu derste 1’den 20’ye kadar: kurulum, Spyder bağlantısı, kamera ve el tanıma. Her adımı tahtada birlikte yapacağız; komutları kendi sayfanızdan tek tek kopyalayacaksınız.'
     ],
     [
-      'Beş adımda kuruyoruz: Spyder, Python, sanal ortam, kütüphaneler ve Spyder’ı bu ortama bağlamak.',
-      'Spyder, Python kodu yazdığımız editör. Python’un 3.12.10 sürümünü kuruyoruz; eğitimde bu sürümle çalıştık, yeni sürümlerde paket uyumu değişebiliyor.',
+      'Kurulum on adım: Önce Spyder ve Python, sonra Terminal’de proje klasörü, sanal ortam ve kütüphaneler.',
       'Sanal ortam bu projeye ayrılmış bir Python. Kütüphaneleri buraya kuruyoruz; bilgisayardaki diğer işler etkilenmiyor.',
-      '▸ Mac ve Windows komut tablosunu gösterin.',
-      'Mac’te Terminal, Windows’ta Komut İstemi kullanıyoruz. Komutlar aynı işi yapıyor, yalnız yazılışları farklı.',
-      'Önemli bir işaret: Etkinleştirdikten sonra satırın başında “.venv” yazmalı. Yazmıyorsa kütüphaneler yanlış yere kurulur.',
-      '▸ Uygulama adımlarını gösterin; dolaşarak takılanlara yardım edin.',
-      'Komutları katılımcı sayfanızdan tek tek kopyalayın. Son komut Python’un yolunu yazdırıyor: Bu yolu kopyalayın, Spyder’a yapıştıracağız.',
-      'Kurulumda neredesiniz? Durumunuzu işaretleyin; takılanlara önce geleceğim.'
+      '▸ Katılımcı sayfasında “Bilgisayarım: macOS / Windows” seçtirin; her adımda yalnız kendi komutlarını görsünler.',
+      'Her adımın altında “Doğru sonuç” yazıyor. Onu görmeden sonraki adıma geçmeyin; görmüyorsanız “Olmazsa” kutusuna bakın.',
+      'Hangi adımdasınız? İşaretleyin; takılanlara önce geleceğim.'
     ],
     [
-      'Spyder kendi Python’uyla geliyor. Ona “bizim ortamımızı kullan” diyeceğiz.',
-      'Tools, Preferences, Python Interpreter. “Use the following Python interpreter” seçeneğini işaretleyin ve kopyaladığınız yolu yapıştırın. Apply, OK.',
-      'Konsolda spyder-kernels uyarısı çıkabilir. Bu, ortamın doğru seçildiğini ama bağlantı paketinin eksik olduğunu söyler. Terminalde komutu çalıştırıp konsolu yeniden başlatın.',
-      'Konsolda yol .venv’i gösteriyor ve “Baglanti basarili” yazıyorsa hazırız.'
+      'Spyder kendi Python’uyla geliyor. Ona “bizim sanal ortamımızı kullan” diyeceğiz: 11’den 14’e kadar dört adım.',
+      '▸ 11. adımı tahtada kendi Spyder’ınızda gösterin; kopyalanan yolu yapıştırdığınız yeri işaret edin.'
     ],
     [
-      'Kameraya izin vermeden kod çalışmaz. Mac’te Gizlilik ve Güvenlik, Windows’ta Gizlilik ayarlarından kamera iznini açın.',
-      'Önce terminalde kısa bir test: True, kamera açılıyor demek. False ise kamerayı kullanan başka uygulamayı kapatın; Windows’ta MSMF seçeneğini ya da kamera numarası 1’i deneyin.',
-      '▸ kamera.py kodunu gösterin; kursiyerler kendi sayfalarından indirsin.',
-      'kamera.py’yi kaydedip çalıştırın. Görüntünüz ayna gibi açılmalı. Pencereye tıklayıp Q ile kapatın.'
+      'Kameraya izin vermeden kod çalışmaz. 15. adımda izni açıyoruz, 16. adımda Terminal’den True görüyoruz, 17. adımda ilk uygulama: kamera.py.',
+      '▸ kamera.py’yi tahtada çalıştırın; pencereye tıklayıp Q ile kapatmayı gösterin.'
     ],
     [
       'Bir soru: Model, elin hangi hareketi yaptığına karar verirken neye bakıyor?',
-      '▸ Cevapları görün, sonra doğru cevabı açın.',
       'Model elin 21 noktasını buluyor: bilek, parmak eklemleri ve parmak uçları. Ten rengi ya da arka plan değil, noktaların birbirine göre konumu önemli.',
       'Sonra hareketi bir etikete atıyor: açık avuç, yumruk, zafer işareti gibi. “Bu hangi hareket?” sorusu bir sınıflandırma sorusu.',
-      'Modeli terminalden tek komutla indirin, konsolda True gördüğünüzü kontrol edin, sonra el_test.py’yi çalıştırın.',
-      'Elinizi gösterin: Yeşil noktalar ve sol üstte hareketin adı. Farklı hareketler deneyin. Sonraki derste bu etiketi bir trafik ışığına bağlayacağız.'
+      'el_test.py’de ne görüyorsunuz? Durumunuzu işaretleyin. Sonraki derste bu etiketi bir trafik ışığına ve Paint’e bağlayacağız.'
     ]
   ],
   x_py2: [
     [
-      'Geçen derste model elimizi tanıdı. Şimdi bu tanımayı bir karara çeviriyoruz: Açık avuç görülünce ışık yeşile dönecek.',
+      'Geçen derste model elimizi tanıdı. Şimdi bu tanımayı bir karara çeviriyoruz: Açık avuç görülünce ışık yeşile dönecek. Bugün 21’den 28’e kadar sekiz adım var.',
       'Bir düşünce sorusu: Eli açık tutan kişi için ışık her karede yeniden 30 saniyeye kurulsaydı ne olurdu?',
-      '▸ Cevapları görün, sonra doğru cevabı açın.',
       'Işık hiç kırmızıya dönmezdi. Bu yüzden kodda bir “hazır” değişkeni var: Sayaç bir kez kurulur; yeni geçiş için önce elin inmesi gerekir.',
       'Akış dört adım: El yoksa kırmızı. Açık avuç görülünce bitiş zamanı şimdi artı 30 saniye. 30 saniye yeşil ve geri sayım. Süre bitince yine kırmızı.'
     ],
     [
       'Bu uygulamada alt panel, hareketin adını ve modelin ne kadar emin olduğunu, yani güveni yazıyor. Bir soru: Güven yüzde 55 ise, 0,75 eşikli bir kodda ışık yanar mı?',
-      '▸ Cevapları görün, sonra doğru cevabı açın.',
       'Yanmaz. İlk denemede tam olarak bu oldu: Model açık avucu doğru tanıdı ama yalnızca yüzde 55 emindi; eşik 0,75 olduğu için ışık hiç yanmadı.',
-      'Eşiği kaldırdık ve güveni ekrana yazdırdık. Ders şu: Önce modelin ne kadar emin olduğunu görün, sonra eşiği seçin. Eşik yükselirse yanlış alarm azalır ama doğru hareket de kaçabilir.',
-      '▸ akilli_trafik.py kodunu gösterin; kursiyerler kendi sayfalarından indirip çalıştırsın.'
+      'Eşiği kaldırdık ve güveni ekrana yazdırdık. Ders şu: Önce modelin ne kadar emin olduğunu görün, sonra eşiği seçin. Eşik yükselirse yanlış alarm azalır ama doğru hareket de kaçabilir.'
     ],
     [
       'Şimdi havada çizim. Bir tasarım sorusu: Parmak araç çubuğunun üzerinden geçerken her rengi seçmesin diye ne yapmalı?',
-      '▸ Cevapları görün, sonra doğru cevabı açın.',
       'Beklemek. Parmağınızı bir rengin üzerinde 0,8 saniye tutun; yeşil çubuk dolunca seçilir. Temizle için 1,5 saniye gerekiyor ki yanlışlıkla silinmesin.',
       'Araç çubuğunda altı renk, silgi, fırçayı küçültme ve büyütme, geri alma, temizleme, kaydetme ve beyaz tuval var. Klavyede Z, S, C ve B tuşları aynı işleri yapar.',
       'Peki uygulama çizip çizmediğinizi nereden biliyor? Model yalnızca 21 noktayı veriyor. Kararı bizim kuralımız veriyor: Yalnız işaret parmağı düzse çizer, işaret ve orta parmak açıksa çizmeden gezer. Düzlüğü üç noktanın açısından anlıyor.',
-      '▸ Uygulama adımlarını gösterin; sanal_paint.py’yi indirtin.',
-      'Bir renk seçin, çizin, silin, geri alın ve çiziminizi kaydedin. Dosya, GoruntuIsleme klasöründeki Cizimler klasörüne gidiyor.'
+      'Adımlar 23’ten 27’ye: çalıştırın, renk seçin, çizin, silin ve kaydedin. Hedef: Cizimler klasöründe kendi PNG dosyanız.',
+      'Paint’te hangi adımdasınız? İşaretleyin; takılanlara önce geleceğim.'
     ],
     [
       'Karşılaştığınız bir hatayı ve nasıl çözdüğünüzü panoya yazın; aynı hatayı yaşayan başkası çözümü oradan görsün.',
