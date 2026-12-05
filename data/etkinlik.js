@@ -50,8 +50,9 @@ window.KURS.etkinlik = {
     { a: 3, tur: 'oylama', soru: 'Üretken YZ modülünde en çok işinize yarayacak araç türü?', sec: ['Metin/sohbet', 'Görsel', 'Video/avatar', 'Ses/müzik', 'Kaynaklı not defteri (NotebookLM)'] }
   ],
   g2s3: [
-    { a: 0, tur: 'oylama', soru: 'Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?', sec: ['Bir programcının yazdığı kurallarla', 'Etiketli milyonlarca e-postadan öğrenen bir modelle', 'İkisinin birlikte kullanılmasıyla', 'Emin değilim'], ipucu: 'Günümüz filtreleri ağırlıkla makine öğrenmesi kullanır; bilinen zararlı adresleri engellemek gibi kesin kurallar yanında çalışır.' },
-    { a: 3, yer: 'son', tur: 'pano', soru: 'Yayımladığınız sayfanın adresi (kullaniciadi.github.io/ml-sayfam)' }
+    { a: 0, tur: 'oylama', soru: 'Sizce yapay zekâ gerçekten “akıllı” mı?', sec: ['Evet, insan gibi anlıyor ve düşünüyor', 'Hayır, çok hızlı örüntü bulan bir sistem', 'Bazı işlerde insandan iyi, bazılarında çok zayıf', 'Emin değilim'], ipucu: 'YZ örüntüyü çok hızlı bulur; satrançta insanı geçer ama ne yaptığını insan gibi anlamaz.' },
+    { a: 1, tur: 'oylama', soru: 'Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?', sec: ['Bir programcının yazdığı kurallarla', 'Etiketli milyonlarca e-postadan öğrenen bir modelle', 'İkisinin birlikte kullanılmasıyla', 'Emin değilim'], ipucu: 'Günümüz filtreleri ağırlıkla makine öğrenmesi kullanır; bilinen zararlı adresleri engellemek gibi kesin kurallar yanında çalışır.' },
+    { a: 4, yer: 'son', tur: 'pano', soru: 'Yayımladığınız sayfanın adresi (kullaniciadi.github.io/ml-sayfam)' }
   ],
   g2s4: [
     { a: 2, tur: 'test', soru: 'Bir sınıfın örneklerini 20’ye düşürüp modeli yeniden eğitirsek sizce ne olur?', sec: ['Hiç değişmez', 'Çoğunluk sınıflarına kayar', 'Daha iyi olur', 'Eğitilemez', 'Yalnız o sınıfı tanır'], dogru: 1 },

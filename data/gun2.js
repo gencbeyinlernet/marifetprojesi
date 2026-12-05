@@ -107,9 +107,9 @@ window.KURS.gunler.push({
     {
       id: 'g2s3', modul: 'M4', parca: '1/5', kisa: 'ML’ye temel giriş ve HTML ders sayfası',
       baslik: 'Problem Türleri ve Temel Veri Ön İşleme',
-      ozet: 'Makine öğrenmesi çok temel düzeyde, günlük örneklerle anlatılır: Kural yazmak ile örnekten öğrenmek karşılaştırılır (Atık Ayrıştırıcı, spam filtresi); telefonda yüz tanıma, çeviri, öneri ve harita uygulamaları ile MEB ders materyalindeki örnekler (ikinci el araç fiyatı, öneri sistemleri, labirentteki robot) üzerinden temel terimler, dört öğrenme türü ve üç problem türü (Hangisi? Kaç? Kimler benzer?) gösterilir. Ardından doğrudan HTML tabanlı içeriğe geçilir: Her kursiyer Antigravity’ye “Makine Nasıl Öğrenir?” ders sayfasını (tek dosya, index.html) ürettirir, içeriği kontrol eder ve GitHub Pages’te yayımlar. Veri ön işleme uygulaması modülün Kaggle–Colab ve Orange derslerinde yapılır.',
+      ozet: 'Önce yapay zekâ günlük örnekler ve kısa bir tarihçeyle (Turing, Cahit Arf, Deep Blue) tanıtılır. Ardından makine öğrenmesi çok temel düzeyde, günlük örneklerle anlatılır: Kural yazmak ile örnekten öğrenmek karşılaştırılır (Atık Ayrıştırıcı, spam filtresi); telefonda yüz tanıma, çeviri, öneri ve harita uygulamaları ile MEB ders materyalindeki örnekler (ikinci el araç fiyatı, öneri sistemleri, labirentteki robot) üzerinden temel terimler, dört öğrenme türü ve üç problem türü (Hangisi? Kaç? Kimler benzer?) gösterilir. Ardından doğrudan HTML tabanlı içeriğe geçilir: Her kursiyer Antigravity’ye “Makine Nasıl Öğrenir?” ders sayfasını (tek dosya, index.html) ürettirir, içeriği kontrol eder ve GitHub Pages’te yayımlar. Veri ön işleme uygulaması modülün Kaggle–Colab ve Orange derslerinde yapılır.',
       kazanimlar: [
-        'Günlük hayattaki makine öğrenmesi uygulamalarına örnek verir; örneklerden öğrenme mantığını kural tabanlı programlamayla karşılaştırır.',
+        'Yapay zekâyı ve günlük hayattaki makine öğrenmesi uygulamalarını örneklerle açıklar; örneklerden öğrenme mantığını kural tabanlı programlamayla karşılaştırır.',
         'Denetimli, denetimsiz, yarı denetimli ve pekiştirmeli öğrenmeyi; sınıflandırma, regresyon ve kümeleme problem türlerini örneklerle ayırt eder.',
         'Makine öğrenmesinin temel işlem basamaklarını (problem tanımı → veri toplama → veri ön işleme → eğitim → değerlendirme → kullanım) bir örnek üzerinde sıralar.',
         'Bir YZ ajanına (Antigravity) HTML tabanlı bir ders sayfası ürettirir, içeriği doğrular ve GitHub Pages’te yayımlar.'
@@ -117,8 +117,9 @@ window.KURS.gunler.push({
       araclar: ['antigravity', 'github'],
       materyal: ['Atık örnekleri: kâğıt, plastik, metal; kuralı bozan örnekler için parlak plastik ambalaj ve boyalı (mat) metal kutu', 'Antigravity kurulu bilgisayarlar ve kişisel Google hesabı (18+)', 'Erişilebilir bir e-posta hesabı (GitHub doğrulama kodu için)', 'B planı: <a href="dosyalar/ml-sayfam/index.html" target="_blank" rel="noopener">örnek ders sayfası</a> (Antigravity açılmazsa indirilip kullanılır)'],
       akis: [
-        ['0–6', 'Kural mı, örnek mi?', 'Görüş oylaması: Spam filtresi nasıl karar verir? Atık Ayrıştırıcı için yazılan kurallar (“Parlaksa metaldir.”) parlak plastik ambalajda ve mat metal kutuda bozulur; makine öğrenmesinde kuralı model etiketli örneklerden çıkarır.'],
-        ['6–14', 'Temel kavramlar ve örnekler', 'Hayatımızdaki makine öğrenmesi: yüz tanıma kilidi, spam filtresi, çeviri, öneri, harita. İkinci el araç örneğiyle özellik, çıktı, algoritma, model; eğitim, doğrulama ve test verisi; dört öğrenme türü; üç problem türü: “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme.'],
+        ['0–4', 'Yapay zekâ nedir?', 'Görüş oylaması: Yapay zekâ gerçekten “akıllı” mı? Günlük örnekler (gülümseyince çeken kamera, kamerayla anlık çeviri, röntgende zatüre tespiti, satranç) ve kısa tarih: Turing 1950, Cahit Arf 1958–59, Deep Blue 1997, derin öğrenme 2012, üretken YZ 2022.'],
+        ['4–8', 'Kural mı, örnek mi?', 'Görüş oylaması: Spam filtresi nasıl karar verir? Atık Ayrıştırıcı için yazılan kurallar (“Parlaksa metaldir.”) parlak plastik ambalajda ve mat metal kutuda bozulur; makine öğrenmesinde kuralı model etiketli örneklerden çıkarır.'],
+        ['8–14', 'Temel kavramlar ve örnekler', 'Hayatımızdaki makine öğrenmesi: yüz tanıma kilidi, spam filtresi, çeviri, öneri, harita. İkinci el araç örneğiyle özellik, çıktı, algoritma, model; eğitim, doğrulama ve test verisi; dört öğrenme türü; üç problem türü: “Hangisi?” sınıflandırma, “Kaç?” regresyon, “Kimler benzer?” kümeleme.'],
         ['14–36', 'HTML ders sayfası (Antigravity)', 'Masaüstünde boş ml-sayfam klasörü → Antigravity → Open Folder → “ML ders sayfası” istemi → planı oku, düzelt, onayla → index.html’yi tarayıcıda aç ve içeriği kontrol et → gerekirse “Düzeltme” ve “Sayfayı denetlet” istemleri.'],
         ['36–50', 'GitHub’da yayın', 'github.com/signup ile hesap → New repository: ml-sayfam (Public, README) → Add file → Upload files → index.html → Commit. Settings → Pages → main, /(root) → Save → kullaniciadi.github.io/ml-sayfam adresini telefonda aç; Fikir Panosu’na ekle.']
       ],
@@ -140,6 +141,7 @@ window.KURS.gunler.push({
       ],
       urun: 'GitHub Pages’te yayımlanan, Antigravity ile üretilip kursiyerce kontrol edilmiş “Makine Nasıl Öğrenir?” ders sayfası (kullaniciadi.github.io/ml-sayfam).',
       notlar: [
+        '<strong>Giriş tarihçesi:</strong> A. M. Turing, “Computing Machinery and Intelligence”, <em>Mind</em>, 1950 (“Makineler düşünebilir mi?”); Cahit Arf, “Makine Düşünebilir mi ve Nasıl Düşünebilir?”, Atatürk Üniversitesi 1958–1959 halk konferansları, Erzurum, 1959; IBM Deep Blue, Garri Kasparov’u Mayıs 1997’deki altı oyunluk maçta 3,5–2,5 yendi.',
         '<strong>Kaynak kitap:</strong> MEB Mesleki ve Teknik Eğitim Genel Müdürlüğü, <em>Yapay Zekâ ve Makine Öğrenmesi 11-12 Ders Materyali</em> (Bilişim Teknolojileri Alanı; yazarlar M. Altun, M. Nacar, O. Çakar; ISBN 978-975-11-7116-0), 2. Öğrenme Birimi. Bu dersteki örnek fikirleri (spam filtresi, ikinci el araç fiyatı, öneri sistemleri ve market sepeti, labirentteki robot, eğitim-doğrulama-test ayrımı) bu kitaptan uyarlanmıştır; metin kitaptan alınmamıştır. <a href="https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YAPAY%20ZEK%C3%82%20VE%20MAK%C4%B0NE%20%C3%96%C4%9ERENMES%C4%B0%2011-12%20(Bili%C5%9Fim%20Teknolojileri).pdf" target="_blank" rel="noopener">PDF (meslek.meb.gov.tr)</a>',
         '<strong>Yarı denetimli öğrenme:</strong> Etiketlemek zahmetli olduğunda az sayıda etiketli veriyle çok sayıda etiketsiz veri birlikte kullanılır; önce etiketsiz veri kümelenir, kümeler etiketli örneklerle adlandırılır, model yeniden eğitilir. Bilgisayarlı görü ve doğal dil işlemede yaygındır.',
         '<strong>Eğitim, doğrulama, test:</strong> Eğitim verisiyle model kurulur, doğrulama verisiyle ayarları yapılır, test verisiyle son kez sınanır (yaygın oran %60 / %20 / %20). Model, eğitimde gördüğü veriyle test edilirse başarısı olduğundan yüksek görünür.',
@@ -419,6 +421,7 @@ window.KURS.gunler.push({
       ],
       urun: 'Nöron hesap tablosu ve 5 Playground görevinin tek cümlelik bulguları (Fikir Panosu).',
       notlar: [
+        '<strong>Kaynak:</strong> Biyolojik–yapay nöron karşılıkları ve yapay sinir ağlarının kullanım alanları (tahmin, sınıflandırma, veri filtreleme, veri yorumlama, ilişkilendirme) MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
         'Yapay nöron biyolojik nörondan <strong>esinlenmiştir</strong>, onun kopyası değildir; “YZ beyin gibi düşünür” yanılgısını düzeltin.',
         'Aktivasyon fonksiyonu doğrusal olmayanlığı sağlar; aktivasyon olmasaydı çok katmanlı ağ da tek katmanlı doğrusal bir model gibi davranırdı.',
         'Öğrenme oranı çok büyükse kayıp zıplar/ıraksar, çok küçükse öğrenme çok yavaşlar – Playground’da bunu gözle görmek kalıcı öğrenme sağlar.',

@@ -51,7 +51,13 @@ Object.assign(window.KURS.konusma, {
 
   g2s3: [
     [
-      'Önce bir oylama: Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?',
+      'Önce bir oylama: Sizce yapay zekâ gerçekten “akıllı” mı?',
+      'Sonuçlara bakalım. Yapay zekâ; görme, anlama, öğrenme ve karar verme gibi insan zekâsına özgü işleri yapan sistemlerin genel adı. Telefonunuz gülümsediğinizde fotoğrafı kendisi çekiyor; çeviri uygulaması kameraya tuttuğunuz tabelayı anında çeviriyor.',
+      'Soru yeni değil. Alan Turing 1950’de “Makineler düşünebilir mi?” diye sordu. Cahit Arf 1958–59’da Erzurum’da verdiği konferansta aynı soruyu tartıştı. 1997’de IBM’in Deep Blue bilgisayarı dünya satranç şampiyonu Kasparov’u yendi.',
+      'Şu cümleyi tartışalım: “Yapay zekâ akıllı değil, yalnızca çok hızlı.” YZ milyonlarca örneği saniyeler içinde tarar ama ne yaptığını bizim gibi anlamaz. Bugünkü YZ’nin çoğu kuralla değil, veriden öğrenerek çalışıyor; buna makine öğrenmesi diyoruz.'
+    ],
+    [
+      'Şimdi bir oylama daha: Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?',
       'Sonuçlara bakalım. Neden yalnız kural yetmiyor? Spamcı “kazandınız” yerine “k@zandınız” yazınca kural boşa çıkıyor; model ise milyonlarca örnekten bu hileleri de öğreniyor.',
       'Bunu modülün örneğiyle deneyelim: Bir kamera atıkları kâğıt, plastik ve metal diye ayıracak. Her biriniz bu ayrımı yapacak kuralları yazın; “parlaksa metaldir” gibi. Bir dakikanız var.',
       '▸ Birkaç kuralı okutun; sonra parlak plastik ambalajı ve boyalı (mat) metal kutuyu gösterin.',
@@ -62,6 +68,7 @@ Object.assign(window.KURS.konusma, {
       'Programımızdaki konu: Problem türleri ve temel veri ön işleme. Terimleri MEB ders kitabındaki basit bir örnekle görelim: ikinci el araç fiyatı.',
       'Elimizde satılmış araçların listesi var: marka, yaş, kilometre, renk ve fiyat. Marka, yaş, kilometre özellik, yani bağımsız değişken. Fiyat tahmin etmek istediğimiz çıktı, yani bağımlı değişken. Algoritma öğrenme yöntemi; model ise algoritmanın bu listeden öğrendiği, özelliklerden fiyatı hesaplayan bağıntı.',
       'Veriyi üçe ayırıyoruz: yüzde altmışı eğitim, yüzde yirmisi ayar için doğrulama, yüzde yirmisi son sınav için test. Modeli eğitimde gördüğü veriyle test edersek başarısı olduğundan yüksek görünür. Basamaklar: problem tanımı, veri toplama, veri ön işleme, eğitim, değerlendirme, kullanım; sonuç kötüyse veriye geri döneriz.',
+      'Bunu okul sınavına benzetebiliriz: Eğitim verisi ders çalışılan sorular, doğrulama verisi deneme sınavı, test verisi gerçek sınav. Soruları ezberleyen öğrenci yeni soruda zorlanır; model de öyle.',
       'Dört öğrenme türü var. Denetimli: etiketli örneklerden öğrenir; spam filtresi ve araç fiyatı gibi. Denetimsiz: etiket yok, benzerleri gruplar; film önerisi ve market sepeti analizi gibi. Yarı denetimli: az etiketli, çok etiketsiz veriyle öğrenir. Pekiştirmeli: deneme-yanılmayla, ödül alarak öğrenir; labirentten çıkışı arayan robot gibi.',
       'Problem türlerini üç soruyla hatırlayın. “Hangisi?” sınıflandırma: Bu e-posta spam mı, bu iris çiçeği hangi tür? “Kaç?” regresyon: Bu araç kaç lira eder? “Kimler benzer?” kümeleme: Bankanın benzer harcama yapan müşterilerini gruplaması.'
     ],
@@ -212,7 +219,9 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Gerçek ağlarda bu nöronlar katman katman dizilir: girdi katmanı, gizli katmanlar, çıktı katmanı.',
-      'Aktivasyon fonksiyonu nöronun ne zaman ve ne kadar “ateşleyeceğine” karar verir. Model tahmin yapar, hatasını ölçer; buna kayıp denir. Sonra hatayı geriye doğru dağıtarak ağırlıkları düzeltir. Bütün veriden bir kez geçmeye de epoch diyoruz.'
+      'Aktivasyon fonksiyonu nöronun ne zaman ve ne kadar “ateşleyeceğine” karar verir. Model tahmin yapar, hatasını ölçer; buna kayıp denir. Sonra hatayı geriye doğru dağıtarak ağırlıkları düzeltir. Bütün veriden bir kez geçmeye de epoch diyoruz.',
+      'MEB ders kitabındaki karşılaştırmaya bakalım: Dendritler gelen sinyalleri toplar; yapay nöronda bu, girdilerin ağırlıklarla çarpılıp toplanması. Sinapslar bağlantının gücünü belirler; yapay nöronda ağırlıklar. Hücre gövdesi toplam yeterliyse ateşler; bu aktivasyon fonksiyonu. Akson sonucu iletir; bu da çıktı.',
+      'Yapay sinir ağları en çok tahmin, sınıflandırma, veri filtreleme, veri yorumlama ve ilişkilendirmede kullanılır: altın fiyatını tahmin etmek, el yazısı rakamı tanımak, gürültülü bir ses kaydını temizlemek gibi.'
     ],
     [
       '▸ TensorFlow Playground’u yansıtın.',

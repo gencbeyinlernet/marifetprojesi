@@ -41,6 +41,7 @@ window.KURS.gunler.push({
       ],
       urun: 'Örnek konu için YZ’nin ürettiği üç STEM fikri ve birinin jüri gözüyle değerlendirmesi (özgünlük, yöntem, uygulanabilirlik, etik risk, insan rolü).',
       notlar: [
+        '<strong>Kaynak:</strong> Klasik makine öğrenmesi ile derin öğrenme farkı (özellikleri uzmanın çıkarması / ağın ham veriden öğrenmesi) ve derin öğrenmenin başlıca uygulamaları MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
         '<strong>Derin öğrenme</strong>: çok sayıda gizli katmanı olan yapay sinir ağlarıyla öğrenme. Klasik ML’de özellikleri insan seçer; derin öğrenmede ağ, ham veriden (piksel) özellikleri kendisi öğrenir – bunun bedeli çok veri ve işlem gücüdür.',
         'CNN katmanları: <strong>evrişim</strong> (filtrelerle desen yakalama), <strong>aktivasyon</strong> (ReLU), <strong>havuzlama</strong> (boyut küçültme), <strong>tam bağlantılı katman</strong> (sınıflandırma).',
         'Quick, Draw! veri seti açık lisanslıdır (CC BY 4.0) ve araştırmacılarca kullanılır – “oyun oynarken veri üretiyoruz” fikrini tartışın.',

@@ -10,13 +10,16 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ CNN Explainer’ı yansıtın ve bir görsele tıklayın.',
       'Dün tek nöronu konuştuk. Görüntü tanıyan ağlar evrişimli sinir ağları, kısaca CNN. Bakın, küçük bir filtre görüntünün üzerinde kayarak geziyor ve kenarları yakalıyor.',
-      'İlk katmanlar kenar, sonra doku, sonra kulak-göz gibi parçalar, en sonda “bu bir kahve fincanı” kararı. Derin öğrenme bu özellikleri insan söylemeden kendisi öğreniyor; bedeli de çok veri ve işlem gücü.'
+      'İlk katmanlar kenar, sonra doku, sonra kulak-göz gibi parçalar, en sonda “bu bir kahve fincanı” kararı. Derin öğrenme bu özellikleri insan söylemeden kendisi öğreniyor; bedeli de çok veri ve işlem gücü.',
+      'Farkı MEB ders kitabındaki gibi özetleyelim: Klasik yöntemlerde veriden hangi özelliklerin çıkarılacağına alan uzmanı karar verir; bu hem zaman alır hem uzmanı meşgul eder. Derin ağlar ham veriden kendisi öğrenir; karşılığında çok veri ve güçlü grafik işlemcisi ister.',
+      'Derin öğrenmeyi bugün en çok dil modellerinde, konuşma tanımada, aramada, nesne tanımada ve metinle görseli birlikte işleyen sistemlerde görüyoruz.'
     ],
     [
       '▸ Dört vaka kartını (Tarım, Afet, Sağlık, Çevre/Enerji) katılımcı sayfasından açtırın; herkes kendi ekranında çalışacak.',
       'Dört vaka kartı var; her kartta dört dakika kalıp karttaki altı soruyu yanıtlayacaksınız: problem ne, veri nereden geliyor, hangi yöntem, kim yararlanıyor, en büyük risk ne ve insan nerede karar veriyor?',
       '▸ Her 4 dakikada bir “değiştir” deyin.',
-      'Sağlık kartındaki soruya özellikle dikkat edin: Yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor.'
+      'Sağlık kartındaki soruya özellikle dikkat edin: Yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor.',
+      'Son bir soru: Hangi yapay zekâdan bahsediyoruz? Kanser hücresini erken evrede yakalayan sistem de, insanları hedef alan silahlı dronlardaki sistem de benzer görüntü tanıma tekniklerine dayanıyor. Fark tekniğin kendisinde değil; kimin, hangi amaçla ve hangi denetimle kullandığında.'
     ],
     [
       'Şimdi bir örnekle deneyelim: lise öğrencileri, Afet Bilinci. Yapay zekâdan öğrencilerin Teachable Machine, Orange veya basit bir sensörle yapabileceği üç STEM fikri isteyin.',
@@ -57,6 +60,7 @@ Object.assign(window.KURS.konusma, {
       'Üçüncü sütun bizim örneğimiz; bir sonraki derste Antigravity’de bunu yapacağız: toplantı notlarından görev listesi. Ajan önce plan yazacak, biz onaylayacağız; dosyaları okuyup yazacak; biz kontrol edeceğiz.',
       '▸ Karşılaştırma tablosunu, beş bileşeni ve otonomi düzeylerini yansıtın.',
       'Sohbet botu bir mesajla başlar ve cevap verir. Otomasyon bir olayla başlar ve önceden yazılmış kuralı uygular. Ajan bir hedefle başlar, adımları kendisi planlar ve araçları kendisi seçer.',
+      'Bu çağın sorusu da değişti: Artık “YZ ne biliyor?” diye sormuyoruz; “YZ benim için neyi, hangi sırayla ve hangi araçlarla halledebilir?” diye soruyoruz. Tek tek komutların yerini birbirine bağlı görev dizileri alıyor.',
       'Otonomi düzeyleri sıfırdan dörde. C derleyicisi vakası üçüncü düzeye yakın: denetimli otonom. Eğitimde bizim hedefimiz çoğu zaman ikinci düzey: Ajan hazırlar, insan onaylar.'
     ],
     [
@@ -182,7 +186,8 @@ Object.assign(window.KURS.konusma, {
   g3s7: [
     [
       'Üç kavramı ayıralım. Yanlış bilgi kasıt olmadan yayılan hatalı bilgidir. Dezenformasyon kasıtlı yanıltmadır. Mezenformasyon ise doğru bir bilginin zarar vermek amacıyla kullanılmasıdır.',
-      'Bunlara bir de yapay zekânın halüsinasyonlarını ve sahte video, ses, görsel üreten deepfake’leri ekliyoruz.'
+      'Bunlara bir de yapay zekânın halüsinasyonlarını ve sahte video, ses, görsel üreten deepfake’leri ekliyoruz.',
+      'Bir örnek: “Türkiye haritası çiz” istemiyle üretilen görsellerde sınırlar ve şehir adları sık sık yanlış çıkıyor. Görsel ikna edici, bilgi hatalı; bu yüzden YZ çıktısını her zaman kaynağıyla karşılaştırıyoruz.'
     ],
     [
       '▸ SIFT kartını yansıtın.',
