@@ -174,6 +174,117 @@ window.KURS.ekDersler = [
 
   /* ===================== M4 ===================== */
   {
+    id: 'x_py1', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
+    kisa: 'Spyder projesi 1: kurulum ve el tanıma',
+    baslik: 'Spyder ile Bilgisayarlı Görü 1: Kurulum, Kamera ve El Tanıma',
+    ozet: 'Makine öğrenmesi modülü bir projeyle açılır: Kamerada el hareketini tanıyan iki uygulama (Akıllı Yaya Geçidi ve Virtual Paint V2). Bu derste altyapı kurulur: Spyder 6 ve Python 3.12.10, proje klasörü ve sanal ortam (.venv), OpenCV, MediaPipe, NumPy ve Pygame kütüphaneleri, Spyder’ın bu ortama bağlanması ve kamera izinleri. Ardından kamera.py ile ilk görüntü alınır, Google’ın hazır eğittiği MediaPipe modeli indirilir ve el_test.py ile elin 21 noktası ve hareket etiketi (Open_Palm, Victory…) ekranda görülür.',
+    kazanimlar: [
+      'Spyder ve Python’u kurar; proje için sanal ortam (.venv) oluşturup gerekli kütüphaneleri macOS veya Windows komutlarıyla yükler.',
+      'Spyder’ı sanal ortamdaki Python’a bağlar ve bağlantıyı konsolda doğrular.',
+      'Kamera izinlerini düzenler; kamera açılmadığında arka ucu ve kamera numarasını değiştirerek sorunu çözer.',
+      'Hazır eğitilmiş bir modeli (MediaPipe Gesture Recognizer) indirip kendi kodunda çalıştırır ve çıktısını (21 nokta, hareket etiketi) yorumlar.'
+    ],
+    araclar: ['spyder', 'mediapipe'],
+    materyal: [
+      'Web kameralı dizüstü bilgisayar (macOS ya da Windows 10/11 x64); kurulum için yönetici izni gerekebilir',
+      '<a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">Adım adım kılavuz</a> (Mac/Windows komutları, tam kodlar) · <a href="dosyalar/spyder-proje.zip" download>spyder-proje.zip</a> (4 kod dosyası)',
+      'Ders öncesi: Spyder 6 ve Python 3.12.10 yükleyicileri indirilmiş olmalı (büyük dosyalar; sınıf ağında aynı anda indirmek yavaşlatır)'
+    ],
+    akis: [
+      ['0–5', 'Proje: el hareketiyle çalışan iki uygulama', 'Akıllı Yaya Geçidi (açık avuç → 30 sn yeşil ışık) ve Virtual Paint V2 (havada çizim). Elin tanınması Google’ın hazır eğittiği MediaPipe modeliyle: Model eğitmiyoruz, kullanıyoruz. Bu ders altyapı ve el tanıma; sonraki ders iki uygulama.'],
+      ['5–20', 'Python, Spyder ve sanal ortam', 'Spyder 6 ve Python 3.12.10 → Terminal/CMD → GoruntuIsleme klasörü → .venv → etkinleştir → pip ile opencv-python, mediapipe, pygame, numpy → “Kurulum basarili” → Python yolunu kopyala.'],
+      ['20–28', 'Spyder’ı ortama bağla', 'Tools → Preferences → Python Interpreter → .venv yolu → Apply. Uyarı çıkarsa spyder-kernels 3.1.* → Restart kernel → konsolda “Baglanti basarili”.'],
+      ['28–36', 'Kamera izni ve ilk test', 'Mac: Gizlilik ve Güvenlik → Kamera; Windows: Gizlilik → Kamera (masaüstü uygulamaları). Terminalde True/False testi → kamera.py → ayna görüntü, Q ile kapat.'],
+      ['36–45', 'Hazır model ve el tanıma', 'gesture_recognizer.task indir → konsolda model.exists() True → el_test.py → 21 nokta ve Open_Palm, Closed_Fist, Victory etiketleri. “Bu hangi hareket?” bir sınıflandırma sorusu.']
+    ],
+    adimlar: [
+      '<strong>Spyder 6</strong>: <a href="https://www.spyder-ide.org/download" target="_blank" rel="noopener">spyder-ide.org/download</a> → Mac: Apple Silicon ya da Intel · Windows: 64-bit → kurun. Yeni dosyada <code>print("Merhaba Yapay Zeka")</code> → <strong>Run</strong>.',
+      '<strong>Python 3.12.10</strong>: <a href="https://www.python.org/downloads/release/python-31210/" target="_blank" rel="noopener">python.org</a> → Mac: universal2 (.pkg) · Windows: 64-bit installer, <strong>Add python.exe to PATH</strong> işaretli.',
+      'Mac’te <strong>Terminal</strong> (Command+Space → Terminal), Windows’ta <strong>Komut İstemi</strong> (Başlat → cmd) açın. Katılımcı sayfanızdaki komutları <strong>tek tek</strong> çalıştırın: klasör → sürüm kontrolü → <code>.venv</code> → etkinleştir.',
+      'Satır başında <code>(.venv)</code> görününce: pip’i güncelleyin → <code>opencv-python mediapipe pygame numpy</code> kurun → “Kurulum basarili” testini çalıştırın.',
+      '<code>sys.executable</code> komutunun yazdığı Python yolunu kopyalayın; Spyder’ı bağlarken gerekecek.'
+    ],
+    istemler: [
+      { a: 1, kod: true, baslik: 'macOS · Terminal komutları', arac: 'Terminal (macOS)', not: 'Komutları satır satır çalıştırın; her satırdan sonra Enter. Tek tek kopyalama düğmeleri adım adım kılavuz sayfasında.', metin: 'mkdir -p ~/GoruntuIsleme\ncd ~/GoruntuIsleme\npython3.12 --version\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install --upgrade pip\npython -m pip install opencv-python mediapipe pygame numpy\npython -c "import cv2, mediapipe, pygame, numpy; print(\'Kurulum basarili\')"\npython -c "import sys; print(sys.executable)"' },
+      { a: 1, kod: true, baslik: 'Windows · CMD komutları', arac: 'Komut İstemi (Windows)', not: 'Komutları satır satır çalıştırın; PowerShell’de etkinleştirme komutu farklıdır (.\\.venv\\Scripts\\Activate.ps1).', metin: 'mkdir "%USERPROFILE%\\GoruntuIsleme"\ncd /d "%USERPROFILE%\\GoruntuIsleme"\npy -3.12 --version\npy -3.12 -m venv .venv\n.venv\\Scripts\\activate.bat\npython -m pip install --upgrade pip\npython -m pip install opencv-python mediapipe pygame numpy\npython -c "import cv2, mediapipe, pygame, numpy; print(\'Kurulum basarili\')"\npython -c "import sys; print(sys.executable)"' },
+      { a: 2, kod: true, baslik: 'Spyder bağlantısı ve doğrulama', arac: 'Terminal / CMD + Spyder konsolu', not: 'İlk satır Terminal/CMD’de (.venv etkinken), diğerleri Spyder’ın IPython Console’unda çalışır.', metin: '# 1) Terminal / CMD’de, (.venv) etkinken:\npython -m pip install "spyder-kernels==3.1.*"\n\n# 2) Spyder: Consoles → Restart kernel, sonra IPython Console’da:\nimport sys; print(sys.executable)\nimport cv2, mediapipe, pygame, numpy\nprint("Baglanti basarili")' },
+      { a: 3, kod: true, baslik: 'Kamera bağlantı testi', arac: 'Terminal / CMD', not: 'True: kamera açılıyor. False: izinleri ve kamerayı kullanan diğer uygulamaları kontrol edin; Windows’ta CAP_MSMF ya da kamera numarası 1.', metin: '# macOS\npython -c "import cv2; k=cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION); print(k.isOpened()); k.release()"\n\n# Windows\npython -c "import cv2; k=cv2.VideoCapture(0, cv2.CAP_DSHOW); print(k.isOpened()); k.release()"' },
+      { a: 3, kod: true, baslik: 'kamera.py · 27 satır', dosya: 'dosyalar/spyder-proje/kamera.py', not: 'İndirin ya da Spyder’da yeni dosyaya yapıştırıp GoruntuIsleme klasörüne kamera.py adıyla kaydedin → Run. Kapatmak için Q veya Esc.', metin: 'import cv2\nimport platform\n# … tam kod katılımcı sayfasında (27 satır)' },
+      { a: 4, kod: true, baslik: 'Modeli indir', arac: 'Terminal / CMD', not: 'Alternatif: Bağlantıyı tarayıcıda açıp dosyayı GoruntuIsleme klasörüne gesture_recognizer.task adıyla kaydedin.', metin: '# macOS (Terminal)\ncd ~/GoruntuIsleme\ncurl -fL "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task" -o gesture_recognizer.task\n\n# Windows (CMD)\ncd /d "%USERPROFILE%\\GoruntuIsleme"\ncurl.exe -fL "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task" -o gesture_recognizer.task' },
+      { a: 4, kod: true, baslik: 'Modeli doğrula', arac: 'Spyder · IPython Console', not: 'True ve “Yapay zeka modeli hazir” görülmeli. Eğitimde MediaPipe sürümü 1.3.0 idi.', metin: 'import mediapipe as mp\nfrom pathlib import Path\nprint(mp.__version__)\nmodel = Path.home() / "GoruntuIsleme/gesture_recognizer.task"\nprint(model.exists())\n\nayarlar = mp.tasks.vision.GestureRecognizerOptions(\n    base_options=mp.tasks.BaseOptions(model_asset_path=str(model))\n)\ntanima = mp.tasks.vision.GestureRecognizer.create_from_options(ayarlar)\nprint("Yapay zeka modeli hazir")\ntanima.close()' },
+      { a: 4, kod: true, baslik: 'el_test.py · 62 satır', dosya: 'dosyalar/spyder-proje/el_test.py', not: 'el_test.py adıyla kaydedip çalıştırın; elinizi gösterin: yeşil noktalar ve sol üstte hareketin adı. Q ile kapatın.', metin: 'import cv2\nimport mediapipe as mp\n# … tam kod katılımcı sayfasında (62 satır)' }
+    ],
+    urun: 'Spyder’a bağlı, kütüphaneleri kurulu bir Python sanal ortamı; açılan kamera görüntüsü (kamera.py) ve elin 21 noktasını ve hareket etiketini gösteren el_test.py.',
+    notlar: [
+      '<strong>Ders öncesi (önemli):</strong> Spyder ve Python yükleyicileri büyüktür. Kursiyerlerden ders öncesi indirip kurmalarını isteyin; kurulumu yetişmeyen kursiyer derste ekranı izler, kurulumu <a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">adım adım kılavuz</a> sayfasından ders sonrası tamamlar.',
+      '<strong>Sanal ortam (.venv):</strong> Projeye ayrılmış Python kopyasıdır; kütüphaneler yalnız buraya kurulur. Satır başında (.venv) yokken pip çalıştırılırsa paketler başka Python’a kurulur ve Spyder “No module named cv2” der.',
+      '<strong>Neden Python 3.12.10?</strong> Eğitimde bu sürümle çalışıldı; MediaPipe’ın desteklediği Python sürümleri zamanla değişir. 3.12.10, 3.12 dalının sonraki güvenlik yamalarını içermez.',
+      '<strong>Hazır model:</strong> <code>gesture_recognizer.task</code> (≈8 MB), Google’ın MediaPipe ekibinin eğittiği el hareketi modelidir: 21 el noktası ve 7 hareket (Open_Palm, Closed_Fist, Pointing_Up, Thumb_Up, Thumb_Down, Victory, ILoveYou), tanınmayan için None. Biz modeli eğitmiyor, kullanıyoruz; ML modülünde sonra Teachable Machine’de kendi modelimizi eğitiyoruz.',
+      '<strong>Gizlilik:</strong> Model bilgisayarda çalışır; kamera görüntüsü kaydedilmez ve bir yere gönderilmez. Öğrenciyle yapılacak uygulamalarda yine de okulun kamera kullanım kurallarına uyun.',
+      '<strong>Doğrulama:</strong> Akış eğitimde Mac üzerinde baştan sona çalıştırıldı. Kodlar ayrıca MediaPipe 1.3.0 ve gerçek model dosyasıyla, sahte kamera görüntüsü ve senaryolu el verisiyle denendi. Windows’ta kamera uyumu gerçek cihazda denenmedi: CAP_DSHOW olmazsa CAP_MSMF ya da kamera numarası 1.',
+      'Bu ders, çizelgede ML konusuna verilen ek saatle modülün başına eklenmiştir; hazır eğitilmiş bir sınıflandırma modelini (dışa aktarılmış .task dosyası) kendi uygulamasında kullanmayı gösterir.'
+    ],
+    sorular: [
+      ['Satır başında (.venv) görünmeden pip install çalıştırılırsa ne olur?', 'Kütüphaneler bilgisayardaki başka bir Python’a kurulur; Spyder .venv’e bağlıysa “No module named cv2” hatası alınır.'],
+      ['Spyder konsolu Python yolunu spyder-runtime içinde gösteriyorsa sorun nedir?', 'Spyder hâlâ kendi ortamını kullanıyordur; Preferences → Python Interpreter’da .venv içindeki Python seçilmelidir.'],
+      ['Windows’ta kamera testi False dönerse neler denenir?', 'Kamerayı kullanan diğer uygulamalar kapatılır, CAP_DSHOW yerine CAP_MSMF (ya da yalnız VideoCapture(0)) denenir, kamera numarası 0 yerine 1 yapılır.'],
+      ['MediaPipe modeli “Bu hangi hareket?” sorusunu yanıtlarken hangi problem türünü çözer?', 'Sınıflandırma: Elin 21 noktasına bakıp hareketi hazır etiketlerden birine (Open_Palm, Victory…) atar.']
+    ]
+  },
+  {
+    id: 'x_py2', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
+    kisa: 'Spyder projesi 2: yaya geçidi ve Paint V2',
+    baslik: 'Spyder ile Bilgisayarlı Görü 2: Akıllı Yaya Geçidi ve Virtual Paint V2',
+    ozet: 'Hazır modelin çıktısı iki uygulamaya dönüşür. Akıllı Yaya Geçidi’nde açık avuç (Open_Palm) görülünce 30 saniyelik yeşil ışık ve geri sayım başlar; ilk sürümde ışığın neden yanmadığı ekrandaki güven değeriyle (güven eşiği) çözülür. Virtual Paint V2’de işaret parmağıyla havada çizilir: araç üzerinde 0,8 saniye bekleyerek renk seçme, silgi, fırça kalınlığı, geri alma, beyaz tuval ve PNG kaydetme. Ders, sık hatalar, hassasiyet ayarları ve “Bu projede makine öğrenmesi nerede?” sorusuyla biter.',
+    kazanimlar: [
+      'Hazır bir sınıflandırma modelinin çıktısını (etiket ve güven) koşullara bağlayarak el hareketiyle çalışan bir uygulama çalıştırır.',
+      'Güven eşiğinin modelin kararını nasıl etkilediğini ekrandaki güven değeriyle açıklar.',
+      'Virtual Paint V2’de bekleyerek araç seçer; çizer, siler, fırça kalınlığını değiştirir, geri alır ve çizimini PNG olarak kaydeder.',
+      'Kurulum, kamera ve model hatalarını belirtisine göre çözer; seçim süresi ve parmak açısı ayarlarının uygulamaya etkisini yorumlar.'
+    ],
+    araclar: ['spyder', 'mediapipe', 'chatgpt'],
+    materyal: [
+      'Önceki dersin <code>GoruntuIsleme</code> klasörü: .venv, <code>gesture_recognizer.task</code> ve çalışan <code>el_test.py</code>',
+      '<a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">Adım adım kılavuz</a> · <a href="dosyalar/spyder-proje/akilli_trafik.py" download>akilli_trafik.py</a> · <a href="dosyalar/spyder-proje/sanal_paint.py" download>sanal_paint.py</a>',
+      'İyi aydınlatılmış, sade bir arka plan (el daha kolay tanınır)'
+    ],
+    akis: [
+      ['0–4', 'Hareketten karara', 'Tahmin: Eli açık tutan kişi için ışık her karede yeniden 30 saniyeye kurulsaydı ne olurdu? Akış: El yok → kırmızı; Open_Palm → bitis = şimdi + 30; yeşil + geri sayım; süre bitti → kırmızı.'],
+      ['4–16', 'Akıllı yaya geçidi', 'akilli_trafik.py → Run → açık avuç → GECIS SERBEST ve geri sayım. Alt panelde hareket adı ve güven (ör. %55,4). İlk sürümdeki 0,75 eşiği ışığı neden yaktırmadı? Eşik kaldırıldı.'],
+      ['16–36', 'Virtual Paint V2', 'sanal_paint.py → renk üzerinde 0,8 sn bekle → tek parmakla çiz, iki parmakla gezdir → SILGI, − / +, GERI, TEMIZLE (1,5 sn), TUVAL, KAYDET → Cizimler klasöründe PNG. Kısayollar: Z, S, C, B, Q.'],
+      ['36–45', 'Hatalar, ayarlar ve ML', 'Sık hatalar tablosu; SECIM_SURESI ve 155° ayarı. Bu projede ML nerede: eğitim verisi, model, sınıflandırma, güven, eşik. Hata için yapay zekâdan yardım; erken bitirene geliştirme istemi.']
+    ],
+    adimlar: [
+      'Katılımcı sayfasından <code>sanal_paint.py</code> dosyasını indirin (ya da <strong>Tamamını kopyala</strong> → Spyder’da yeni dosya → yapıştır) → <code>GoruntuIsleme</code> klasörüne kaydedin → <strong>Run</strong>.',
+      'İşaret parmağınızla üstteki <strong>MOR</strong> kutusunu hedefleyin; yeşil ilerleme çubuğu dolana kadar (0,8 sn) bekleyin. Alt satırda <code>MOR</code> yazmalı.',
+      'İşaret ve orta parmak açıkken tuvale inin (<code>SERBEST HAREKET</code>); <strong>orta parmağı kapatın</strong> ve çizin (<code>CIZILIYOR</code>).',
+      '<strong>SILGI</strong> ile bir kısmı silin, <strong>+</strong> ile fırçayı kalınlaştırın, <strong>GERI</strong> ile son işlemi geri alın, <strong>TUVAL</strong> ile beyaz zemine geçin.',
+      '<strong>KAYDET</strong> üzerinde bekleyin: <code>CIZIM KAYDEDILDI</code>. PNG dosyası <code>GoruntuIsleme/Cizimler</code> klasöründedir. Uygulamayı <strong>Q</strong> ile kapatın.'
+    ],
+    istemler: [
+      { a: 1, kod: true, baslik: 'akilli_trafik.py · 103 satır', dosya: 'dosyalar/spyder-proje/akilli_trafik.py', not: 'akilli_trafik.py adıyla kaydedip çalıştırın; açık avucunuzu gösterin. Konsolda “Acik avuc algilandi. Gecis basladi!” yazar.', metin: 'import cv2\nimport mediapipe as mp\n# … tam kod katılımcı sayfasında (103 satır)' },
+      { a: 2, kod: true, baslik: 'sanal_paint.py · 309 satır', dosya: 'dosyalar/spyder-proje/sanal_paint.py', not: 'Kodun tamamını tek dosyaya kopyalayın ya da indirin; sanal_paint.py adıyla GoruntuIsleme klasörüne kaydedin.', metin: 'import cv2\nimport mediapipe as mp\n# … tam kod katılımcı sayfasında (309 satır)' },
+      { a: 3, baslik: 'Hatayı açıkla', arac: 'ChatGPT / Gemini', metin: 'Spyder’da Python 3.12, OpenCV ve MediaPipe ile bir kamera uygulaması çalıştırıyorum. İşletim sistemim: [macOS / Windows]. Şu hatayı aldım:\n[HATA MESAJININ TAMAMI]\nHatanın nedenini yeni başlayan birine 3 cümleyle açıkla. Sonra denemem gereken çözümleri en olasıdan başlayarak sırala. Bir komut önerirsen hangi pencerede (Terminal/CMD mi, Spyder konsolu mu) çalıştıracağımı yaz.' },
+      { a: 3, baslik: 'Uygulamayı geliştir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki Python kodu MediaPipe ve OpenCV ile çalışan bir sanal çizim uygulaması (Virtual Paint V2). İsteğim: [araç çubuğuna TURUNCU rengi ekle]. Yalnız değişen satırları, kodun hangi satırının altına ekleneceğini belirterek ver; kodun geri kalanını değiştirme. OpenCV’de renklerin BGR (mavi, yeşil, kırmızı) sırasıyla yazıldığını dikkate al.\n[KODUN TAMAMI]' }
+    ],
+    urun: 'Açık avuçla çalışan Akıllı Yaya Geçidi simülasyonu ve Virtual Paint V2 ile çizilip Cizimler klasörüne PNG olarak kaydedilmiş bir çizim.',
+    notlar: [
+      '<strong>Güven eşiği:</strong> Modelin “emin olma” oranıdır (0–1). Eğitimde açık avuç %55 civarında tanındı; ilk koddaki 0,75 eşiği bu yüzden ışığı hiç yakmadı. Eşik yükselince yanlış alarm azalır ama doğru hareket de kaçabilir: Önce güveni ekranda görün, sonra eşiği seçin.',
+      '<strong>Sayaç mantığı:</strong> <code>hazir</code> değişkeni eli açık tutan kişinin sayacı sürekli yenilemesini engeller; yeni geçiş için el inmelidir. Yeşil süre bitmeden gösterilen yeni avuç süreyi uzatmaz (<code>simdi &gt;= bitis</code> koşulu).',
+      '<strong>Çiz mi, gez mi?</strong> Paint V2 hareket etiketini kullanmaz; yalnız 21 noktayı kullanır. <code>parmak_acik()</code> üç noktanın (işaret 5–6–8, orta 9–10–12) açısını ölçer; 155°’den büyükse parmak açıktır. Yalnız işaret açık → çiz; işaret + orta → gez. Bu kararı model değil, bizim yazdığımız kural verir.',
+      '<strong>Kullanım kolaylığı:</strong> İmleç önceki konumla harmanlanır (%35 eski, %65 yeni) ve titremez; 130 pikselden uzun sıçramada çizgi kesilir; el kaybolunca çizim durur; TEMIZLE 1,5 sn bekleme ister; GERI 20 işlemi hatırlar.',
+      '<strong>Kaydetme:</strong> Yalnız çizim beyaz fon üzerine kaydedilir, kamera görüntüsü kaydedilmez. Klasör: Mac <code>~/GoruntuIsleme/Cizimler</code>, Windows <code>%USERPROFILE%\\GoruntuIsleme\\Cizimler</code>.',
+      '<strong>Erişilebilirlik fikri:</strong> Proje, engelli bireyler için el hareketiyle çalışan bir yaya butonu fikrini sınıfta dener. Gerçek bir sistem için trafik güvenliği standartları ve uzman görüşü gerekir; bu uygulama bir simülasyondur.',
+      '<strong>Bu projede ML nerede?</strong> Eğitim verisi: Google’ın topladığı el görüntüleri · Model: gesture_recognizer.task · Problem türü: sınıflandırma (Hangi hareket?) · Çıktı: etiket + güven · Bizim kodumuz: eşik, sayaç ve parmak açısı kuralları. Modülde sırada: problem türleri ve Teachable Machine’de kendi sınıflandırma modelini eğitmek.'
+    ],
+    sorular: [
+      ['Ekranda “Open_Palm · Güven %55,4” görünüyor ama 0,75 eşikli kodda ışık yanmıyor. Neden?', 'Güven 0,554, eşik 0,75’in altında; koşul sağlanmadığı için ışık yanmaz. Eşik düşürülür ya da kaldırılır.'],
+      ['Eli sürekli açık tutan kişi neden 30 saniyeyi tekrar tekrar başlatamaz?', 'hazir değişkeni ilk tetiklemede False olur; ancak el inince (açık avuç kaybolunca) yeniden True olur.'],
+      ['Paint V2’de araç çubuğundan geçen parmak neden her rengi seçmez?', 'Seçim için parmağın aynı araç üzerinde 0,8 sn (TEMIZLE’de 1,5 sn) kalması gerekir; ilerleme çubuğu dolmadan seçim olmaz.'],
+      ['Paint V2’de çizim ile serbest hareketi ne ayırır?', 'Parmak açıları: Yalnız işaret parmağı açıksa çizer; işaret ve orta parmak açıksa çizmeden imleç hareket eder.']
+    ]
+  },
+  {
     id: 'x_ml1', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s6'], altKonu: 'Problem Türleri ve Temel Veri Ön İşleme',
     kisa: 'Kaggle ve Colab ile veri ön işleme',
     baslik: 'Kaggle ve Google Colab ile Veri Seti İnceleme ve Ön İşleme',

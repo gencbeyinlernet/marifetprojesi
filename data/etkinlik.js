@@ -174,6 +174,17 @@ window.KURS.etkinlik = {
   y_m2a: [{ ref: ['g1s2', 0], a: 0 }, { ref: ['g1s2', 4], a: 0 }, { ref: ['g1s2', 1], a: 0, yer: 'son' }, { ref: ['g1s2', 5], a: 1 }, { ref: ['g1s3', 0], a: 3, yer: 'son' }, { ref: ['g1s2', 2], a: 4 }],
   y_m3a: [{ ref: ['g1s5', 0], a: 0, yer: 'son' }, { ref: ['g1s6', 0], a: 1, yer: 'son' }, { ref: ['g1s5', 1], a: 2 }],
   y_m3b: [{ ref: ['g2s2', 1], a: 0, yer: 'son' }, { ref: ['g1s7', 0], a: 1, yer: 'son' }, { ref: ['g2s2', 0], a: 2 }],
+  x_py1: [
+    { a: 0, tur: 'oylama', soru: 'Kameradaki el hareketini tanıyan bir uygulamayı sıfırdan yazmak sizce ne kadar sürer?', sec: ['Birkaç ay', 'Birkaç hafta', 'Birkaç gün', 'Bir ders saati'], ipucu: 'Hazır eğitilmiş modelle bir ders saatinde çalışır: Modeli Google eğitti, biz kullanıyoruz. Modeli sıfırdan eğitmek binlerce etiketli el görüntüsü ister.' },
+    { a: 1, yer: 'son', tur: 'oylama', soru: 'Kurulumda neredesiniz?', sec: ['“Kurulum basarili” yazdı', 'Kütüphaneler hâlâ iniyor', '(.venv) görünmüyor', 'Python/Spyder kurulumunda takıldım'], ipucu: 'Takılanlara önce gidin. (.venv) görünmüyorsa etkinleştirme komutu tekrar çalıştırılır; Windows PowerShell’de komut farklıdır.' },
+    { a: 4, tur: 'test', soru: 'Model, kameradaki elin hangi hareketi yaptığına karar verirken neye bakar?', sec: ['Tenin rengine', 'Elin 21 noktasının konumuna', 'Elin ekrandaki büyüklüğüne', 'Arka planın rengine'], dogru: 1, ipucu: 'Model önce bilek, eklemler ve parmak uçlarından oluşan 21 noktayı bulur; hareketi bu noktaların birbirine göre konumundan çıkarır.' }
+  ],
+  x_py2: [
+    { a: 0, tur: 'test', soru: 'Eli açık tutan kişi için ışık her karede yeniden 30 saniyeye kurulsaydı ne olurdu?', sec: ['Işık hiç kırmızıya dönmezdi', 'Işık hemen kırmızıya dönerdi', 'Hiçbir şey değişmezdi'], dogru: 0, ipucu: 'Bu yüzden kodda hazir değişkeni var: Sayaç bir kez kurulur; yeni geçiş için el inmelidir.' },
+    { a: 1, tur: 'test', soru: 'Ekranda “Open_Palm · Güven %55,4” yazıyor; kodda “güven 0,75’ten büyükse yeşil yak” koşulu var. Işık yanar mı?', sec: ['Evet, hareket doğru tanındı', 'Hayır, 0,554 eşiğin altında kalıyor', 'Yalnız kamera yeniden açılırsa'], dogru: 1, ipucu: 'Model hareketi doğru tanısa da koşul güvene bağlı: 0,554 < 0,75. İlk denemede ışık bu yüzden hiç yanmadı.' },
+    { a: 2, tur: 'test', soru: 'Parmak araç çubuğunun üzerinden geçerken her rengi seçmesin diye ne yapılmalı?', sec: ['Seçim için araç üzerinde kısa bir süre beklemek', 'Seçimi iki elle yapmak', 'Araç çubuğunu ekranın altına taşımak'], dogru: 0, ipucu: 'V2’de parmak araç üzerinde 0,8 sn kalınca seçilir; TEMIZLE için 1,5 sn beklenir.' },
+    { a: 3, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
+  ],
   x_ml1: [
     { a: 3, tur: 'pano', soru: 'Kaggle veri setiniz ve bulduğunuz bir sorun' }
   ],

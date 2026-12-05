@@ -394,7 +394,8 @@ body.sunum-acik { overflow: hidden; }
 .sl-qr-kucuk { width: auto; padding: 22px; text-align: center; }
 .sl-qr-kucuk svg { margin: 14px auto; max-width: 290px; }
 .sl-qr-kucuk p { margin: 0; font-size: 19px; color: #55657E; line-height: 1.4; }
-.sl-kod pre { white-space: pre; font-size: 17px; line-height: 1.45; }
+.sl-kod pre { white-space: pre; font-size: 17px; line-height: 1.45; font-variant-ligatures: none; }
+.sl-kod pre.kisa { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 25px; line-height: 1.5; }
 .mk-asama p, .mk-satirlar div, .mk-akis div, .mk-madde li, .mk-panel p, .mk-baglanti, .mk-bas h2, .mk-koyu h1 { min-width: 0; overflow-wrap: anywhere; }
 .mk-asama > p { flex: 1; }
 
