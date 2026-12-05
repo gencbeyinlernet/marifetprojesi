@@ -67,10 +67,11 @@ window.KURS.gunler.push({
     {
       id: 'g1s2', modul: 'M2', parca: '1/3', kisa: 'Yapay zekâ okuryazarlığı',
       baslik: 'Yapay Zekâ Okuryazarlığı',
-      ozet: 'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ ilişkisi; büyük dil modellerinin “sonraki token’ı tahmin etme” mantığı. Her kursiyer, dört test istasyonunda YZ’nin sınırlarını (halüsinasyon, uydurma kaynak, mantık, önyargı) kendileri keşfeder.',
+      ozet: 'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ ilişkisi; büyük dil modellerinin “sonraki token’ı tahmin etme” mantığı; modelleri güçlendiren kavramlar (ölçekleme, düşünce zinciri, damıtma, doğrulanabilir alanlar ve Lean, harness). Her kursiyer, dört test istasyonunda YZ’nin sınırlarını (halüsinasyon, uydurma kaynak, mantık, önyargı) kendileri keşfeder.',
       kazanimlar: [
         'YZ, makine öğrenmesi, derin öğrenme ve üretken YZ kavramlarını ilişkilendirir.',
         'Büyük dil modellerinin olasılıksal olarak bir sonraki token’ı tahmin ederek metin ürettiğini açıklar.',
+        'Model ölçekleme, düşünce zinciri, damıtma, doğrulanabilir alan ve harness kavramlarını örneklerle açıklar.',
         'Halüsinasyon, önyargı, bilgi kesim tarihi ve bağlam penceresi sınırlılıklarını örneklerle gösterir.',
         'UNESCO Öğretmenler için YZ Yetkinlik Çerçevesi’nin beş boyutunu tanır.'
       ],
@@ -78,9 +79,10 @@ window.KURS.gunler.push({
       materyal: ['Test istasyonu gözlem formu (herkese bir tane)'],
       akis: [
         ['0–8', 'Görüşlerimiz: Dil modeli nasıl cevap verir?', 'İki görüş sorusu oylanır: Dil modeli cevap verirken arka planda ne yapıyor? Kaynak gösteren emin bir cevaba ne kadar güvenirsiniz? Cevaplar kavramlar ve testlerden sonra açılır.'],
-        ['8–20', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ Üretken YZ. LLM: eğitim verisi → örüntü → sonraki token tahmini; “telefonunuzdaki otomatik tamamlamanın çok gelişmiş hâli”. Tokenizer demosu. En çok kullanılan YZ asistanları ve kullanım verileri (Similarweb, Ekim 2026); API mantığı (istek → API → model → yanıt).'],
-        ['20–40', 'Sınırları test et (bireysel)', '4 istasyon istemi aynı anda 2 farklı araçta denenir; gözlem formuna yazılır.'],
-        ['40–50', 'Paylaşım ve çerçeve', 'Bulgular; “YZ okuryazarı öğretmen” tanımı; UNESCO çerçevesinin 5 boyutu ve 3 düzeyi.']
+        ['8–18', 'Kavramlar', 'YZ ⊃ ML ⊃ DL ⊃ Üretken YZ. LLM: eğitim verisi → örüntü → sonraki token tahmini; “telefonunuzdaki otomatik tamamlamanın çok gelişmiş hâli”. Tokenizer demosu. En çok kullanılan YZ asistanları ve kullanım verileri (Similarweb, Ekim 2026); API mantığı (istek → API → model → yanıt).'],
+        ['18–27', 'Modelleri güçlendiren kavramlar', 'Görüş oylaması: Bir sabah Navier–Stokes gibi bir milenyum probleminin çözüldüğünü görseniz ne düşünürsünüz? Model ölçekleme ve eğitim algoritması, damıtma, düşünce zinciri, doğrulanabilir alanlar ve Lean, harness. Senaryo gerçek oldu: Eylül 2026 Navier–Stokes iddiası ve doğrulama tartışması.'],
+        ['27–43', 'Sınırları test et (bireysel)', '4 istasyon istemi aynı anda 2 farklı araçta denenir; gözlem formuna yazılır.'],
+        ['43–50', 'Paylaşım ve çerçeve', 'Bulgular; “YZ okuryazarı öğretmen” tanımı; UNESCO çerçevesinin 5 boyutu ve 3 düzeyi.']
       ],
       adimlar: [
         '<a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer</a> sayfasına “Öğretmenlerimiz yapay zekâyı öğreniyor.” ve İngilizce karşılığını yazın; token sayılarını karşılaştırın (Türkçe genelde daha fazla token’a bölünür).',
@@ -103,12 +105,16 @@ window.KURS.gunler.push({
         'Bilgi kesim tarihi: model, eğitim verisinin bittiği tarihten sonrasını (arama yapmıyorsa) bilemez. Bağlam penceresi: tek seferde “aklında tutabildiği” metin miktarı sınırlıdır.',
         '<strong>UNESCO (2024) Öğretmenler için YZ Yetkinlik Çerçevesi:</strong> 5 boyut – İnsan merkezli zihniyet, YZ etiği, YZ temelleri ve uygulamaları, YZ pedagojisi, Mesleki gelişim için YZ; 3 düzey – Edinme, Derinleştirme, Oluşturma.',
         'Önyargı testinde sonuç her seferinde farklı çıkabilir; amaç aracı “suçlamak” değil, eğitim verisindeki toplumsal kalıpların çıktıya yansıyabileceğini fark ettirmektir.',
+        '<strong>Modeller nasıl güçleniyor? (kaynaklar)</strong> Ölçekleme: Kaplan ve ark., <em>Scaling Laws for Neural Language Models</em>, 2020; Hoffmann ve ark., 2022 (“Chinchilla”: parametre ve veri birlikte büyümeli). Düşünce zinciri: Wei ve ark., 2022; düşünen modeller OpenAI o1 (Eylül 2024) ve DeepSeek-R1 (Ocak 2025) ile yaygınlaştı. Damıtma: Hinton, Vinyals ve Dean, 2015; DeepSeek-R1’in küçük “Distill” modelleri R1’in ürettiği örneklerle eğitildi (2025). Doğrulanabilir alanlar: Matematik ve kodda ödül otomatik verilebildiği için modeller pekiştirmeli öğrenmeyle bu alanlarda hızla gelişir. Lean: Leonardo de Moura (2013); AlphaProof (Google DeepMind, Temmuz 2024) Lean kullanarak IMO 2024 sorularında AlphaGeometry 2 ile birlikte gümüş madalya düzeyine ulaştı.',
+        '<strong>Navier–Stokes iddiası (Aralık 2026 itibarıyla; derste güncel durumu kontrol edin):</strong> Navier–Stokes denklemleri su ve havanın hareketini anlatır; Clay Enstitüsü’nün sorusu, üç boyutlu akışta düzgün çözümün her zaman var olup olmadığıdır. 8 Eylül 2026’da OpenAI, 166 sayfalık bir ispat ve Lean dosyaları yayımladı; haberlere göre çözüm, dış kuvvet altında çözümün “patlayabileceğini” (sonlu sürede sonsuza gidebileceğini) gösteriyor ve yaklaşık 10.000 YZ ajanıyla üretildi. OpenAI ödülü talep etmeyeceğini söyledi. Bir gün önce T. Buckmaster ve L. Alpöge ilgili akışkan denklemleri için Lean ile doğrulanmış patlama ispatları yayımladı; öncelik tartışması sürüyor. Bir arXiv çalışması (Ekim 2026), Lean’de doğrulanan ifadenin yazılı ispatla tam örtüşmediğini gösterdi; bu, ispatın yanlış olduğu anlamına gelmez. Kaynaklar çoğunlukla haber ve ön baskıdır; resmî ödül verilmedi.',
         'Kursiyerlerin bir kısmı YZ’yi hiç kullanmamış olabilir: ilk 5 dakika onların yanında durun; herkes kendi cihazında kendisi denesin.'
       ],
       sorular: [
         ['Halüsinasyon nedir? Bir örnek verin.', 'YZ’nin gerçekte olmayan bilgi/kaynağı emin bir dille gerçekmiş gibi sunması (ör. var olmayan DOI).'],
         ['Token nedir ve neden önemlidir?', 'Modelin metni işlediği kelime parçasıdır; maliyet, bağlam sınırı ve hız token sayısına bağlıdır.'],
-        ['Üretken YZ ile makine öğrenmesi arasındaki ilişki nedir?', 'Üretken YZ, derin öğrenme tabanlı bir makine öğrenmesi uygulamasıdır; yeni içerik (metin, görsel, ses) üretir.']
+        ['Üretken YZ ile makine öğrenmesi arasındaki ilişki nedir?', 'Üretken YZ, derin öğrenme tabanlı bir makine öğrenmesi uygulamasıdır; yeni içerik (metin, görsel, ses) üretir.'],
+        ['YZ matematikte ve kodda neden çok hızlı gelişiyor?', 'Bunlar doğrulanabilir alanlar: İspatı Lean, kodu testler otomatik ve kesin kontrol eder; model her denemede anında geri bildirim alır.'],
+        ['Lean ile doğrulanmış bir YZ ispatına neden yine de insan bakar?', 'Lean yazılan ifadeyi doğrular; o ifadenin gerçekten çözülmek istenen problem olup olmadığını insan kontrol eder.']
       ]
     },
 

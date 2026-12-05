@@ -15,8 +15,9 @@ window.KURS.etkinlik = {
     { a: 0, tur: 'oylama', soru: 'ChatGPT gibi bir araç sorunuza cevap verirken sizce arka planda ne yapıyor?', sec: ['İnternette arayıp bulduğunu özetliyor', 'Büyük bir bilgi bankasından hazır cevabı getiriyor', 'Öğrendiği örüntülere göre en olası metni kelime kelime üretiyor', 'Soruyu bir insan gibi anlayıp akıl yürütüyor'], ipucu: 'Temel mekanizma üçüncüsüdür. Web araması yapan araçlar da bulduklarını bu yolla yeniden yazar; “akıl yürütme” izlenimi de olasılıklı üretimden doğar.' },
     { a: 0, tur: 'oylama', soru: 'Bir dil modeli emin bir dille ve kaynak göstererek cevap verdiyse bu cevaba ne kadar güvenirsiniz?', sec: ['Kaynak gösterdiyse güvenirim', 'Konuya göre değişir', 'Kaynağı açıp kontrol etmeden güvenmem'], ipucu: 'Uydurma kaynak testinden sonra aynı soruya dönülür: Modeller var olmayan makaleleri yazar, yıl ve DOI ile üretebilir.' },
     { a: 1, yer: 'son', tur: 'test', soru: 'Bir model var olmayan bir makaleyi yazar, yıl ve DOI numarasıyla önerdi. Bunu en iyi açıklayan hangisi?', sec: ['Model internette yanlış bir kayda rastladı', 'Model kaynak biçimine uyan en olası metni üretti; kaynağın varlığını denetlemedi', 'Modelin bilgi kesim tarihi geçmişti', 'İstem yeterince açık yazılmamıştı', 'Model kullanıcıyı bilerek yanıltıyor'], dogru: 1 },
-    { a: 3, tur: 'pano', soru: 'YZ’ye ne zaman güvenmemeliyim? (bir madde yazın)' },
-    { a: 0, tur: 'test', soru: 'Sizce ChatGPT’den sonra web’de en çok ziyaret edilen YZ asistanı hangisi?', sec: ['Gemini', 'Copilot', 'DeepSeek', 'Claude'], dogru: 0, ipucu: 'Ekim 2026 (Similarweb): ChatGPT ~6 milyar, Gemini ~2,6 milyar, Claude ~1,25 milyar aylık web ziyareti. En hızlı büyüyen Claude.' }
+    { a: 4, tur: 'pano', soru: 'YZ’ye ne zaman güvenmemeliyim? (bir madde yazın)' },
+    { a: 0, tur: 'test', soru: 'Sizce ChatGPT’den sonra web’de en çok ziyaret edilen YZ asistanı hangisi?', sec: ['Gemini', 'Copilot', 'DeepSeek', 'Claude'], dogru: 0, ipucu: 'Ekim 2026 (Similarweb): ChatGPT ~6 milyar, Gemini ~2,6 milyar, Claude ~1,25 milyar aylık web ziyareti. En hızlı büyüyen Claude.' },
+    { a: 2, tur: 'oylama', soru: 'Bir sabah uyanıyorsunuz: Navier–Stokes gibi bir milenyum probleminin çözüldüğünü görüyorsunuz. İlk ne düşünürsünüz?', sec: ['Harika, bilim hızlanacak', 'Kim çözdü: insan mı, yapay zekâ mı?', 'Önce ispat doğru mu, kim kontrol etti?', 'İnanmam, abartılı bir haberdir'], ipucu: 'Hepsi meşru tepki. Asıl soru “Nasıl doğrulandı?” Bu senaryo Eylül 2026’da gerçekleşti; bölümün sonunda açılır.' }
   ],
   g1s3: [
     { a: 3, tur: 'pano', soru: 'Araç seçim matrisi: bir araç + bir bulgu (yaş sınırı, gizlilik, kalite)' }
@@ -170,7 +171,7 @@ window.KURS.etkinlik = {
   x_m1: [
     { a: 2, tur: 'pano', soru: 'Okul YZ eylem planınızdan bir eylem ve göstergesi' }
   ],
-  y_m2a: [{ ref: ['g1s2', 0], a: 0 }, { ref: ['g1s2', 4], a: 0 }, { ref: ['g1s2', 1], a: 0, yer: 'son' }, { ref: ['g1s3', 0], a: 2, yer: 'son' }, { ref: ['g1s2', 2], a: 3 }],
+  y_m2a: [{ ref: ['g1s2', 0], a: 0 }, { ref: ['g1s2', 4], a: 0 }, { ref: ['g1s2', 1], a: 0, yer: 'son' }, { ref: ['g1s2', 5], a: 1 }, { ref: ['g1s3', 0], a: 3, yer: 'son' }, { ref: ['g1s2', 2], a: 4 }],
   y_m3a: [{ ref: ['g1s5', 0], a: 0, yer: 'son' }, { ref: ['g1s6', 0], a: 1, yer: 'son' }, { ref: ['g1s5', 1], a: 2 }],
   y_m3b: [{ ref: ['g2s2', 1], a: 0, yer: 'son' }, { ref: ['g1s7', 0], a: 1, yer: 'son' }, { ref: ['g2s2', 0], a: 2 }],
   x_ml1: [

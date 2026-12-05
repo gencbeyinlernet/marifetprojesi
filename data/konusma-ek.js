@@ -36,6 +36,18 @@ Object.assign(window.KURS.konusma, {
       'Birçok eğitim aracı kendi modelini kurmaz; hazır bir dil modeline API ile bağlanır ve ücreti token başına öder. Yani yazdığınız her metin bir şirketin sunucusuna gider. Öğrenci adı ve kişisel veri yazmıyoruz.'
     ],
     [
+      'Bir soru: Bir sabah uyanıyorsunuz ve haberlerde Navier–Stokes gibi bir milenyum probleminin çözüldüğünü görüyorsunuz. İlk ne düşünürsünüz?',
+      'Cevaplara bölümün sonunda döneceğiz. Önce modellerin nasıl güçlendiğine bakalım. Birinci yol ölçekleme: Parametre sayısı, eğitim verisi ve hesaplama gücü birlikte artınca modelin başarısı da büyük ölçüde öngörülebilir biçimde artıyor.',
+      'Modelin nasıl öğreneceğini ise eğitim algoritması belirler: Model tahmin eder, hatasını ölçer, kendini düzeltir. Dil modelleri önce sonraki kelimeyi tahmin ederek, sonra insan geri bildirimiyle eğitiliyor.',
+      'Büyük model pahalıdır. Damıtmada büyük modelin cevaplarıyla ve düşünme biçimiyle küçük bir model eğitilir; küçük model aynı işi çok daha az hesaplama gücüyle yapar. DeepSeek-R1’in küçük “Distill” sürümleri böyle eğitildi.',
+      'Düşünce zinciri: Model cevabı hemen vermek yerine problemi ara adımlara böler. Örnekte doğrudan cevap veren model defteri 5 lira sanıp 29 lira diyor; adım adım düşünen model önce defterin 12 lira olduğunu buluyor ve 50 liraya ulaşıyor. Zor sorularda düşünme süresi uzadıkça başarı genellikle artıyor.',
+      'Bazı işlerde doğruluk kesin kontrol edilebilir: Kod çalışıyor mu, testleri geçiyor mu? İspat doğru mu? Bunlara doğrulanabilir alanlar diyoruz. Model binlerce kez dener, doğrulayıcı anında “doğru” ya da “yanlış” der; yapay zekâ matematikte ve kodda bu yüzden çok hızlı ilerliyor.',
+      'Matematikte bu doğrulayıcının adı Lean. İspat adım adım yazılır, bilgisayar her adımı kontrol eder. Ekrandaki ilk ifade doğrulandı; “2 + 2 = 5” ise kabul edilmedi. Bir şiirin ya da ders planının doğruluğunu ise makine böyle kesin kontrol edemez; orada insan değerlendirir.',
+      'Son kavram harness: Dil modelini dosyalara, internete, kod çalıştırma ortamına ve araçlara bağlayan yazılım katmanı. Model bununla plan yapar, araç kullanır, sonucu kontrol eder ve çok adımlı bir işi kendisi yürütür. 3. gün kullanacağımız Antigravity böyle bir harness.',
+      'Baştaki soruya dönelim: Bu senaryo gerçek oldu. 8 Eylül 2026’da OpenAI, Navier–Stokes için 166 sayfalık bir ispat ve Lean dosyaları yayımladı; işi yaklaşık 10.000 yapay zekâ ajanı yürüttü. Bugün konuştuğumuz her şey orada: büyük modeller, uzun düşünme, ajan altyapısı ve Lean ile doğrulama.',
+      'Ama hikâye bitmedi: Bağımsız inceleme sürüyor. Bir çalışma, Lean’de doğrulanan ifadenin yazılı ispatla tam örtüşmediğini gösterdi. Ders şu: Lean ispatı doğrular; doğru soruyu ispatladığımızı ise insan kontrol eder.'
+    ],
+    [
       'Şimdi modelleri sınayacağız. Tablodan iki farklı şirketin asistanını seçin ve üç testi ikisinde de kendiniz çalıştırın.',
       'Kaynak testinde araç size makale ve DOI verecek. O DOI’leri doi.org’a yapıştırın. Açılmıyorsa, kaynak uydurma.',
       '▸ Mantık testinin cevabını şimdi söylemeyin: 12 kız, 16 erkek; 6 artı 4, 10 gözlüklü.',

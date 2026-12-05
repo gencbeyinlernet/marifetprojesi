@@ -14,9 +14,10 @@ Object.assign(window.KURS.icerik, {
   y_m2a: [
     { a: 0, ref: ['g1s2', 0] }, { a: 0, ref: ['g1s2', 1] },
     { a: 0, ref: ['g1s2', 5] }, { a: 0, ref: ['g1s2', 6] }, { a: 0, ref: ['g1s2', 7] },
-    { a: 1, ref: ['g1s2', 2] },
-    { a: 2, ref: ['g1s3', 0] }, { a: 2, ref: ['g1s3', 1] }, { a: 2, ref: ['g1s3', 3] },
-    { a: 3, ref: ['g1s2', 4] }
+    { a: 1, ref: ['g1s2', 8] }, { a: 1, ref: ['g1s2', 9] }, { a: 1, ref: ['g1s2', 10] }, { a: 1, ref: ['g1s2', 11] }, { a: 1, ref: ['g1s2', 12] }, { a: 1, ref: ['g1s2', 13] },
+    { a: 2, ref: ['g1s2', 2] },
+    { a: 3, ref: ['g1s3', 0] }, { a: 3, ref: ['g1s3', 1] }, { a: 3, ref: ['g1s3', 3] },
+    { a: 4, ref: ['g1s2', 4] }
   ],
   y_m3a: [
     { a: 0, ref: ['g1s5', 0] }, { a: 0, ref: ['g1s5', 1] },
