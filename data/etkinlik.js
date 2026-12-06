@@ -198,9 +198,6 @@ window.KURS.etkinlik = {
     { a: 3, yer: 'son', tur: 'oylama', soru: 'Prova kabininde hangi adımdasınız?', sec: ['39. adım: Kombin fotoğrafım kaydedildi', '38. adım: Görsel eklenmiyor', '37. adım: VUCUT: YOK yazıyor', '36. adım: Bir model eksik'], ipucu: 'VUCUT: YOK: omuzlar görünene kadar geri çekilin. Görsel eklenmiyorsa şeffaf PNG; Windows’ta seçim penceresi arkada kalmış olabilir.' },
     { a: 4, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
   ],
-  x_ml1: [
-    { a: 3, tur: 'pano', soru: 'Kaggle veri setiniz ve bulduğunuz bir sorun' }
-  ],
   x_ml2: [
     { a: 1, tur: 'oylama', soru: 'Anket 1 · YZ araçlarını ne sıklıkla kullanıyorsunuz?', sec: ['Hiç', 'Ayda birkaç kez', 'Haftada birkaç kez', 'Her gün'] },
     { a: 1, tur: 'kelime', soru: 'Anket 2 · En çok kullandığınız YZ aracının adı?', ipucu: 'Bulutta aynı aracın farklı yazımları (chatgpt, Chat GPT) ayrı görünür: tutarsız yazım sorununu buradan gösterin.' },
