@@ -16,8 +16,6 @@ window.KURS.katilimci = {
   dersler: {
     g2s8: {
       adimlar: [
-        '<strong>Nöron hesabı:</strong> Girdiler güneşli (1/0), rüzgârlı (1/0), hafta sonu (1/0); ağırlıklar +2, −3, +2; eşik 2. Dört farklı durum için toplamı hesaplayıp “Git / Gitme” kararını yazın.',
-        'Eğitmenin değiştirdiği ağırlıkla hesabı tekrarlayın: Hangi karar değişti?',
         '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> → Problem type: Classification.',
         '<strong>Görev 1 – İki ayrı küme:</strong> Veri = Gaussian; gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
         '<strong>Görev 2 – Daire:</strong> Veri = Circle; önce gizli katmansız, sonra 1 gizli katman ve 4 nöronla deneyin. Noktalar ayrıldı mı?',

@@ -103,15 +103,13 @@ Object.assign(window.KURS.icerik, {
   g2s8: [
     { a: 0, e: 'KURAL MI, ÖRNEK Mİ?', b: 'Bilgisayar bir 7’yi nasıl tanır?', g: ['assets/gorsel/dl-kural-ornek.svg', 'Kural yazmak, makine öğrenmesi, derin öğrenme'], m: ['<strong>Kural yazmak:</strong> Herkes farklı yazar; her yazılışı önceden düşünmek imkânsız.', '<strong>Makine öğrenmesi:</strong> Neye bakılacağını insan seçer.', '<strong>Derin öğrenme:</strong> Ağ, neye bakacağını piksellerden kendisi bulur.'],
       k: ['AKILDA TUT', 'Derin öğrenme, makine öğrenmesinin bir alt alanıdır.'] },
-    { a: 1, e: 'YAPAY NÖRON', b: 'Bir nöron nasıl karar verir?', g: ['assets/gorsel/noron.svg', 'Girdiler × ağırlıklar → toplam → eşik'], t: [['Girdi (evet = 1, hayır = 0)', 'Ağırlık'], ['Güneşli mi?', '+2'], ['Rüzgârlı mı?', '−3'], ['Hafta sonu mu?', '+2'], ['Toplam 2 ya da daha büyükse', '“Git”']],
-      k: ['ÖĞRENME', 'Ağırlıkları azar azar değiştirmek = öğrenmek.'] },
-    { a: 2, e: 'RAKAM TANIYAN AĞ', b: 'Ağ nasıl öğrenir?', g: ['assets/gorsel/dl-rakam-agi.svg', 'Üç turda öğrenen rakam ağı'], m: ['Girdi: 28 × 28 = <strong>784 piksel</strong>. Çıktı: <strong>10 rakam</strong>.', 'Arada iki gizli katman: 128 ve 64 nöron.', 'Her turda (<strong>epoch</strong>) tahmin eder, hatasına bakar, ağırlıkları biraz düzeltir.'],
-      k: ['YANILGI', 'Yapay nöron beyinden esinlenmiştir; beynin kopyası değildir.'] },
-    { a: 2, e: 'EĞİTİM, DOĞRULAMA, TEST', b: 'Gerçek başarı nasıl ölçülür?', g: ['assets/gorsel/dl-veri-bolme.svg', 'Verinin üçe ayrılması'], m: ['<strong>Eğitim:</strong> Model bu örneklerden öğrenir.', '<strong>Doğrulama:</strong> Eğitim sürerken ara kontrol.', '<strong>Test:</strong> Model, hiç görmediği örneklerle sınanır.'],
+    { a: 1, e: 'RAKAM TANIYAN AĞ', b: 'Ağ nasıl öğrenir?', g: ['assets/gorsel/dl-rakam-agi.svg', 'Üç turda öğrenen rakam ağı'], m: ['Girdi: 28 × 28 = <strong>784 piksel</strong>. Çıktı: <strong>10 rakam</strong>.', 'Arada iki gizli katman: 128 ve 64 <strong>nöron</strong> (sayıları önemine göre toplayan küçük hesap birimi).', 'Her turda (<strong>epoch</strong>) tahmin eder, hatasına bakar, ağırlıkları biraz düzeltir.'],
+      k: ['YANILGI', 'Yapay sinir ağı beyinden esinlenmiştir; beynin kopyası değildir.'] },
+    { a: 1, e: 'EĞİTİM, DOĞRULAMA, TEST', b: 'Gerçek başarı nasıl ölçülür?', g: ['assets/gorsel/dl-veri-bolme.svg', 'Verinin üçe ayrılması'], m: ['<strong>Eğitim:</strong> Model bu örneklerden öğrenir.', '<strong>Doğrulama:</strong> Eğitim sürerken ara kontrol.', '<strong>Test:</strong> Model, hiç görmediği örneklerle sınanır.'],
       k: ['EZBERLEME', 'Eğitimde çok iyi, testte kötü sonuç: Model ezberlemiş.'] },
-    { a: 3, e: 'TENSORFLOW PLAYGROUND', b: 'Üç görev', g: ['assets/gorsel/playground-veri.svg', 'TensorFlow Playground: üç görev'], t: [['Görev', 'Veri', 'Ne görüyoruz?'], ['1', 'İki ayrı küme', 'Düz bir çizgi yeter'], ['2', 'Daire', 'Gizli katman ekleyince çözülür'], ['3', 'Sarmal', 'Daha çok katman ve nöron gerekir']],
+    { a: 2, e: 'TENSORFLOW PLAYGROUND', b: 'Üç görev', g: ['assets/gorsel/playground-veri.svg', 'TensorFlow Playground: üç görev'], t: [['Görev', 'Veri', 'Ne görüyoruz?'], ['1', 'İki ayrı küme', 'Düz bir çizgi yeter'], ['2', 'Daire', 'Gizli katman ekleyince çözülür'], ['3', 'Sarmal', 'Daha çok katman ve nöron gerekir']],
       k: ['TEK CÜMLE', 'Veri zorlaştıkça ağın katmanı ve nöronu artar.'] },
-    { a: 4, e: 'SONUÇ', b: '“Derin” öğrenme ne demek?', g: ['assets/gorsel/derin-katmanlar.svg', 'Derin öğrenme katmanları'], m: ['Derin öğrenme = <strong>çok katmanlı</strong> yapay sinir ağı.', 'İlk katmanlar kenarları, sonrakiler şekilleri, en son nesneyi tanır.', 'Sonraki ders: Rakam tanıyan ağı Colab’da kendimiz eğiteceğiz.'],
-      k: ['AKILDA TUT', 'Nöron girdileri tartar, toplar, karar verir.'] }
+    { a: 3, e: 'SONUÇ', b: '“Derin” öğrenme ne demek?', g: ['assets/gorsel/derin-katmanlar.svg', 'Derin öğrenme katmanları'], m: ['Derin öğrenme = <strong>çok katmanlı</strong> yapay sinir ağı.', 'İlk katmanlar kenarları, sonrakiler şekilleri, en son nesneyi tanır.', 'Sonraki ders: Rakam tanıyan ağı Colab’da kendimiz eğiteceğiz.'],
+      k: ['AKILDA TUT', 'Ağ, hatasına bakarak ağırlıklarını tur tur düzeltir.'] }
   ]
 });

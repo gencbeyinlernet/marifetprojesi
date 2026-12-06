@@ -245,16 +245,9 @@ Object.assign(window.KURS.konusma, {
       'Üçüncü yol derin öğrenme: Ağa yalnızca pikselleri veririz, neye bakacağını kendisi bulur. Bedeli çok veri ve işlem gücü. Derin öğrenme, makine öğrenmesinin bir alt alanıdır.'
     ],
     [
-      '▸ Tahtaya üç girdi, ağırlıklar (+2, −3, +2) ve eşik 2 yazın.',
-      'Şimdi hepiniz birer nöron oluyorsunuz. Karar: pikniğe gidelim mi? Girdiler: güneşli mi, rüzgârlı mı, hafta sonu mu? Evet 1, hayır 0.',
-      'Her girdiyi ağırlığıyla çarpın, toplayın. Toplam 2 veya daha büyükse “git” deyin. Dört durum için hesaplayın.',
-      '▸ Sonuçları kontrol edin, sonra bir ağırlığı değiştirin.',
-      'Rüzgârın ağırlığını −3’ten −1’e çevirdim. Hangi kararınız değişti? İşte öğrenme bu: ağırlıkları azar azar ayarlamak.'
-    ],
-    [
-      'Gerçek ağlarda nöronlar katman katman dizilir. Rakam tanıyan bu ağa bakalım: Girdi, 28’e 28 piksellik resim, yani 784 sayı. Arada 128 ve 64 nöronlu iki gizli katman var. Çıktıda 10 rakam.',
+      'Yapay sinir ağı, nöron denen küçük hesap birimlerinden oluşur: Her nöron gelen sayıları önemine göre toplayıp bir sonrakine iletir; bu öneme ağırlık diyoruz. Nöronlar katman katman dizilir. Rakam tanıyan bu ağa bakalım: Girdi, 28’e 28 piksellik resim, yani 784 sayı. Arada 128 ve 64 nöronlu iki gizli katman var. Çıktıda 10 rakam.',
       'Ağ nasıl öğrenir? İlk turda tahmini kötü: 7’ye 1 diyor. Hatasına bakar, ağırlıkları biraz düzeltir. Bütün örnekleri bir kez görmesine bir tur, yani epoch diyoruz. Üçüncü turda 7’yi doğru buluyor.',
-      'Yapay nöron beyinden esinlenmiştir ama beynin kopyası değildir. “YZ beyin gibi düşünür” demiyoruz.',
+      'Yapay sinir ağı beyinden esinlenmiştir ama beynin kopyası değildir. “YZ beyin gibi düşünür” demiyoruz.',
       '▸ “Eğitim, doğrulama, test” slaytına geçin.',
       'Başarıyı nasıl ölçeriz? Verinin bir kısmını en sona saklarız; model bu test örneklerini eğitimde hiç görmez. Eğitimde yüzde 99, testte yüzde 80 başarı varsa model öğrenmemiş, ezberlemiştir.'
     ],
@@ -268,7 +261,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Derin öğrenmedeki “derin” kelimesi, çok sayıda gizli katman demek. İlk katmanlar kenarları, sonrakiler şekilleri, en son nesneyi tanır.',
-      'Özetle: Nöron girdileri tartar, toplar, karar verir; ağ hatasına bakarak tur tur düzelir. Sonraki derste rakam tanıyan bu ağı Colab’da kendimiz eğiteceğiz.'
+      'Özetle: Ağ, hatasına bakarak ağırlıklarını tur tur düzeltir. Sonraki derste rakam tanıyan bu ağı Colab’da kendimiz eğiteceğiz.'
     ]
   ]
 });
