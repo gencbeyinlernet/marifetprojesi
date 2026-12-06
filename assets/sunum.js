@@ -411,7 +411,7 @@
   }
   function icerikT(sl) {
     var not = sl.n ? '<p class="sl-icerik-not">' + sl.n + '</p>' : '';
-    if (sl.g && canliMi(sl.g) && !sl.m && !sl.t) return '<div class="sl-icerik-dikey">' + gorselH(sl.g, 'sl-gorsel') + not + '</div>';
+    if (sl.g && !sl.m && !sl.t) return '<div class="sl-icerik-dikey' + (canliMi(sl.g) ? '' : ' sl-tam-gorsel') + '">' + gorselH(sl.g, 'sl-gorsel') + not + '</div>'; // yalnız görsel: tam genişlik
     if (sl.g) {
       var sol = sl.t ? '<div class="sl-tablo-kap" data-sigdir="12">' + tabloHtml(sl.t, 'sl-tablo') + '</div>'
         : '<ul class="sl-madde sl-icerik-madde" data-sigdir="14">' + ikonluLi(sl.m || []) + '</ul>';

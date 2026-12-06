@@ -652,6 +652,8 @@ body.sunum-acik { overflow: hidden; }
 .sl-gorsel img { display: block; max-width: 100%; max-height: 640px; width: 100%; height: auto; object-fit: contain; border-radius: 14px; box-shadow: 0 6px 24px rgba(14, 37, 81, .12); background: #fff; }
 .sl-gorsel figcaption { margin-top: 12px; font-size: 19px; color: #55657E; text-align: center; }
 .sl-gorsel.sl-canli { flex: 1; width: 100%; align-items: stretch; }
+.sl-tam-gorsel > .sl-gorsel { flex: 1; width: 100%; }
+.sl-tam-gorsel > .sl-gorsel img { flex: 1; min-height: 0; width: auto; height: 100%; max-height: none; box-shadow: none; background: transparent; }
 .sl-canli iframe { flex: 1; width: 100%; min-height: 0; border: 0; border-radius: 14px; background: #F7F9FC; box-shadow: 0 6px 24px rgba(14, 37, 81, .12); }
 .mk-gorsel { margin: 0 0 12px; }
 .mk-gorsel img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 2px 10px rgba(14, 37, 81, .10); }

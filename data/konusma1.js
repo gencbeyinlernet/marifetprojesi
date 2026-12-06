@@ -25,6 +25,9 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ Politika belgesinin kapağını yansıtın.',
       'Millî Eğitim Bakanlığımız Haziran 2025’te “Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı”nı yürürlüğe koydu. 2025–2029 dönemini kapsıyor. Belge dört hedef, on beş politika ve kırk eylemden oluşuyor: dört, on beş, kırk.',
+      'Belgenin bir vizyonu var ve bu vizyon çok önemli; dört hedef de ona hizmet ediyor. Birlikte okuyalım: “Yapay zekâ ve büyük veri tabanlı sistemlerin yönetici, öğretmen ve öğrenciler tarafından etkin, bilinçli ve stratejik kullanılmasını sağlayarak yapay zekâ okuryazarlığına sahip millî, manevî ve evrensel değerlerle donanmış bireyler yetiştirmek.”',
+      'Bu cümleyi üç soruyla açalım. Kim? Yönetici, öğretmen ve öğrenci; yani okulun tamamı. Nasıl? Etkin, bilinçli ve stratejik kullanarak: Yalnızca kullanmak yetmiyor, ne zaman, neden ve nasıl kullanacağımızı bilmek gerekiyor. Hedef? Yapay zekâ okuryazarı ve millî, manevî, evrensel değerlerle donanmış bireyler.',
+      'Dikkat edin: Vizyonun sonunda bir cihaz ya da yazılım yok, birey var. Sizce vizyondaki “stratejik kullanım” sizin dersinizde neye benzer?',
       'Dört hedefi tek tek konuşacağız. Her birinde önce başlığı okuyacağım, “bu ne demek?” diye size soracağım, sonra birlikte açacağız.',
       'Birinci hedef: Eğitimde yapay zekâ kültürü oluşturmak. Sizce bu ne demek? Bir okulda yapay zekâ kültürü oluştuğunu neyi görünce anlarız?',
       'Kültür; öğretmenin, öğrencinin, yöneticinin ve velinin yapay zekâyı tanıması, bilinçli ve etik kullanması demek. Ne korku ne hayranlık: eleştirel ve sorumlu bir bakış. Bu kurs da bu hedefin bir parçası.',

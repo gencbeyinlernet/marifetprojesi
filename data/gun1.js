@@ -23,7 +23,7 @@ window.KURS.gunler.push({
       akis: [
         ['0–8', 'Tanışma ve beklentiler', 'Kelime bulutu (katılımcı sayfasından): “Yapay zekâ deyince aklınıza gelen ilk kelime?” Kurs haritası ve sınav bilgisi.'],
         ['8–17', 'Tartışalım: Neden bir eylem planı?', 'Üç soru tek tek sorulur, her biri ayrı tartışılır: (1) Bu eylem planı sizce neyi değiştirecek? (2) Amaç okulları teknolojiyle donatmak mı? (3) Yapay zekâ neden birdenbire bu kadar önemli hâle geldi?'],
-        ['17–31', 'Dört hedef tek tek', 'Belge bir bakışta (4 hedef, 15 politika, 40 eylem). Her hedef ayrı ele alınır: önce “Bu ne demek?” diye tartışılır, sonra açıklanır. Ardından vadeler (17 kısa, 10 orta, 13 uzun) ve etik çerçeve (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK).'],
+        ['17–31', 'Vizyon ve dört hedef', 'Belge bir bakışta (4 hedef, 15 politika, 40 eylem). Vizyon okunur ve üç soruyla açılır: Kim? (yönetici, öğretmen, öğrenci) Nasıl? (etkin, bilinçli, stratejik) Hedef? (YZ okuryazarı; millî, manevî ve evrensel değerlerle donanmış birey). Her hedef ayrı ele alınır: önce “Bu ne demek?” diye tartışılır, sonra açıklanır. Ardından vadeler (17 kısa, 10 orta, 13 uzun) ve etik çerçeve (Etik Kurul Yönergesi, Etik Kılavuz, YAZEK).'],
         ['31–44', 'Bireysel belge incelemesi', 'Herkes bir hedefi seçip NotebookLM ile kendi inceler; atıfları tıklayarak doğrular; okulu için 2–3 eylem önerisi yazar.'],
         ['44–50', 'Paylaşım ve kapanış', 'Herkes önerisini Fikir Panosu’na ekler; 3–4 gönüllü 1’er dakika paylaşır. Kavram tohumu: “Kaynağa dayalı YZ”.']
       ],
@@ -57,6 +57,7 @@ window.KURS.gunler.push({
       ],
       sorular: [
         ['Eylem planının asıl amacı okulları teknolojiyle donatmak mıdır?', 'Hayır; altyapı dört hedeften yalnızca biridir. Belge kültür (insan), öğretim programları ve veriye dayalı yönetimi de hedefler.'],
+        ['Politika belgesinin vizyonu nedir?', 'Yapay zekâ ve büyük veri tabanlı sistemlerin yönetici, öğretmen ve öğrenciler tarafından etkin, bilinçli ve stratejik kullanılmasını sağlayarak yapay zekâ okuryazarlığına sahip millî, manevî ve evrensel değerlerle donanmış bireyler yetiştirmek.'],
         ['Politika belgesinin dört hedefi nelerdir?', 'YZ kültürü oluşturmak; öğretim programlarında YZ alanını artırmak; YZ destekli yönetim ve karar almayı desteklemek; teknoloji, altyapı ve veri analitiğini güçlendirmek.'],
         ['40 eylemin vadelere dağılımı nasıldır?', '17 kısa (0–1 yıl), 10 orta (1–3 yıl), 13 uzun (3–5 yıl).'],
         ['NotebookLM’i bir genel sohbet botundan ayıran temel özellik nedir?', 'Yanıtlarını yalnızca yüklenen kaynaklara dayandırması ve atıf göstermesi.']
