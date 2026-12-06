@@ -174,11 +174,13 @@ window.KURS.ekDersler = [
 
   /* ===================== M4 ===================== */
   {
-    id: 'x_py1', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
+    id: 'x_py1', modul: 'M4', dk: 55, blokDk: 55, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
     kisa: 'Spyder projesi 1: kurulum ve el tanıma',
     baslik: 'Spyder ile Bilgisayarlı Görü 1: Kurulum, Kamera ve El Tanıma',
-    ozet: 'Makine öğrenmesi modülü bir projeyle açılır: Kamerada el hareketini tanıyan iki uygulama (Akıllı Yaya Geçidi ve Virtual Paint V2). Bu derste altyapı kurulur: Spyder 6 ve Python 3.12.10, proje klasörü ve sanal ortam (.venv), OpenCV, MediaPipe, NumPy ve Pygame kütüphaneleri, Spyder’ın bu ortama bağlanması ve kamera izinleri. Ardından kamera.py ile ilk görüntü alınır, Google’ın hazır eğittiği MediaPipe modeli indirilir ve el_test.py ile elin 21 noktası ve hareket etiketi (Open_Palm, Victory…) ekranda görülür.',
+    ozet: 'Makine öğrenmesi modülü 15 dakikalık bir girişle açılır: Makine öğrenmesi nedir, model örneklerden nasıl öğrenir, günlük hayatta ve güncel alanlarda nerede kullanılır; yapay zekâ, makine öğrenmesi ve derin öğrenme ilişkisi; denetimli, denetimsiz ve pekiştirmeli öğrenme. Ardından proje başlar: Kamerada el hareketini tanıyan iki uygulama (Akıllı Yaya Geçidi ve Virtual Paint V2). Bu derste altyapı kurulur: Spyder 6 ve Python 3.12.10, proje klasörü ve sanal ortam (.venv), OpenCV, MediaPipe, NumPy ve Pygame kütüphaneleri, Spyder’ın bu ortama bağlanması ve kamera izinleri. Ardından kamera.py ile ilk görüntü alınır, Google’ın hazır eğittiği MediaPipe modeli indirilir ve el_test.py ile elin 21 noktası ve hareket etiketi (Open_Palm, Victory…) ekranda görülür.',
     kazanimlar: [
+      'Makine öğrenmesini tanımlar; modelin örneklerden nasıl öğrendiğini açıklar, günlük hayattan ve güncel alanlardan örnekler verir.',
+      'Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi birer örnekle ayırt eder.',
       'Spyder ve Python’u kurar; proje için sanal ortam (.venv) oluşturup gerekli kütüphaneleri macOS veya Windows komutlarıyla yükler.',
       'Spyder’ı sanal ortamdaki Python’a bağlar ve bağlantıyı konsolda doğrular.',
       'Kamera izinlerini düzenler; kamera açılmadığında arka ucu ve kamera numarasını değiştirerek sorunu çözer.',
@@ -191,13 +193,15 @@ window.KURS.ekDersler = [
       'Ders öncesi: Spyder 6 ve Python 3.12.10 yükleyicileri indirilmiş olmalı (büyük dosyalar; sınıf ağında aynı anda indirmek yavaşlatır)'
     ],
     akis: [
-      ['0–5', 'Proje: el hareketiyle çalışan iki uygulama', 'Akıllı Yaya Geçidi (açık avuç → 30 sn yeşil ışık) ve Virtual Paint V2 (havada çizim). Elin tanınması Google’ın hazır eğittiği MediaPipe modeliyle: Model eğitmiyoruz, kullanıyoruz. Bu ders altyapı ve el tanıma; sonraki ders iki uygulama.'],
-      ['5–20', 'Python, Spyder ve sanal ortam', 'Adım 1–10: Spyder 6 ve Python 3.12.10 → Terminal/CMD → GoruntuIsleme klasörü → .venv → etkinleştir → pip ile opencv-python, mediapipe, pygame, numpy, spyder-kernels → “Kurulum basarili” → Python yolunu kopyala.'],
-      ['20–28', 'Spyder’ı ortama bağla', 'Adım 11–14: Tools → Preferences → Python Interpreter → .venv yolu → Apply. Uyarı çıkarsa spyder-kernels → Restart kernel → konsolda “Baglanti basarili”.'],
-      ['28–36', 'Kamera izni ve ilk test', 'Adım 15–17: Mac: Gizlilik ve Güvenlik → Kamera; Windows: Gizlilik → Kamera (masaüstü uygulamaları). Terminalde True/False testi → kamera.py → ayna görüntü, Q ile kapat.'],
-      ['36–45', 'Hazır model ve el tanıma', 'Adım 18–20: gesture_recognizer.task indir → konsolda model.exists() True → el_test.py → 21 nokta ve Open_Palm, Closed_Fist, Victory etiketleri. “Bu hangi hareket?” bir sınıflandırma sorusu.']
+      ['0–15', 'Makine öğrenmesi nedir?', 'İndirmeleri başlat (Spyder 6, Python 3.12.10). Oylama: Bu sabahtan beri kaç kez ML kullandınız? Örnekten tahmine: ML nedir → Model nasıl öğrenir: tahmin et, hatayı ölç, düzelt → Bir günde ML → Nerelerde: sağlık, tarım, afet, finans, üretim, erişilebilirlik → Yapay zekâ, ML, derin öğrenme → Denetimli, denetimsiz, pekiştirmeli öğrenme.'],
+      ['15–18', 'Proje: el hareketiyle çalışan iki uygulama', 'Akıllı Yaya Geçidi (açık avuç → 30 sn yeşil ışık) ve Virtual Paint V2 (havada çizim). Elin tanınması Google’ın hazır eğittiği MediaPipe modeliyle: Model eğitmiyoruz, kullanıyoruz. Bu ders altyapı ve el tanıma; sonraki ders iki uygulama.'],
+      ['18–30', 'Python, Spyder ve sanal ortam', 'Adım 1–10: Spyder 6 ve Python 3.12.10 → Terminal/CMD → GoruntuIsleme klasörü → .venv → etkinleştir → pip ile opencv-python, mediapipe, pygame, numpy, spyder-kernels → “Kurulum basarili” → Python yolunu kopyala.'],
+      ['30–37', 'Spyder’ı ortama bağla', 'Adım 11–14: Tools → Preferences → Python Interpreter → .venv yolu → Apply. Uyarı çıkarsa spyder-kernels → Restart kernel → konsolda “Baglanti basarili”.'],
+      ['37–45', 'Kamera izni ve ilk test', 'Adım 15–17: Mac: Gizlilik ve Güvenlik → Kamera; Windows: Gizlilik → Kamera (masaüstü uygulamaları). Terminalde True/False testi → kamera.py → ayna görüntü, Q ile kapat.'],
+      ['45–55', 'Hazır model ve el tanıma', 'Adım 18–20: gesture_recognizer.task indir → konsolda model.exists() True → el_test.py → 21 nokta ve Open_Palm, Closed_Fist, Victory etiketleri. “Bu hangi hareket?” bir sınıflandırma sorusu.']
     ],
     adimlar: [
+      'Giriş · Spyder ve Python yükleyicilerini indirmeye başlayın (ders öncesi indirmediyseniz); indirme sürerken makine öğrenmesine giriş.',
       'Adım 1–3 · Spyder ve Python 3.12.10’u tarayıcıdan indirip kurun.',
       'Adım 4–10 · Terminal (Mac) ya da Komut İstemi’nde (Windows): proje klasörü, sanal ortam, kütüphaneler ve Python yolu.',
       'Adım 11–14 · Spyder’ı sanal ortama bağlayın ve bağlantıyı doğrulayın.',
@@ -205,7 +209,7 @@ window.KURS.ekDersler = [
       'Adım 18–20 · Modeli indirin, doğrulayın; el_test.py ile elinizi tanıtın.'
     ],
     istemler: [
-      { a: 1, adim: 1, baslik: 'Spyder’ı indirip kurun', yer: 'Tarayıcı', g: ['assets/gorsel/spyder-kurulum.svg', 'Kurulum sırası'],
+      { a: 2, adim: 1, baslik: 'Spyder’ı indirip kurun', yer: 'Tarayıcı', g: ['assets/gorsel/spyder-kurulum.svg', 'Kurulum sırası'],
         yap: [
           'Tarayıcıda <a href="https://www.spyder-ide.org/download" target="_blank" rel="noopener">spyder-ide.org/download</a> adresini açın.',
           ['mac', 'İşlemcinize bakın: Apple menüsü → <strong>Bu Mac Hakkında</strong>. “Apple M1, M2, M3…” yazıyorsa <strong>Apple Silicon</strong>, “Intel” yazıyorsa <strong>Intel</strong> sürümünü indirin.'],
@@ -215,7 +219,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'Spyder açılır: Solda <strong>Editor</strong>, sağ altta <strong>IPython Console</strong> görünür.',
         hata: 'Kurulum parola isterse bilgisayarınızın açılış parolasını girin.' },
-      { a: 1, adim: 2, baslik: 'Spyder’ı deneyin', yer: 'Spyder · Editör',
+      { a: 2, adim: 2, baslik: 'Spyder’ı deneyin', yer: 'Spyder · Editör',
         yap: [
           'Yeni dosya açın: Mac’te <kbd>Command+N</kbd>, Windows’ta <kbd>Ctrl+N</kbd>.',
           'Aşağıdaki satırı kopyalayıp editöre yapıştırın.',
@@ -223,7 +227,7 @@ window.KURS.ekDersler = [
         ],
         kodlar: [['', 'print("Merhaba Yapay Zeka")']],
         sonuc: 'Sağ alttaki konsolda <code>Merhaba Yapay Zeka</code> yazar.' },
-      { a: 1, adim: 3, baslik: 'Python 3.12.10’u kurun', yer: 'Tarayıcı',
+      { a: 2, adim: 3, baslik: 'Python 3.12.10’u kurun', yer: 'Tarayıcı',
         yap: [
           'Tarayıcıda <a href="https://www.python.org/downloads/release/python-31210/" target="_blank" rel="noopener">python.org → Python 3.12.10</a> sayfasını açın; en alttaki <strong>Files</strong> tablosuna inin.',
           ['mac', '<strong>macOS 64-bit universal2 installer</strong> dosyasını indirin, açın; <strong>Continue</strong> ve <strong>Install</strong> ile kurun.'],
@@ -231,7 +235,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'Kurulum “successful” (başarılı) mesajıyla biter.',
         hata: 'Bilgisayarda başka bir Python olması sorun değildir: 3.12.10 yanına kurulur; sonraki komutlar özellikle 3.12’yi çağırır.' },
-      { a: 1, adim: 4, baslik: 'Terminal’i açın, proje klasörüne girin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 4, baslik: 'Terminal’i açın, proje klasörüne girin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: [
           ['mac', '<kbd>Command+Space</kbd> → <code>Terminal</code> yazın → Enter.'],
           ['win', 'Başlat menüsüne <code>cmd</code> yazın → <strong>Komut İstemi</strong>’ni açın. PowerShell değil, Komut İstemi olmalı.'],
@@ -240,33 +244,33 @@ window.KURS.ekDersler = [
         ],
         kodlar: [['mac', 'mkdir -p ~/GoruntuIsleme'], ['mac', 'cd ~/GoruntuIsleme'], ['win', 'mkdir "%USERPROFILE%\\GoruntuIsleme" 2>nul'], ['win', 'cd /d "%USERPROFILE%\\GoruntuIsleme"']],
         sonuc: 'Satırda klasör adı görünür. Mac: <code>GoruntuIsleme %</code> · Windows: <code>C:\\Users\\adınız\\GoruntuIsleme&gt;</code>' },
-      { a: 1, adim: 5, baslik: 'Python sürümünü kontrol edin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 5, baslik: 'Python sürümünü kontrol edin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         kodlar: [['mac', 'python3.12 --version'], ['win', 'py -3.12 --version']],
         sonuc: '<code>Python 3.12.10</code>',
         hata: 'Mac’te “command not found”, Windows’ta “py tanınmıyor” ya da “No suitable Python runtime”: 3. adımı tamamlayın, pencereyi kapatıp yeniden açın ve 4. adımdan devam edin.' },
-      { a: 1, adim: 6, baslik: 'Sanal ortamı oluşturun', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 6, baslik: 'Sanal ortamı oluşturun', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['Komutu çalıştırın; 10–30 saniye sürebilir.', 'Sanal ortam (<code>.venv</code>), yalnız bu projeye ait bir Python kopyasıdır; kütüphaneler buraya kurulur.'],
         kodlar: [['mac', 'python3.12 -m venv .venv'], ['win', 'py -3.12 -m venv .venv']],
         sonuc: 'Hiçbir şey yazmaz, yeni satır gelir. Bu normaldir.' },
-      { a: 1, adim: 7, baslik: 'Sanal ortamı etkinleştirin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 7, baslik: 'Sanal ortamı etkinleştirin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['Komutu çalıştırın.', 'Pencereyi kapatırsanız yeniden açtığınızda önce 4. adımdaki <code>cd</code> komutunu, sonra bu komutu tekrar çalıştırın.'],
         kodlar: [['mac', 'source .venv/bin/activate'], ['win', '.venv\\Scripts\\activate.bat']],
         sonuc: 'Satırın başında <code>(.venv)</code> görünür.',
         hata: 'Windows’ta “betik çalıştırma devre dışı” hatası PowerShell’de olduğunuzu gösterir: Pencereyi kapatın, <strong>Komut İstemi</strong> açın; 4. adımdaki <code>cd</code> komutunu ve bu komutu çalıştırın.' },
-      { a: 1, adim: 8, baslik: 'pip’i güncelleyin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 8, baslik: 'pip’i güncelleyin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['<code>(.venv)</code> görünürken çalıştırın. Bu komut Mac ve Windows’ta aynıdır.'],
         kodlar: [['', 'python -m pip install --upgrade pip']],
         sonuc: '<code>Successfully installed pip-…</code> ya da <code>Requirement already satisfied</code>.' },
-      { a: 1, adim: 9, baslik: 'Kütüphaneleri kurun', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 9, baslik: 'Kütüphaneleri kurun', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['Tek komut; internet hızına göre 2–5 dakika sürer. Son satır gelene kadar bekleyin.', 'OpenCV kamera, MediaPipe el modeli, NumPy sayılar içindir; spyder-kernels Spyder’ın bu ortama bağlanmasını sağlar.'],
         kodlar: [['', 'python -m pip install opencv-python mediapipe pygame numpy "spyder-kernels==3.1.*"']],
         sonuc: 'Son satırda <code>Successfully installed …</code> yazar.',
         hata: '“No matching distribution found for mediapipe”: Satır başında <code>(.venv)</code> yoksa 7. adımı yapın; varsa 5. adımda <code>3.12</code> gördüğünüzden emin olun.' },
-      { a: 1, adim: 10, baslik: 'Kurulumu doğrulayın, Python yolunu kopyalayın', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 2, adim: 10, baslik: 'Kurulumu doğrulayın, Python yolunu kopyalayın', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['İki komutu sırayla çalıştırın.', 'İkinci komutun yazdığı yolu fareyle seçip kopyalayın (Mac <kbd>Command+C</kbd>, Windows <kbd>Ctrl+C</kbd>) ve bir yere not edin: 11. adımda gerekecek.'],
         kodlar: [['', 'python -c "import cv2, mediapipe, pygame, numpy; print(\'Kurulum basarili\')"'], ['', 'python -c "import sys; print(sys.executable)"']],
         sonuc: '<code>Kurulum basarili</code> (üstteki “Hello from the pygame community” satırı normaldir) ve Python yolu. Mac: <code>/Users/adınız/GoruntuIsleme/.venv/bin/python</code> · Windows: <code>C:\\Users\\adınız\\GoruntuIsleme\\.venv\\Scripts\\python.exe</code>' },
-      { a: 2, adim: 11, baslik: 'Spyder’ı sanal ortama bağlayın', yer: 'Spyder · Ayarlar', g: ['assets/gorsel/spyder-baglanti.svg', 'Spyder Preferences → Python interpreter'],
+      { a: 3, adim: 11, baslik: 'Spyder’ı sanal ortama bağlayın', yer: 'Spyder · Ayarlar', g: ['assets/gorsel/spyder-baglanti.svg', 'Spyder Preferences → Python interpreter'],
         yap: [
           'Spyder’da <strong>Tools → Preferences</strong> açın (Mac’te Spyder menüsünde <strong>Settings</strong> adıyla da görünebilir).',
           'Soldan <strong>Python interpreter</strong> bölümünü seçin.',
@@ -275,7 +279,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'Konsol yeniden başlar ve <code>In [1]:</code> görünür. Uyarı yoksa 12. adımı atlayıp 13. adıma geçin.',
         hata: 'Konsolda “spyder-kernels” uyarısı görürseniz 12. adıma geçin.' },
-      { a: 2, adim: 12, baslik: 'Yalnız uyarı varsa: spyder-kernels', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 3, adim: 12, baslik: 'Yalnız uyarı varsa: spyder-kernels', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: [
           'Uyarı yoksa bu adımı atlayın.',
           'Uyarı <code>&gt;=3.1.0,&lt;3.2.0</code> gibi bir aralık yazar. Terminal/CMD’de <code>(.venv)</code> görünürken komutu çalıştırın. Uyarıda 3.0 yazıyorsa komuttaki <code>3.1</code>’i <code>3.0</code> yapın.',
@@ -283,12 +287,12 @@ window.KURS.ekDersler = [
         ],
         kodlar: [['', 'python -m pip install "spyder-kernels==3.1.*"']],
         sonuc: 'Uyarı kaybolur; konsolda <code>In [1]:</code> görünür.' },
-      { a: 2, adim: 13, baslik: 'Bağlantıyı doğrulayın', yer: 'Spyder · IPython Console',
+      { a: 3, adim: 13, baslik: 'Bağlantıyı doğrulayın', yer: 'Spyder · IPython Console',
         yap: ['Satırları sağ alttaki <strong>konsola</strong> (Terminal’e değil) tek tek yapıştırıp Enter’a basın.'],
         kodlar: [['', 'import sys; print(sys.executable)'], ['', 'import cv2, mediapipe, pygame, numpy'], ['', 'print("Baglanti basarili")']],
         sonuc: 'İlk satır 10. adımdaki yolu (…<code>GoruntuIsleme</code>…<code>.venv</code>…) yazar; en sonda <code>Baglanti basarili</code>.',
         hata: 'Yolda <code>spyder-runtime</code> görünüyorsa Spyder hâlâ kendi Python’unu kullanıyor: 11. adımı tekrarlayın. <code>No module named cv2</code>: 11. adımdaki yol yanlış ya da 9. adım <code>(.venv)</code> olmadan yapılmış.' },
-      { a: 2, adim: 14, baslik: 'Kod dosyalarını açma ve kaydetme kuralı', yer: 'Spyder · Editör',
+      { a: 3, adim: 14, baslik: 'Kod dosyalarını açma ve kaydetme kuralı', yer: 'Spyder · Editör',
         yap: [
           'Her uygulama için: <strong>File → New file</strong> → kodu yapıştırın → <strong>File → Save as</strong> → adımda yazan adla kaydedin (ör. <code>kamera.py</code>).',
           'Kaydetme yeri: Mac’te kullanıcı klasörünüzdeki <code>GoruntuIsleme</code>, Windows’ta <code>C:\\Users\\adınız\\GoruntuIsleme</code>.',
@@ -297,7 +301,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'Editör sekmesinde dosyanın adı görünür.',
         hata: 'Kopyalamak zor gelirse katılımcı sayfasından <strong>spyder-proje.zip</strong>’i indirip dosyaları <code>GoruntuIsleme</code> klasörüne çıkarın; Spyder’da <strong>File → Open</strong> ile açın.' },
-      { a: 3, adim: 15, baslik: 'Kamera iznini açın', yer: 'Sistem ayarları',
+      { a: 4, adim: 15, baslik: 'Kamera iznini açın', yer: 'Sistem ayarları',
         yap: [
           ['mac', 'Apple menüsü → <strong>Sistem Ayarları → Gizlilik ve Güvenlik → Kamera</strong>: <strong>Terminal</strong> ve <strong>Spyder</strong> açık olsun. Listede yoksalar ilk kamera denemesinde çıkan soruya <strong>İzin Ver</strong> deyin.'],
           ['win', '<strong>Ayarlar → Gizlilik ve güvenlik → Kamera</strong>: “Kamera erişimi”, “Uygulamaların kameranıza erişmesine izin verin” ve “Masaüstü uygulamalarının kameranıza erişmesine izin verin” açık olsun.'],
@@ -305,12 +309,12 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'İzinler açık; kamerayı başka uygulama kullanmıyor.',
         hata: 'İzni sonradan açtıysanız Spyder’ı ve Terminal’i tamamen kapatıp yeniden açın.' },
-      { a: 3, adim: 16, baslik: 'Kamerayı Terminal’den sınayın', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 4, adim: 16, baslik: 'Kamerayı Terminal’den sınayın', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['Terminal/CMD’de <code>(.venv)</code> görünürken çalıştırın. Pencereyi kapattıysanız önce 4. adımdaki <code>cd</code>, sonra 7. adımdaki komutu çalıştırın.'],
         kodlar: [['mac', 'python -c "import cv2; k=cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION); print(k.isOpened()); k.release()"'], ['win', 'python -c "import cv2; k=cv2.VideoCapture(0, cv2.CAP_DSHOW); print(k.isOpened()); k.release()"']],
         sonuc: '<code>True</code>: Kamera açılıyor.',
         hata: '<code>False</code>: 15. adımdaki izinleri ve kamerayı kullanan uygulamaları kontrol edin. Windows’ta komuttaki <code>CAP_DSHOW</code> yerine <code>CAP_MSMF</code> yazıp deneyin; harici kamerada <code>0</code> yerine <code>1</code> yazın.' },
-      { a: 3, adim: 17, baslik: 'kamera.py: ilk uygulama', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/kamera.py',
+      { a: 4, adim: 17, baslik: 'kamera.py: ilk uygulama', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/kamera.py',
         yap: [
           '<strong>Tamamını kopyala</strong> → Spyder’da <strong>File → New file</strong> → yapıştırın → <code>kamera.py</code> adıyla kaydedin.',
           '<strong>Run ▶</strong>’e basın.',
@@ -318,7 +322,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: '“Kamera Testi” penceresinde görüntünüz ayna gibi açılır.',
         hata: 'Pencere görünmüyorsa Spyder’ın arkasında kalmıştır (Mac’te Dock’taki Python simgesi). Konsolda “Kamera goruntusu alinamadi” yazıyorsa 15 ve 16. adımlara dönün.' },
-      { a: 4, adim: 18, baslik: 'Hazır modeli indirin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
+      { a: 5, adim: 18, baslik: 'Hazır modeli indirin', yer: 'Terminal (Mac) · Komut İstemi (Windows)',
         yap: ['Komutları tek tek çalıştırın. Dosya yaklaşık 8 MB’tır.', 'Bu model Google’ın hazır eğittiği el hareketi modelidir; biz eğitmiyoruz, kullanıyoruz.'],
         kodlar: [
           ['mac', 'cd ~/GoruntuIsleme'],
@@ -328,7 +332,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'İndirme tablosunda <code>100</code> görünür; <code>GoruntuIsleme</code> klasöründe <code>gesture_recognizer.task</code> oluşur.',
         hata: 'İndirme olmazsa modeli <a href="https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task">bu bağlantıyla</a> tarayıcıdan indirin; dosyayı İndirilenler’den <code>GoruntuIsleme</code> klasörüne taşıyın. Adı tam olarak <code>gesture_recognizer.task</code> olmalı.' },
-      { a: 4, adim: 19, baslik: 'Modeli doğrulayın', yer: 'Spyder · IPython Console',
+      { a: 5, adim: 19, baslik: 'Modeli doğrulayın', yer: 'Spyder · IPython Console',
         yap: ['İki parçayı sırayla konsola yapıştırıp Enter’a basın; çalışmazsa bir kez daha Enter.'],
         kodlar: [
           ['', 'import mediapipe as mp\nfrom pathlib import Path\nprint(mp.__version__)\nklasor = Path.home() / "GoruntuIsleme"\nmodel = klasor / "gesture_recognizer.task"\nprint(model.exists())'],
@@ -336,7 +340,7 @@ window.KURS.ekDersler = [
         ],
         sonuc: 'Sürüm numarası (<code>1.3.0</code>; Intel işlemcili Mac’te <code>0.10.21</code>), <code>True</code> ve <code>Yapay zeka modeli hazir</code>.',
         hata: '<code>False</code> ya da “No such file”: Model <code>GoruntuIsleme</code> klasöründe değil ya da adı farklı; 18. adıma dönün.' },
-      { a: 4, adim: 20, baslik: 'el_test.py: el ve parmak tanıma', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/el_test.py',
+      { a: 5, adim: 20, baslik: 'el_test.py: el ve parmak tanıma', yer: 'Spyder · Editör', dosya: 'dosyalar/spyder-proje/el_test.py',
         yap: [
           '<strong>Tamamını kopyala</strong> → <strong>File → New file</strong> → yapıştırın → <code>el_test.py</code> adıyla kaydedin → <strong>Run ▶</strong>.',
           'Elinizi kameraya 40–60 cm uzaktan, tamamı görünecek şekilde gösterin.',
@@ -347,6 +351,7 @@ window.KURS.ekDersler = [
     ],
     urun: 'Spyder’a bağlı, kütüphaneleri kurulu bir Python sanal ortamı; açılan kamera görüntüsü (kamera.py) ve elin 21 noktasını ve hareket etiketini gösteren el_test.py.',
     notlar: [
+      '<strong>Giriş (0–15):</strong> Yükleyicileri ders öncesi indirmeyenlere indirmeyi ilk dakikada başlatın; giriş bitene kadar iner. Girişte problem türlerine girilmez: Sınıflandırma, regresyon, kümeleme ve boyut azaltma bir sonraki bloktaki “Problem Türleri” dersinde işlenir.',
       '<strong>Ders öncesi (önemli):</strong> Spyder ve Python yükleyicileri büyüktür. Kursiyerlerden ders öncesi indirip kurmalarını isteyin; kurulumu yetişmeyen kursiyer derste ekranı izler, kurulumu <a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">adım adım kılavuz</a> sayfasından ders sonrası tamamlar.',
       '<strong>Sanal ortam (.venv):</strong> Projeye ayrılmış Python kopyasıdır; kütüphaneler yalnız buraya kurulur. Satır başında (.venv) yokken pip çalıştırılırsa paketler başka Python’a kurulur ve Spyder “No module named cv2” der.',
       '<strong>Neden Python 3.12.10?</strong> Eğitimde bu sürümle çalışıldı; MediaPipe’ın desteklediği Python sürümleri zamanla değişir. 3.12.10, 3.12 dalının sonraki güvenlik yamalarını içermez.',
@@ -356,6 +361,7 @@ window.KURS.ekDersler = [
       'Bu ders, çizelgede ML konusuna verilen ek saatle modülün başına eklenmiştir; hazır eğitilmiş bir sınıflandırma modelini (dışa aktarılmış .task dosyası) kendi uygulamasında kullanmayı gösterir.'
     ],
     sorular: [
+      ['Klasik bir programla makine öğrenmesi modeli arasındaki temel fark nedir?', 'Klasik programda kuralı insan yazar. Makine öğrenmesinde model, doğru cevabı belli örneklerden kuralı kendisi çıkarır ve hiç görmediği yeni örnekler için tahmin yapar.'],
       ['Satır başında (.venv) görünmeden pip install çalıştırılırsa ne olur?', 'Kütüphaneler bilgisayardaki başka bir Python’a kurulur; Spyder .venv’e bağlıysa “No module named cv2” hatası alınır.'],
       ['Spyder konsolu Python yolunu spyder-runtime içinde gösteriyorsa sorun nedir?', 'Spyder hâlâ kendi ortamını kullanıyordur; Preferences → Python Interpreter’da .venv içindeki Python seçilmelidir.'],
       ['Windows’ta kamera testi False dönerse neler denenir?', 'Kamerayı kullanan diğer uygulamalar kapatılır, CAP_DSHOW yerine CAP_MSMF (ya da yalnız VideoCapture(0)) denenir, kamera numarası 0 yerine 1 yapılır.'],
@@ -363,7 +369,7 @@ window.KURS.ekDersler = [
     ]
   },
   {
-    id: 'x_py2', modul: 'M4', dk: 45, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
+    id: 'x_py2', modul: 'M4', dk: 35, blokDk: 35, kaynak: ['g2s3', 'g2s4'], altKonu: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi ve Dışa Aktarımı',
     kisa: 'Spyder projesi 2: yaya geçidi ve Paint V2',
     baslik: 'Spyder ile Bilgisayarlı Görü 2: Akıllı Yaya Geçidi ve Virtual Paint V2',
     ozet: 'Hazır modelin çıktısı iki uygulamaya dönüşür. Akıllı Yaya Geçidi’nde açık avuç (Open_Palm) görülünce 30 saniyelik yeşil ışık ve geri sayım başlar; ilk sürümde ışığın neden yanmadığı ekrandaki güven değeriyle (güven eşiği) çözülür. Virtual Paint V2’de işaret parmağıyla havada çizilir: araç üzerinde 0,8 saniye bekleyerek renk seçme, silgi, fırça kalınlığı, geri alma, beyaz tuval ve PNG kaydetme. Ders, sık hatalar, hassasiyet ayarları ve “Bu projede makine öğrenmesi nerede?” sorusuyla biter.',
@@ -380,10 +386,10 @@ window.KURS.ekDersler = [
       'İyi aydınlatılmış, sade bir arka plan (el daha kolay tanınır)'
     ],
     akis: [
-      ['0–4', 'Hareketten karara', 'Tahmin: Eli açık tutan kişi için ışık her karede yeniden 30 saniyeye kurulsaydı ne olurdu? Akış: El yok → kırmızı; Open_Palm → bitis = şimdi + 30; yeşil + geri sayım; süre bitti → kırmızı.'],
-      ['4–16', 'Akıllı yaya geçidi', 'Adım 21–22: akilli_trafik.py → Run → açık avuç → GECIS SERBEST ve geri sayım. Alt panelde hareket adı ve güven (ör. %55,4). İlk sürümdeki 0,75 eşiği ışığı neden yaktırmadı? Eşik kaldırıldı.'],
-      ['16–36', 'Virtual Paint V2', 'Adım 23–27: sanal_paint.py → renk üzerinde 0,8 sn bekle → tek parmakla çiz, iki parmakla gezdir → SILGI, − / +, GERI, TEMIZLE (1,5 sn), TUVAL, KAYDET → Cizimler klasöründe PNG. Kısayollar: Z, S, C, B, Q.'],
-      ['36–45', 'Hatalar, ayarlar ve ML', 'Adım 28 ve sık hatalar tablosu; SECIM_SURESI ve 155° ayarı. Bu projede ML nerede: eğitim verisi, model, sınıflandırma, güven, eşik. Hata için yapay zekâdan yardım; erken bitirene geliştirme istemi.']
+      ['0–3', 'Hareketten karara', 'Tahmin: Eli açık tutan kişi için ışık her karede yeniden 30 saniyeye kurulsaydı ne olurdu? Akış: El yok → kırmızı; Open_Palm → bitis = şimdi + 30; yeşil + geri sayım; süre bitti → kırmızı.'],
+      ['3–13', 'Akıllı yaya geçidi', 'Adım 21–22: akilli_trafik.py → Run → açık avuç → GECIS SERBEST ve geri sayım. Alt panelde hareket adı ve güven (ör. %55,4). İlk sürümdeki 0,75 eşiği ışığı neden yaktırmadı? Eşik kaldırıldı.'],
+      ['13–30', 'Virtual Paint V2', 'Adım 23–27: sanal_paint.py → renk üzerinde 0,8 sn bekle → tek parmakla çiz, iki parmakla gezdir → SILGI, − / +, GERI, TEMIZLE (1,5 sn), TUVAL, KAYDET → Cizimler klasöründe PNG. Kısayollar: Z, S, C, B, Q.'],
+      ['30–35', 'Hatalar, ayarlar ve ML', 'Adım 28 ve sık hatalar tablosu; SECIM_SURESI ve 155° ayarı. Bu projede ML nerede: eğitim verisi, model, sınıflandırma, güven, eşik. Hata için yapay zekâdan yardım; erken bitirene geliştirme istemi.']
     ],
     adimlar: [
       'Adım 21–22 · Akıllı Yaya Geçidi: çalıştırın, açık avuçla 30 saniyelik geçişi başlatın.',

@@ -307,7 +307,7 @@
   }
   function blokDestesi(b) {
     var sl = [], ab = b.sube + ' Şubesi · ' + A.blokKisa(b) + ' · ' + A.egtAd(b.egitmen);
-    var bas = A.sDk(b.bas), dersler = b.dersler.map(A.dersAl).filter(Boolean);
+    var bas = A.sDk(b.bas), dersler = b.dersler.map(A.dersAl).filter(Boolean), bs = A.blokBaslar(b), bd = function (i) { return i < bs.length - 1 ? bs[i + 1] : A.sDk(b.bit); };
     sl.push({ tur: 'kapak', baslik: b.konu, no: modNo(b.modul === 'M4O' ? 'M4' : b.modul), kategori: b.sube + ' ŞUBESİ',
       alt: '2 ders saati · 90 dakika' + (b.toplam > 1 ? ' · ' + b.sira + '. blok / ' + b.toplam : ''), egitmen: A.egtAd(b.egitmen), bilgi: A.blokEtiket(b),
       plan: { bas: bas, bit: bas + 5 }, amac: b.ilk ? 'Kendinizi ve kursu tanıtmak; katılımcıları derse hazırlamak.' : 'Kendinizi tanıtmak; bugünkü konuyu önceki derslerle bağlamak.', not: kapakNotu(b), altBilgi: ab });
@@ -315,11 +315,11 @@
       amac: 'Herkesin katılımcı sayfasını telefonundan açması: sayfa eğitmenin slaytından açılır, sonra kursiyer kendisi ilerler; istemler ve dosyalar oradadır.',
       not: ['Telefonunuzun kamerasıyla tahtadaki QR kodu okutun. Sayfanın üstündeki “Eğitmenle” düğmesini seçerseniz ekranınız benimle birlikte değişir; “Kendim” düğmesini seçerseniz slaytlar arasında kendiniz geçersiniz. İstemleri ve dosyaları oradan alacaksınız.', '▸ Herkes sayfayı açana kadar bekleyin (1–2 dk); açamayana siz yardım edin. Herkesi kendinizle birlikte götürmek için üst çubuktaki “Eğitmen modu” düğmesine basın; katılımcılar yine de kendi ekranlarından değiştirebilir.'] });
     sl.push({ tur: 'gundem', etiket: 'KONU BAŞLIKLARI', baslik: 'Bu blokta neler var?', altBilgi: ab, plan: { bas: bas, bit: A.sDk(b.bit) },
-      satirlar: dersler.map(function (s, i) { return [s.baslik, (s.akis || []).map(function (r) { return duz(r[1]); }).join(' · '), A.dkYaz(bas + i * 45) + '–' + A.dkYaz(bas + (i + 1) * 45)]; })
+      satirlar: dersler.map(function (s, i) { return [s.baslik, (s.akis || []).map(function (r) { return duz(r[1]); }).join(' · '), A.dkYaz(bs[i]) + '–' + A.dkYaz(bd(i))]; })
         .concat([['Kapanış ve sonraki adım', 'Ürünlerin paylaşımı, sorular', '']]),
       amac: 'Bu bloktaki iki dersi ve zaman planını baştan göstermek.',
-      not: ['Bugün iki dersimiz var: ' + dersler.map(function (s) { return s.baslik; }).join(' ve ') + '.', '▸ Her ders 45 dakika; aralarda kısa toparlama yapın.'] });
-    dersler.forEach(function (s, i) { sl = sl.concat(dersDestesi(s, { no: iki(i), olcek: 45 / (s.dk || 50), sure: 45, basDk: bas + i * 45, altBilgi: ab }).map(function (x) { x.ders = i + 1; return x; })); });
+      not: ['Bugün iki dersimiz var: ' + dersler.map(function (s) { return s.baslik; }).join(' ve ') + '.', '▸ Süreler: ' + dersler.map(function (s) { return A.blokDk(s) + ' dk'; }).join(' + ') + '; aralarda kısa toparlama yapın.'] });
+    dersler.forEach(function (s, i) { sl = sl.concat(dersDestesi(s, { no: iki(i), olcek: A.blokDk(s) / (s.dk || 50), sure: A.blokDk(s), basDk: bs[i], altBilgi: ab }).map(function (x) { x.ders = i + 1; return x; })); });
     var sn = b.subeSonraki;
     sl.push({ tur: 'kapanis', baslik: 'Kapanış', etiket: (b.son ? 'KURS' : 'BLOK') + ' TAMAMLANDI · ' + A.blokKisa(b).toLocaleUpperCase('tr'), altBilgi: ab,
       gorev: kisalt(urun(dersler[dersler.length - 1] || {}) || 'Ürünlerinizi Fikir Panosu’na yükleyin.', 190),

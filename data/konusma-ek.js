@@ -106,7 +106,20 @@ Object.assign(window.KURS.konusma, {
 
   x_py1: [
     [
-      'Makine öğrenmesine bir projeyle başlıyoruz. Önce bir tahmin: Kameradaki el hareketini tanıyan bir uygulamayı sıfırdan yazmak sizce ne kadar sürer?',
+      '▸ Spyder ve Python yükleyicilerini ders öncesi indirmeyenlere indirmeyi şimdi başlattırın; giriş bitene kadar iner.',
+      'Makine öğrenmesi modülüne başlıyoruz. Önce bir soru: Bu sabah uyandığınızdan beri kaç kez makine öğrenmesi kullandınız?',
+      'Klasik bir programda kuralı insan yazar. Makine öğrenmesinde ise bilgisayara doğru cevabı belli örnekler veririz; kuralı kendisi çıkarır. Bu kurala model diyoruz.',
+      'Örnek: Spam ya da normal diye işaretlenmiş binlerce e-posta. Model ödül, hemen, şifre gibi ipuçlarını kendisi bulur ve hiç görmediği yeni bir e-posta için tahmin yapar: yüzde 96 spam.',
+      'Peki nasıl öğrenir? Önce kötü bir tahminle başlar, yanlışlarını sayar, kendini biraz düzeltir ve yeniden dener. Hata azalana kadar sürer. Bu tekrara eğitim diyoruz.',
+      'Bu yüzden veri çok önemli: Model yalnız gördüğü örnekler kadar iyidir. Eksik ya da hatalı örnekle eğitilen model hatalı tahmin yapar.',
+      'Gün boyu farkında olmadan kullanıyoruz: telefon kilidi, navigasyonun varış süresi, spam filtresi, kartla ödemede şüpheli işlem kontrolü, çeviri, öneriler, klavyenin sıradaki kelime tahmini.',
+      'Güncel alanlarda da var: göz ve röntgen görüntülerinde hastalık belirtisi arama, yaprak fotoğrafından bitki hastalığı, orman yangını dumanını erken fark etme, otomatik altyazı. Ama son kararı insan verir.',
+      'Hatırlayalım: Yapay zekâ en geniş halka. Makine öğrenmesi örneklerden öğrenen yapay zekâ. Derin öğrenme, çok katmanlı yapay sinir ağlarıyla öğrenen makine öğrenmesi.',
+      'Model üç biçimde öğrenebilir. Denetimli: Doğru cevap belli, örneğin spam ya da normal. Denetimsiz: Etiket yok, model benzerleri gruplar. Pekiştirmeli: Deneme–yanılma; iyi hamle ödül, kötü hamle ceza.',
+      'Bugün kullanacağımız el tanıma modeli denetimli öğrenmeyle eğitildi: binlerce etiketli el görüntüsüyle. Biz o modeli hazır alıp kendi kodumuzda kullanacağız.'
+    ],
+    [
+      'Şimdi bunu bir projede kullanacağız. Önce bir tahmin: Kameradaki el hareketini tanıyan bir uygulamayı sıfırdan yazmak sizce ne kadar sürer?',
       '▸ Oylamayı açın; sonuçları gösterin.',
       'Modeli sıfırdan eğitmek gerçekten uzun sürer; binlerce etiketli el görüntüsü gerekir. Biz modeli eğitmeyeceğiz: Google’ın hazır eğittiği MediaPipe modelini kendi kodumuzda kullanacağız. Bu yüzden bir ders saati yetiyor.',
       'İki uygulama yapacağız. Akıllı Yaya Geçidi: Kameraya açık avucunuzu gösterince ışık 30 saniye yeşil yanıyor. Virtual Paint: İşaret parmağınızla havada çiziyorsunuz.',

@@ -584,7 +584,7 @@
         h += '<section class="bolum"><h4><span class="b-ikon">⏱️</span> Dersin akışı (' + dersSuresi(s, o) + ' dk)</h4><ul class="akis-sade">' +
           s.akis.map(function (r) { return '<li><span>' + esc(dkOlcek(r[0], o)) + ' dk</span>' + r[1] + '</li>'; }).join('') + '</ul></section>';
       } else {
-        h += '<section class="bolum"><h4><span class="b-ikon">⏱️</span> Ders akışı (' + dersSuresi(s, o) + ' dk' + (o && o.olcek !== 1 ? ', 50 dakikalık plan 45 dakikaya ölçeklendi' : '') + (o && o.kayma ? '; dakikalar blok başından itibaren' : '') + ')</h4><div class="tablo-sar"><table class="akis"><thead><tr><th>Dakika</th><th>Etkinlik</th><th>Ne yapılır?</th></tr></thead><tbody>' +
+        h += '<section class="bolum"><h4><span class="b-ikon">⏱️</span> Ders akışı (' + dersSuresi(s, o) + ' dk' + (o && o.olcek !== 1 ? ', ' + (s.dk || 50) + ' dakikalık plan ' + dersSuresi(s, o) + ' dakikaya ölçeklendi' : '') + (o && o.kayma ? '; dakikalar blok başından itibaren' : '') + ')</h4><div class="tablo-sar"><table class="akis"><thead><tr><th>Dakika</th><th>Etkinlik</th><th>Ne yapılır?</th></tr></thead><tbody>' +
           s.akis.map(function (r) { return '<tr><td>' + esc(dkOlcek(r[0], o)) + '</td><td>' + r[1] + '</td><td>' + (r[2] || '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
       }
     }
@@ -616,7 +616,10 @@
   /* ---------- Eğitmen ve şube programları (çizelge) ---------- */
   function blokKisa(b) { return b.modul === 'M4O' ? 'Orange ile Veri Analizi' : (MOD[b.modul] ? MOD[b.modul].kisa : b.konu); }
   function blokRenk(b) { var s = dersAl(b.dersler[0]); return s ? dersGun(s).renk : 'g1'; }
-  function blokDersSaat(b, i) { var bas = sDk(b.bas); return i === 0 ? dkYaz(bas) + '–' + dkYaz(bas + 45) : dkYaz(bas + 45) + '–' + b.bit; }
+  /* Blokta her ders 45 dk sayılır; ders verisinde blokDk varsa o süre kullanılır (toplam yine blok süresi). */
+  function blokDk(s) { return (s && s.blokDk) || 45; }
+  function blokBaslar(b) { var t = sDk(b.bas), r = []; b.dersler.forEach(function (id) { r.push(t); t += blokDk(dersAl(id)); }); return r; }
+  function blokDersSaat(b, i) { var r = blokBaslar(b); return dkYaz(r[i]) + '–' + (i === r.length - 1 ? b.bit : dkYaz(r[i + 1])); }
   function blokBaglam(b) {
     var h = '';
     if (b.ilk) h += '<li class="baglam-onemli">🚪 <strong>Bu, ' + b.sube + ' şubesinin kurstaki ilk dersi.</strong> Açılışı siz yapacaksınız: kendinizi tanıtın, kursun amacını ve 40 saatlik programı kısaca anlatın, kursiyerlere ' + b.sube + ' şubesinin Katılımcı Sayfası bağlantısını QR koduyla verin. <button class="btn kucuk" data-qr-yansit="' + b.sube + '">📽️ ' + b.sube + ' şubesi QR kodunu yansıt</button></li>';
@@ -657,7 +660,7 @@
     h += '<div class="blok-dersler">';
     b.dersler.forEach(function (id, i) {
       var s = dersAl(id); if (!s) return;
-      h += dersKarti(s, dersGun(s), !!acik, { blok: b.id, dom: b.id + '_' + id, olcek: 45 / (s.dk || 50), dk: 45, no: (i + 1) + '/2', saat: blokDersSaat(b, i), tamam: tamam });
+      h += dersKarti(s, dersGun(s), !!acik, { blok: b.id, dom: b.id + '_' + id, olcek: blokDk(s) / (s.dk || 50), dk: blokDk(s), no: (i + 1) + '/' + b.dersler.length, saat: blokDersSaat(b, i), tamam: tamam });
     });
     return h + '</div></article>';
   }
@@ -1426,7 +1429,7 @@
   /* Sunum modülüne (assets/sunum.js) açılan işlevler */
   var SUNUM_API = {
     K: K, KAT: KAT, esc: esc, dersAl: dersAl, dersGun: dersGun, saatBul: saatBul, dersNo: dersNo, TUM_SAATLER: TUM_SAATLER,
-    BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz,
+    BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz, blokDk: blokDk, blokBaslar: blokBaslar,
     katilimciUrl: katilimciUrl, qrSvg: qrSvg, bildir: bildir, kopyala: kopyala, yerTutucu: yerTutucu,
     egitmen: function () { return secEgitmen; }, sube: function () { return secSube; },
     sha256: sha256, kontrol: function () { return KAT ? '' : depo.al('kontrol', ''); },
