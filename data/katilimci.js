@@ -5,12 +5,25 @@
 window.KURS = window.KURS || {};
 window.KURS.katilimci = {
   giris: 'Dersleri bu sayfadan canlı takip edersiniz. Eğitmeniniz dersi başlattığında sunum ekranınıza gelir ve tahtayla birlikte ilerler; uygulama adımları, kopyalanabilir istemler, indirilecek dosyalar ve oylamalar sunumun içindedir. Bir dersin içeriği, eğitmen dersi başlatmadan görünmez.',
-  hazirlik: [
-    'Kişisel bir <strong>Google hesabı</strong> (Gemini, NotebookLM, Google AI Studio, E-Tablolar, Formlar, Sites, Teachable Machine’i Drive’a kaydetme ve 3. gündeki ajan uygulamaları için <strong>Google Antigravity</strong>; Antigravity 18 yaş üstü kişisel hesap ister). Okul hesaplarında bazı özellikler kapalı olabilir.',
-    'Bir <strong>Microsoft hesabı</strong> (Copilot, Designer, Clipchamp).',
-    '<strong>Canva</strong> hesabı (öğretmenseniz Canva Eğitim için önceden başvurun; doğrulama birkaç gün sürebilir).',
-    '<strong>ChatGPT</strong> hesabı (oylama ve Fikir Panosu bu sayfadadır, hesap gerekmez); isteğe bağlı Napkin AI, ElevenLabs, Suno, HeyGen ve Adobe Express (çoğu “Google ile giriş” destekler).',
-    'Kendi branşınızdan bir konu/kazanım ve varsa kulaklık getirin.',
+  /* Kursa Hazırlık sayfası (katilimci.html#/hazirlik). Araçların hangi gün kullanılacağı çizelgeden otomatik hesaplanır.
+     hesaplar: hesap → araclar.js'deki 'hesap' alanına uyan araçlar (hesap: düzenli ifade) ve/veya araclar listesi
+     kurulum: kendi bilgisayarına kurulacak programlar · getir: yanınızda getirin / dikkat */
+  hesaplar: [
+    { ad: 'Google hesabı (kişisel)', hesap: '^Google( \\(|$)', araclar: ['teachable'], url: 'https://accounts.google.com/signup', not: 'Kişisel bir Gmail hesabı önerilir: Google Antigravity 18 yaş üstü kişisel hesap ister, okul (kurum) hesaplarında bazı özellikler kapalı olabilir.' },
+    { ad: 'Microsoft hesabı', hesap: '^Microsoft$', url: 'https://signup.live.com', not: 'Outlook ya da Hotmail adresiniz varsa o da bir Microsoft hesabıdır.' },
+    { ad: 'ChatGPT hesabı', araclar: ['chatgpt', 'codex'], url: 'https://chatgpt.com', not: 'E-posta ya da Google hesabıyla açılır; ücretsiz plan yeterlidir.' },
+    { ad: 'Canva hesabı', araclar: ['canva'], url: 'https://www.canva.com/education/', not: 'Öğretmenseniz <strong>Canva Eğitim</strong>’e önceden başvurun; öğretmenlik doğrulaması birkaç gün sürebilir. Beklerken ücretsiz planla çalışabilirsiniz.' },
+    { ad: 'GitHub hesabı', araclar: ['github'], url: 'https://github.com/signup', not: 'E-posta doğrulama koduyla açılır. Derste web sayfası yayımlayacağız; hesabınız hazır gelirse zaman kazanırsınız.' }
+  ],
+  kurulum: [
+    { arac: 'antigravity', not: 'Google’ın yapay zekâ ajanlı kod editörü (Windows, macOS, Linux). Kurduktan sonra kişisel Google hesabınızla bir kez giriş yapın.' },
+    { arac: 'orange', indir: 'https://orangedatamining.com/download/', not: 'Ücretsiz, açık kaynak veri analizi programı. Kurduktan sonra bir kez açıp kapatın.' },
+    { arac: 'spyder', rehber: 'dosyalar/spyder-proje/index.html', not: 'Python kod editörü. Kurulum ilk derste adım adım birlikte yapılır; önceden kurmak isterseniz kılavuzun kurulum bölümünü izleyin.' }
+  ],
+  getir: [
+    'Kendi branşınızdan bir konu ya da kazanım (uygulamalarda kullanacaksınız).',
+    'Telefonunuz: Derslere bu sayfadan, tahtadaki QR kodla katılırsınız.',
+    'Varsa kulaklık (ses ve video uygulamaları için).',
     '<strong>Öğrenci adı, numarası, notu veya fotoğrafı içeren hiçbir dosya getirmeyin ve hiçbir yapay zekâ aracına yazmayın.</strong>'
   ],
   dersler: {

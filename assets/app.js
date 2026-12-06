@@ -348,7 +348,7 @@
     if (SUBELER.length) h += '<a href="#/sube' + (secSube ? '/' + secSube : '') + '" class="' + (aktif.sayfa === 'sube' || aktif.sayfa === 'blok' ? 'aktif' : '') + '">🏫 ' + (KAT ? 'Şube programım' + (secSube ? ' (' + secSube + ')' : '') : 'Şube programları') + '</a>';
     h += '<a href="#/' + (KAT ? '' : 'genel') + '" class="' + (aktif.sayfa === 'ana' ? 'aktif' : '') + '">🏠 ' + (KAT ? 'Başlangıç' : 'Genel Bakış (40 saatlik plan)') + '</a>';
     h += '<a href="#/program" class="' + (aktif.sayfa === 'program' ? 'aktif' : '') + '">📄 ' + (KAT ? 'Kurs Programı' : 'Resmî Program ve Eşleştirme') + '</a>';
-    if (!KAT) h += '<a href="#/hazirlik" class="' + (aktif.sayfa === 'hazirlik' ? 'aktif' : '') + '">🧰 Kurs Öncesi Hazırlık</a>';
+    h += '<a href="#/hazirlik" class="' + (aktif.sayfa === 'hazirlik' ? 'aktif' : '') + '">🧰 ' + (KAT ? 'Kursa Hazırlık' : 'Kurs Öncesi Hazırlık') + '</a>';
     if (!KAT) h += '<h5>Gün gün program (40 saatlik plan)</h5>';
     if (!KAT) K.gunler.forEach(function (g) {
       var gt = gunTamam(g);
@@ -425,7 +425,8 @@
       }
     }
     h += '<div class="kart"><h2>Bu sayfa nasıl çalışır?</h2><ol><li>Derse girince <strong>🔴 Canlı derse katıl</strong>’a dokunun veya tahtadaki QR kodu okutun.</li><li>Eğitmen dersi başlatınca sunum ekranınıza gelir; eğitmen ilerledikçe sizinki de ilerler.</li><li>Uygulama adımları, kopyalanabilir istemler, indirilecek dosyalar ve oylamalar sunumun içindedir.</li><li>Ders içerikleri, eğitmen başlatmadan görünmez.</li></ol></div>';
-    h += '<div class="izgara iki"><div class="kart"><h2>Kursa gelmeden önce</h2>' + liste(KK.hazirlik || []) + '</div>';
+    h += '<div class="izgara iki"><div class="kart"><h2>🧰 Kursa gelmeden önce</h2><p>Açmanız gereken hesaplar, kendi bilgisayarınıza kurabileceğiniz programlar, derslerde kullanılacak siteler ve indireceğiniz dosyalar tek sayfada.</p>' +
+      '<p><a class="btn birincil" href="#/hazirlik' + (secSube ? '/' + secSube : '') + '">Kursa Hazırlık sayfasını aç</a></p></div>';
     h += '<div class="kart"><h2>Uygulamalar nasıl yapılır?</h2>' + m.grupProjesi + '</div></div>';
     h += '<div class="kart"><h2>Kursun kazanımları</h2><ol>' + m.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ol></div>';
     h += '<div class="kart"><h2>Ölçme ve değerlendirme</h2>' + liste(PR.olcme ? PR.olcme.map(esc) : []) + '<p>Sınavın tarih ve saati kurs yönetimince duyurulur.</p></div>';
@@ -1014,6 +1015,13 @@
   /* ---------- Hazırlık ---------- */
   function hazirlikSayfasi() {
     var h = '<div class="ust-baslik"><span class="ust-etiket">Eğitmen</span><h1>Kurs Öncesi Hazırlık</h1><p>Bu kontrol listesi kurs öncesi ve her gün yapılacakları içerir. İşaretleriniz bu tarayıcıda saklanır.</p></div>';
+    var hzU = new URL('katilimci.html#/hazirlik', location.href).href;
+    h += '<div class="kart baglanti-kart"><h2>📨 Kursiyerlere kurstan önce gönderin</h2><div class="baglanti-izgara"><div>' +
+      '<p><strong>Kursa Hazırlık</strong> sayfası: açılacak hesaplar, kendi bilgisayarına kurulacak programlar, derslerde kullanılacak siteler (hangi gün, hesap, ücret) ve indirilecek dosyalar. Çizelgeden otomatik hazırlanır; şube seçilebilir, yazdırılabilir. Giriş gerektirmez; eğitmen notu ve cevap içermez.</p>' +
+      '<p class="baglanti-url"><code>' + esc(hzU) + '</code></p>' +
+      '<div class="btn-satir"><button class="btn birincil kucuk" data-kopyala-metin="' + esc(hzU) + '">Bağlantıyı kopyala</button><a class="btn kucuk" href="' + esc(hzU) + '" target="_blank" rel="noopener">Sayfayı aç ↗</a></div>' +
+      (SUBELER.length ? '<p class="ipucu">Şubeye özel bağlantı: ' + SUBELER.map(function (x) { var u = new URL('katilimci.html#/hazirlik/' + x, location.href).href; return '<button class="btn kucuk" data-kopyala-metin="' + esc(u) + '">' + x + ' Şubesi</button>'; }).join(' ') + '</p>' : '') +
+      '</div><div class="qr-kutu" aria-label="Kursa Hazırlık sayfası QR kodu">' + qrSvg(hzU) + '</div></div></div>';
     K.hazirlik.forEach(function (b, i) {
       h += '<div class="kart"><h2>' + esc(b.baslik) + '</h2>' + (b.aciklama ? '<p>' + b.aciklama + '</p>' : '') + '<ul class="kontrol">' +
         b.maddeler.map(function (m, j) {
@@ -1021,6 +1029,117 @@
           return '<li><label><input type="checkbox" data-hz="' + key + '"' + (depo.al(key, false) ? ' checked' : '') + '><span>' + m + '</span></label></li>';
         }).join('') + '</ul>' + (b.istem ? istemKutusu(b.istem) : '') + '</div>';
     });
+    return h;
+  }
+
+
+  /* ---------- Kursa hazırlık (katılımcı): hesaplar, kurulumlar, siteler, dosyalar ----------
+     Çizelgedeki bloklardan hesaplanır; şube seçiliyse yalnız o şubenin dersleri esas alınır. */
+  function hazirlikPlani(sube) {
+    var ilk = {}, subeler = {};
+    BLOKLAR.forEach(function (b) {
+      b.dersler.forEach(function (id) {
+        var l = subeler[id] = subeler[id] || []; if (l.indexOf(b.sube) < 0) l.push(b.sube);
+        if ((!sube || b.sube === sube) && !ilk[id]) ilk[id] = b;
+      });
+    });
+    var sira = function (b) { return BLOKLAR.indexOf(b); };
+    var arac = {}, dersBlok = {};
+    Object.keys(ilk).forEach(function (id) {
+      var s = dersAl(id); if (!s) return;
+      [id].concat(s.kaynak || []).forEach(function (x) { if (!dersBlok[x] || sira(ilk[id]) < sira(dersBlok[x])) dersBlok[x] = ilk[id]; });
+      (s.araclar || []).forEach(function (k) {
+        var a = arac[k] = arac[k] || { k: k, b: ilk[id], sb: [] };
+        if (sira(ilk[id]) < sira(a.b)) a.b = ilk[id];
+        subeler[id].forEach(function (x) { if (a.sb.indexOf(x) < 0) a.sb.push(x); });
+      });
+    });
+    return { arac: arac, dersBlok: dersBlok, sira: sira };
+  }
+  function hzGun(b) {
+    var i = 0; GUNLER_CZ.forEach(function (g, j) { if (g.tarih === b.tarih) i = j; });
+    return (i + 1) + '. gün · ' + tarihYaz(b.tarih) + ' ' + b.gun;
+  }
+  function hzSube(sb, sube) { return !sube && sb && sb.length && sb.length < SUBELER.length ? ' <span class="hz-sube">Yalnız ' + sb.slice().sort().join(', ') + ' şubesi</span>' : ''; }
+  function hzHesap(a) {
+    var h = a.hesap || '—'; if (h === '-') h = '—';
+    return '<span class="hz-hesap' + (/^Gerekmez/.test(h) ? ' yok' : '') + '">' + esc(h) + '</span>';
+  }
+  function katHazirlikSayfasi(sube) {
+    if (SUBELER.indexOf(sube) < 0) sube = secSube || '';
+    var P = hazirlikPlani(sube), KH = KK.hesaplar || [], KUR = KK.kurulum || [];
+    var kullanilan = Object.keys(P.arac).sort(function (x, y) { return P.sira(P.arac[x].b) - P.sira(P.arac[y].b); });
+    var ayrilan = {};
+    var h = '<div class="ust-baslik"><span class="ust-etiket">Kurs öncesi bilgilendirme</span><h1>Kursa Hazırlık</h1>' +
+      '<p>Kurstan önce açmanız gereken hesaplar, kendi bilgisayarınıza kurabileceğiniz programlar, derslerde kullanılacak siteler ve indireceğiniz dosyalar tek sayfada.' +
+      (CZ.kurs.tarih ? ' Kurs: ' + esc(CZ.kurs.yer || '') + ', ' + esc(CZ.kurs.tarih) + '.' : '') + '</p>' +
+      '<div class="btn-satir hz-yazdirma-yok">' + (SUBELER.length ? '<a class="btn kucuk' + (!sube ? ' birincil' : '') + '" href="#/hazirlik">Tüm şubeler</a>' + SUBELER.map(function (x) { return '<a class="btn kucuk' + (x === sube ? ' birincil' : '') + '" href="#/hazirlik/' + x + '">' + x + ' Şubesi</a>'; }).join('') : '') +
+      '<button class="btn kucuk" data-hz-yazdir>🖨️ Yazdır / PDF</button></div></div>';
+
+    // 1 · Hesaplar
+    h += '<div class="kart"><h2>1 · Önce bu hesapları açın</h2><p class="ipucu">Kurstan önce her birinde bir kez oturum açıp şifrenizi bildiğinizden emin olun. Çoğu ücretsiz planla yeterlidir.</p><div class="hz-izgara">';
+    KH.forEach(function (x) {
+      var l = kullanilan.filter(function (k) {
+        var a = K.araclar[k]; if (!a) return false;
+        if (x.araclar && x.araclar.indexOf(k) > -1) return true;
+        return x.hesap ? new RegExp(x.hesap).test(a.hesap || '') : false;
+      });
+      if (!l.length) return;
+      l.forEach(function (k) { ayrilan[k] = 1; });
+      var b = P.arac[l[0]].b;
+      h += '<div class="hz-hesap-kart"><h3>' + esc(x.ad) + '</h3><p class="hz-ilk">İlk kullanım: ' + esc(hzGun(b)) + '</p>' + (x.not ? '<p>' + x.not + '</p>' : '') +
+        '<p class="hz-kullanim"><strong>Kullanılacağı yerler:</strong> ' + l.map(function (k) { return esc(K.araclar[k].ad); }).join(', ') + '</p>' +
+        (x.url ? '<a class="btn kucuk" href="' + esc(x.url) + '" target="_blank" rel="noopener">Hesap aç ↗</a>' : '') + '</div>';
+    });
+    h += '</div></div>';
+
+    // 2 · Kurulumlar
+    var kur = KUR.filter(function (x) { return P.arac[x.arac]; });
+    if (kur.length) {
+      h += '<div class="kart"><h2>2 · Kendi bilgisayarınızla gelecekseniz kurun</h2><p class="ipucu">Derslik bilgisayarlarında kurulu olacaktır. Kendi dizüstü bilgisayarınızı kullanacaksanız kurstan önce kurup bir kez açın.</p><div class="hz-izgara">';
+      kur.forEach(function (x) {
+        var a = K.araclar[x.arac], pa = P.arac[x.arac]; ayrilan[x.arac] = 1;
+        h += '<div class="hz-hesap-kart"><h3>' + esc(a.ad) + hzSube(pa.sb, sube) + '</h3><p class="hz-ilk">İlk kullanım: ' + esc(hzGun(pa.b)) + '</p><p>' + x.not + '</p>' +
+          '<div class="btn-satir"><a class="btn kucuk birincil" href="' + esc(x.indir || a.url) + '" target="_blank" rel="noopener">İndirme sayfası ↗</a>' +
+          (x.rehber ? '<a class="btn kucuk" href="' + esc(x.rehber) + '" target="_blank" rel="noopener">Adım adım kurulum ↗</a>' : '') + '</div></div>';
+      });
+      h += '</div></div>';
+    }
+
+    // 3 · Diğer siteler
+    var kurumsal = kullanilan.filter(function (k) { var a = K.araclar[k]; return !ayrilan[k] && a && a.kat === 'Kurumsal & Fon'; });
+    var diger = kullanilan.filter(function (k) { return !ayrilan[k] && K.araclar[k] && kurumsal.indexOf(k) < 0; });
+    if (diger.length) {
+      h += '<div class="kart"><h2>3 · Derslerde kullanılacak diğer siteler</h2><p class="ipucu">Hesap isteyenlerin çoğu “Google ile giriş” destekler; derste ihtiyaç olduğunda açabilirsiniz. “Gerekmez” yazanlar hesapsız kullanılır.</p>' +
+        '<div class="tablo-kap"><table class="hz-tablo"><thead><tr><th>İlk kullanım</th><th>Site</th><th>Hesap</th><th>Ücret</th></tr></thead><tbody>';
+      diger.forEach(function (k) {
+        var a = K.araclar[k], pa = P.arac[k];
+        h += '<tr><td>' + esc(hzGun(pa.b)) + '</td><td><a href="' + esc(a.url) + '" target="_blank" rel="noopener"><strong>' + esc(a.ad) + '</strong> ↗</a>' + hzSube(pa.sb, sube) + '</td><td>' + hzHesap(a) + '</td><td>' + esc(a.ucret || '') + '</td></tr>';
+      });
+      h += '</tbody></table></div>' + (kurumsal.length ? '<p class="ipucu" style="margin-top:12px"><strong>Derste incelenecek kurumsal siteler</strong> (önceden hesap açmanız gerekmez): ' +
+        kurumsal.map(function (k) { var a = K.araclar[k]; return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.ad) + '</a>'; }).join(' · ') + '</p>' : '') + '</div>';
+    }
+
+    // 4 · Dosyalar
+    var dosya = K.dosyalar.filter(function (d) { return !d.egitmen; }).map(function (d) {
+      var b = null; (d.ilgili || []).forEach(function (id) { var x = P.dersBlok[id]; if (x && (!b || P.sira(x) < P.sira(b))) b = x; });
+      return { d: d, b: b, genel: !d.ilgili || !d.ilgili.length };
+    }).filter(function (x) { return x.b || x.genel; }).sort(function (x, y) { return (x.b ? P.sira(x.b) : -1) - (y.b ? P.sira(y.b) : -1); });
+    if (dosya.length) {
+      h += '<div class="kart"><h2>4 · Derslerde indireceğiniz dosyalar</h2><p class="ipucu">Hepsi derste de sunumun içinden açılır. Önceden indirip bilgisayarınızda bir klasörde toplayabilirsiniz.</p><div class="hz-dosyalar">';
+      var son = null;
+      dosya.forEach(function (x) {
+        var g = x.b ? hzGun(x.b) : 'Genel';
+        if (g !== son) { h += '<h3 class="hz-gun">' + esc(g) + '</h3>'; son = g; }
+        var d = x.d;
+        h += '<div class="hz-dosya"><div><strong>' + esc(d.ad) + '</strong> <span class="etiket">' + esc(d.tur) + '</span><p>' + d.aciklama + '</p></div>' +
+          '<a class="btn kucuk birincil" href="' + esc(d.yol) + '"' + (d.ac ? ' target="_blank" rel="noopener">Aç ↗' : ' download>İndir ⬇') + '</a></div>';
+      });
+      h += '</div></div>';
+    }
+
+    // 5 · Getirin
+    if ((KK.getir || []).length) h += '<div class="kart"><h2>5 · Yanınızda getirin, unutmayın</h2>' + liste(KK.getir) + '</div>';
     return h;
   }
 
@@ -1231,6 +1350,7 @@
     else if (p[0] === 'program') html = programSayfasi();
     else if (p[0] === 'istemler') html = istemSayfasi();
     else if (p[0] === 'araclar') html = aracSayfasi();
+    else if (p[0] === 'hazirlik' && KAT) html = katHazirlikSayfasi((p[1] || '').toUpperCase());
     else if (p[0] === 'hazirlik' || p[0] === 'sinav') html = KAT ? '<div class="kart"><h2>Bu bölüm katılımcı sayfasında yer almaz.</h2><p><a href="#/">Başlangıca dön</a></p></div>' : (p[0] === 'sinav' ? sinavSayfasi() : hazirlikSayfasi());
     else if (p[0] === 'dosyalar') html = dosyaSayfasi();
     else html = '<div class="kart"><h2>Sayfa bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';
@@ -1297,6 +1417,7 @@
     var sa = t.closest('[data-soru-ac]'); if (sa) { var sq = sa.closest('.soru'); sq.classList.toggle('acik'); sa.textContent = sq.classList.contains('acik') ? 'Cevabı gizle' : 'Cevabı göster'; return; }
     if (t.closest('#cevapGoster')) { var l = $('#sinavListe'); l.classList.toggle('goster-cevap'); t.closest('#cevapGoster').textContent = l.classList.contains('goster-cevap') ? 'Cevapları gizle' : 'Tüm cevapları göster'; return; }
     if (t.closest('#sinavYansit')) { yansitAc(sinavSlaytlari(), 0, { sinav: true }); return; }
+    if (t.closest('[data-hz-yazdir]')) { window.print(); return; }
     if (t.closest('#kitapcikYazdir')) { var sl = $('#sinavListe'); sl.classList.remove('goster-cevap'); $$('.soru.acik').forEach(function (x) { x.classList.remove('acik'); }); window.print(); return; }
     var ks = t.closest('[data-kos-sec]'); if (ks) { kosAyarla(ks.getAttribute('data-kos-sec')); return; }
     var km = t.closest('[data-kopyala-metin]'); if (km) { kopyala(km.getAttribute('data-kopyala-metin')); return; }

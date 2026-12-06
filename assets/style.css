@@ -812,3 +812,27 @@ html[data-kos="mac"] .os-sec [data-kos-sec="mac"], html[data-kos="win"] .os-sec 
 .adim-ic code { overflow-wrap: anywhere; }
 .adim-ic kbd, .mk-adim-yap kbd { font: inherit; font-size: .85em; font-weight: 600; border: 1px solid #C9D3E3; border-bottom-width: 2px; border-radius: 5px; padding: 0 .3em; background: #fff; }
 .istem .adim-komut pre.cok { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+
+/* Kursa Hazırlık (katılımcı) */
+.hz-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.hz-hesap-kart { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--panel-2); display: flex; flex-direction: column; gap: 6px; }
+.hz-hesap-kart h3 { margin: 0; font-size: 1.02rem; }
+.hz-hesap-kart p { margin: 0; font-size: .9rem; }
+.hz-hesap-kart .btn { align-self: flex-start; margin-top: 4px; }
+.hz-ilk { color: var(--brand-2); font-weight: 700; font-size: .82rem !important; }
+.hz-kullanim { color: var(--muted); }
+.hz-sube { display: inline-block; font-size: .72rem; font-weight: 700; color: #9A5B00; background: #FFF4E5; border: 1px solid #F3C98B; border-radius: 99px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.hz-tablo { font-size: .88rem; }
+.hz-tablo th, .hz-tablo td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.hz-tablo th { font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.hz-tablo td:first-child { white-space: nowrap; color: var(--muted); }
+.hz-hesap { font-weight: 600; }
+.hz-hesap.yok { color: #1E7A45; }
+.hz-gun { margin: 16px 0 6px; font-size: .9rem; color: var(--brand-2); }
+.hz-gun:first-child { margin-top: 0; }
+.hz-dosya { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+.hz-dosya p { margin: 4px 0 0; font-size: .86rem; color: var(--muted); }
+.hz-dosya .btn { flex: none; }
+.tablo-kap { overflow-x: auto; }
+@media (max-width: 640px) { .hz-tablo td:first-child { white-space: normal; min-width: 92px; } .hz-dosya { flex-direction: column; } }
+@media print { .hz-yazdirma-yok, .canli-serit { display: none !important; } .hz-dosya, .hz-hesap-kart { break-inside: avoid; } }
