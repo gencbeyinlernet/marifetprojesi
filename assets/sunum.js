@@ -12,7 +12,7 @@
   var A = null, W = 1600, H = 900;
   var RENK = ['#7FD3E0', '#F2C14E', '#9BE39B', '#F59B8C', '#C7A8F5'];
   var S = { mod: '', deste: null, i: 0, anahtar: '', oda: '', taban: '', donus: '#/', ad: '', altAd: '', tarih: '', bag: null, ag: { ag: false },
-    etk: {}, kid: '', sonZ: {}, tahtaGor: 0, yonetGor: 0, takip: true, canliI: 0, canliGor: 0, sayac: { bas: 0, birikmis: 0, calisiyor: false }, zt: null, kilit: null, slaytGor: false };
+    etk: {}, kid: '', sonZ: {}, tahtaGor: 0, yonetGor: 0, takip: true, canliI: 0, canliGor: 0, zt: null, kilit: null, slaytGor: false };
   var KOK = null;
 
   function esc(s) { return A.esc(s); }
@@ -236,6 +236,8 @@
     if ((s.sorular || []).length) sl.push(Object.assign({ tur: 'sorular', etiket: 'KENDİNİZİ YOKLAYIN', baslik: 'Ders sonu soruları', sorular: s.sorular.map(function (q) { return duz(q[0]); }),
       plan: plan(asamalar.length ? asamalar[asamalar.length - 1].a : 0, sure), amac: 'Dersin kazanımlarını kısa sorularla yoklamak; eksik kalan noktayı hemen tamamlamak.',
       not: ['▸ Soruları tek tek sorun; önce kursiyerlerden cevap alın, sonra doğrusunu söyleyin.'].concat(s.sorular.map(function (q) { return '❓' + duz(q[0]) + '⟶' + duz(q[1] || ''); })) }, ortak));
+    // Kılavuzdaki saat çubuğu için: bu slayt hangi dersin, ders hangi saatler arasında?
+    if (c.basDk != null) sl.forEach(function (y) { if (!y.dersPlan) y.dersPlan = { bas: c.basDk, bit: c.basDk + sure }; });
     tekrarAyikla(sl);
     return sl;
   }
@@ -893,7 +895,7 @@
       KOK.setAttribute('aria-label', 'Ders yönetimi');
       KOK.innerHTML = '<header class="sn-ust"><div class="sn-ust-sol"><img src="assets/logo/marifet-koyu.png" alt="MARİFET"><div><strong>' + esc(S.ad) + '</strong><small>' + esc(S.altAd) + '</small></div></div>' +
         '<div class="sn-ust-sag"><span class="sn-durum" id="snDurum"></span><button class="sn-btn sn-takip" data-sn="takip" id="snTakip" title="Katılımcıların slayt takibi"></button><button class="sn-btn" data-sn="menu" aria-label="Seçenekler">⋯</button><button class="sn-btn" data-sn="kapat" aria-label="Kapat">✕</button></div>' +
-        '<div class="sn-menu" id="snMenu" hidden><button class="sn-btn" data-sn="tahta">📽️ Tahtayı bu bilgisayarda aç</button><button class="sn-btn" data-sn="sayac">▶ Süreyi başlat</button><button class="sn-btn" data-sn="sifirla">↺ Süreyi sıfırla</button>' +
+        '<div class="sn-menu" id="snMenu" hidden><button class="sn-btn" data-sn="tahta">📽️ Tahtayı bu bilgisayarda aç</button>' +
         '<button class="sn-btn" data-sn="nasil">❓ Tahta nasıl bağlanır?</button></div></header><div class="sn-acik-serit" id="snAcik"></div>' +
         '<div class="sn-nasil" id="snNasil" hidden><p><strong>Tahtayı telefondan yönetmek için:</strong> tahtadaki bilgisayarda siteye eğitmen girişi yapın ve bu bloğun <strong>📽️ Tahtada sun</strong> düğmesine basın. İki cihaz aynı bloğu açınca kendiliğinden eşleşir; üstte <em>Tahta bağlı</em> yazar. Telefonda <strong>İleri/Geri</strong>’ye bastıkça tahta ve katılımcı ekranları birlikte ilerler.</p><p>İnternet sorunu olursa tahta kendi başına da çalışır (sunum kumandası, ok tuşları, dokunma).</p><button class="sn-btn" data-sn="nasil">Tamam</button></div>' +
         '<div class="sn-govde"><section class="sn-sol"><div class="sn-plan" id="snPlan"></div><div class="sn-cerceve" data-sahne="ana"></div></section>' +
@@ -1055,26 +1057,25 @@
       S.sonYerel = Date.now();
       if (S.mod === 'canli') durumCiz();
       else konumGonder();
-      if (S.mod === 'yonet' && !S.sayac.calisiyor && !S.sayac.birikmis) { S.sayac.bas = Date.now(); S.sayac.calisiyor = true; }
       otoAc();
     }
   }
   function simdi() { var d = new Date(); return { t: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), dk: d.getHours() * 60 + d.getMinutes() }; }
+  /* Kılavuzdaki saat çubuğu: şu anki saat + bu dersin saat aralığı + bu bölümün aralığı.
+     Eğitmen saate ve aralığa bakıp hızlanır ya da yavaşlar (ders günü değilse yalnız saat ve aralıklar görünür). */
+  function zamanDurumu(p, dk) {
+    if (dk > p.bit) return ' <span class="sn-geride">⚠ ' + (dk - p.bit) + ' dk geride</span>';
+    if (dk >= p.bas) return ' <span class="sn-iyi">✓ ' + (p.bit - dk) + ' dk kaldı</span>';
+    return ' <span class="sn-sonra">' + (p.bas - dk) + ' dk sonra</span>';
+  }
   function planCiz() {
     var el = $('#snPlan'); if (!el || !S.deste) return;
-    var s = S.deste[S.i], n = simdi(), h = '<span class="sn-saat">🕘 ' + A.dkYaz(n.dk) + '</span>';
-    if (s.plan) {
-      h += '<span>Plan <strong>' + A.dkYaz(s.plan.bas) + '–' + A.dkYaz(s.plan.bit) + '</strong></span>';
-      if (S.tarih === n.t) {
-        if (n.dk > s.plan.bit) h += '<span class="sn-gec">⚠ ' + (n.dk - s.plan.bit) + ' dk geride</span>';
-        else if (n.dk >= s.plan.bas) h += '<span class="sn-iyi">✓ ' + (s.plan.bit - n.dk) + ' dk kaldı</span>';
-        else h += '<span>' + (s.plan.bas - n.dk) + ' dk sonra</span>';
-      }
-    }
-    var z = S.sayac, gecen = Math.floor((z.birikmis + (z.calisiyor ? Date.now() - z.bas : 0)) / 1000);
-    h += '<span class="sn-gecen" title="Geçen süre">⏱ ' + ('0' + Math.floor(gecen / 60)).slice(-2) + ':' + ('0' + gecen % 60).slice(-2) + '</span>';
-    el.innerHTML = h;
-    var zb = $('[data-sn="sayac"]', KOK); if (zb) zb.textContent = z.calisiyor ? '⏸ Süreyi durdur' : '▶ Süreyi başlat';
+    var s = S.deste[S.i], n = simdi(), bugun = S.tarih === n.t, b = S.blokId && A.BLOK[S.blokId];
+    var h = '<span class="sn-saat" title="Şu anki saat">🕘 ' + A.dkYaz(n.dk) + '</span>';
+    var dp = s.dersPlan ? { et: 'Ders', bas: s.dersPlan.bas, bit: s.dersPlan.bit } : (b ? { et: 'Blok', bas: A.sDk(b.bas), bit: A.sDk(b.bit) } : null);
+    if (dp) h += '<span class="sn-aralik">' + dp.et + ' <strong>' + A.dkYaz(dp.bas) + '–' + A.dkYaz(dp.bit) + '</strong>' + (bugun ? zamanDurumu(dp, n.dk) : '') + '</span>';
+    if (s.plan && !(dp && s.plan.bas === dp.bas && s.plan.bit === dp.bit)) h += '<span class="sn-aralik">Bu bölüm <strong>' + A.dkYaz(s.plan.bas) + '–' + A.dkYaz(s.plan.bit) + '</strong>' + (bugun ? zamanDurumu(s.plan, n.dk) : '') + '</span>';
+    if (el.innerHTML !== h) el.innerHTML = h;
   }
   var gizleZ = null;
   function kontrolGoster() {
@@ -1165,8 +1166,6 @@
       if (A.durumYaz(S.blokId, yeni)) A.bildir(yeni > bit ? '✓ Tamamlandı olarak işaretlendi; tüm eğitmenler görecek' : 'İşaret geri alındı');
       ciz();
     }
-    else if (k === 'sayac') { var z = S.sayac; if (z.calisiyor) { z.birikmis += Date.now() - z.bas; z.calisiyor = false; } else { z.bas = Date.now(); z.calisiyor = true; } planCiz(); $('#snMenu', KOK).hidden = true; }
-    else if (k === 'sifirla') { S.sayac = { bas: Date.now(), birikmis: 0, calisiyor: false }; planCiz(); $('#snMenu', KOK).hidden = true; }
   }
   function tamEkran() {
     var d = document;
@@ -1314,7 +1313,6 @@
       S.mod = mod; S.anahtar = anahtar; S.ad = ad; S.altAd = altAd; S.tarih = tarih; S.qrUrl = qr; S.blokId = p[1] === 'd' ? null : S.blokIdYeni;
       S.deste = deste; S.i = Math.max(0, Math.min(deste.length - 1, basla));
       S.sonZ = {}; S.sonYerel = 0; S.sonCevap = 0; S.tahtaGor = 0; S.yonetGor = 0; S.canliGor = 0; S.canliI = S.i; S.takip = false; S.ilkKonum = 0; S.acilis = Date.now(); S.ag = { ag: false };
-      S.sayac = { bas: 0, birikmis: 0, calisiyor: false };
       S.kilitli = mod === 'canli' && !!S.blokId && !blokAcik();
       // Kılavuz (yönet) açıldığı slayttan başlar ve tahtayı kendine uydurur; tahtanın eski konumuna atlamaz
       if (mod === 'yonet') S.sonYerel = Date.now();
