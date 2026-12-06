@@ -77,9 +77,14 @@ window.KURS.etkinlik = {
     { a: 4, tur: 'oylama', soru: 'Aynı yöntemle öğrencileri “başarılı / destek gerekli” diye etiketleyen bir model kurulsa kullanılmalı mı?', sec: ['Evet', 'Hayır', 'Yalnız öğretmen kararına destek olarak'] }
   ],
   g2s8: [
-    { a: 0, tur: 'oylama', soru: 'Bilgisayara el yazısı rakamları tanımayı nasıl öğretirdiniz?', sec: ['Her rakam için kurallar yazarak', 'Binlerce örnek göstererek', 'Her rakamın tek bir resmini kaydederek', 'Emin değilim'] },
-    { a: 1, yer: 'son', tur: 'test', soru: 'Bir model eğitimde %99, testte %80 başarı gösteriyor. En olası açıklama hangisi?', sec: ['Model örnekleri ezberlemiş; yeni örneklerde zayıf', 'Test örnekleri eğitimdekilerden kolay', 'Model her durumda güvenilir', 'Doğrulama verisine gerek yokmuş'], dogru: 0 },
-    { a: 2, yer: 'son', tur: 'test', soru: 'Daire biçimindeki veriyi gizli katmanı olmayan bir ağ ayırabilir mi?', sec: ['Evet, düz bir çizgi yeter', 'Hayır, eğri bir sınır için gizli katman gerekir', 'Yalnız çok veri olursa', 'Yalnız renkler değişirse'], dogru: 1 }
+    { a: 0, tur: 'test', soru: 'Sizce telefonun fotoğraflardaki yüzleri tanıması hangisine örnektir?', sec: ['Yalnız yapay zekâ', 'Yalnız makine öğrenmesi', 'Yalnız derin öğrenme', 'Üçüne birden'], dogru: 3 },
+    { a: 1, tur: 'test', soru: 'Sizce bilgisayar bir fotoğraftaki hayvanın kedi mi köpek mi olduğunu nasıl ayırt eder?', sec: ['Programcının yazdığı kurallarla', 'Etiketli çok sayıda örnekten öğrenerek', 'İnternette aynı fotoğrafı arayarak', 'Fotoğrafın dosya adına bakarak'], dogru: 1 },
+    { a: 2, yer: 'son', tur: 'test', soru: 'Veri setindeki bütün köpek fotoğrafları parkta, bütün kedi fotoğrafları evde çekilmiş. Model neyi öğrenebilir?', sec: ['Hayvanı değil, arka planı (çim mi, ev mi)', 'Kedi ile köpeği kusursuz ayırmayı', 'Hiçbir şey öğrenemez', 'Yalnız fotoğrafların boyutunu'], dogru: 0 },
+    { a: 3, tur: 'test', soru: 'Sizce model bir kedi fotoğrafına “köpek %75” dediğinde eğitimde ne olur?', sec: ['Hata hesaplanır, ağırlıklar biraz düzeltilir', 'Model o fotoğrafı siler', 'Model baştan kurulur', 'Hiçbir şey değişmez'], dogru: 0 },
+    { a: 3, yer: 'son', tur: 'pano', soru: 'Simülasyonda ne gözlemlediniz? (tek cümle)', ipucu: 'Tahmin hangi turda doğruya döndü, hata değeri nasıl azaldı? Birkaç gözlemi birlikte okuyun.' },
+    { a: 4, yer: 'son', tur: 'test', soru: 'Modelin test doğruluğu (accuracy) %90. 200 test fotoğrafından kaçını doğru tahmin etmiştir?', sec: ['180', '90', '20', '200'], dogru: 0 },
+    { a: 5, tur: 'test', soru: 'Sizce bir modelin başarısını hangi fotoğraflarla ölçmeliyiz?', sec: ['Modelin hiç görmediği fotoğraflarla', 'Eğitimde kullandığı fotoğraflarla', 'En net fotoğraflarla', 'Fark etmez'], dogru: 0 },
+    { a: 5, yer: 'son', tur: 'test', soru: 'Bir model eğitimde %99, testte %80 başarı gösteriyor. En olası açıklama hangisi?', sec: ['Model eğitim fotoğraflarını ezberlemiş; yeni fotoğraflarda zayıf', 'Test fotoğrafları eğitimdekilerden kolay', 'Model her durumda güvenilir', 'Doğrulama verisine gerek yokmuş'], dogru: 0 }
   ],
   g3s1: [
     { a: 1, yer: 'son', tur: 'oylama', soru: 'Modelinizin test doğruluğu kaç çıktı?', sec: ['%90’ın altında', '%90–95', '%95–97', '%97’nin üstünde', 'Çalıştıramadım'] },

@@ -392,11 +392,18 @@
   }
   function kahramanH(metinler, sec, sinif) { return '<div class="' + (sinif || 'sl-kahraman') + '">' + MI.kahraman(metinler, sec) + '</div>'; }
   function slMetin(sl) { return [sl.baslik, sl.etiket, (sl.m || []).join(' '), sl.k ? sl.k.join(' ') : '', sl.t ? sl.t.map(function (r) { return r.join(' '); }).join(' ') : '']; }
+  function canliMi(g) { return /\.html([?#]|$)/.test(g[0]); }
   function gorselH(g, sinif) {
+    if (canliMi(g)) {
+      // Etkileşimli sayfa: slaytta çerçeve içinde, telefonda bağlantı olarak
+      if (sinif === 'mk-gorsel') return '<a class="mk-baglanti" href="' + esc(g[0]) + '" target="_blank" rel="noopener"><strong>' + esc(g[1] || 'Etkileşimli sayfa') + ' ↗</strong><small>Yeni sekmede açılır</small></a>';
+      return '<figure class="' + sinif + ' sl-canli"><iframe src="' + esc(g[0]) + '" title="' + esc(g[1] || 'Etkileşimli sayfa') + '" loading="lazy"></iframe></figure>';
+    }
     return '<figure class="' + sinif + '"><img src="' + esc(g[0]) + '" alt="' + esc(g[1] || '') + '" loading="lazy">' + (g[1] ? '<figcaption>' + esc(g[1]) + '</figcaption>' : '') + '</figure>';
   }
   function icerikT(sl) {
     var not = sl.n ? '<p class="sl-icerik-not">' + sl.n + '</p>' : '';
+    if (sl.g && canliMi(sl.g) && !sl.m && !sl.t) return '<div class="sl-icerik-dikey">' + gorselH(sl.g, 'sl-gorsel') + not + '</div>';
     if (sl.g) {
       var sol = sl.t ? '<div class="sl-tablo-kap" data-sigdir="12">' + tabloHtml(sl.t, 'sl-tablo') + '</div>'
         : '<ul class="sl-madde sl-icerik-madde" data-sigdir="14">' + ikonluLi(sl.m || []) + '</ul>';

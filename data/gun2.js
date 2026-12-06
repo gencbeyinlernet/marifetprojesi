@@ -434,45 +434,51 @@ window.KURS.gunler.push({
     {
       id: 'g2s8', modul: 'M5', parca: '1/2', kisa: 'Yapay sinir ağlarının temel yapısı',
       baslik: 'Yapay Sinir Ağlarının Temel Yapısı',
-      ozet: 'Bilgisayarın el yazısı bir rakamı nasıl tanıyabileceği üç yolla karşılaştırılır: kural yazmak, makine öğrenmesi, derin öğrenme. Rakam tanıyan bir ağın katmanları, tur tur öğrenmesi ve eğitim–doğrulama–test ayrımı görselle anlatılır; TensorFlow Playground’da veri zorlaştıkça katman ve nöron ihtiyacının arttığı görülür.',
+      ozet: 'Yapay zekâ, makine öğrenmesi ve derin öğrenme arasındaki ilişkiyle başlanır. Bilgisayarın kediyi köpekten nasıl ayırdığı, bir çocuğun etiketli örneklerden öğrenmesine benzetilerek anlatılır. Model eğitiminin üç aşaması (veri toplama, yapay sinir ağı, katmanların öğrendikleri) hareketli görsellerle izlenir. Herkes temsilî bir simülasyonda modeli tur tur eğitir ve hata değerinin azalmasını gözlemler. Ders, 12 temel kavram ve eğitim–doğrulama–test ayrımıyla tamamlanır.',
       kazanimlar: [
-        'Kural yazmak, makine öğrenmesi ve derin öğrenme arasındaki farkı bir örnekle açıklar.',
-        'Bir sinir ağının tahmin et–hatayı ölç–düzelt döngüsüyle öğrendiğini açıklar.',
-        'Eğitim, doğrulama ve test verisinin görevini ayırt eder.',
-        'TensorFlow Playground’da katman ve nöron sayısının öğrenmeye etkisini deneyimler.'
+        'Yapay zekâ, makine öğrenmesi ve derin öğrenme arasındaki ilişkiyi bir örnekle açıklar.',
+        'Bir görüntü sınıflandırma modelinin eğitim aşamalarını (veri toplama, ağ kurma, katmanlarda özellik öğrenme) sıralar.',
+        'Modelin tahmin et, karşılaştır, hatayı hesapla, ağırlıkları güncelle döngüsüyle öğrendiğini simülasyonda gözlemler.',
+        'Temel kavramları (veri seti, etiket, epoch, kayıp, doğruluk, çıkarım vb.) eğitim döngüsündeki yerleriyle açıklar.',
+        'Eğitim, doğrulama ve test verisinin görevini ayırt eder.'
       ],
-      araclar: ['tfplayground', 'chatgpt'],
-      materyal: ['Playground görev kartı (aşağıdaki adımlar)'],
+      araclar: [],
+      materyal: ['Hata yaparak öğrenme simülasyonu (Dosyalar; tarayıcıda açılır, kurulum ve hesap gerekmez)'],
       akis: [
-        ['0–6', 'Kural mı, örnek mi?', 'Oylama: Bilgisayara el yazısı bir 7’yi nasıl tanıtırsınız? Kural yazmak, makine öğrenmesi ve derin öğrenme karşılaştırılır.'],
-        ['6–19', 'Ağ nasıl öğrenir?', 'Rakam tanıyan ağ: 784 piksel → 128 → 64 nöron → 10 rakam. Her turda (epoch) tahmin eder, hatasına bakar, ağırlıkları biraz düzeltir. Eğitim, doğrulama ve test verisi; ezberleme.'],
-        ['19–45', 'Playground görevleri', '3 görev: İki ayrı küme → Daire → Sarmal. Veri zorlaştıkça katman ve nöron artar.'],
-        ['45–50', 'Toparlama', '“Derin” öğrenme = çok sayıda gizli katman. Sonraki ders: Rakam tanıyan ağı Colab’da kendimiz eğitiyoruz.']
+        ['0–5', 'Üç kavram', 'Tahmin: Telefonun fotoğraflardaki yüzleri tanıması hangisine örnektir? Yapay zekâ ⊃ makine öğrenmesi ⊃ derin öğrenme.'],
+        ['5–10', 'Kedi mi, köpek mi?', 'Tahmin: Bilgisayar kediyi köpekten nasıl ayırır? Çocuk benzetmesi: etiketli örnekler → özellikler → yeni örnekte tahmin.'],
+        ['10–20', 'Model nasıl eğitilir?', 'Üç aşama: veri toplama (veri seti, etiket, sınıf) → yapay sinir ağı (girdi, gizli ve çıktı katmanları) → katmanlar ne öğreniyor (kenar → parça → karar).'],
+        ['20–33', 'Hata yaparak öğrenme', 'Tahmin et → karşılaştır → hatayı hesapla → ağırlıkları güncelle. Herkes simülasyonda modeli tur tur eğitir; hata değerinin (loss) düşüşünü izler.'],
+        ['33–40', 'Temel kavramlar', '12 kavram tek bir eğitim döngüsü üzerinde: veri seti, etiket, nöron, katman, ağırlık, eğitim, epoch, kayıp, doğruluk, öğrenme hızı, tahmin, çıkarım.'],
+        ['40–47', 'Eğitim ve test', '2.000 fotoğraf: %80 eğitim (1.600), %10 doğrulama (200), %10 test (200). Başarı, modelin hiç görmediği fotoğraflarla ölçülür.'],
+        ['47–50', 'Toparlama', 'Dört cümlelik özet. Sonraki ders: Bir sinir ağını Colab’da kendimiz eğitiyoruz.']
       ],
       adimlar: [
-        '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> → Problem type: Classification.',
-        '<strong>Görev 1 – İki ayrı küme:</strong> Veri = <strong>Gaussian</strong> (iki ayrı küme); gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
-        '<strong>Görev 2 – Daire:</strong> Veri = <strong>Circle</strong>; önce gizli katmansız deneyin (ayıramaz) → 1 gizli katman, 4 nöron ekleyin → ▶. Mavi ve turuncu noktalar ayrıldı mı?',
-        '<strong>Görev 3 – Sarmal:</strong> Veri = <strong>Spiral</strong>; 2–3 gizli katman, 6–8 nöron ekleyin → ▶ ve bir süre bekleyin. Kaç katman ve nöron gerekti?',
-        'Zaman kalırsa: <strong>Noise</strong> (gürültü) değerini artırın. Test kaybı (Test loss) eğitim kaybından ayrılıyor mu?',
-        'Her görev için bulguyu tek cümleyle not edin.'
+        '<a href="dosyalar/sinir-agi-egitimi/index.html" target="_blank" rel="noopener">Hata yaparak öğrenme simülasyonu</a> sayfasını açın. Gerçek etiket: <strong>KEDİ</strong>.',
+        '<strong>Epoch 0</strong>’da modelin tahminine ve <strong>Loss</strong> değerine bakın: Tahmin doğru mu?',
+        '<strong>Modeli eğit (+1 Epoch)</strong> düğmesine 5 kez basın. Her turda dört adımın sırayla yandığını izleyin.',
+        'Tahmin hangi turda KEDİ’ye döndü? Loss her turda aynı miktarda mı azalıyor?',
+        'Gerçek etiketi <strong>KÖPEK</strong> yapın, modeli yeniden eğitin ve grafiği karşılaştırın.',
+        'Gözleminizi tek cümleyle Fikir Panosu’na yazın.'
       ],
       istemler: [
-        { baslik: 'Playground sorun giderme', arac: 'ChatGPT / Gemini', metin: 'TensorFlow Playground’da sarmal (spiral) veriyi ayıramadım. Ayarlarım: [1 gizli katman, 2 nöron]. Ne değiştirmeliyim? 3 öneriyi sade dille, her birini tek cümleyle açıkla.' }
+        { a: 4, baslik: 'Kavramları branşına uyarla', arac: 'ChatGPT / Gemini', metin: 'Yapay zekâ, makine öğrenmesi ve derin öğrenme arasındaki farkı [branşınız] dersinden birer örnekle, lise öğrencisinin anlayacağı üç kısa cümleyle açıkla. Derin öğrenme örneğinde veri setinin, etiketin ve modelin tahmininin ne olduğunu da yaz.' }
       ],
-      urun: '3 Playground görevinin tek cümlelik bulguları (Fikir Panosu).',
+      urun: 'Simülasyon gözlemi: Tahminin hangi turda doğruya döndüğü ve hata değerinin nasıl azaldığı (Fikir Panosu).',
       notlar: [
-        '<strong>Kaynak:</strong> Yapay sinir ağlarının temel yapısı ve kullanım alanları MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
-        '<strong>Temel seviye:</strong> Ağırlık, katman, epoch gibi terimleri ezberletmeyin; her birini bir cümleyle açıklayın: Ağırlık = bir girdinin önemi; nöron = sayıları önemine göre toplayan küçük hesap birimi; katman = nöron sırası; epoch = bütün örnekleri bir kez görmek. Geri yayılım, gradyan, aktivasyon fonksiyonu gibi ayrıntılara girmeyin; “hatasına bakıp ağırlıkları biraz düzeltir” yeterlidir.',
-        'Yapay sinir ağı beyinden <strong>esinlenmiştir</strong>, onun kopyası değildir; “YZ beyin gibi düşünür” yanılgısını düzeltin. Nöronun iç hesabı (girdi × ağırlık, eşik) bu programda işlenmez; nöron tek cümleyle tanıtılır.',
-        '“Rakam tanıyan ağ” görselindeki skorlar temsilîdir; sonraki derste aynı ağı Colab’da gerçekten eğiteceksiniz. Gerçek sonuç her çalıştırmada biraz değişir.',
-        'Playground görevlerinde amaç ayarları ezberlemek değil, şunu görmektir: Veri zorlaştıkça ağın katmanı ve nöronu artar. Playground her başlatmada rastgele başlar; belirli bir başarı değeri vaat etmeyin.',
-        'Playground tamamen tarayıcıda çalışır; kurulum ve hesap gerekmez. Bağlantı açılmazsa görevleri eğitmen ekranından gösterin.'
+        '<strong>Temel seviye:</strong> Terimleri ezberletmeyin; her birini eğitim döngüsündeki yeriyle tek cümlede açıklayın. Geri yayılım, gradyan, aktivasyon fonksiyonu gibi ayrıntılara girmeyin; “hatasına bakıp ağırlıkları biraz düzeltir” yeterlidir.',
+        '<strong>Çocuk benzetmesi</strong> yalnızca başlangıç içindir: Yapay sinir ağı beyinden esinlenmiştir, beynin kopyası değildir. Ağ “anlamaz”; fotoğraftaki örüntüleri sayılarla yakalar.',
+        '<strong>Simülasyon temsilîdir:</strong> Tek bir fotoğraf ve önceden belirlenmiş bir kural kullanır; gerçek model eğitimi değildir. Gerçek eğitimde binlerce fotoğraf birlikte kullanılır ve sonuç her çalıştırmada biraz değişir.',
+        'Simülasyonda hata değeri önce hızlı, sonra yavaş azalır: Düzeltme hatanın büyüklüğüyle orantılıdır; hata küçüldükçe adım da küçülür. Öğrenme hızı (learning rate) bu adımın büyüklüğünü belirler. Tahmin 1. turda KEDİ’ye döner (%51).',
+        '“Katmanlar ne öğreniyor?” görseli evrişimli sinir ağlarının (CNN) sadeleştirilmiş gösterimidir: İlk katmanlar kenar ve çizgileri, ileri katmanlar kulak, göz gibi karmaşık özellikleri yakalar. Gerçek katmanlar ileride CNN Explainer ile incelenecek.',
+        '<strong>Veri seti uyarısı:</strong> Fotoğraflar tek tip olursa (ör. bütün köpekler parkta, bütün kediler evde çekilmişse) model hayvanı değil arka planı öğrenebilir. Etiketi yanlış fotoğraf da modele yanlış bilgi öğretir.',
+        'Simülasyon tarayıcıda çalışır; hesap ve kurulum gerekmez, telefonda da açılır. Açılmazsa slayttaki simülasyonu eğitmen ekranından birlikte izleyin.'
       ],
       sorular: [
-        ['Daire verisi neden gizli katmansız ağla ayrılamaz?', 'Düz bir çizgi daireyi ayıramaz; eğri bir sınır için gizli katman gerekir.'],
-        ['Bir model eğitimde %99, testte %80 başarı gösteriyorsa ne olmuştur?', 'Model örnekleri ezberlemiş (aşırı öğrenme); hiç görmediği örneklerde zayıf kalıyor.'],
-        ['“Derin” öğrenmedeki “derin” ne anlama gelir?', 'Ağda çok sayıda gizli katman olması.']
+        ['Telefonun fotoğraflardaki yüzleri tanıması neden aynı anda yapay zekâ, makine öğrenmesi ve derin öğrenme örneğidir?', 'Derin öğrenme makine öğrenmesinin, makine öğrenmesi de yapay zekânın alt alanıdır; yüz tanıma çok katmanlı ağlarla verilerden öğrenir.'],
+        ['Model bir kedi fotoğrafına “köpek %75” diyor. Eğitimde bundan sonra ne olur?', 'Tahmin gerçek etiketle karşılaştırılır, hata (loss) hesaplanır, ağırlıklar biraz güncellenir; sonraki turda kedi olasılığı artar.'],
+        ['Bir model eğitimde %99, testte %80 başarı gösteriyorsa ne olmuştur?', 'Model eğitim fotoğraflarını ezberlemiş; hiç görmediği fotoğraflarda zayıf kalıyor.'],
+        ['Başarıyı neden eğitimde kullanılmayan test fotoğraflarıyla ölçeriz?', 'Görülen sorularla yapılan sınav gerçek öğrenmeyi göstermez; hiç görülmemiş fotoğraflar bağımsız bir ölçüm sağlar.']
       ]
     }
   ]

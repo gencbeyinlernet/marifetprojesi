@@ -16,12 +16,12 @@ window.KURS.katilimci = {
   dersler: {
     g2s8: {
       adimlar: [
-        '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> → Problem type: Classification.',
-        '<strong>Görev 1 – İki ayrı küme:</strong> Veri = Gaussian; gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
-        '<strong>Görev 2 – Daire:</strong> Veri = Circle; önce gizli katmansız, sonra 1 gizli katman ve 4 nöronla deneyin. Noktalar ayrıldı mı?',
-        '<strong>Görev 3 – Sarmal:</strong> Veri = Spiral; 2–3 gizli katman ve 6–8 nöron ekleyip bir süre bekleyin. Kaç katman ve nöron gerekti?',
-        'Zaman kalırsa: <strong>Noise</strong> (gürültü) değerini artırın. Test kaybı (Test loss) eğitim kaybından ayrılıyor mu?',
-        'Her görev için bulgunuzu tek cümleyle Fikir Panosu’na yazın.'
+        '<a href="dosyalar/sinir-agi-egitimi/index.html" target="_blank" rel="noopener">Hata yaparak öğrenme simülasyonu</a> sayfasını açın. Gerçek etiket: <strong>KEDİ</strong>.',
+        '<strong>Epoch 0</strong>’da modelin tahminine ve <strong>Loss</strong> değerine bakın: Tahmin doğru mu?',
+        '<strong>Modeli eğit (+1 Epoch)</strong> düğmesine 5 kez basın. Her turda dört adımın sırayla yandığını izleyin.',
+        'Tahmin hangi turda KEDİ’ye döndü? Loss her turda aynı miktarda mı azalıyor?',
+        'Gerçek etiketi <strong>KÖPEK</strong> yapın, modeli yeniden eğitin ve grafiği karşılaştırın.',
+        'Gözleminizi tek cümleyle Fikir Panosu’na yazın.'
       ]
     },
     g3s2: {

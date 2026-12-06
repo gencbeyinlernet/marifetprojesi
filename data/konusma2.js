@@ -239,29 +239,51 @@ Object.assign(window.KURS.konusma, {
 
   g2s8: [
     [
-      '▸ Oylamayı açın; sonuçları yorumlamadan “Bilgisayar bir 7’yi nasıl tanır?” görseline geçin.',
-      'Bilgisayara el yazısı bir 7’yi tanıtmanın üç yolu var. Birincisi kural yazmak: “Üstte yatay çizgi, sağdan inen çizgi varsa 7 de.” Ama herkes farklı yazar; ortası çizgili bir 7 bu kurala uymaz.',
-      'İkinci yol makine öğrenmesi: Neye bakılacağını biz seçeriz, örneğin çizgi sayısı ya da eğim; model bu ölçülerden öğrenir. Orange’da taç yaprak ölçülerini biz vermiştik.',
-      'Üçüncü yol derin öğrenme: Ağa yalnızca pikselleri veririz, neye bakacağını kendisi bulur. Bedeli çok veri ve işlem gücü. Derin öğrenme, makine öğrenmesinin bir alt alanıdır.'
+      '▸ Tahmin sorusunu açın; sonuçları yorumlamadan “Üç kavram” görseline geçin.',
+      'Üç kavram sık karıştırılıyor. Yapay zekâ en geniş halka: makinelerin zekâ gerektiren görevleri yapması. Kurallarla satranç oynayan bir program da yapay zekâdır.',
+      'Makine öğrenmesi bunun içinde: Bilgisayar kuralı bizden almaz, verilerden öğrenir. Derin öğrenme en içte: Çok katmanlı yapay sinir ağlarıyla öğrenme.',
+      'Yani yüz tanıma üçüne birden örnektir. Her derin öğrenme uygulaması makine öğrenmesidir; ama her makine öğrenmesi uygulaması derin öğrenme değildir.'
     ],
     [
-      'Yapay sinir ağı, nöron denen küçük hesap birimlerinden oluşur: Her nöron gelen sayıları önemine göre toplayıp bir sonrakine iletir; bu öneme ağırlık diyoruz. Nöronlar katman katman dizilir. Rakam tanıyan bu ağa bakalım: Girdi, 28’e 28 piksellik resim, yani 784 sayı. Arada 128 ve 64 nöronlu iki gizli katman var. Çıktıda 10 rakam.',
-      'Ağ nasıl öğrenir? İlk turda tahmini kötü: 7’ye 1 diyor. Hatasına bakar, ağırlıkları biraz düzeltir. Bütün örnekleri bir kez görmesine bir tur, yani epoch diyoruz. Üçüncü turda 7’yi doğru buluyor.',
-      'Yapay sinir ağı beyinden esinlenmiştir ama beynin kopyası değildir. “YZ beyin gibi düşünür” demiyoruz.',
-      '▸ “Eğitim, doğrulama, test” slaytına geçin.',
-      'Başarıyı nasıl ölçeriz? Verinin bir kısmını en sona saklarız; model bu test örneklerini eğitimde hiç görmez. Eğitimde yüzde 99, testte yüzde 80 başarı varsa model öğrenmemiş, ezberlemiştir.'
+      '▸ Tahmin sorusunu açın, sonra görsele geçin.',
+      'Hiç kedi görmemiş bir çocuk düşünün. Ona farklı kediler gösterip “Bunlar kedi.” diyoruz; sonra köpekleri gösterip “Bunlar köpek.” diyoruz.',
+      'Çocuk zamanla sivri kulağı, bıyığı, uzun burnu fark ediyor. Hiç görmediği bir hayvanla karşılaşınca bu özelliklerden tahmin ediyor.',
+      'Yapay sinir ağının öğrenmesi buna benzetilebilir: Kimse “kulağı sivriyse kedidir” diye kural yazmaz; ağ etiketli örneklerden öğrenir. Ama unutmayalım: Ağ beyinden esinlenmiştir, beynin kopyası değildir.'
     ],
     [
-      '▸ TensorFlow Playground’u yansıtın.',
-      'Üç görev var. Birinci görevde iki ayrı küme var. Gizli katmanların hepsini silin ve başlatın: Düz bir çizgi yetiyor mu?',
-      'İkinci görevde daire şeklinde veri var. Gizli katmansız denediğinizde ne oluyor? Bir gizli katman ve dört nöron ekleyin.',
-      'Üçüncü görev sarmal. İki üç gizli katman ve daha çok nöron ekleyin, biraz bekleyin.',
-      'Gördünüz mü? Veri zorlaştıkça ağın katmanı ve nöronu artıyor.',
-      '▸ Her görevin sonunda bir gönüllünün bulgusunu alın.'
+      'Bir kedi–köpek modelini üç aşamada eğitiriz. Birinci aşama veri toplama: Örneğin 1.000 kedi ve 1.000 köpek fotoğrafı topluyor, her fotoğrafın hangi sınıfa ait olduğunu yazıyoruz.',
+      'Fotoğrafların tamamına veri seti, her fotoğrafa yazılan doğru cevaba etiket, kedi ve köpek gruplarına sınıf diyoruz.',
+      '▸ “Yapay sinir ağı” görseline geçin.',
+      'İkinci aşama ağı kurmak. Girdi katmanı veriyi alır, gizli katmanlar veriyi işler ve özellik öğrenir, çıktı katmanı tahmini üretir. Şekildeki her yuvarlak bir yapay nöron, her çizgi ağırlığı olan bir bağlantı.',
+      '▸ “Katmanlar” görseline geçin.',
+      'Üçüncü aşamada katmanların ne öğrendiğine bakalım: İlk katmanlar kenar ve çizgileri, ileri katmanlar kulak, göz, bıyık gibi parçaları yakalar; en sonda karar: KEDİ. Bu, sadeleştirilmiş bir gösterim; ileride CNN Explainer ile gerçek katmanlara bakacağız.',
+      '▸ Son soruyu açın: Bütün köpekler parkta, bütün kediler evde çekilmişse model neyi öğrenir?'
     ],
     [
-      'Derin öğrenmedeki “derin” kelimesi, çok sayıda gizli katman demek. İlk katmanlar kenarları, sonrakiler şekilleri, en son nesneyi tanır.',
-      'Özetle: Ağ, hatasına bakarak ağırlıklarını tur tur düzeltir. Sonraki derste rakam tanıyan bu ağı Colab’da kendimiz eğiteceğiz.'
+      '▸ Tahmin sorusunu açın, sonra “Hata yaparak öğrenme” görseline geçin.',
+      'Model ilk turda kedi fotoğrafına “köpek yüzde 75” diyor. Tahmin gerçek etiketle karşılaştırılıyor: kedi. Hata hesaplanıyor: Loss 1,39. Sonra bağlantı ağırlıkları biraz güncelleniyor.',
+      'Bir sonraki turda kedi olasılığı yüzde 51’e çıkıyor, hata 0,68’e iniyor. Bu döngünün tur tur tekrarına eğitim diyoruz.',
+      '▸ Simülasyon slaytına geçin; katılımcılar sayfayı kendi cihazında açsın. 5 tur eğitip etiketi KÖPEK yaparak yeniden denesinler.',
+      'Grafiğe bakın: Hata önce hızlı, sonra yavaş azalıyor. Çünkü düzeltme, hatanın büyüklüğüyle orantılı; hata küçüldükçe adım da küçülüyor.',
+      'Bu bir temsilî simülasyon; gerçek eğitimde binlerce fotoğraf birlikte kullanılır.',
+      '▸ Panoyu açın; birkaç gözlemi birlikte okuyun.'
+    ],
+    [
+      'Şimdi kavramları tek bir resimde toplayalım. Eğitimden önce veri seti ve etiketler var. Ağ nöronlardan, nöronlar katmanlardan oluşuyor; bağlantıların etkisine ağırlık diyoruz.',
+      'Eğitim sırasında model tahmin yapıyor, kayıp hesaplanıyor ve ağırlıklar düzeltiliyor. Düzeltme adımının büyüklüğüne öğrenme hızı, eğitim verilerinden bir tam geçişe epoch diyoruz.',
+      'Eğitimden sonra doğruluk, yani doğru tahminlerin oranı ölçülüyor. Eğitilmiş modelin yeni bir fotoğrafı işlemesine de çıkarım diyoruz.',
+      '▸ İki tabloyu kısaca gösterin; ezberletmeyin. Ardından son soruyu açın.'
+    ],
+    [
+      '▸ Tahmin sorusunu açın, sonra görsele geçin.',
+      '2.000 fotoğrafı üçe ayırıyoruz. Model 1.600 fotoğrafla öğreniyor. 200 fotoğrafla eğitim ayarlarını değerlendiriyoruz. Son 200 fotoğrafı ise bağımsız başarı ölçümü için saklıyoruz.',
+      'Tıpkı öğrencinin ders çalışması ve daha önce görmediği sorularla sınava girmesi gibi. Model test fotoğraflarını eğitimde hiç görmüyor.',
+      'Eğitimde yüzde 99, testte yüzde 80 başarı varsa model öğrenmemiş, ezberlemiştir.'
+    ],
+    [
+      'Dört cümleyle özetleyelim: Derin öğrenme makine öğrenmesinin, makine öğrenmesi de yapay zekânın alt alanıdır. Model, etiketli örneklerden özellikleri kendisi öğrenir.',
+      'Her turda tahmin eder, hatasını ölçer, ağırlıklarını biraz düzeltir. Gerçek başarı, hiç görülmemiş test fotoğraflarıyla ölçülür.',
+      'Sonraki derste bir sinir ağını Colab’da kendimiz eğiteceğiz.'
     ]
   ]
 });
