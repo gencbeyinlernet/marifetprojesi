@@ -840,7 +840,7 @@
     S.oda = A.sha256('oda|' + S.anahtar).slice(0, 16);
     S.kid = etkKimlik(); S.etk = etkDepoAl();
     if (!window.MarifetCanli || onizleme()) { S.bag = null; return; } // önizleme: hiçbir odaya bağlanmaz
-    var b1 = window.MarifetCanli.baglan(S.oda, { rol: S.mod, ntfyYedek: S.mod === 'canli' }, mesaj, function (d) {
+    var b1 = window.MarifetCanli.baglan(S.oda, { rol: S.mod, ntfyYedek: S.mod === 'canli', tumAracilar: S.mod !== 'canli' }, mesaj, function (d) {
       var once = S.ag.ag; S.ag = d;
       if (d.ag && !once && S.bag) { S.bag.gonder({ tip: 'kim', rol: S.mod }, false); if (S.mod === 'yonet') konumGonder(); }
       durumCiz();

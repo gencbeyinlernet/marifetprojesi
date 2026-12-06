@@ -6,7 +6,9 @@
      3) ntfy.sh (443 portu; MQTT portlarını engelleyen ağlar için yedek)
    Kanallar: k = konum (saklanır), s = etkinlik sonuçları (saklanır), y = katılımcı yanıtları.
    Gönderilen veri: slayt numarası, zaman, imza, katılımcı yanıtları (oy, kelime, fikir metni; ad istenmez).
-   Aracı adresleri window.MARIFET_CANLI ile değiştirilebilir (ör. kurumun kendi aracısı). */
+   Aracı adresleri window.MARIFET_CANLI ile değiştirilebilir (ör. kurumun kendi aracısı).
+   Eğitmen cihazları (tumAracilar) her aracıya aynı anda bağlanır ve her birine yayın yapar: bir katılımcı bağlantı
+   hatası yüzünden yedek aracıya geçse bile eğitmeni görmeye devam eder. Katılımcılar tek aracıya bağlanır. */
 (function () {
   'use strict';
   var AYAR = window.MARIFET_CANLI || {};
@@ -16,7 +18,8 @@
   var enc = window.TextEncoder ? new TextEncoder() : null, dec = window.TextDecoder ? new TextDecoder() : null;
 
   /* ---------- Asgari MQTT 3.1.1 istemcisi (WebSocket üzerinden, QoS 0) ---------- */
-  function MqttIstemci(adresler, kimlik, konu, alindi, durum) {
+  function MqttIstemci(adresler, kimlik, konu, alindi, durum, ad) {
+    ad = ad || 'mqtt';
     var ws = null, sira = 0, pingZ = null, tekrarZ = null, bekleme = 2000, kapandi = false, bagli = false, tampon = new Uint8Array(0);
     function utf(s) { var b = enc.encode(s); return [b.length >> 8, b.length & 255].concat(Array.prototype.slice.call(b)); }
     function uzunluk(n) { var o = []; do { var d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 128; o.push(d); } while (n > 0); return o; }
@@ -31,7 +34,7 @@
         var tip = tampon[0] >> 4, bayrak = tampon[0] & 15, g = tampon.subarray(i, i + uz);
         tampon = tampon.slice(i + uz);
         if (tip === 2) { // CONNACK
-          if (g[1] === 0) { bagli = true; bekleme = 2000; gonder(paket(0x82, [0, 1].concat(utf(konu + '/#'), [0]))); durum('mqtt', true); }
+          if (g[1] === 0) { bagli = true; bekleme = 2000; gonder(paket(0x82, [0, 1].concat(utf(konu + '/#'), [0]))); durum(ad, true); }
           else ws.close();
         } else if (tip === 3) { // PUBLISH
           var tl = (g[0] << 8) | g[1], k = 2 + tl + (((bayrak >> 1) & 3) ? 2 : 0);
@@ -53,7 +56,7 @@
       ws.onclose = ws.onerror = function () {
         clearTimeout(zamanAsimi); clearInterval(pingZ);
         if (ws) { ws.onclose = ws.onerror = ws.onmessage = null; }
-        var oncedenBagli = bagli; bagli = false; ws = null; durum('mqtt', false);
+        var oncedenBagli = bagli; bagli = false; ws = null; durum(ad, false);
         if (!oncedenBagli) sira++;
         sonraki();
       };
@@ -108,26 +111,31 @@
     secenek = secenek || {};
     var kimlik = (secenek.rol || 'k') + '-' + Math.random().toString(36).slice(2, 10);
     var konu = ONEK + '/' + oda, ntfyKonu = ONEK + oda;
-    var gorulen = [], durumlar = { yerel: true, mqtt: false, ntfy: false }, kanal = null, tasiyicilar = [];
+    // Aynı mesaj birden çok yoldan (yerel, her aracı, ntfy) gelebilir: kimliğiyle bir kez işlenir
+    var gorulen = [], gorulenH = {}, durumlar = { yerel: true, ntfy: false }, mqttlar = {}, kanal = null, tasiyicilar = [];
     function al(metin, kaynak) {
       var m; try { m = typeof metin === 'string' ? JSON.parse(metin) : metin; } catch (e) { return; }
-      if (!m || m.oda !== oda || m.kim === kimlik || !m.id) return;
-      if (gorulen.indexOf(m.id) > -1) return;
-      gorulen.push(m.id); if (gorulen.length > 80) gorulen.shift();
+      if (!m || m.oda !== oda || m.kim === kimlik || !m.id || typeof m.id !== 'string') return;
+      if (gorulenH[m.id]) return;
+      gorulenH[m.id] = 1; gorulen.push(m.id); if (gorulen.length > 600) delete gorulenH[gorulen.shift()];
       if (kaynak === 'mqtt-sakli' || kaynak === 'ntfy-sakli') m.sakli = true;
       mesajGeldi(m, kaynak);
     }
-    function durum(ad, deger) { durumlar[ad] = deger; if (durumDegisti) durumDegisti(ozet()); }
-    function ozet() { return { mqtt: durumlar.mqtt, ntfy: durumlar.ntfy, ag: durumlar.mqtt || durumlar.ntfy }; }
+    function mqttVar() { return Object.keys(mqttlar).some(function (k) { return mqttlar[k]; }); }
+    function durum(ad, deger) { if (/^mqtt/.test(ad)) mqttlar[ad] = deger; else durumlar[ad] = deger; if (durumDegisti) durumDegisti(ozet()); }
+    function ozet() { var m = mqttVar(); return { mqtt: m, ntfy: durumlar.ntfy, ag: m || durumlar.ntfy }; }
     try { kanal = new BroadcastChannel('marifet-canli'); kanal.onmessage = function (e) { al(e.data, 'yerel'); }; } catch (e) { kanal = null; }
     function depoDinle(e) { if (e.key === 'marifet-canli' && e.newValue) al(e.newValue, 'yerel'); }
     window.addEventListener('storage', depoDinle);
     var cevrim = !(AYAR.kapali);
-    if (cevrim && enc && window.WebSocket && MQTT_ADRES.length) tasiyicilar.push(MqttIstemci(MQTT_ADRES, kimlik, konu, al, durum));
+    if (cevrim && enc && window.WebSocket && MQTT_ADRES.length) {
+      if (secenek.tumAracilar) MQTT_ADRES.forEach(function (a, i) { tasiyicilar.push(MqttIstemci([a], kimlik + '-' + i, konu, al, durum, 'mqtt' + i)); });
+      else tasiyicilar.push(MqttIstemci(MQTT_ADRES, kimlik, konu, al, durum));
+    }
     var ntfyKur = function () { if (cevrim && NTFY && window.WebSocket && secenek.ntfy !== false && !kapali) tasiyicilar.push(NtfyIstemci(NTFY, ntfyKonu, al, durum, secenek.ntfyKanallar, secenek.ntfyHepsi)); };
     var kapali = false, yedekZ = null;
     // Katılımcılar yedek yola yalnız MQTT 5 sn'de bağlanamazsa geçer (ntfy'nin IP başına bağlantı sınırını korur)
-    if (secenek.ntfyYedek) yedekZ = setTimeout(function () { if (!durumlar.mqtt) ntfyKur(); }, 5000); else ntfyKur();
+    if (secenek.ntfyYedek) yedekZ = setTimeout(function () { if (!mqttVar()) ntfyKur(); }, 5000); else ntfyKur();
     var sayac = 0;
     return {
       kimlik: kimlik,

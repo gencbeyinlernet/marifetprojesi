@@ -7,7 +7,7 @@
    - "Açık" biti: eğitmen dersi başlatınca katılımcı sayfasında o bloğun içeriği görünür; öncesinde kilitlidir. */
 (function () {
   'use strict';
-  var D = { api: null, h: {}, bag: null, dinleyici: [], yayinZ: null, ilkZ: null, aldi: false, onek: 'marifet:' };
+  var D = { api: null, h: {}, bag: null, dinleyici: [], yayinZ: null, ilkZ: null, onek: 'marifet:' };
   var ODA_METNI = 'kurs-durumu|marifet|2026-12';
 
   function depoAl() { try { return JSON.parse(localStorage.getItem(D.onek + 'durum') || '{}') || {}; } catch (e) { return {}; } }
@@ -38,7 +38,6 @@
   function yayinPlanla() { clearTimeout(D.yayinZ); D.yayinZ = setTimeout(yayinla, 1500 + Math.random() * 2500); }
   function mesaj(m, kaynak) {
     if (m.tip !== 'durum' || !m.h) return;
-    if (kaynak !== 'yerel') D.aldi = true; // aynı bilgisayardaki sekmeden gelen kayıt, aracıda kayıt var demek değildir
     var r = birlestir(m.h);
     if (r.degisti) { depoYaz(); haber(); }
     if (r.bizdeFazla && anahtar()) yayinPlanla(); // eksik kaydı geri yükle
@@ -51,8 +50,10 @@
       D.h = depoAl();
       if (!window.MarifetCanli) return;
       var oda = api.sha256(ODA_METNI).slice(0, 16);
-      D.bag = window.MarifetCanli.baglan(oda, { rol: api.KAT ? 'canli' : 'durum', ntfyYedek: !!api.KAT }, mesaj, function (d) {
-        if (d.ag && anahtar() && Object.keys(D.h).length) { clearTimeout(D.ilkZ); D.ilkZ = setTimeout(function () { if (!D.aldi) yayinla(); }, 6000); }
+      // Eğitmen cihazı her aracıya bağlanır; bir aracıya (yeniden) bağlandıktan 6 sn sonra, aracıdaki kaydı aldıktan ve
+      // birleştirdikten sonra haritayı yeniden yayınlar: kaydı kaybolmuş ya da eksik aracı da tamamlanır.
+      D.bag = window.MarifetCanli.baglan(oda, { rol: api.KAT ? 'canli' : 'durum', ntfyYedek: !!api.KAT, tumAracilar: !api.KAT }, mesaj, function (d) {
+        if (d.ag && anahtar() && Object.keys(D.h).length) { clearTimeout(D.ilkZ); D.ilkZ = setTimeout(yayinla, 6000 + Math.random() * 3000); }
       });
     },
     // bitler: 1 = blokun 1. dersi tamam, 2 = 2. dersi tamam, 4 = katılımcılara açık

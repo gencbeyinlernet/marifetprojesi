@@ -104,7 +104,7 @@
       P.slug = slug; P.dinleyici = dinleyici; P.h = depoAl(slug); P.agda = {}; P.ag = false;
       if (!window.MarifetCanli) return;
       var oda = api.sha256('pano|marifet|2026-12|' + slug).slice(0, 16);
-      P.bag = window.MarifetCanli.baglan(oda, { rol: 'pano', ntfyYedek: true, ntfyKanallar: ['p'], ntfyHepsi: true }, mesaj, function (d) {
+      P.bag = window.MarifetCanli.baglan(oda, { rol: 'pano', ntfyYedek: true, ntfyKanallar: ['p'], ntfyHepsi: true, tumAracilar: true }, mesaj, function (d) {
         var once = P.ag; P.ag = !!d.ag;
         if (P.ag !== once) haber();
         if (P.ag && !once) { clearTimeout(P.geriZ); P.geriZ = setTimeout(geriYukle, 5000 + Math.random() * 7000); }
