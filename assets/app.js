@@ -1536,13 +1536,13 @@
     var a = document.createElement('a');
     a.className = 'lazguen'; a.href = P.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (paylaşım belgesi yeni sekmede açılır)');
-    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><b>' + esc(P.ad) + '</b>' + esc(P.metin) + '</span>' + svg;
+    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><b>' + esc(P.ad) + ':</b> ' + esc(P.metin) + '</span>' + svg;
     document.body.appendChild(a);
-    // Oturumda ilk görünüşte kendini kısaca tanıtır
-    setTimeout(function () {
-      var ilk = false; try { if (getComputedStyle(a).display === 'none') return; ilk = !sessionStorage.getItem(ONEK + 'lazguen'); sessionStorage.setItem(ONEK + 'lazguen', '1'); } catch (e) {}
-      if (ilk) { a.classList.add('selam'); setTimeout(function () { a.classList.remove('selam'); }, 4500); }
-    }, 900);
+    // Yazı yalnız fareyle üzerine gelince ve 2,5 dakikada bir 4 saniyeliğine görünür
+    setInterval(function () {
+      if (document.hidden || getComputedStyle(a).display === 'none') return;
+      a.classList.add('selam'); setTimeout(function () { a.classList.remove('selam'); }, 4000);
+    }, 150000);
   })();
 
   // Ayarlar

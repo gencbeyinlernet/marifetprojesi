@@ -850,10 +850,11 @@ html[data-kos="mac"] .os-sec [data-kos-sec="mac"], html[data-kos="win"] .os-sec 
 .lazguen .lz-govde { animation: lzSalin 3.2s ease-in-out infinite; }
 .lazguen .lz-kanat { transform-origin: 45px 34px; animation: lzSalla 5s ease-in-out infinite; }
 .lazguen .lz-goz { transform-box: fill-box; transform-origin: center; animation: lzKirp 4.6s infinite; }
-.lazguen-balon { position: absolute; right: calc(100% + 10px); bottom: 12px; white-space: nowrap; background: #fff; color: #0E2551; border: 1px solid #CFE7EB; border-radius: 12px; padding: 6px 11px; font: 600 .82rem/1.25 "Inter", system-ui, sans-serif; box-shadow: 0 6px 18px rgba(14, 37, 81, .18); opacity: 0; transform: translateX(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
-.lazguen-balon b { display: block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #0E8FA2; }
-.lazguen-balon::after { content: ""; position: absolute; right: -6px; bottom: 14px; width: 10px; height: 10px; background: #fff; border-right: 1px solid #CFE7EB; border-top: 1px solid #CFE7EB; transform: rotate(45deg); }
-.lazguen:hover .lazguen-balon, .lazguen:focus-visible .lazguen-balon, .lazguen.selam .lazguen-balon { opacity: 1; transform: none; }
+.lazguen-balon { position: absolute; right: calc(100% + 8px); top: 50%; margin-top: -14px; white-space: nowrap; background: #fff; color: #0E2551; border: 1px solid #CFE7EB; border-radius: 999px; padding: 5px 11px; font: 600 .76rem/1.3 "Inter", system-ui, sans-serif; box-shadow: 0 6px 18px rgba(14, 37, 81, .18); opacity: 0; transform: translateX(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.lazguen-balon b { color: #0E8FA2; font-weight: 800; }
+.lazguen-balon::after { content: ""; position: absolute; right: -5px; top: 50%; margin-top: -4px; width: 8px; height: 8px; background: #fff; border-right: 1px solid #CFE7EB; border-top: 1px solid #CFE7EB; transform: rotate(45deg); }
+.lazguen:focus-visible .lazguen-balon, .lazguen.selam .lazguen-balon { opacity: 1; transform: none; }
+@media (hover: hover) { .lazguen:hover .lazguen-balon { opacity: 1; transform: none; } }
 @keyframes lzSalin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
 @keyframes lzSalla { 0%, 62%, 100% { transform: rotate(0); } 70% { transform: rotate(-34deg); } 78% { transform: rotate(-12deg); } 86% { transform: rotate(-34deg); } 94% { transform: rotate(0); } }
 @keyframes lzKirp { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
@@ -863,6 +864,6 @@ body[data-sn="yonet"] .lazguen, body[data-sn="canli"] .lazguen { bottom: calc(84
 /* Tahtadaki sunum, giriş ekranı ve slayt listesi açıkken gizli */
 body[data-sn="sunum"] .lazguen, body[data-sn="ana-tahta"] .lazguen, body.kilitli .lazguen { display: none; }
 body:has(#snCekmece:not([hidden])) .lazguen { display: none; }
-@media (max-width: 600px) { .lazguen { width: 52px; height: 52px; right: 10px; } .lazguen-balon { font-size: .78rem; } }
+@media (max-width: 600px) { .lazguen { width: 52px; height: 52px; right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .lazguen .lz-govde, .lazguen .lz-kanat, .lazguen .lz-goz { animation: none; } }
 @media print { .lazguen { display: none !important; } }
