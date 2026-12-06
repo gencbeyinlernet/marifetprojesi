@@ -855,6 +855,16 @@ html[data-kos="mac"] .os-sec [data-kos-sec="mac"], html[data-kos="win"] .os-sec 
 .lazguen-balon::after { content: ""; position: absolute; right: -5px; top: 50%; margin-top: -4px; width: 8px; height: 8px; background: #fff; border-right: 1px solid #CFE7EB; border-top: 1px solid #CFE7EB; transform: rotate(45deg); }
 .lazguen:focus-visible .lazguen-balon, .lazguen.selam .lazguen-balon { opacity: 1; transform: none; }
 @media (hover: hover) { .lazguen:hover .lazguen-balon { opacity: 1; transform: none; } }
+.lazguen .lz-mutlu, .lazguen-balon .lz-y2 { display: none; }
+.lazguen.aciliyor .lz-mutlu { display: inline; }
+.lazguen.aciliyor .lz-goz { display: none; }
+.lazguen.aciliyor .lazguen-balon .lz-y1 { display: none; }
+.lazguen.aciliyor .lazguen-balon .lz-y2 { display: inline; }
+.lazguen.aciliyor .lazguen-balon { opacity: 1; transform: none; }
+.lazguen.aciliyor .lz-govde { animation: lzZipla .45s ease-in-out 2; }
+.lazguen.aciliyor .lz-kanat { animation: lzSallaHizli .5s ease-in-out 3; }
+@keyframes lzZipla { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-4px); } }
+@keyframes lzSallaHizli { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-36deg); } }
 @keyframes lzSalin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
 @keyframes lzSalla { 0%, 62%, 100% { transform: rotate(0); } 70% { transform: rotate(-34deg); } 78% { transform: rotate(-12deg); } 86% { transform: rotate(-34deg); } 94% { transform: rotate(0); } }
 @keyframes lzKirp { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
@@ -865,5 +875,5 @@ body[data-sn="yonet"] .lazguen, body[data-sn="canli"] .lazguen { bottom: calc(84
 body[data-sn="sunum"] .lazguen, body[data-sn="ana-tahta"] .lazguen, body.kilitli .lazguen { display: none; }
 body:has(#snCekmece:not([hidden])) .lazguen { display: none; }
 @media (max-width: 600px) { .lazguen { width: 52px; height: 52px; right: 10px; } }
-@media (prefers-reduced-motion: reduce) { .lazguen .lz-govde, .lazguen .lz-kanat, .lazguen .lz-goz { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lazguen .lz-govde, .lazguen .lz-kanat, .lazguen .lz-goz, .lazguen.aciliyor .lz-govde, .lazguen.aciliyor .lz-kanat { animation: none; } }
 @media print { .lazguen { display: none !important; } }

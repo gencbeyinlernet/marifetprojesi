@@ -1526,6 +1526,7 @@
       '<circle cx="27.2" cy="31.5" r="7.2" fill="#fff"/><circle cx="36.8" cy="31.5" r="7.2" fill="#fff"/><ellipse cx="32" cy="35.5" rx="9" ry="6" fill="#fff"/>' +
       '<g class="lz-goz"><ellipse cx="27.6" cy="31.2" rx="2.5" ry="3" fill="#1B1B2F"/><ellipse cx="36.4" cy="31.2" rx="2.5" ry="3" fill="#1B1B2F"/>' +
       '<circle cx="28.5" cy="30" r="1" fill="#fff"/><circle cx="37.3" cy="30" r="1" fill="#fff"/></g>' +
+      '<g class="lz-mutlu" fill="none" stroke="#1B1B2F" stroke-width="1.7" stroke-linecap="round"><path d="M25.1 32Q27.6 28.4 30.1 32"/><path d="M33.9 32Q36.4 28.4 38.9 32"/><path d="M30.2 38.4Q32 40.4 33.8 38.4"/></g>' +
       '<ellipse cx="23.6" cy="35.6" rx="2.3" ry="1.4" fill="#FF8FA3" opacity=".85"/><ellipse cx="40.4" cy="35.6" rx="2.3" ry="1.4" fill="#FF8FA3" opacity=".85"/>' +
       '<path d="M29.8 34.6Q32 38.4 34.2 34.6Q32 33.4 29.8 34.6Z" fill="#F7931E"/>' +
       '<path d="M18 40.6Q32 46.6 46 40.6L46 44.2Q32 50.2 18 44.2Z" fill="#E5484D"/><path d="M37.6 46.4L41.2 54.2L37 53.6L35.6 46.9Z" fill="#C23A3F"/>' +
@@ -1536,11 +1537,24 @@
     var a = document.createElement('a');
     a.className = 'lazguen'; a.href = P.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (ortak pano yeni sekmede açılır)');
-    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><b>' + esc(P.ad) + ':</b> ' + esc(P.metin) + '</span>' + svg;
+    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><span class="lz-y1"><b>' + esc(P.ad) + ':</b> ' + esc(P.metin) + '</span><span class="lz-y2">Ortak paylaşım alanı açılıyor…</span></span>' + svg;
     document.body.appendChild(a);
+    // Tıklanınca: penguen gülümser, "açılıyor" der, ardından pano yeni sekmede açılır (açılmazsa ikinci dokunuş bağlantıyı doğrudan açar)
+    var bekle = 0, ikinci = false;
+    a.addEventListener('click', function (e) {
+      if (ikinci || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      clearTimeout(bekle); a.classList.remove('selam'); a.classList.add('aciliyor');
+      setTimeout(function () {
+        var w = null; try { w = window.open(P.url, '_blank'); } catch (x) {}
+        if (w) { try { w.opener = null; } catch (x) {} }
+        else { ikinci = true; a.querySelector('.lz-y2').textContent = 'Açmak için tekrar dokunun'; }
+        bekle = setTimeout(function () { a.classList.remove('aciliyor'); ikinci = false; a.querySelector('.lz-y2').textContent = 'Ortak paylaşım alanı açılıyor…'; }, w ? 2500 : 6000);
+      }, 650);
+    });
     // Yazı yalnız fareyle üzerine gelince ve 2,5 dakikada bir 4 saniyeliğine görünür
     setInterval(function () {
-      if (document.hidden || getComputedStyle(a).display === 'none') return;
+      if (document.hidden || a.classList.contains('aciliyor') || getComputedStyle(a).display === 'none') return;
       a.classList.add('selam'); setTimeout(function () { a.classList.remove('selam'); }, 4000);
     }, 150000);
   })();
