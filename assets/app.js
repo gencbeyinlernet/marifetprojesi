@@ -1535,7 +1535,7 @@
       '<circle cx="50" cy="53" r="1.7" fill="#fff"/><circle cx="55.6" cy="50" r="1.7" fill="#fff"/><circle cx="55.6" cy="56" r="1.7" fill="#fff"/></g></svg>';
     var a = document.createElement('a');
     a.className = 'lazguen'; a.href = P.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (paylaşım belgesi yeni sekmede açılır)');
+    a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (ortak pano yeni sekmede açılır)');
     a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><b>' + esc(P.ad) + ':</b> ' + esc(P.metin) + '</span>' + svg;
     document.body.appendChild(a);
     // Yazı yalnız fareyle üzerine gelince ve 2,5 dakikada bir 4 saniyeliğine görünür
