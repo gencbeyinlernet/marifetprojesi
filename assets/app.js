@@ -148,11 +148,13 @@
   /* ---------- Eğitmen ders çizelgesi (çizelgedeki 90 dakikalık bloklar) ---------- */
   var CZ = K.cizelge || { kurs: {}, egitmenler: [], bloklar: [] };
   var BPLAN = K.blokPlan || {};
-  /* Eğitmene özel ek ders (data/blokplan.js → blokEk): ör. Burak Turgut'un her şubedeki M4 bloğunun başına TensorFlow Playground.
+  /* Eğitmene özel ek ders (data/blokplan.js → blokEk): ör. Burak Turgut'un bloklarının başına TensorFlow Playground.
+     Eşleşme: e.blok (blok kodu) ya da eğitmen + modül; e.haric'teki bloklar atlanır.
      Ek ders kendi süresini alır; bloğun öteki dersleri kalan süreye orantılı sığdırılır (b.dk). */
   function blokEkUygula(b) {
     (K.blokEk || []).forEach(function (e) {
-      if (e.egitmen !== b.egitmen || e.modul !== b.modul || b.dersler.indexOf(e.ders) > -1 || !EK[e.ders]) return;
+      if (e.egitmen !== b.egitmen || (e.blok ? e.blok !== b.id : e.modul !== b.modul) || (e.haric || []).indexOf(b.id) > -1) return;
+      if (b.dersler.indexOf(e.ders) > -1 || !EK[e.ders]) return;
       var ek = EK[e.ders], top = sDk(b.bit) - sDk(b.bas), ekDk = ek.blokDk || ek.dk || 20;
       var eski = b.dersler.map(function (id) { var x = dersAl(id); return (x && x.blokDk) || 45; });
       var esk = eski.reduce(function (t, x) { return t + x; }, 0), kalan = top - ekDk, dk = {}, birik = 0;

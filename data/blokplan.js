@@ -35,10 +35,13 @@ window.KURS.blokPlan = {
   M12: { 1: [['g5s7']] }
 };
 /* Eğitmene özel ek ders: eşleşen bloğun başına eklenir; bloğun öteki dersleri kalan süreye orantılı sığdırılır.
-   TensorFlow Playground, yapay zekânın (sinir ağının) çalışma mantığı anlatılmadan önce her şubede Burak Turgut'un
-   Makine Öğrenmesi bloğunda işlenir (A, B, C, D şubelerinin hepsinde M4 bloğu derin öğrenme bloğundan önce gelir). */
+   Eşleşme: blok (belirli blok kodu) ya da eğitmen + modül; haric listesindeki bloklara eklenmez.
+   TensorFlow Playground, yapay zekânın (sinir ağının) çalışma mantığı anlatılmadan önce Burak Turgut'un dersinde işlenir:
+   A şubesinde 1. gün 12.50 bloğunun (A-M2-1) başında; B, C, D şubelerinde Makine Öğrenmesi (M4) bloğunun başında.
+   Her şube Playground'u bir kez görür (A şubesinin M4 bloğuna yeniden eklenmez). */
 window.KURS.blokEk = [
-  { egitmen: 'burak-turgut', modul: 'M4', ders: 'x_pg' }
+  { egitmen: 'burak-turgut', blok: 'A-M2-1', ders: 'x_pg' },
+  { egitmen: 'burak-turgut', modul: 'M4', ders: 'x_pg', haric: ['A-M4-2'] }
 ];
 /* Çizelgedeki konu adı → resmî programdaki modül (karşılaştırma için) */
 window.KURS.blokModulProgram = { M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4', M4O: 'M4', M5: 'M5', M6: 'M6', M7: 'M7', M8: 'M8', M9: 'M9', M10: 'M10', M11: 'M11', M12: 'M12' };
