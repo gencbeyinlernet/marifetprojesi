@@ -919,6 +919,27 @@ body:has(#snCekmece:not([hidden])) .lazguen { display: none; }
 .pano-kod.kisa pre { max-height: 8.4em; overflow: hidden; }
 .pano-kod pre code { background: none; color: inherit; padding: 0; border: 0; border-radius: 0; font: inherit; white-space: inherit; }
 .pano-kod.kisa pre::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3em; background: linear-gradient(rgba(14, 37, 81, 0), #0E2551); pointer-events: none; }
+.pano-hazir h2 { font-size: 1.08rem; margin: 0 0 4px; }
+.pano-hazir > .ipucu { margin: 0 0 12px; }
+.pano-ders { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--panel); }
+.pano-ders-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.pano-ders-bas::-webkit-details-marker { display: none; }
+.pano-ders-bas b { font-size: .92rem; }
+.pano-ders-bas small { color: var(--muted); font-size: .76rem; white-space: nowrap; }
+details.pano-ders > .pano-ders-bas b::before { content: "▸ "; color: var(--teal); }
+details.pano-ders[open] > .pano-ders-bas b::before { content: "▾ "; }
+details.pano-ders[open] > .pano-ders-bas { border-bottom: 1px solid var(--line); }
+.pano-kilit-not { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); color: var(--muted); font-size: .86rem; }
+.pano-ders-ic { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.pano-hazir-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pano-hazir-liste li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.pano-hazir-liste li:last-child { border-bottom: 0; }
+.pano-hazir-ad { min-width: 0; }
+.pano-hazir-ad a { font-weight: 700; color: var(--brand); text-decoration: none; }
+.pano-hazir-ad a:hover { text-decoration: underline; }
+.pano-hazir-ad small { display: block; color: var(--muted); font-size: .74rem; overflow-wrap: anywhere; }
+.pano-eylem { flex: none; }
+.pano-yorum .pano-not { font-size: .92rem; }
 @media (max-width: 900px) {
   .pano { grid-template-columns: minmax(0, 1fr); }
   .pano-yan { position: static; flex-direction: row; overflow-x: auto; padding: 8px; -webkit-overflow-scrolling: touch; }

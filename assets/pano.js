@@ -1,5 +1,5 @@
 /* MARİFET sınıf paylaşım alanı (pano)
-   - Her eğitmenin sınıfı için ayrı bir pano vardır: "Bağlantılar ve notlar" ile "Kodlar".
+   - Her eğitmenin sınıfı için ayrı bir pano vardır: "Bağlantılar ve notlar", "Kodlar" ile "Yorum ve öneriler".
    - Her paylaşım, canlı bağlantı (assets/canli.js) üzerinden kendi "retained" konusunda saklanır (…/p/<kimlik>);
      aynı anda yapılan eklemeler birbirini ezmez. Silme, aynı konuya "silindi" kaydı yazmaktır.
    - Her cihaz panoyu kendinde de saklar; aracıda (sunucuda) bulunmayan kayıtları bağlantı kurulunca geri yükler.
@@ -7,7 +7,7 @@
    - Not: Bu bir paylaşım kolaylığıdır, gizlilik sağlamaz; kişisel bilgi, şifre ve öğrenci verisi paylaşılmamalıdır. */
 (function () {
   'use strict';
-  var SINIR = { b: 140, u: 2000, n: 500, k: 20000 };
+  var SINIR = { b: 140, u: 2000, n: 500, k: 20000, y: 1000 };
   var P = { api: null, slug: '', bag: null, h: {}, agda: {}, dinleyici: null, ag: false, geriZ: null, onek: 'marifet:' };
 
   function depoAnahtar(s) { return P.onek + 'pano:' + s; }
@@ -23,8 +23,9 @@
   function temizle(o) {
     if (!o || typeof o !== 'object' || typeof o.id !== 'string' || !/^[a-z0-9]{6,24}$/.test(o.id) || typeof o.z !== 'number' || !isFinite(o.z)) return null;
     if (o.sil) return { id: o.id, z: o.z, sil: 1 };
-    var r = { id: o.id, z: o.z, tur: o.tur === 'k' ? 'k' : 'b', c: str(o.c, 16), e: o.e ? 1 : 0 };
+    var r = { id: o.id, z: o.z, tur: o.tur === 'k' || o.tur === 'y' ? o.tur : 'b', c: str(o.c, 16), e: o.e ? 1 : 0 };
     if (r.tur === 'k') { r.b = str(o.b, SINIR.b); r.m = str(o.m, SINIR.k); if (!r.m.trim()) return null; }
+    else if (r.tur === 'y') { r.m = str(o.m, SINIR.y); if (!r.m.trim()) return null; }
     else { r.u = str(o.u, SINIR.u); r.m = str(o.m, SINIR.n); if (r.u && !urlGecerli(r.u)) r.u = ''; if (!r.u && !r.m.trim()) return null; }
     return r;
   }
