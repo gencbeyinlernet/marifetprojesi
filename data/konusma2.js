@@ -100,10 +100,10 @@ Object.assign(window.KURS.konusma, {
       'Deponuzda Add file, Upload files. index.html dosyasını sürükleyin ve Commit changes deyin. Dosyanın adı mutlaka index.html olmalı.',
       'Settings, sonra soldan Pages. Deploy from a branch seçin, dal olarak main ve kök klasörü seçip Save deyin. Bir iki dakika bekleyin; sayfanın üstünde adresiniz görünecek: kullanıcı adınız nokta github nokta io eğik çizgi ml-sayfam.',
       '▸ Birkaç kursiyerin sayfasını telefonda açıp herkese gösterin.',
-      'Tebrikler, yapay zekâyla ürettiğiniz ve kendiniz kontrol ettiğiniz ilk sayfanız yayında. Adresi Fikir Panosu’na ekleyin. Sonraki derslerde Teachable Machine ile bir model eğitip bu sayfaya ekleyeceğiz.'
+      'Tebrikler, yapay zekâyla ürettiğiniz ve kendiniz kontrol ettiğiniz ilk sayfanız yayında. Adresi Fikir Panosu’na ekleyin. Teachable Machine modelinizi de bu sayfaya ekleyeceğiz.'
     ],
     [
-      'Sabah Spyder’da Akıllı Yaya Geçidi’ni yaptık. Şimdi bir tahmin: Sizce akilli_trafik.py dosyasını GitHub Pages’e yüklersek ne olur?',
+      'Spyder projemizdeki Akıllı Yaya Geçidi açık avuçla yeşil ışık yakıyor. Şimdi bir tahmin: Sizce akilli_trafik.py dosyasını GitHub Pages’e yüklersek ne olur?',
       'Sonuçlara bakalım. Uygulama çalışmaz. GitHub Pages yalnız web sayfası dosyalarını sunar; Python kodunu çalıştırmaz. Spyder sürümü, Python kurulu bilgisayarda kalır.',
       'Bu yüzden uygulamanın bir de web sürümü var: tek bir index.html dosyası. Python kodunu yapay zekâya verdik, tarayıcıda çalışan sürüme dönüştürdü. Akış aynı: açık avuç, talep sesi, 5 saniye kırmızı, 30 saniye yeşil.',
       'Önemli bir nokta: Model tarayıcının içinde çalışıyor. Kamera görüntüsü hiçbir sunucuya gitmiyor, kaydedilmiyor.',
@@ -116,7 +116,7 @@ Object.assign(window.KURS.konusma, {
       'Telefonda açarken bağlantıyı doğrudan tarayıcıda açın; mesajlaşma uygulamalarının içindeki tarayıcı kamerayı engelleyebilir. Adres https ile başlamalı.',
       'Zamanı kalan, index.html’de proje adını kendi projesinin adıyla değiştirsin. Paint, piyano ya da yüz analizi için “Spyder uygulamasını web’e taşı” istemi hazır: Python kodunu yapıştırıyorsunuz, web sürümü geliyor.',
       'Bu bir eğitim simülasyonu; gerçek trafikte kullanılmaz. Ama engelli bireyler için temassız kullanım fikrini okul projesine, sergiye ya da derse artık tek bir bağlantıyla taşıyabilirsiniz.',
-      'Son soru panoda: Spyder uygulamalarınızdan hangisini web’e taşıyıp hangi derste ya da projede kullanırdınız?'
+      'Son soru panoda: Spyder projesindeki uygulamalardan hangisini web’e taşıyıp hangi derste ya da projede kullanırdınız?'
     ]
   ],
 
@@ -124,7 +124,10 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ Teachable Machine’de canlı olarak 2 sınıflı model eğitin.',
       'Bakın, iki kutu açıyorum: “el açık” ve “el kapalı”. Her kutuya kamerayla örnek fotoğraf atıyorum, “Eğit” diyorum. İki dakikada çalışan bir model.',
-      'Dört adım: sınıf aç, örnek topla, eğit, dene. Hiç kural yazmadım; yalnızca örnek gösterdim.'
+      'Dört adım: sınıf aç, örnek topla, eğit, dene. Hiç kural yazmadım; yalnızca örnek gösterdim.',
+      'Kutunun adı bir etiket. Kutuya attığım her fotoğraf o etiketi alıyor; buna veri etiketleme diyoruz.',
+      'Model, etiketli örneklerden hangi görüntünün hangi etikete ait olduğunu çıkarıyor. Yeni bir fotoğrafta her etiketin olasılığını veriyor; en yüksek olan cevap oluyor.',
+      'Model etiketin doğru olduğunu varsayar: Yanlış kutuya atılan fotoğraf, modele yanlışı öğretir.'
     ],
     [
       '▸ Atık nesnelerini masalara dağıtın; herkes kendi modelini eğitecek.',
@@ -145,13 +148,13 @@ Object.assign(window.KURS.konusma, {
       '▸ 2–3 cevap alın.',
       'Üç neden var. Eksik örnek: Karanlıkta fotoğraf yoksa karanlıkta yanılır. Yanlış ipucu: Hep aynı masada çekildiyse nesneye değil masaya bakar. Dengesiz veri: 100 kâğıt, 3 plastik görürse kararsız kaldığında “kâğıt” der.',
       'Model veriyi yansıtır, gerçeği değil. Gerçek hayatta buna veri önyargısı diyoruz.',
-      'Projenizi Drive’a kaydedin; sonraki derste sınav yapıp kendi sayfanıza ekleyeceğiz.'
+      'Projenizi Drive’a kaydedin; Teachable Machine’in ikinci dersinde modele sınav yapıp kendi sayfanıza ekleyeceğiz.'
     ]
   ],
 
   g2s5: [
     [
-      'Bir önceki derste modelinizi eğittiniz; şimdi ona sınav yapacağız. Projenizi Drive’dan açın.',
+      'Teachable Machine’in ilk dersinde modelinizi eğittiniz; şimdi ona sınav yapacağız. Projenizi Drive’dan açın.',
       'Sınavın kuralı: Sorular, modelin hiç görmediği nesneler ya da açılar olacak. Yirmi deneme yapın; tabloya “Gerçekte ne?” ve “Model ne dedi?” yazın.',
       'Doğruluk basit: doğru sayısı bölü yirmi. On yedi doğru varsa yüzde seksen beş.',
       'Ama doğruluk tek başına yetmez: Kaç doğru değil, hangileri yanlış? Yanlışları sayalım.',
@@ -162,7 +165,7 @@ Object.assign(window.KURS.konusma, {
       'Yeniden eğitin ve aynı yirmi soruyla tekrar sınayın. Not yükseldi mi? Makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir; tıpkı öğrencinin eksik konusunu tekrar çalışması gibi.'
     ],
     [
-      'Modeli eğitmek yetmez, başka yerde de kullanabilmeliyiz. Buna dışa aktarım diyoruz. Bugün modelinizi ilk derste yayımladığınız kendi sayfanıza taşıyacağız.',
+      'Modeli eğitmek yetmez, başka yerde de kullanabilmeliyiz. Buna dışa aktarım diyoruz. Şimdi modelinizi problem türleri dersinde yayımladığınız kendi sayfanıza taşıyacağız.',
       '“Export Model”e tıklayın, TensorFlow.js sekmesinde “Download” seçeneğini işaretleyip “Download my model” deyin. İnen zip’in içinde üç dosya var: model.json, metadata.json ve weights.bin.',
       'Masaüstündeki ml-sayfam klasörünüzde “model” adlı bir klasör açın ve bu üç dosyayı içine koyun.',
       '▸ “Modelimi sayfaya ekle” istemini yansıtın.',

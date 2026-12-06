@@ -174,6 +174,16 @@
       b.dersler.unshift(e.ders); b.dk = dk; b.ek = e.ders;
     });
   }
+  /* Bloktaki derslerin süreleri toplamı blok süresini tutmuyorsa (ör. 55 + 45 dk) dersler orantılı sığdırılır (b.dk). */
+  function blokSureSigdir(b) {
+    if (b.dk || !b.dersler.length) return;
+    var top = sDk(b.bit) - sDk(b.bas);
+    var eski = b.dersler.map(function (id) { var x = dersAl(id); return (x && x.blokDk) || 45; });
+    var esk = eski.reduce(function (t, x) { return t + x; }, 0), dk = {}, birik = 0;
+    if (esk === top) return;
+    b.dersler.forEach(function (id, i) { var d = i === b.dersler.length - 1 ? top - birik : Math.round(eski[i] * top / esk); dk[id] = d; birik += d; });
+    b.dk = dk;
+  }
   var EGT = {}; CZ.egitmenler.forEach(function (e) { EGT[e.slug] = e; });
   function sDk(t) { var p = String(t).split(/[.:]/); return (+p[0]) * 60 + (+p[1] || 0); }
   function dkYaz(dk) { var h = Math.floor(dk / 60), m = dk % 60; return (h < 10 ? '0' : '') + h + '.' + (m < 10 ? '0' : '') + m; }
@@ -194,6 +204,7 @@
         var plan = (BPLAN[b.modul] || {})[l.length];
         b.dersler = plan && plan[i] ? plan[i].slice() : [];
         blokEkUygula(b);
+        blokSureSigdir(b);
       });
     });
     SUBELER.forEach(function (sb) {

@@ -351,6 +351,7 @@ window.KURS.ekDersler = [
     ],
     urun: 'Spyder’a bağlı, kütüphaneleri kurulu bir Python sanal ortamı; açılan kamera görüntüsü (kamera.py) ve elin 21 noktasını ve hareket etiketini gösteren el_test.py.',
     notlar: [
+      '<strong>Çizelgede:</strong> Bu ders her şubede makine öğrenmesini açar; ardından Teachable Machine ile veri etiketleme ve model eğitimi gelir. Makine öğrenmesine 2 blok verilen şubelerde Spyder’ın 2. ve 3. dersi işlenmez; Akıllı Yaya Geçidi ve Virtual Paint V2 kılavuzun 21–28. adımlarıyla ders dışında sürdürülebilir.',
       '<strong>Giriş (0–15):</strong> Yükleyicileri ders öncesi indirmeyenlere indirmeyi ilk dakikada başlatın; giriş bitene kadar iner. Girişte problem türlerine girilmez: Sınıflandırma, regresyon, kümeleme ve boyut azaltma bir sonraki bloktaki “Problem Türleri” dersinde işlenir.',
       '<strong>Ders öncesi (önemli):</strong> Spyder ve Python yükleyicileri büyüktür. Kursiyerlerden ders öncesi indirip kurmalarını isteyin; kurulumu yetişmeyen kursiyer derste ekranı izler, kurulumu <a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">adım adım kılavuz</a> sayfasından ders sonrası tamamlar.',
       '<strong>Sanal ortam (.venv):</strong> Projeye ayrılmış Python kopyasıdır; kütüphaneler yalnız buraya kurulur. Satır başında (.venv) yokken pip çalıştırılırsa paketler başka Python’a kurulur ve Spyder “No module named cv2” der.',
@@ -381,7 +382,7 @@ window.KURS.ekDersler = [
     ],
     araclar: ['spyder', 'mediapipe', 'chatgpt'],
     materyal: [
-      'Önceki dersin <code>GoruntuIsleme</code> klasörü: .venv, <code>gesture_recognizer.task</code> ve çalışan <code>el_test.py</code>',
+      'İlk Spyder dersinin <code>GoruntuIsleme</code> klasörü: .venv, <code>gesture_recognizer.task</code> ve çalışan <code>el_test.py</code>',
       '<a href="dosyalar/spyder-proje/index.html" target="_blank" rel="noopener">Adım adım kılavuz</a> · <a href="dosyalar/spyder-proje/akilli_trafik.py" download>akilli_trafik.py</a> · <a href="dosyalar/spyder-proje/sanal_paint.py" download>sanal_paint.py</a>',
       'İyi aydınlatılmış, sade bir arka plan (el daha kolay tanınır)'
     ],
@@ -493,7 +494,7 @@ window.KURS.ekDersler = [
     ],
     araclar: ['spyder', 'mediapipe', 'chatgpt'],
     materyal: [
-      'Önceki derslerin <code>GoruntuIsleme</code> klasörü: .venv, <code>gesture_recognizer.task</code> ve çalışan uygulamalar',
+      'Önceki Spyder derslerinin <code>GoruntuIsleme</code> klasörü: .venv, <code>gesture_recognizer.task</code> ve çalışan uygulamalar',
       '<a href="dosyalar/spyder-proje/index.html#yuz" target="_blank" rel="noopener">Adım adım kılavuz</a> · <a href="dosyalar/spyder-proje/yuz_ifade_analizi.py" download>yuz_ifade_analizi.py</a> · <a href="dosyalar/spyder-proje/sanal_piyano.py" download>sanal_piyano.py</a> · <a href="dosyalar/spyder-proje/sanal_prova_kabini.py" download>sanal_prova_kabini.py</a>',
       'Hoparlör ya da kulaklık (piyano); isteğe bağlı olarak önden çekilmiş, şeffaf fonlu bir kıyafet görseli (PNG)'
     ],

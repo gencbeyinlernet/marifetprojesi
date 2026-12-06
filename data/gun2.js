@@ -134,7 +134,7 @@ window.KURS.gunler.push({
         'Sağ üstteki <strong>+</strong> → <strong>New repository</strong> → <em>Repository name</em>: <code>ml-sayfam</code> → <strong>Public</strong> → <strong>README</strong> eklemeyi açın → <strong>Create repository</strong>.',
         'Depoda <strong>Add file → Upload files</strong> → <code>index.html</code>’yi sürükleyin → <strong>Commit changes</strong>.',
         '<strong>Settings → Pages</strong> → <em>Source</em>: <strong>Deploy from a branch</strong> → <em>Branch</em>: <strong>main</strong>, <strong>/(root)</strong> → <strong>Save</strong>. 1–2 dakika sonra sayfanın üstünde adres görünür: <code>https://kullaniciadi.github.io/ml-sayfam/</code>',
-        'Adresi telefonunuzda açın ve <strong>Fikir Panosu</strong>’na ekleyin. Sonraki derslerde bu sayfaya kendi Teachable Machine modelinizi ekleyeceksiniz.',
+        'Adresi telefonunuzda açın ve <strong>Fikir Panosu</strong>’na ekleyin. Teachable Machine modelinizi de bu sayfaya ekleyeceksiniz.',
         'Adım 41–46 · Spyder’daki Akıllı Yaya Geçidi’nin web sürümünü ayrı bir depoda (<code>akilli-yaya-gecidi</code>) yayımlayın; telefonda kamerayla deneyin, proje adını değiştirin.'
       ],
       istemler: [
@@ -211,6 +211,7 @@ window.KURS.gunler.push({
         '<strong>Doğrulama:</strong> Web sürümü Chromium’da sahte kamerayla denendi: Model yüklendi, “Sistem hazır” mesajı geldi; açık avuç senaryosunda talep, 5 sn kırmızı, 30 sn yeşil ve kırmızıya dönüş sırayla çalıştı; telefon genişliğinde yatay kaydırma yok. Gerçek el, ses ve gerçek bir GitHub Pages yayını cihazda denenmedi; ders öncesi bir kez telefonda deneyin.',
         '<strong>Örnek bankası</strong> (soru sorulursa ya da yeni örnek gerekirse): 1) Spam e-posta → sınıflandırma · 2) Ev fiyatı tahmini → regresyon · 3) Müşterileri alışkanlıklarına göre gruplama → kümeleme · 4) Yaprak fotoğrafından hastalık tespiti → sınıflandırma · 5) Yarınki sıcaklık → regresyon · 6) Kitapları konu benzerliğine göre gruplama → kümeleme · 7) El yazısı rakam tanıma → sınıflandırma · 8) Okulun aylık elektrik tüketimi → regresyon · 9) Gruba uymayan şüpheli kart harcamasını fark etmek → kümeleme (anomali tespiti) · 10) Çiçeğin 4 ölçüsünü tek grafikte görmek → boyut azaltma.',
         '<strong>Algoritmalar tek cümleyle</strong> (sorulursa; ezber beklenmez): <em>Karar ağacı</em> evet/hayır sorularıyla dallanır (Orange dersi). <em>Rastgele Orman</em>: çok sayıda karar ağacı oylar. <em>Gradyan Güçlendirme</em>: ağaçlar sırayla eklenir, her biri öncekinin hatasını düzeltir. <em>KNN</em>: yeni örneğe en çok benzeyen örneklerin çoğunluğuna bakar. <em>SVM</em>: iki sınıf arasına en geniş boşluklu sınırı çizer. <em>Lojistik Regresyon</em>: adına rağmen sınıflandırma yapar; bir sınıfa ait olma olasılığını hesaplar. <em>Doğrusal Regresyon</em>: noktalara en uygun düz çizgiyi çeker; <em>Ridge/Lasso</em> onun katsayıları küçülterek ezberlemeyi azaltan türleridir; <em>SVR</em> SVM’nin sayı tahmin eden türüdür. <em>K-Means</em>: K merkez seçer, her noktayı en yakın merkeze bağlar, merkezleri güncelleyerek tekrarlar. <em>Hiyerarşik kümeleme</em>: en benzer ikiliden başlayıp grupları adım adım birleştirir. <em>DBSCAN</em>: sık noktaları grup sayar, seyrek kalanları aykırı bırakır. <em>Spektral kümeleme</em>: benzerlik ağına bakar; halka gibi iç içe grupları da ayırabilir. <em>PCA</em>: sütunları verinin en çok değiştiği yönlerde birkaç yeni eksende özetler. <em>t-SNE</em> ve <em>Isomap</em>: birbirine yakın örnekleri 2 boyutlu grafikte de yakın tutar.',
+        '<strong>2 bloklu şubeler:</strong> Makine öğrenmesine 2 blok verilen şubelerde Spyder’ın 2. dersi (Akıllı Yaya Geçidi) işlenmez. “Spyder uygulamasını yayına al” aşamasında uygulamayı canlı örnekle tanıtın; Spyder sürümü kılavuzun 21–22. adımlarındadır.',
         'Sık yanılgı: “Sınıflandırma ile kümeleme aynı şey.” Fark: sınıflandırmada sınıflar (etiketler) önceden bellidir; kümelemede veri kendi benzerliğine göre gruplanır.'
       ],
       sorular: [
@@ -226,8 +227,9 @@ window.KURS.gunler.push({
     {
       id: 'g2s4', modul: 'M4', parca: '2/5', kisa: 'Teachable Machine: model eğitimi',
       baslik: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi',
-      ozet: 'Teachable Machine’de kod yazmadan, web kamerasıyla bir “Atık Ayrıştırıcı” (Kâğıt, Plastik, Metal, Boş) eğitilir. Dört adım: sınıf aç, örnek topla, eğit, dene. Ardından model üç basit deneyle (az örnek, zemin, ışık) “kırılır” ve hatalar veri açısından yorumlanır: Model veriyi yansıtır, gerçeği değil.',
+      ozet: 'Teachable Machine’de kod yazmadan, web kamerasıyla bir “Atık Ayrıştırıcı” (Kâğıt, Plastik, Metal, Boş) eğitilir. Dört adım: sınıf aç, örnek topla, eğit, dene. Veri etiketleme mantığı işlenir: Sınıf adı etikettir, her fotoğraf etiketli bir örnektir; model bu örneklerden öğrenir ve yeni görüntüde her etiketin olasılığını verir. Ardından model üç basit deneyle (az örnek, zemin, ışık) “kırılır” ve hatalar veri açısından yorumlanır: Model veriyi yansıtır, gerçeği değil.',
       kazanimlar: [
+        'Veri etiketlemeyi (görüntü + sınıf adı) açıklar; modelin etiketli örneklerden nasıl öğrendiğini ve yanlış etiketin etkisini yorumlar.',
         'Teachable Machine’de sınıf tanımlar ve web kamerasıyla örnek veri toplar.',
         'Veri miktarı, çeşitliliği ve dengesinin model başarısına etkisini deneyle gözlemler.',
         'Modeli canlı test eder; hatalı tahminlerin nedenlerini veri açısından yorumlar.'
@@ -235,7 +237,7 @@ window.KURS.gunler.push({
       araclar: ['teachable', 'chatgpt'],
       materyal: ['Web kameralı bilgisayarlar', 'Kâğıt/karton, plastik şişe, metal kutu (temiz; herkesin ulaşabileceği kadar)', 'Düz renkli arka plan (A3 karton)'],
       akis: [
-        ['0–8', 'Dört adımda model', 'Eğitmen 2 sınıflı model (“el açık / el kapalı”) eğitir; 2 dakikada çalışan model. Dört adım: sınıf aç, örnek topla, eğit, dene. Mesaj: Kural yazmadık, örnek gösterdik.'],
+        ['0–8', 'Dört adımda model', 'Eğitmen 2 sınıflı model (“el açık / el kapalı”) eğitir; 2 dakikada çalışan model. Dört adım: sınıf aç, örnek topla, eğit, dene. Veri etiketleme: Sınıf adı etikettir; kutuya atılan her fotoğraf etiketli örnektir. Model yeni görüntüde her etiketin olasılığını verir. Mesaj: Kural yazmadık, etiketli örnek gösterdik.'],
         ['8–30', 'Atık Ayrıştırıcı', '4 sınıf (4 kutu): Kâğıt, Plastik, Metal, Boş (yalnız arka plan). Her kutuya en az 30, mümkünse 100–150 fotoğraf; nesneyi çevir, yaklaştır, uzaklaştır. Zayıf set – iyi set karşılaştırması. Eğit ve dene.'],
         ['30–42', 'Modeli kır: üç deney', '(a) Az örnek: Plastikte 20 fotoğraf bırak. (b) Zemin: Nesneyi başka renkte zeminde göster. (c) Işık: Nesneyi karanlıkta göster.'],
         ['42–50', 'Hata analizi', 'Model neden yanıldı? Eksik örnek, yanlış ipucu (zemin), dengesiz veri. Model veriyi yansıtır, gerçeği değil.']
@@ -249,7 +251,7 @@ window.KURS.gunler.push({
         '<strong>Deney (a):</strong> Plastik sınıfındaki örneklerin çoğunu silin (yaklaşık 20 kalsın) ve yeniden eğitin. Plastiği hâlâ tanıyor mu?',
         '<strong>Deney (b):</strong> Nesneyi farklı renkte bir zeminde gösterin. Tahmin değişiyorsa model nesneye değil zemine bakıyordur.',
         '<strong>Deney (c):</strong> Işığı azaltın ya da nesneyi gölgede gösterin. Model karanlıkta da doğru tahmin ediyor mu? Karanlıkta çekilmiş örnek yoksa yanılması normaldir.',
-        'Projeyi kaydedin: menü (☰) → <strong>Save project to Drive</strong> veya <strong>Download project as file</strong>. Sonraki derste kullanılacak.'
+        'Projeyi kaydedin: menü (☰) → <strong>Save project to Drive</strong> veya <strong>Download project as file</strong>. Teachable Machine’in ikinci dersinde (test ve dışa aktarım) kullanılacak.'
       ],
       istemler: [
         { baslik: 'Karışan sınıflar için öneri', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine’de "Kâğıt, Plastik, Metal, Boş" sınıflı bir görüntü modeli eğittim. Kâğıt ve plastik sık karışıyor. Veri toplama açısından olası 5 nedeni ve her biri için uygulanabilir bir çözüm öner. Kısa ve maddeli yaz.' },
@@ -263,10 +265,12 @@ window.KURS.gunler.push({
         'Kameraya yüz girmemesine dikkat edin (kişisel veri). Nesneyi düz kartonun önünde tutun.',
         'Dengesiz veri deneyinde model çoğunluk sınıfına kayar; bu, gerçek hayattaki <strong>veri önyargısının</strong> en somut gösterimidir.',
         'Kamera yoksa B planı: her sınıf için 30–50 fotoğrafı telefonla çekip <strong>Upload</strong> ile yükleyin.',
+        '<strong>Teachable Machine nasıl çalışır?</strong> Görüntü modeli sıfırdan eğitilmez: Görüntüleri tanımayı önceden öğrenmiş bir ağın (MobileNet) üzerine, sizin etiketli örneklerinizle küçük bir sınıflandırıcı eğitilir (transfer öğrenme). Bu yüzden sınıf başına birkaç düzine örnekle ve tarayıcıda kısa sürede eğitilir. Model etiketin doğru olduğunu varsayar; yanlış kutuya atılan fotoğraf modele yanlışı öğretir.',
         'Eğitim yavaşsa: görüntü sayısını sınıf başına 100’e düşürün; eski bilgisayarlarda tarayıcıda başka sekme açık olmasın.'
       ],
       sorular: [
         ['Nesneyi başka renkte zeminde gösterince tahmin değişiyorsa ne anlarsınız?', 'Model nesneye değil zemine bakıyordur; aynı nesneyi farklı zeminlerde, elde ve masada çekip yeniden eğitmek gerekir.'],
+        ['Veri etiketleme nedir; yanlış etiket modeli nasıl etkiler?', 'Her örneğe doğru sınıf adını vermektir (görüntü + etiket). Model etiketin doğru olduğunu varsayar; yanlış kutuya atılan fotoğraflar modele yanlışı öğretir.'],
         ['“Boş/arka plan” sınıfı neden eklenir?', 'Kamerada nesne yokken modelin bir atık türü “uydurmaması” için; “burada bir şey yok” cevabını da öğretiriz.'],
         ['Dengesiz veri modele nasıl yansır?', 'Model çok örneği olan sınıfa kayar, az örnekli sınıfı zayıf tanır: 100 kâğıt, 3 plastik fotoğrafıyla eğitilen model kararsız kaldığı atığa “kâğıt” der.']
       ]
@@ -276,7 +280,7 @@ window.KURS.gunler.push({
     {
       id: 'g2s5', modul: 'M4', parca: '3/5', kisa: 'Teachable Machine: test ve dışa aktarım',
       baslik: 'Teachable Machine ile Sınıflandırma Modelinin Test Edilmesi ve Dışa Aktarımı',
-      ozet: 'Eğitilen Atık Ayrıştırıcı’ya sınav yapılır: Modelin hiç görmediği 20 nesne gösterilir, doğrular sayılır (ör. 17/20 = %85) ve yanlışlar sayılarak en çok karışan sınıflar bulunur. Karışan sınıflara yeni örnek eklenip model yeniden eğitilir. Sonra model indirilir, Antigravity ile 1. derste yayımlanan ders sayfasına eklenir ve GitHub Pages’te telefon kamerasıyla denenir. Ders, modelin sınıfta doğru ve yanlış kullanımıyla biter.',
+      ozet: 'Eğitilen Atık Ayrıştırıcı’ya sınav yapılır: Modelin hiç görmediği 20 nesne gösterilir, doğrular sayılır (ör. 17/20 = %85) ve yanlışlar sayılarak en çok karışan sınıflar bulunur. Karışan sınıflara yeni örnek eklenip model yeniden eğitilir. Sonra model indirilir, Antigravity ile Problem Türleri dersinde yayımlanan ders sayfasına eklenir ve GitHub Pages’te telefon kamerasıyla denenir. Ders, modelin sınıfta doğru ve yanlış kullanımıyla biter.',
       kazanimlar: [
         'Modeli eğitimde kullanılmayan örneklerle test eder; doğruluğu hesaplar ve en çok karışan sınıfları bulur.',
         'Test sonuçlarına göre veriyi iyileştirip modeli yeniden eğitir.',
@@ -284,7 +288,7 @@ window.KURS.gunler.push({
         'Görüntü sınıflandırma modelinin sınıftaki doğru ve yanlış kullanımlarını ayırt eder.'
       ],
       araclar: ['teachable', 'antigravity', 'github'],
-      materyal: ['Önceki dersin modeli (Drive’a kayıtlı proje)', 'Eğitimde kullanılmamış yeni atık nesneleri', 'Test tablosu (20 deneme)', 'Kursiyerin ml-sayfam klasörü ve GitHub deposu (1. ML dersi)', 'B planı: Model Test Sayfası (Dosyalar)'],
+      materyal: ['Teachable Machine’in ilk dersinde eğitilen model (Drive’a kayıtlı proje)', 'Eğitimde kullanılmamış yeni atık nesneleri', 'Test tablosu (20 deneme)', 'Kursiyerin ml-sayfam klasörü ve GitHub deposu (Problem Türleri dersi)', 'B planı: Model Test Sayfası (Dosyalar)'],
       akis: [
         ['0–12', 'Modele sınav', 'Modelin hiç görmediği 20 nesne; tabloya “Gerçekte ne? / Model ne dedi?” yazılır → doğruluk = doğru ÷ 20. Yanlışlar sayılır: Hangi sınıf hangisiyle karıştı?'],
         ['12–20', 'Eksiği tamamla, tekrar sına', 'En çok karışan sınıfa farklı açı ve zeminde yeni örnekler; sınıf sayılarını yaklaştır; yeniden eğit, aynı 20 soruyla tekrar sına.'],
@@ -313,7 +317,7 @@ window.KURS.gunler.push({
       urun: 'İki turluk test tablosu (iyileştirme öncesi/sonrası doğruluk) ve kursiyerin GitHub Pages’teki ders sayfasında çalışan kendi modeli.',
       notlar: [
         '<strong>Basit anlatım:</strong> <em>Test</em> = modele sınav; sorular, çalışırken görmediği nesnelerdir. <em>Doğruluk</em> = doğru sayısı ÷ soru sayısı (17/20 = %85). <em>Yanlışları saymak</em> = 7 plastikten 2’sine “kâğıt” dediyse tabloya “Plastik → Kâğıt: 2” yazılır. <em>İyileştirme</em> = öğrencinin eksik konusunu tekrar çalışması gibi, karışan sınıfa yeni örnek eklemek. <em>Dışa aktarım</em> = modeli Teachable Machine’den alıp başka bir sayfada ya da cihazda kullanmak; bir belgeyi bağlantıyla paylaşmak gibi.',
-        'Program bu konuda <strong>tek bir örnek sınıflandırma modelinin eğitimi ve dışa aktarımını</strong> ister; bu yüzden iki ders aynı model üzerinde ilerler (4. ders eğitim, 5. ders test-iyileştirme-dışa aktarım).',
+        'Program bu konuda <strong>tek bir örnek sınıflandırma modelinin eğitimi ve dışa aktarımını</strong> ister; bu yüzden iki ders aynı model üzerinde ilerler (ilk ders veri etiketleme ve eğitim, ikinci ders test-iyileştirme-dışa aktarım).',
         'Bu derste yalnız <strong>Tensorflow.js</strong> sekmesi kullanılır: Upload bağlantı verir, Download dosyaları indirir. Download ile model dosyaları sizde kalır ve kendi sayfanızla birlikte yayımlanır.',
         '<strong>Neden önce yayın, sonra deneme?</strong> Tarayıcılar kamerayı yalnız güvenli (<code>https://</code>) sayfalarda açar ve model dosyaları <code>file://</code> ile çift tıklanarak açılan sayfadan yüklenemez. Bu yüzden deneme GitHub Pages adresinde yapılır. Bilgisayardaki yerel deneme hata verirse bu normaldir.',
         'İndirilen model küçüktür (<code>weights.bin</code> genellikle birkaç MB); GitHub’ın web yüklemesi için uygundur. Klasör adı tam olarak <code>model</code> olmalı ve üç dosya doğrudan içinde durmalıdır.',

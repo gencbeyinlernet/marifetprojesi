@@ -7,9 +7,12 @@ window.KURS.blokPlan = {
   M1: { 1: [['g1s1', 'x_m1']] },
   M2: { 1: [['y_m2a', 'g1s4']] },
   M3: { 1: [['y_m3a', 'y_m3b']] },
+  /* M4: Teachable Machine zinciri (g2s4 veri etiketleme ve eğitim → g2s5 test, indirme, Antigravity, GitHub) her şubede ve
+     makine öğrenmesi anlatan her eğitmenin bloklarına dağıtılır. x_py1 modülü 15 dakikalık ML girişiyle açar; g2s3 ders sayfasını
+     yayımlar (g2s5 bu sayfaya modeli ekler). 2 bloklu şubelerde resmî konular (g2s3, g2s4, g2s5) önceliklidir; Spyder 2–3 işlenmez. */
   M4: {
-    2: [['x_py1', 'x_py2'], ['g2s3', 'g2s4']],
-    3: [['x_py1', 'x_py2'], ['g2s3', 'g2s4'], ['g2s5', 'x_py3']]
+    2: [['x_py1', 'g2s4'], ['g2s3', 'g2s5']],
+    3: [['x_py1', 'g2s4'], ['x_py2', 'g2s3'], ['g2s5', 'x_py3']]
   },
   M4O: { 1: [['g2s6', 'g2s7']] },
   M5: { 1: [['g2s8', 'g3s1']] },

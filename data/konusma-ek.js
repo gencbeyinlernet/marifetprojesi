@@ -144,7 +144,7 @@ Object.assign(window.KURS.konusma, {
       'Bir soru: Model, elin hangi hareketi yaptığına karar verirken neye bakıyor?',
       'Model elin 21 noktasını buluyor: bilek, parmak eklemleri ve parmak uçları. Ten rengi ya da arka plan değil, noktaların birbirine göre konumu önemli.',
       'Sonra hareketi bir etikete atıyor: açık avuç, yumruk, zafer işareti gibi. “Bu hangi hareket?” sorusu bir sınıflandırma sorusu.',
-      'el_test.py’de ne görüyorsunuz? Durumunuzu işaretleyin. Sonraki derste bu etiketi bir trafik ışığına ve Paint’e bağlayacağız.'
+      'el_test.py’de ne görüyorsunuz? Durumunuzu işaretleyin. Kılavuzun 21–28. adımlarında bu etiket bir trafik ışığına ve Paint’e bağlanıyor.'
     ]
   ],
   x_pg: [
@@ -175,7 +175,7 @@ Object.assign(window.KURS.konusma, {
   ],
   x_py2: [
     [
-      'Geçen derste model elimizi tanıdı. Şimdi bu tanımayı bir karara çeviriyoruz: Açık avuç görülünce ışık yeşile dönecek. Bugün 21’den 28’e kadar sekiz adım var.',
+      'İlk Spyder dersinde model elimizi tanıdı. Şimdi bu tanımayı bir karara çeviriyoruz: Açık avuç görülünce ışık yeşile dönecek. Bugün 21’den 28’e kadar sekiz adım var.',
       'Bir düşünce sorusu: Eli açık tutan kişi için ışık her karede yeniden 30 saniyeye kurulsaydı ne olurdu?',
       'Işık hiç kırmızıya dönmezdi. Bu yüzden kodda bir “hazır” değişkeni var: Sayaç bir kez kurulur; yeni geçiş için önce elin inmesi gerekir.',
       'Akış dört adım: El yoksa kırmızı. Açık avuç görülünce bitiş zamanı şimdi artı 30 saniye. 30 saniye yeşil ve geri sayım. Süre bitince yine kırmızı.'
