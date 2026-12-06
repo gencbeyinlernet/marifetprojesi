@@ -1550,7 +1550,8 @@
       });
       (PANO_KOD_DOSYA[id] || []).forEach(function (f) { var y = 'dosyalar/spyder-proje/' + f; if (!g[y]) { g[y] = 1; kod.push({ ad: f, yol: y }); } });
       if (!bag.length && !kod.length) return null;
-      return { s: s, bag: bag, kod: kod, acik: !KAT || bl[id].some(function (b) { return acikMi(b.id); }) };
+      // Katılımcı tüm eğitmenlerin bağlantı ve kodlarını görür; simdi: eğitmenin başlattığı ders (kendiliğinden açık gelir)
+      return { s: s, bag: bag, kod: kod, simdi: KAT && bl[id].some(function (b) { return acikMi(b.id); }) };
     }).filter(Boolean);
   }
   function panoTamUrl(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
@@ -1559,20 +1560,19 @@
     var kok = $('#panoHazir'); if (!kok) return;
     var slug = kok.getAttribute('data-slug'), l = panoHazir(slug);
     if (PANO_HAZIR_SLUG !== slug) {
-      // İlk açılışta: eğitmende sıradaki bloğun dersleri; katılımcıda en son açılan bloğun dersleri açık gelir
+      // İlk açılışta: katılımcıda en son başlatılan, yoksa sıradaki bloğun dersleri açık gelir
       PANO_HAZIR_SLUG = slug; PANO_HAZIR_ACIK = {}; PANO_HAZIR_GORULEN = {};
-      var eb = egitmenBloklari(slug), sr = KAT ? eb.filter(function (b) { return acikMi(b.id); }).sort(function (x, y) { return (x.tarih + x.bas) < (y.tarih + y.bas) ? 1 : -1; })[0] : siradakiBlok(eb);
-      var ac = l.filter(function (x) { return x.acik && sr && sr.dersler.indexOf(x.s.id) > -1; });
-      (ac.length ? ac : l.filter(function (x) { return x.acik; }).slice(-1)).forEach(function (x) { PANO_HAZIR_ACIK[x.s.id] = 1; });
-      l.forEach(function (x) { if (x.acik) PANO_HAZIR_GORULEN[x.s.id] = 1; });
+      var eb = egitmenBloklari(slug), sr = (KAT && eb.filter(function (b) { return acikMi(b.id); }).sort(function (x, y) { return (x.tarih + x.bas) < (y.tarih + y.bas) ? 1 : -1; })[0]) || siradakiBlok(eb);
+      var ac = l.filter(function (x) { return sr && sr.dersler.indexOf(x.s.id) > -1; });
+      (ac.length ? ac : l.slice(0, 1)).forEach(function (x) { PANO_HAZIR_ACIK[x.s.id] = 1; });
+      l.forEach(function (x) { if (x.simdi) PANO_HAZIR_GORULEN[x.s.id] = 1; });
     }
     // Sonradan açılan (eğitmenin yeni başlattığı) dersler kendiliğinden açık gelir
-    l.forEach(function (x) { if (x.acik && !PANO_HAZIR_GORULEN[x.s.id]) { PANO_HAZIR_GORULEN[x.s.id] = 1; PANO_HAZIR_ACIK[x.s.id] = 1; } });
+    l.forEach(function (x) { if (x.simdi && !PANO_HAZIR_GORULEN[x.s.id]) { PANO_HAZIR_GORULEN[x.s.id] = 1; PANO_HAZIR_ACIK[x.s.id] = 1; } });
     var h = '<h2>📌 Derslerin bağlantı ve kodları</h2>';
     if (!l.length) { kok.innerHTML = h + '<p class="pano-bos">Bu eğitmenin derslerine bağlı bağlantı ya da kod yok.</p>'; return; }
     h += '<p class="ipucu">Eğitmenin anlattığı derslerde kullanılan araçlar ve kod dosyaları.</p>';
-    var kilitli = l.filter(function (x) { return !x.acik; }).length;
-    l.filter(function (x) { return x.acik; }).forEach(function (x) {
+    l.forEach(function (x) {
       var say = (x.bag.length ? x.bag.length + ' bağlantı' : '') + (x.bag.length && x.kod.length ? ' · ' : '') + (x.kod.length ? x.kod.length + ' kod' : '');
       h += '<details class="pano-ders" data-ders="' + x.s.id + '"' + (PANO_HAZIR_ACIK[x.s.id] ? ' open' : '') + '><summary class="pano-ders-bas"><b>' + esc(x.s.kisa || x.s.baslik) + '</b><small>' + say + '</small></summary><div class="pano-ders-ic">';
       if (x.bag.length) h += '<ul class="pano-hazir-liste">' + x.bag.map(function (a) {
@@ -1587,7 +1587,6 @@
       }).join('') + '</ul>';
       h += '</div></details>';
     });
-    if (kilitli) h += '<p class="pano-kilit-not">🔒 ' + (kilitli === l.length ? 'Bu eğitmenin' : 'Henüz açılmamış') + ' ' + kilitli + ' dersinin bağlantı ve kodları, eğitmen dersi başlatınca burada görünür.</p>';
     kok.innerHTML = h;
     panoKodYukle();
   }
@@ -1620,7 +1619,7 @@
     if (!e) return h + '<section class="pano-ana"><div class="kart pano-bas"><span class="ust-etiket">SINIF PAYLAŞIM ALANI</span><h1>Paylaşım Alanı</h1><p>Soldan eğitmeninizi seçin; o sınıfın paylaşım alanı açılır.</p></div></section></div>';
     h += '<section class="pano-ana"><div class="kart pano-bas"><span class="ust-etiket">SINIF PAYLAŞIM ALANI</span><h1>' + esc(e.ad) + '</h1>' +
       '<p class="pano-durum" id="panoDurum"></p>' +
-      '<p class="ipucu">Buraya eklenenleri bu sınıftaki herkes görür ve kopyalayabilir. Kişisel bilgi, şifre ve öğrenci verisi paylaşmayın.</p></div>' +
+      '<p class="ipucu">Buraya eklenenleri bu sınıftaki herkes görür ve kopyalayabilir. Kişisel bilgi, şifre ve öğrenci verisi paylaşmayın. Küfür ve hakaret içeren paylaşımlar eklenmez, otomatik silinir.</p></div>' +
       '<section class="kart pano-hazir" id="panoHazir" data-slug="' + esc(slug) + '"></section>' +
       '<div class="pano-bolumler">' +
       '<section class="kart pano-bolum"><h2>🔗 Bağlantılar ve notlar <small id="panoBagSay"></small></h2>' +
@@ -1682,7 +1681,8 @@
       e.preventDefault();
       var m = this.m.value.trim();
       if (!m) { bildir('Yorumunuzu yazın'); this.m.focus(); return; }
-      if (window.MarifetPano.ekle({ tur: 'y', m: m })) { this.reset(); bildir('Yorumunuz eklendi'); }
+      var r = window.MarifetPano.ekle({ tur: 'y', m: m });
+      if (r === 'uygunsuz') bildir('Uygunsuz ifade içerdiği için eklenmedi'); else if (r) { this.reset(); bildir('Yorumunuz eklendi'); }
     });
     $('#panoBagForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1690,13 +1690,15 @@
       if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
       if (u && (!window.MarifetPano.urlGecerli(u) || !/\./.test(new URL(u).hostname))) { bildir('Geçerli bir bağlantı yazın'); this.u.focus(); return; }
       if (!u && !m) { bildir('Bağlantı ya da not yazın'); this.u.focus(); return; }
-      if (window.MarifetPano.ekle({ tur: 'b', u: u, m: m })) { this.reset(); bildir('Eklendi'); }
+      var r = window.MarifetPano.ekle({ tur: 'b', u: u, m: m });
+      if (r === 'uygunsuz') bildir('Uygunsuz ifade içerdiği için eklenmedi'); else if (r) { this.reset(); bildir('Eklendi'); }
     });
     $('#panoKodForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var m = this.m.value.replace(/\s+$/, ''), b = this.b.value.trim();
       if (!m.trim()) { bildir('Kodu yapıştırın'); this.m.focus(); return; }
-      if (window.MarifetPano.ekle({ tur: 'k', b: b, m: m })) { this.reset(); bildir('Kod eklendi'); }
+      var r = window.MarifetPano.ekle({ tur: 'k', b: b, m: m });
+      if (r === 'uygunsuz') bildir('Uygunsuz ifade içerdiği için eklenmedi'); else if (r) { this.reset(); bildir('Kod eklendi'); }
     });
     kok.addEventListener('click', function (e) {
       var hz = e.target.closest('[data-hazir-url],[data-hazir-kopya],[data-hazir-ac]');
