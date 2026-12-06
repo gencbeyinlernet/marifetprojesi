@@ -55,7 +55,9 @@ window.KURS.etkinlik = {
     { a: 1, tur: 'oylama', soru: 'Sizce e-posta kutunuzdaki spam filtresi nasıl karar veriyor?', sec: ['Bir programcının yazdığı kurallarla', 'Etiketli milyonlarca e-postadan öğrenen bir modelle', 'İkisinin birlikte kullanılmasıyla', 'Emin değilim'], ipucu: 'Günümüz filtreleri ağırlıkla makine öğrenmesi kullanır; bilinen zararlı adresleri engellemek gibi kesin kurallar yanında çalışır.' },
     { a: 3, tur: 'test', soru: 'Sizce “Bu ev kaç lira eder?” sorusunun cevabı nasıl bir şeydir?', sec: ['Bir sınıf: ucuz ya da pahalı', 'Bir sayı: örneğin 4,1 milyon TL', 'Bir grup: benzer evler', 'Sadeleşmiş bir tablo'], dogru: 1 },
     { a: 3, yer: 'son', tur: 'test', soru: 'Kütüphanede etiketsiz binlerce kitap var; model benzer kitapları kendisi gruplayacak. Bu hangi problem türü?', sec: ['Sınıflandırma', 'Regresyon', 'Kümeleme', 'Boyut azaltma'], dogru: 2 },
-    { a: 5, yer: 'son', tur: 'pano', soru: 'Yayımladığınız sayfanın adresi (kullaniciadi.github.io/ml-sayfam)' }
+    { a: 5, yer: 'son', tur: 'pano', soru: 'Yayımladığınız sayfanın adresi (kullaniciadi.github.io/ml-sayfam)' },
+    { a: 6, tur: 'test', soru: 'Sizce Spyder’da çalışan akilli_trafik.py dosyasını GitHub Pages’e yüklersek ne olur?', sec: ['Uygulama web adresinde çalışır, kamera açılır', 'Dosya yalnız metin olarak görünür ya da iner; uygulama çalışmaz', 'GitHub dosyayı kendiliğinden web sürümüne çevirir', 'Yalnız Python kurulu telefonlarda çalışır'], dogru: 1 },
+    { a: 6, yer: 'son', tur: 'pano', soru: 'Spyder uygulamalarınızdan hangisini web’e taşıyıp hangi derste ya da projede kullanırdınız?' }
   ],
   g2s4: [
     { a: 2, tur: 'test', soru: 'Bir sınıfın örneklerini 20’ye düşürüp modeli yeniden eğitirsek sizce ne olur?', sec: ['Hiç değişmez', 'Çoğunluk sınıflarına kayar', 'Daha iyi olur', 'Eğitilemez', 'Yalnız o sınıfı tanır'], dogru: 1 },

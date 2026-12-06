@@ -101,6 +101,22 @@ Object.assign(window.KURS.konusma, {
       'Settings, sonra soldan Pages. Deploy from a branch seçin, dal olarak main ve kök klasörü seçip Save deyin. Bir iki dakika bekleyin; sayfanın üstünde adresiniz görünecek: kullanıcı adınız nokta github nokta io eğik çizgi ml-sayfam.',
       '▸ Birkaç kursiyerin sayfasını telefonda açıp herkese gösterin.',
       'Tebrikler, yapay zekâyla ürettiğiniz ve kendiniz kontrol ettiğiniz ilk sayfanız yayında. Adresi Fikir Panosu’na ekleyin. Sonraki derslerde Teachable Machine ile bir model eğitip bu sayfaya ekleyeceğiz.'
+    ],
+    [
+      'Sabah Spyder’da Akıllı Yaya Geçidi’ni yaptık. Şimdi bir tahmin: Sizce akilli_trafik.py dosyasını GitHub Pages’e yüklersek ne olur?',
+      'Sonuçlara bakalım. Uygulama çalışmaz. GitHub Pages yalnız web sayfası dosyalarını sunar; Python kodunu çalıştırmaz. Spyder sürümü, Python kurulu bilgisayarda kalır.',
+      'Bu yüzden uygulamanın bir de web sürümü var: tek bir index.html dosyası. Python kodunu yapay zekâya verdik, tarayıcıda çalışan sürüme dönüştürdü. Akış aynı: açık avuç, talep sesi, 5 saniye kırmızı, 30 saniye yeşil.',
+      'Önemli bir nokta: Model tarayıcının içinde çalışıyor. Kamera görüntüsü hiçbir sunucuya gitmiyor, kaydedilmiyor.',
+      '▸ Canlı örneği (dosyalar/akilli-yaya-gecidi) yansıtın; açık avuçla ışığı yeşile çevirin.',
+      'Önce canlı örneği kendi telefonunuzda ya da bilgisayarınızda açın. Kamerayı Başlat deyin, izin verin, açık avucunuzu gösterin.',
+      'Şimdi kendi adresinizi alalım. Az önce yaptığımızın aynısı, dört adım: yeni depo, index.html, Pages ayarı, telefonda açmak. Deponun adı akilli-yaya-gecidi.',
+      'Bu kez dosyayı yüklemiyoruz: Add file, Create new file diyoruz, adını index.html yazıyoruz ve katılımcı sayfanızdaki kodu Tamamını kopyala ile alıp yapıştırıyoruz. Sonra Commit.',
+      'Settings, Pages, main, Save. Bir iki dakika sonra adresiniz hazır: kullanıcı adınız nokta github nokta io eğik çizgi akilli-yaya-gecidi.',
+      '▸ Bir kursiyerin adresini telefonda açıp kamerayla birlikte deneyin.',
+      'Telefonda açarken bağlantıyı doğrudan tarayıcıda açın; mesajlaşma uygulamalarının içindeki tarayıcı kamerayı engelleyebilir. Adres https ile başlamalı.',
+      'Zamanı kalan, index.html’de proje adını kendi projesinin adıyla değiştirsin. Paint, piyano ya da yüz analizi için “Spyder uygulamasını web’e taşı” istemi hazır: Python kodunu yapıştırıyorsunuz, web sürümü geliyor.',
+      'Bu bir eğitim simülasyonu; gerçek trafikte kullanılmaz. Ama engelli bireyler için temassız kullanım fikrini okul projesine, sergiye ya da derse artık tek bir bağlantıyla taşıyabilirsiniz.',
+      'Son soru panoda: Spyder uygulamalarınızdan hangisini web’e taşıyıp hangi derste ya da projede kullanırdınız?'
     ]
   ],
 

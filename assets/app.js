@@ -77,11 +77,14 @@
   /* ---------- Veri hazırlığı ---------- */
   var MOD = {}; K.moduller.forEach(function (m) { MOD[m.id] = m; });
   var TUM_SAATLER = [];
+  // Adım istemleri: kopyalama ve arama için düz metin
+  function adimMetni(p) { if (p.adim && p.metin == null) p.metin = p.kodlar ? p.kodlar.map(function (k) { return k[1]; }).join('\n\n') : p.dosya ? '# ' + p.dosya.split('/').pop() + ' yükleniyor…' : ''; }
   K.gunler.sort(function (a, b) { return a.no - b.no; });
   K.gunler.forEach(function (g) {
     var slot = 0;
     g.saatler.forEach(function (s) {
       s.gun = g.no; s.slot = slot; s.sure = s.sure || 1; slot += s.sure;
+      (s.istemler || []).forEach(adimMetni);
       TUM_SAATLER.push(s);
     });
   });
@@ -137,8 +140,7 @@
       if (!p.ref) return p;
       var kay = saatBul(p.ref[0]); return kay && kay.istemler[p.ref[1]] ? kay.istemler[p.ref[1]] : null;
     }).filter(Boolean);
-    // Adım istemleri: kopyalama ve arama için düz metin
-    d.istemler.forEach(function (p) { if (p.adim && p.metin == null) p.metin = p.kodlar ? p.kodlar.map(function (k) { return k[1]; }).join('\n\n') : p.dosya ? '# ' + p.dosya.split('/').pop() + ' yükleniyor…' : ''; });
+    d.istemler.forEach(adimMetni);
     if (d.ekRef && !d.ek) { var er = saatBul(d.ekRef); if (er) d.ek = er.ek; }
     var kz = [], yn = [];
     (d.kaynak || []).forEach(function (id) {

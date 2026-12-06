@@ -173,7 +173,8 @@ Object.assign(window.KURS.konusma, {
       'Uygulamanın davranışını iki satırla değiştirebilirsiniz: seçim süresi ve parmak açısı. Açıyı düşürürseniz parmak daha kolay açık sayılır ama istemeden çizim artar.',
       'Bu projede makine öğrenmesi nerede? Eğitim verisi: Google’ın topladığı el görüntüleri. Model: indirdiğimiz dosya. Problem türü: sınıflandırma. Çıktı: etiket ve güven. Eşik ve kurallar ise bizim kodumuz.',
       'Hata aldığınızda yapay zekâdan yardım isteyebilirsiniz: Hata mesajının tamamını ve işletim sisteminizi yazın.',
-      'Erken bitirenler uygulamayı geliştirebilir; örneğin araç çubuğuna turuncu renk ekletin. Yalnız değişen satırları isteyin; OpenCV renkleri mavi, yeşil, kırmızı sırasıyla yazar.'
+      'Erken bitirenler uygulamayı geliştirebilir; örneğin araç çubuğuna turuncu renk ekletin. Yalnız değişen satırları isteyin; OpenCV renkleri mavi, yeşil, kırmızı sırasıyla yazar.',
+      'Bu uygulamalar şimdilik yalnız bu bilgisayarda çalışıyor. Bir sonraki blokta, GitHub dersinde, yaya geçidinin web sürümünü ücretsiz yayımlayıp telefonunuzda açacağız.'
     ]
   ],
   x_py3: [
@@ -213,7 +214,8 @@ Object.assign(window.KURS.konusma, {
       '40. adım her oturumda yapılacak kontrol: klasöre geçin, ortamı etkinleştirin, OK yazısını görün.',
       'Bu projede makine öğrenmesi nerede? Üç hazır model noktaları ve skorları veriyor. Etiket, tuş ve kıyafet yerleşimi gibi kararları bizim kodumuz veriyor.',
       'Yüz ve beden görüntüsü kişisel veridir. Öğrenciyle kullanmayı düşünüyorsanız amaç yalnızca öğretim olmalı; kayıt yapılacaksa izin, saklama süresi ve okulun kuralları belirlenmeli.',
-      'Karşılaştığınız bir hatayı ve çözümünü panoya yazın. Hata aldığınızda yapay zekâdan yardım isteyebilirsiniz: Hata mesajının tamamını ve işletim sisteminizi yazın.'
+      'Karşılaştığınız bir hatayı ve çözümünü panoya yazın. Hata aldığınızda yapay zekâdan yardım isteyebilirsiniz: Hata mesajının tamamını ve işletim sisteminizi yazın.',
+      'Yaya geçidini GitHub Pages’te yayımlamıştık. Piyano ya da yüz analizi için de aynısı mümkün: “Spyder uygulamasını web’e taşı” istemine Python kodunu yapıştırın, gelen index.html’yi yeni bir depoda yayımlayın. Telefonda denemeden paylaşmayın.'
     ]
   ],
 

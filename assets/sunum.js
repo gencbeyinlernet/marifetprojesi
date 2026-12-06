@@ -98,7 +98,7 @@
   // Adım adım uygulama: her adım ayrı slayt (nerede, ne yapılır, komutlar, doğru sonuç, olmazsa)
   var ADIM_TOP = 0;
   function adimToplam() {
-    if (!ADIM_TOP) (A.K.ekDersler || []).forEach(function (d) { (d.istemler || []).forEach(function (p) { if (p.adim > ADIM_TOP) ADIM_TOP = p.adim; }); });
+    if (!ADIM_TOP) (A.K.ekDersler || []).concat.apply(A.K.ekDersler || [], (A.K.gunler || []).map(function (g) { return g.saatler || []; })).forEach(function (d) { (d.istemler || []).forEach(function (p) { if (p.adim > ADIM_TOP) ADIM_TOP = p.adim; }); });
     return ADIM_TOP;
   }
   var OS_AD = { mac: 'macOS', win: 'Windows' };

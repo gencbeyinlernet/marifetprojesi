@@ -382,6 +382,7 @@ body.sunum-acik { overflow: hidden; }
 .slc-kutu p { margin: 12px 0 0; font-size: 26px; line-height: 1.4; color: #F4F6FA; }
 .sn-bilgi { margin: 0 0 10px; color: #B8C4D9; font-size: .95rem; }
 .sl-istem pre.iki-sutun { column-count: 2; column-gap: 56px; column-rule: 1px solid #1E3F73; font-size: 22px; }
+.sl-kod pre.iki-sutun { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Araçlar ve dosyalar (tahta) */
 .sl-iki-qr, .sl-araclar .sl-iki { grid-template-columns: minmax(0, 1fr) 360px; }

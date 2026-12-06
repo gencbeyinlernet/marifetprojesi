@@ -48,7 +48,11 @@ Object.assign(window.KURS.icerik, {
     { a: 5, e: 'GITHUB', b: 'Hesap ve depo', g: ['assets/gorsel/github-depo.svg', 'GitHub: hesap ve depo'], m: ['<strong>github.com/signup</strong> → e-posta, parola, kullanıcı adı.', 'Sağ üstte <strong>+ → New repository</strong> → ad: <code>ml-sayfam</code>', '<strong>Public</strong> seçin → <strong>Create repository</strong>.'],
       k: ['PUBLIC = HERKESE AÇIK', 'Depoya öğrenci adı, fotoğraf, not koymayın.'] },
     { a: 5, e: 'GITHUB PAGES', b: 'Sayfanızı yayına alın', g: ['assets/gorsel/github-pages.svg', 'GitHub Pages ile yayın'], m: ['<strong>Add file → Upload files</strong> → <code>index.html</code> → <strong>Commit</strong>.', '<strong>Settings → Pages</strong> → <strong>main</strong> → <strong>Save</strong>.', '1–2 dakika sonra adresiniz görünür; telefonda açın.'],
-      k: ['ADRESİNİZ', '<code>kullaniciadi.github.io/ml-sayfam</code>'] }
+      k: ['ADRESİNİZ', '<code>kullaniciadi.github.io/ml-sayfam</code>'] },
+    { a: 6, e: 'SPYDER’DAN WEB’E', b: 'Uygulamanız herkesin telefonunda çalışsın', g: ['assets/gorsel/spyder-web-yayin.svg', 'Spyder sürümü → web sürümü → yayında'], m: ['Spyder sürümü yalnız Python kurulu bilgisayarda çalışır.', 'GitHub Pages Python çalıştırmaz; web sürümü (<code>index.html</code>) tarayıcıda çalışır.', 'Kodu yapay zekâ dönüştürdü; akış aynı: açık avuç → 5 sn → 30 sn yeşil.', 'Kurulum yok: telefon, tablet, akıllı tahta.'],
+      k: ['GİZLİLİK', 'Model tarayıcıda çalışır; kamera görüntüsü hiçbir sunucuya gönderilmez.'] },
+    { a: 6, e: 'YAYINA AL', b: 'Dört adımda yayında', g: ['assets/gorsel/yaya-web-adimlar.svg', 'Depo, index.html, Pages, telefon'], m: ['<strong>Yeni depo</strong>: <code>akilli-yaya-gecidi</code> · Public', '<strong>Add file → Create new file</strong> → <code>index.html</code> → yapıştır → Commit', '<strong>Settings → Pages</strong> → main · /(root) → Save', '<code>https://</code> adresi → <strong>Kamerayı Başlat</strong> → İzin ver'],
+      k: ['PROJE FİKRİ', 'Her uygulama ayrı depo, ayrı adres: Paint, piyano ve yüz analizi de aynı yoldan yayımlanır.'] }
   ],
   g2s4: [
     { a: 0, e: 'TEACHABLE MACHINE', b: 'Dört adımda model', g: ['assets/gorsel/tm-uc-adim.svg', 'Kod yazmadan model: dört adım'], m: ['<strong>1. Sınıf aç</strong>: Her sınıf bir kutu (Kâğıt, Plastik…).', '<strong>2. Örnek topla</strong>: Kamerayla her kutuya fotoğraf.', '<strong>3. Eğit</strong>: Train Model.', '<strong>4. Dene</strong>: Yeni bir nesne gösterin, tahmini görün.'],
