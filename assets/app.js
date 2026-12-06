@@ -15,6 +15,7 @@
   var KAT = window.MARIFET_MOD === 'katilimci';
   var ONEK = KAT ? 'marifet-k:' : 'marifet:';
   var KK = K.katilimci || { dersler: {}, hazirlik: [] };
+  var TOPLU_ZIP = 'dosyalar/marifet-kurs-dosyalari.zip';
   var KONUSMA = K.konusma || {};
 
   /* ---------- Kalıcı depolama (try/catch ile güvenli) ---------- */
@@ -426,7 +427,7 @@
     }
     h += '<div class="kart"><h2>Bu sayfa nasıl çalışır?</h2><ol><li>Derse girince <strong>🔴 Canlı derse katıl</strong>’a dokunun veya tahtadaki QR kodu okutun.</li><li>Eğitmen dersi başlatınca sunum ekranınıza gelir; eğitmen ilerledikçe sizinki de ilerler.</li><li>Uygulama adımları, kopyalanabilir istemler, indirilecek dosyalar ve oylamalar sunumun içindedir.</li><li>Ders içerikleri, eğitmen başlatmadan görünmez.</li></ol></div>';
     h += '<div class="izgara iki"><div class="kart"><h2>🧰 Kursa gelmeden önce</h2><p>Açmanız gereken hesaplar, kendi bilgisayarınıza kurabileceğiniz programlar, derslerde kullanılacak siteler ve indireceğiniz dosyalar tek sayfada.</p>' +
-      '<p><a class="btn birincil" href="#/hazirlik' + (secSube ? '/' + secSube : '') + '">Kursa Hazırlık sayfasını aç</a></p></div>';
+      '<div class="btn-satir"><a class="btn birincil" href="#/hazirlik' + (secSube ? '/' + secSube : '') + '">Kursa Hazırlık sayfasını aç</a><a class="btn" href="' + TOPLU_ZIP + '" download>📦 Tüm dosyalar (ZIP) ⬇</a></div></div>';
     h += '<div class="kart"><h2>Uygulamalar nasıl yapılır?</h2>' + m.grupProjesi + '</div></div>';
     h += '<div class="kart"><h2>Kursun kazanımları</h2><ol>' + m.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ol></div>';
     h += '<div class="kart"><h2>Ölçme ve değerlendirme</h2>' + liste(PR.olcme ? PR.olcme.map(esc) : []) + '<p>Sınavın tarih ve saati kurs yönetimince duyurulur.</p></div>';
@@ -1015,11 +1016,13 @@
   /* ---------- Hazırlık ---------- */
   function hazirlikSayfasi() {
     var h = '<div class="ust-baslik"><span class="ust-etiket">Eğitmen</span><h1>Kurs Öncesi Hazırlık</h1><p>Bu kontrol listesi kurs öncesi ve her gün yapılacakları içerir. İşaretleriniz bu tarayıcıda saklanır.</p></div>';
-    var hzU = new URL('katilimci.html#/hazirlik', location.href).href;
+    var hzU = new URL('katilimci.html#/hazirlik', location.href).href, zipU = new URL(TOPLU_ZIP, location.href).href;
     h += '<div class="kart baglanti-kart"><h2>📨 Kursiyerlere kurstan önce gönderin</h2><div class="baglanti-izgara"><div>' +
       '<p><strong>Kursa Hazırlık</strong> sayfası: açılacak hesaplar, kendi bilgisayarına kurulacak programlar, derslerde kullanılacak siteler (hangi gün, hesap, ücret) ve indirilecek dosyalar. Çizelgeden otomatik hazırlanır; şube seçilebilir, yazdırılabilir. Giriş gerektirmez; eğitmen notu ve cevap içermez.</p>' +
       '<p class="baglanti-url"><code>' + esc(hzU) + '</code></p>' +
       '<div class="btn-satir"><button class="btn birincil kucuk" data-kopyala-metin="' + esc(hzU) + '">Bağlantıyı kopyala</button><a class="btn kucuk" href="' + esc(hzU) + '" target="_blank" rel="noopener">Sayfayı aç ↗</a></div>' +
+      '<p style="margin-top:14px"><strong>Tüm dosyalar tek ZIP’te</strong> (doğrudan indirme bağlantısı):</p><p class="baglanti-url"><code>' + esc(zipU) + '</code></p>' +
+      '<div class="btn-satir"><button class="btn kucuk" data-kopyala-metin="' + esc(zipU) + '">ZIP bağlantısını kopyala</button><a class="btn kucuk" href="' + TOPLU_ZIP + '" download>ZIP’i indir ⬇</a></div>' +
       (SUBELER.length ? '<p class="ipucu">Şubeye özel bağlantı: ' + SUBELER.map(function (x) { var u = new URL('katilimci.html#/hazirlik/' + x, location.href).href; return '<button class="btn kucuk" data-kopyala-metin="' + esc(u) + '">' + x + ' Şubesi</button>'; }).join(' ') + '</p>' : '') +
       '</div><div class="qr-kutu" aria-label="Kursa Hazırlık sayfası QR kodu">' + qrSvg(hzU) + '</div></div></div>';
     K.hazirlik.forEach(function (b, i) {
@@ -1126,7 +1129,8 @@
       return { d: d, b: b, genel: !d.ilgili || !d.ilgili.length };
     }).filter(function (x) { return x.b || x.genel; }).sort(function (x, y) { return (x.b ? P.sira(x.b) : -1) - (y.b ? P.sira(y.b) : -1); });
     if (dosya.length) {
-      h += '<div class="kart"><h2>4 · Derslerde indireceğiniz dosyalar</h2><p class="ipucu">Hepsi derste de sunumun içinden açılır. Önceden indirip bilgisayarınızda bir klasörde toplayabilirsiniz.</p><div class="hz-dosyalar">';
+      h += '<div class="kart" id="hz-dosyalar"><h2>4 · Derslerde indireceğiniz dosyalar</h2><p class="ipucu">Hepsi derste de sunumun içinden açılır. Önceden indirip bilgisayarınızda bir klasörde toplayabilirsiniz.</p>' +
+        '<div class="hz-toplu"><div><strong>📦 Tüm kurs dosyaları tek ZIP’te</strong><p>Şablonlar, veri setleri, not defteri, simülasyon, Python ve ajan dosyaları; içinde OKUBENI.txt var.</p></div><a class="btn birincil" href="' + TOPLU_ZIP + '" download>Tümünü indir (ZIP) ⬇</a></div><div class="hz-dosyalar">';
       var son = null;
       dosya.forEach(function (x) {
         var g = x.b ? hzGun(x.b) : 'Genel';

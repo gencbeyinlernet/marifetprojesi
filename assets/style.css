@@ -836,3 +836,8 @@ html[data-kos="mac"] .os-sec [data-kos-sec="mac"], html[data-kos="win"] .os-sec 
 .tablo-kap { overflow-x: auto; }
 @media (max-width: 640px) { .hz-tablo td:first-child { white-space: normal; min-width: 92px; } .hz-dosya { flex-direction: column; } }
 @media print { .hz-yazdirma-yok, .canli-serit { display: none !important; } .hz-dosya, .hz-hesap-kart { break-inside: avoid; } }
+.hz-toplu { display: flex; gap: 16px; align-items: center; justify-content: space-between; background: #EEF5FF; border: 1px solid #C9DCF7; border-radius: 14px; padding: 14px 18px; margin: 4px 0 16px; }
+.hz-toplu p { margin: 4px 0 0; font-size: .92rem; color: var(--muted, #4A5872); }
+.hz-toplu .btn { white-space: nowrap; }
+@media (max-width: 640px) { .hz-toplu { flex-direction: column; align-items: stretch; } }
+@media print { .hz-toplu .btn { display: none; } }
