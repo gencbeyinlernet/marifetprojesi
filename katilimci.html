@@ -45,7 +45,7 @@
     <button class="ikon-btn" id="sayacBtn" title="Etkinlik zamanlayıcısı" aria-label="Zamanlayıcı">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
     </button>
-    <button class="ikon-btn" id="ayarBtn" title="Ayarlar (saat çizelgesi, kursiyer modu)" aria-label="Ayarlar">
+    <button class="ikon-btn" id="ayarBtn" title="Notlarım" aria-label="Notlarım">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
     </button>
   </div>
@@ -80,22 +80,12 @@
     <div class="modal-bas"><h2 id="ayarBaslik">Ayarlar</h2><button class="kapat" data-kapat="ayarModal" aria-label="Kapat">×</button></div>
     <form id="ayarForm" class="ayar-form">
       <fieldset>
-        <legend>Günlük saat çizelgesi</legend>
-        <label>Başlangıç saati <input type="time" name="baslangic" required></label>
-        <label>Ders saati (dk) <input type="number" name="ders" min="30" max="90" required></label>
-        <label>Teneffüs (dk) <input type="number" name="ara" min="0" max="30" required></label>
-        <label>Öğle arası (dk) <input type="number" name="ogle" min="0" max="120" required></label>
-        <p class="ipucu">Saatler eğitmeninizin bağlantısından gelir; gerekirse burada değiştirebilirsiniz. Öğle arası 4. dersten sonra verilir.</p>
-      </fieldset>
-      <fieldset>
-        <legend>Veriler</legend>
-        <p class="ipucu">İlerleme işaretleri ve notlarınız yalnızca bu tarayıcıda saklanır.</p>
+        <legend>Notlarım</legend>
+        <p class="ipucu">Ders notlarınız yalnızca bu tarayıcıda saklanır. Ders saatleri şube programınızdan gelir.</p>
         <div class="btn-satir">
           <button type="button" class="btn" id="notlariIndir">Notlarımı indir (.txt)</button>
-          <button type="button" class="btn tehlike" id="ilerlemeSifirla">İlerlemeyi sıfırla</button>
         </div>
       </fieldset>
-      <div class="btn-satir sag"><button type="submit" class="btn birincil">Kaydet</button></div>
     </form>
   </div>
 </div>

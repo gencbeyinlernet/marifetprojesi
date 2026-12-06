@@ -27,16 +27,6 @@
 
   var VARSAYILAN_AYAR = { baslangic: '08:30', ders: 50, ara: 10, ogle: 60 };
   var ayar = Object.assign({}, VARSAYILAN_AYAR, depo.al('ayar', {}));
-  // Katılımcı bağlantısı eğitmenin saat çizelgesini taşıyabilir: ?bas=09:00&ders=50&ara=10&ogle=60
-  (function () {
-    var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-    if (!q.get('bas')) return;
-    ayar = {
-      baslangic: /^\d{1,2}:\d{2}$/.test(q.get('bas')) ? q.get('bas') : ayar.baslangic,
-      ders: +q.get('ders') || ayar.ders, ara: q.get('ara') !== null ? +q.get('ara') || 0 : ayar.ara, ogle: q.get('ogle') !== null ? +q.get('ogle') || 0 : ayar.ogle
-    };
-    depo.yaz('ayar', ayar);
-  })();
   var ilerleme = depo.al('ilerleme', {});
   if (!KAT) depo.sil('kursiyer'); // eski "kursiyer modu" kaldırıldı
 
@@ -109,9 +99,6 @@
   function katilimciUrl(sube) {
     var u = new URL('katilimci.html', location.href);
     if (sube) { u.searchParams.set('sube', sube); u.hash = '#/sube/' + sube; }
-    if (ayar.baslangic !== VARSAYILAN_AYAR.baslangic || +ayar.ders !== VARSAYILAN_AYAR.ders || +ayar.ara !== VARSAYILAN_AYAR.ara || +ayar.ogle !== VARSAYILAN_AYAR.ogle) {
-      u.searchParams.set('bas', ayar.baslangic); u.searchParams.set('ders', ayar.ders); u.searchParams.set('ara', ayar.ara); u.searchParams.set('ogle', ayar.ogle);
-    }
     return u.href;
   }
   function qrSvg(metin) {
@@ -587,7 +574,7 @@
       '<span class="saat-alt"><span>🕘 ' + saatYaz + '</span><span class="etiket">' + md.id + ' · ' + esc(md.kisa) + (s.parca ? ' (' + s.parca + ')' : '') + '</span>' + (s.sure > 1 ? '<span class="etiket">' + s.sure + ' ders saati</span>' : '') +
       (s.ekDers && !KAT ? '<span class="etiket ek-etiket">çizelgeye özel ders</span>' : '') + '</span>' +
       '<svg class="saat-ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>' +
-      (o || s.ekDers ? '' : '<label class="tamam"><input type="checkbox" data-tamam="' + s.id + '"' + (tamam ? ' checked' : '') + '> Tamamlandı</label>') + '</div>';
+      (o || s.ekDers || KAT ? '' : '<label class="tamam"><input type="checkbox" data-tamam="' + s.id + '"' + (tamam ? ' checked' : '') + '> Tamamlandı</label>') + '</div>';
     h += '<div class="saat-govde" id="' + dom + '-g"' + (acik ? '' : ' hidden') + '>';
     var ak = DERS_ALTKONU[s.id] || (s.altKonu ? { m: s.modul, ad: s.altKonu } : null);
     if (ak && MOD[ak.m]) h += '<p class="resmi-konu">📌 <strong>Programdaki konu:</strong> ' + esc(MOD[ak.m].ad) + (MOD[ak.m].ad !== ak.ad ? ' → <strong>' + esc(ak.ad) + '</strong>' : '') + '</p>';
@@ -906,7 +893,9 @@
     if (KAT) {
       if (!dersGorunur(id)) return kilitMesaji();
       var kb = katAcikBloklar().filter(function (b) { return b.dersler.indexOf(id) > -1; })[0];
-      return (kb ? '<p class="geri-bag"><a href="#/sube/' + kb.sube + '/' + kb.id + '">← ' + esc(blokKisa(kb)) + ' · ' + esc(blokEtiket(kb)) + '</a></p>' : '') + '<h1 class="gizli-baslik">' + esc(s.baslik) + '</h1>' + dersKarti(s, dersGun(s), true);
+      var ki = kb ? kb.dersler.indexOf(id) : -1;
+      var ko = kb ? { blok: kb.id, dom: kb.id + '_' + id, olcek: blokDk(s, kb) / (s.dk || 50), dk: blokDk(s, kb), no: (ki + 1) + '/' + kb.dersler.length, saat: blokDersSaat(kb, ki), tamam: !!blokTamam[kb.id] } : { dom: s.id, no: '', saat: '' };
+      return (kb ? '<p class="geri-bag"><a href="#/sube/' + kb.sube + '/' + kb.id + '">← ' + esc(blokKisa(kb)) + ' · ' + esc(blokEtiket(kb)) + '</a></p>' : '') + '<h1 class="gizli-baslik">' + esc(s.baslik) + '</h1>' + dersKarti(s, dersGun(s), true, ko);
     }
     if (s.gun) { location.replace('#/gun/' + s.gun + '/' + s.id); return ''; }
     var kul = BLOKLAR.filter(function (b) { return b.dersler.indexOf(id) > -1; });
@@ -1522,13 +1511,14 @@
   // Ayarlar
   $('#ayarBtn').addEventListener('click', function () {
     var f = $('#ayarForm');
-    f.baslangic.value = ayar.baslangic; f.ders.value = ayar.ders; f.ara.value = ayar.ara; f.ogle.value = ayar.ogle;
+    if (f.baslangic) { f.baslangic.value = ayar.baslangic; f.ders.value = ayar.ders; f.ara.value = ayar.ara; f.ogle.value = ayar.ogle; }
     if ($('#katUrlAyar')) $('#katUrlAyar').value = katilimciUrl();
     $('#ayarModal').hidden = false;
   });
   $('#ayarForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = this;
+    if (!f.baslangic) { $('#ayarModal').hidden = true; return; }
     ayar = { baslangic: f.baslangic.value || '08:30', ders: +f.ders.value || 50, ara: +f.ara.value || 0, ogle: +f.ogle.value || 0 };
     depo.yaz('ayar', ayar);
     $('#ayarModal').hidden = true; yonlendir(); bildir('Ayarlar kaydedildi');
@@ -1543,7 +1533,7 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = KAT ? 'marifet-kurs-notlarim.txt' : 'marifet-egitmen-notlarim.txt'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
-  $('#ilerlemeSifirla').addEventListener('click', function () {
+  if ($('#ilerlemeSifirla')) $('#ilerlemeSifirla').addEventListener('click', function () {
     if (!confirm('Tüm "tamamlandı" işaretleri silinsin mi? (Notlarınız silinmez.)')) return;
     ilerleme = {}; depo.yaz('ilerleme', ilerleme); $('#ayarModal').hidden = true; yonlendir(); bildir('İlerleme sıfırlandı');
   });
