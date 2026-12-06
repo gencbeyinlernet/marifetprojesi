@@ -5,7 +5,7 @@ window.KURS.gunler.push({
   baslik: 'Metinden Sese, İçerik İş Akışı ve Portfolyo · Makine Öğrenmesi, Veri Analitiği ve Uygulamaları · Yapay Sinir Ağları',
   ozet: 'Sabah üretken YZ modülü ses, müzik ve portfolyo ile tamamlanır. Ardından makine öğrenmesinin mantığı günlük örneklerle kurulur; kursiyerler Antigravity ile ürettikleri HTML ders sayfasını GitHub Pages’te yayımlar, Teachable Machine ile kendi sınıflandırma modelini eğitip bu sayfaya ekler, Orange ile iris çiçekleri üzerinde veri görselleştirme ve karar ağacı uygular. Gün, yapay sinir ağlarının yapısıyla biter.',
   urunler: ['Seslendirme (MP3), sesli özet ve eğitim şarkısı', 'Kişisel dijital portfolyo (Fikir Panosu/Google Sites)', 'GitHub Pages’te yayımlanan HTML ders sayfası (Antigravity ile)', 'Telefonda kamerayla çalışan Akıllı Yaya Geçidi web sürümü (GitHub Pages)', 'Eğitilmiş ve ders sayfasına eklenmiş Teachable Machine modeli', 'Orange iş akışı (.ows): iris ile veri görselleştirme + karar ağacı', 'TensorFlow Playground görev notları'],
-  hazirlik: ['Antigravity tüm bilgisayarlarda kurulu (yönetici izni gerekir); kursiyerlerin kişisel Google hesabı (18+) var', 'Kursiyerler GitHub doğrulama kodu için e-postalarına erişebiliyor (hesap 1. gün sonunda açılır)', 'Akıllı Yaya Geçidi web sürümü (dosyalar/akilli-yaya-gecidi) eğitmen telefonunda bir kez açılıp kamerayla denendi', 'Orange tüm bilgisayarlarda kurulu ve açılıyor', 'piknik.csv ortak klasörde (iris veri seti Orange’la birlikte hazır gelir)', 'Atık nesneleri setleri (kâğıt, plastik şişe, metal kutu; herkesin ulaşabileceği kadar)', 'Web kameraları ve mikrofonlar test edildi'],
+  hazirlik: ['Antigravity tüm bilgisayarlarda kurulu (yönetici izni gerekir); kursiyerlerin kişisel Google hesabı (18+) var', 'Kursiyerler GitHub doğrulama kodu için e-postalarına erişebiliyor (hesap 1. gün sonunda açılır)', 'Akıllı Yaya Geçidi web sürümü (dosyalar/akilli-yaya-gecidi) eğitmen telefonunda bir kez açılıp kamerayla denendi', 'Orange tüm bilgisayarlarda kurulu ve açılıyor', 'piknik.csv ortak klasörde (iris veri seti Orange’la birlikte hazır gelir)', 'Teachable Machine için A3 karton (kursiyer başına bir tane) ve “Kural mı, örnek mi?” için bir atık seti (kâğıt, plastik şişe, metal kutu)', 'Web kameraları ve mikrofonlar test edildi'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
@@ -227,52 +227,57 @@ window.KURS.gunler.push({
     {
       id: 'g2s4', modul: 'M4', parca: '2/5', kisa: 'Teachable Machine: model eğitimi',
       baslik: 'Teachable Machine ile Örnek Bir Sınıflandırma Modeli Eğitimi',
-      ozet: 'Teachable Machine’de kod yazmadan, web kamerasıyla bir “Atık Ayrıştırıcı” (Kâğıt, Plastik, Metal, Boş) eğitilir. Dört adım: sınıf aç, örnek topla, eğit, dene. Veri etiketleme mantığı işlenir: Sınıf adı etikettir, her fotoğraf etiketli bir örnektir; model bu örneklerden öğrenir ve yeni görüntüde her etiketin olasılığını verir. Ardından model üç basit deneyle (az örnek, zemin, ışık) “kırılır” ve hatalar veri açısından yorumlanır: Model veriyi yansıtır, gerçeği değil.',
+      ozet: 'Teachable Machine’de kod yazmadan, web kamerasıyla bir “Parmak Sayacı” eğitilir: Model, kameraya gösterilen elde kaç parmak açık olduğunu (0–5) tahmin eder. Dört adım: sınıf aç, örnek topla, eğit, dene. Veri etiketleme mantığı işlenir: Sınıf adı (0, 1, 2…) etikettir, her fotoğraf etiketli bir örnektir; model yeni görüntüde her sayının olasılığını verir. Sayı tahmini gibi görünse de bu bir sınıflandırmadır: Her sayı bir etikettir, model öğretilmeyen sayıyı (6) söyleyemez. Ardından model dört deneyle (az örnek, başka el, boş ekran, iki el) “kırılır” ve hatalar veri açısından yorumlanır: Model veriyi yansıtır, gerçeği değil.',
       kazanimlar: [
         'Veri etiketlemeyi (görüntü + sınıf adı) açıklar; modelin etiketli örneklerden nasıl öğrendiğini ve yanlış etiketin etkisini yorumlar.',
         'Teachable Machine’de sınıf tanımlar ve web kamerasıyla örnek veri toplar.',
-        'Veri miktarı, çeşitliliği ve dengesinin model başarısına etkisini deneyle gözlemler.',
-        'Modeli canlı test eder; hatalı tahminlerin nedenlerini veri açısından yorumlar.'
+        'Bu modeldeki sayı tahmininin neden sınıflandırma olduğunu açıklar; sınıflandırma ile regresyonu örnekle ayırt eder.',
+        'Veri miktarı ve çeşitliliğinin model başarısına etkisini deneyle gözlemler; hatalı tahminleri veri açısından yorumlar.'
       ],
       araclar: ['teachable', 'chatgpt'],
-      materyal: ['Web kameralı bilgisayarlar', 'Kâğıt/karton, plastik şişe, metal kutu (temiz; herkesin ulaşabileceği kadar)', 'Düz renkli arka plan (A3 karton)'],
+      materyal: ['Web kameralı bilgisayarlar', 'Düz renkli arka plan (A3 karton; el bu kartonun önünde gösterilir)', 'Deney notu tablosu (sınıf başına örnek sayısı, doğru/yanlış, karışan sayılar)'],
       akis: [
-        ['0–8', 'Dört adımda model', 'Eğitmen 2 sınıflı model (“el açık / el kapalı”) eğitir; 2 dakikada çalışan model. Dört adım: sınıf aç, örnek topla, eğit, dene. Veri etiketleme: Sınıf adı etikettir; kutuya atılan her fotoğraf etiketli örnektir. Model yeni görüntüde her etiketin olasılığını verir. Mesaj: Kural yazmadık, etiketli örnek gösterdik.'],
-        ['8–30', 'Atık Ayrıştırıcı', '4 sınıf (4 kutu): Kâğıt, Plastik, Metal, Boş (yalnız arka plan). Her kutuya en az 30, mümkünse 100–150 fotoğraf; nesneyi çevir, yaklaştır, uzaklaştır. Zayıf set – iyi set karşılaştırması. Eğit ve dene.'],
-        ['30–42', 'Modeli kır: üç deney', '(a) Az örnek: Plastikte 20 fotoğraf bırak. (b) Zemin: Nesneyi başka renkte zeminde göster. (c) Işık: Nesneyi karanlıkta göster.'],
-        ['42–50', 'Hata analizi', 'Model neden yanıldı? Eksik örnek, yanlış ipucu (zemin), dengesiz veri. Model veriyi yansıtır, gerçeği değil.']
+        ['0–8', 'Dört adımda model', 'Eğitmen 2 sınıflı model (“0: yumruk / 5: açık el”) eğitir; 2 dakikada çalışan model. Dört adım: sınıf aç, örnek topla, eğit, dene. Veri etiketleme: Sınıf adı etikettir; kutuya atılan her fotoğraf etiketli örnektir. Model yeni görüntüde her etiketin olasılığını verir. Mesaj: Kural yazmadık, etiketli örnek gösterdik.'],
+        ['8–30', 'Parmak Sayacı', '6 sınıf (6 kutu): 0, 1, 2, 3, 4, 5. Her kutuya en az 30, mümkünse 100 fotoğraf; eli çevir (avuç içi/el sırtı), yaklaştır, uzaklaştır; aynı sayıyı farklı parmaklarla göster. Eğit ve dene. Sayı mı, sınıf mı? Model 0–5 arasından birini seçer; 6’yı bilemez.'],
+        ['30–42', 'Modeli kır: dört deney', '(a) Az örnek: “4” sınıfında 20 fotoğraf bırak. (b) Başka el: Diğer elini ya da yanındakinin elini göster. (c) Boş ekran: Eli çek; model yine bir sayı söyler → “Boş” sınıfı ekle, yeniden eğit. (d) İki elle 6 göster.'],
+        ['42–50', 'Hata analizi', 'Model neden yanıldı? Eksik örnek (4 ↔ 5), dar veri (tek el, tek açı), öğretilmeyen durum (boş ekran, 6). Model veriyi yansıtır, gerçeği değil.']
       ],
       adimlar: [
         '<a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">teachablemachine.withgoogle.com</a> → <strong>Get Started</strong> → <strong>Image Project</strong> → <strong>Standard image model</strong>.',
-        '“Class 1” adını <strong>Kâğıt</strong> yapın → <strong>Webcam</strong> → kamera izni verin → <strong>Hold to Record</strong> düğmesini basılı tutarak nesneyi döndürüp yaklaştırarak en az 30 (mümkünse 100–150) görüntü toplayın.',
-        '“Class 2” → <strong>Plastik</strong>; <strong>Add a class</strong> ile <strong>Metal</strong> ve <strong>Boş</strong> (yalnızca arka plan) sınıflarını ekleyip aynı şekilde veri toplayın.',
+        '“Class 1” adını <strong>0</strong> yapın (yumruk) → <strong>Webcam</strong> → kamera izni verin → elinizi kartonun önünde tutup <strong>Hold to Record</strong> düğmesini basılı tutun; eli çevirip yaklaştırıp uzaklaştırarak en az 30 (mümkünse 100) görüntü toplayın.',
+        '“Class 2” → <strong>1</strong>; <strong>Add a class</strong> ile <strong>2</strong>, <strong>3</strong>, <strong>4</strong> ve <strong>5</strong> sınıflarını ekleyip aynı şekilde veri toplayın. Aynı sayıyı farklı parmaklarla da gösterin (2 = işaret + orta ya da başparmak + işaret).',
         '<strong>Train Model</strong>’e basın. Eğitim tarayıcıda yapılır: <strong>sekmeyi değiştirmeyin</strong>.',
-        '<strong>Preview</strong> bölümünde nesneleri gösterin. Çubuklardaki yüzdeler, modelin her sınıftan “ne kadar emin” olduğunu gösterir.',
-        '<strong>Deney (a):</strong> Plastik sınıfındaki örneklerin çoğunu silin (yaklaşık 20 kalsın) ve yeniden eğitin. Plastiği hâlâ tanıyor mu?',
-        '<strong>Deney (b):</strong> Nesneyi farklı renkte bir zeminde gösterin. Tahmin değişiyorsa model nesneye değil zemine bakıyordur.',
-        '<strong>Deney (c):</strong> Işığı azaltın ya da nesneyi gölgede gösterin. Model karanlıkta da doğru tahmin ediyor mu? Karanlıkta çekilmiş örnek yoksa yanılması normaldir.',
+        '<strong>Preview</strong> bölümünde 0’dan 5’e parmak gösterin. Çubuklardaki yüzdeler, modelin her sayıdan “ne kadar emin” olduğunu gösterir.',
+        '<strong>Deney (a):</strong> “4” sınıfındaki örneklerin çoğunu silin (yaklaşık 20 kalsın) ve yeniden eğitin. Model 4’ü hâlâ tanıyor mu, hangi sayıyla karıştırıyor?',
+        '<strong>Deney (b):</strong> Eğitimde kullanmadığınız diğer elinizi ya da yanınızdakinin elini gösterin. Tahmin bozuluyorsa veri yalnız bir eli temsil ediyordur.',
+        '<strong>Deney (c):</strong> Elinizi kameradan çekin. Model yine bir sayı söylüyor mu? <strong>Add a class</strong> → <strong>Boş</strong> (yalnızca karton) sınıfını ekleyip yeniden eğitin.',
+        '<strong>Deney (d):</strong> İki elle 6 gösterin. Model 6 diyemez; yalnızca öğrettiğiniz etiketlerden birini seçer. Sayı tahmini gibi görünse de bu bir sınıflandırmadır.',
         'Projeyi kaydedin: menü (☰) → <strong>Save project to Drive</strong> veya <strong>Download project as file</strong>. Teachable Machine’in ikinci dersinde (test ve dışa aktarım) kullanılacak.'
       ],
       istemler: [
-        { baslik: 'Karışan sınıflar için öneri', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine’de "Kâğıt, Plastik, Metal, Boş" sınıflı bir görüntü modeli eğittim. Kâğıt ve plastik sık karışıyor. Veri toplama açısından olası 5 nedeni ve her biri için uygulanabilir bir çözüm öner. Kısa ve maddeli yaz.' },
-        { baslik: 'Öğrenci etkinliğine dönüştür', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle Teachable Machine kullanarak 40 dakikalık bir "[Atık Ayrıştırıcı]" etkinliği planla. Öğrenci yüzünün kameraya girmemesi için önlem, veri çeşitliliği deneyi ve "model neden yanıldı?" tartışma soruları içersin.' }
+        { baslik: 'Karışan sınıflar için öneri', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine’de elde kaç parmak açık olduğunu tahmin eden "0, 1, 2, 3, 4, 5, Boş" sınıflı bir görüntü modeli eğittim. 4 ve 5 sık karışıyor. Veri toplama açısından olası 5 nedeni ve her biri için uygulanabilir bir çözüm öner. Kısa ve maddeli yaz.' },
+        { baslik: 'Sınıflandırma mı, regresyon mu?', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine’de elde kaç parmak açık olduğunu (0–5) tahmin eden bir model eğittim. Bu model sayı tahmin ettiği hâlde neden regresyon değil sınıflandırmadır? İki cümleyle açıkla; regresyon olan bir sayı tahmini örneği ver.', not: 'Beklenen: Model 0–5 adlı etiketlerden birini seçer, ara değer ya da öğretilmeyen 6 üretemez. Regresyon örneği: geçmiş ölçümlerden yarınki sıcaklığı tahmin etmek.' },
+        { baslik: 'Öğrenci etkinliğine dönüştür', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle Teachable Machine kullanarak 40 dakikalık bir "[Parmak Sayacı]" etkinliği planla. Model elde kaç parmak açık olduğunu (0–5) tahmin etsin. Öğrenci yüzünün kameraya girmemesi için önlem, veri çeşitliliği deneyi (başka el, boş ekran) ve "model neden yanıldı?" tartışma soruları içersin.' }
       ],
-      urun: 'Her kursiyerin kendi eğittiği Atık Ayrıştırıcı modeli (Drive’a kaydedilmiş) ve “deney notları”: veri sayısı, doğruluk, karışan sınıflar.',
+      urun: 'Her kursiyerin kendi eğittiği Parmak Sayacı modeli (Drive’a kaydedilmiş) ve “deney notları”: sınıf başına örnek sayısı, doğru/yanlış, karışan sayılar.',
       notlar: [
-        '<strong>Basit benzetmeler:</strong> <em>Sınıf</em> = kutu etiketi (Kâğıt, Plastik…); <em>örnek</em> = kutuya atılan fotoğraf. <em>Dengesiz veri</em> = modele 100 kâğıt, 3 plastik fotoğrafı göstermek: kararsız kaldığı her atığa “kâğıt” der. <em>Boş sınıfı</em> = “burada bir şey yok” cevabını da öğretmek.',
-        'Eğitim ayarlarını (Advanced) değiştirmeye gerek yoktur; varsayılanlar yeterlidir. Eğitim tamamen tarayıcıda yapılır; görüntüler kaydetmedikçe sunucuya gitmez.',
-        '“Boş” (arka plan) sınıfı önemlidir: yoksa model kamerada hiçbir şey yokken bile bir atık türü “uydurur”.',
-        'Kameraya yüz girmemesine dikkat edin (kişisel veri). Nesneyi düz kartonun önünde tutun.',
-        'Dengesiz veri deneyinde model çoğunluk sınıfına kayar; bu, gerçek hayattaki <strong>veri önyargısının</strong> en somut gösterimidir.',
+        '<strong>Basit benzetmeler:</strong> <em>Sınıf</em> = kutu etiketi (0, 1, 2…); <em>örnek</em> = kutuya atılan fotoğraf. <em>Dengesiz veri</em> = modele 100 tane “5”, 20 tane “4” fotoğrafı göstermek: kararsız kaldığı her ele “5” der. <em>Boş sınıfı</em> = “burada el yok” cevabını da öğretmek.',
+        '<strong>Sayı mı, sınıf mı?</strong> Model parmak saymaz; “0”, “1”… adlı kutulardan birini seçer. Bu yüzden öğretilmeyen 6’yı ya da 2,5’i söyleyemez. Sürekli bir sayıyı tahmin etmek (sıcaklık, ev fiyatı) regresyondur; Problem Türleri dersine bağlayın.',
+        'Komşu sayılar el şekli olarak da birbirine benzer; en çok 3 ↔ 4 ve 4 ↔ 5 karışır. Bu sınıflara daha çok ve çeşitli örnek ekleyin.',
+        'Eğitim ayarlarını (Advanced) değiştirmeye gerek yoktur; varsayılanlar yeterlidir. Eğitim tamamen tarayıcıda yapılır; görüntüler kaydedilmedikçe sunucuya gitmez.',
+        '“Boş” sınıfı önemlidir: yoksa model kamerada el yokken bile bir sayı “uydurur”.',
+        'Kameraya yalnız el girsin, yüz girmesin (kişisel veri). Eli düz kartonun önünde tutun. <strong>Save project to Drive</strong> örnek fotoğrafları da kaydeder; dışa aktarılan model dosyaları ise fotoğraf içermez.',
+        'Dengesiz veri deneyinde model çoğunluk sınıfına kayar; tek elle eğitilen modelin başka elde yanılması da aynı nedendendir. Bu, gerçek hayattaki <strong>veri önyargısının</strong> en somut gösterimidir: Veri, modeli kullanacak herkesi temsil etmelidir.',
         'Kamera yoksa B planı: her sınıf için 30–50 fotoğrafı telefonla çekip <strong>Upload</strong> ile yükleyin.',
         '<strong>Teachable Machine nasıl çalışır?</strong> Görüntü modeli sıfırdan eğitilmez: Görüntüleri tanımayı önceden öğrenmiş bir ağın (MobileNet) üzerine, sizin etiketli örneklerinizle küçük bir sınıflandırıcı eğitilir (transfer öğrenme). Bu yüzden sınıf başına birkaç düzine örnekle ve tarayıcıda kısa sürede eğitilir. Model etiketin doğru olduğunu varsayar; yanlış kutuya atılan fotoğraf modele yanlışı öğretir.',
-        'Eğitim yavaşsa: görüntü sayısını sınıf başına 100’e düşürün; eski bilgisayarlarda tarayıcıda başka sekme açık olmasın.'
+        'Eğitim yavaşsa: görüntü sayısını sınıf başına 60’a düşürün; eski bilgisayarlarda tarayıcıda başka sekme açık olmasın.'
       ],
       sorular: [
-        ['Nesneyi başka renkte zeminde gösterince tahmin değişiyorsa ne anlarsınız?', 'Model nesneye değil zemine bakıyordur; aynı nesneyi farklı zeminlerde, elde ve masada çekip yeniden eğitmek gerekir.'],
-        ['Veri etiketleme nedir; yanlış etiket modeli nasıl etkiler?', 'Her örneğe doğru sınıf adını vermektir (görüntü + etiket). Model etiketin doğru olduğunu varsayar; yanlış kutuya atılan fotoğraflar modele yanlışı öğretir.'],
-        ['“Boş/arka plan” sınıfı neden eklenir?', 'Kamerada nesne yokken modelin bir atık türü “uydurmaması” için; “burada bir şey yok” cevabını da öğretiriz.'],
-        ['Dengesiz veri modele nasıl yansır?', 'Model çok örneği olan sınıfa kayar, az örnekli sınıfı zayıf tanır: 100 kâğıt, 3 plastik fotoğrafıyla eğitilen model kararsız kaldığı atığa “kâğıt” der.']
+        ['İki elle 6 gösterildiğinde model neden “6” diyemez?', 'Model yalnızca öğretilen etiketlerden (0–5) birini seçer; bu bir sınıflandırmadır. 6 için ayrı bir sınıf ve örnek gerekir.'],
+        ['Veri etiketleme nedir; yanlış etiket modeli nasıl etkiler?', 'Her örneğe doğru sınıf adını vermektir (görüntü + etiket). Model etiketin doğru olduğunu varsayar; “4” kutusuna atılan 3 parmaklı fotoğraflar modele 3’ü 4 sanmayı öğretir.'],
+        ['“Boş” sınıfı neden eklenir?', 'Kamerada el yokken modelin bir sayı “uydurmaması” için; “burada el yok” cevabını da öğretiriz.'],
+        ['Model sizin elinizde doğru, yanınızdakinin elinde yanlış tahmin ediyorsa ne anlarsınız?', 'Veri yalnız bir eli temsil ediyor; farklı ellerden, açılardan ve uzaklıklardan örnek ekleyip yeniden eğitmek gerekir.'],
+        ['Dengesiz veri modele nasıl yansır?', 'Model çok örneği olan sınıfa kayar, az örnekli sınıfı zayıf tanır: 100 tane “5”, 20 tane “4” fotoğrafıyla eğitilen model kararsız kaldığı ele “5” der.']
       ]
     },
 
@@ -280,7 +285,7 @@ window.KURS.gunler.push({
     {
       id: 'g2s5', modul: 'M4', parca: '3/5', kisa: 'Teachable Machine: test ve dışa aktarım',
       baslik: 'Teachable Machine ile Sınıflandırma Modelinin Test Edilmesi ve Dışa Aktarımı',
-      ozet: 'Eğitilen Atık Ayrıştırıcı’ya sınav yapılır: Modelin hiç görmediği 20 nesne gösterilir, doğrular sayılır (ör. 17/20 = %85) ve yanlışlar sayılarak en çok karışan sınıflar bulunur. Karışan sınıflara yeni örnek eklenip model yeniden eğitilir. Sonra model indirilir, Antigravity ile Problem Türleri dersinde yayımlanan ders sayfasına eklenir ve GitHub Pages’te telefon kamerasıyla denenir. Ders, modelin sınıfta doğru ve yanlış kullanımıyla biter.',
+      ozet: 'Eğitilen Parmak Sayacı’na sınav yapılır: Modelin hiç görmediği 20 el hareketi (başka el, açı, ışık) gösterilir, doğrular sayılır (ör. 17/20 = %85) ve yanlışlar sayılarak en çok karışan sayılar bulunur. Karışan sınıflara yeni örnek eklenip model yeniden eğitilir. Sonra model indirilir, Antigravity ile Problem Türleri dersinde yayımlanan ders sayfasına eklenir ve GitHub Pages’te telefon kamerasıyla denenir: Sayfa, gösterilen parmak sayısını büyük rakamla yazar. Ders, modelin sınıfta doğru ve yanlış kullanımıyla biter.',
       kazanimlar: [
         'Modeli eğitimde kullanılmayan örneklerle test eder; doğruluğu hesaplar ve en çok karışan sınıfları bulur.',
         'Test sonuçlarına göre veriyi iyileştirip modeli yeniden eğitir.',
@@ -288,49 +293,50 @@ window.KURS.gunler.push({
         'Görüntü sınıflandırma modelinin sınıftaki doğru ve yanlış kullanımlarını ayırt eder.'
       ],
       araclar: ['teachable', 'antigravity', 'github'],
-      materyal: ['Teachable Machine’in ilk dersinde eğitilen model (Drive’a kayıtlı proje)', 'Eğitimde kullanılmamış yeni atık nesneleri', 'Test tablosu (20 deneme)', 'Kursiyerin ml-sayfam klasörü ve GitHub deposu (Problem Türleri dersi)', 'B planı: Model Test Sayfası (Dosyalar)'],
+      materyal: ['Teachable Machine’in ilk dersinde eğitilen Parmak Sayacı (Drive’a kayıtlı proje)', 'Test tablosu (20 deneme: “Gösterilen sayı / Model ne dedi?”)', 'Kursiyerin ml-sayfam klasörü ve GitHub deposu (Problem Türleri dersi)', 'B planı: Model Test Sayfası (Dosyalar)'],
       akis: [
-        ['0–12', 'Modele sınav', 'Modelin hiç görmediği 20 nesne; tabloya “Gerçekte ne? / Model ne dedi?” yazılır → doğruluk = doğru ÷ 20. Yanlışlar sayılır: Hangi sınıf hangisiyle karıştı?'],
-        ['12–20', 'Eksiği tamamla, tekrar sına', 'En çok karışan sınıfa farklı açı ve zeminde yeni örnekler; sınıf sayılarını yaklaştır; yeniden eğit, aynı 20 soruyla tekrar sına.'],
-        ['20–42', 'Modeli kendi sayfana ekle ve yayımla', 'Export Model → Tensorflow.js → Download my model → zip’i aç (model.json, metadata.json, weights.bin) → ml-sayfam/model klasörüne koy → Antigravity’de “Modelimi sayfaya ekle” → GitHub’a index.html ve model klasörünü yükle → telefonda kamerayla dene. B planı: Upload (bağlantı) + Model Test Sayfası.'],
-        ['42–50', 'Doğru kullanım ve sınıfta', 'Hangi model sınıfa girer? Nesne ve yaprak türü evet; öğrenci başarısı, davranışı ve fotoğrafı hayır. Öğrenciyle: Modeli öğrenci kurar, yanılan model tartışılır.']
+        ['0–12', 'Modele sınav', 'Modelin hiç görmediği 20 el hareketi (her sayıdan 3–4; başka el, farklı açı ve ışık); tabloya “Gösterilen sayı / Model ne dedi?” yazılır → doğruluk = doğru ÷ 20. Yanlışlar sayılır: Hangi sayı hangisiyle karıştı?'],
+        ['12–20', 'Eksiği tamamla, tekrar sına', 'En çok karışan sayıya farklı el, açı ve uzaklıkta yeni örnekler; sınıf sayılarını yaklaştır; yeniden eğit, aynı 20 hareketle tekrar sına.'],
+        ['20–42', 'Modeli kendi sayfana ekle ve yayımla', 'Export Model → Tensorflow.js → Download my model → zip’i aç (model.json, metadata.json, weights.bin) → ml-sayfam/model klasörüne koy → Antigravity’de “Modelimi sayfaya ekle” (tahmin büyük rakamla) → GitHub’a index.html ve model klasörünü yükle → telefonda kameraya bir sayı göster. B planı: Upload (bağlantı) + Model Test Sayfası.'],
+        ['42–50', 'Doğru kullanım ve sınıfta', 'Hangi model sınıfa girer? Parmakla sayma, nesne ve yaprak türü evet; öğrenci yüzü, başarısı ve davranışı hayır. Öğrenciyle: Modeli öğrenci kurar, yanılan model tartışılır.']
       ],
       adimlar: [
         'Drive’a kaydettiğiniz Teachable Machine projesini açın (☰ → <strong>Open project from Drive</strong>) ve modeli yeniden eğitin.',
-        '<strong>Modele sınav yapın:</strong> Eğitimde hiç kullanmadığınız 20 nesne veya açı gösterin. Test tablosuna her deneme için “gerçekte ne?” ve “model ne dedi?” yazın.',
+        '<strong>Modele sınav yapın:</strong> Eğitimde kullanmadığınız 20 el hareketi gösterin (her sayıdan 3–4; başka el, farklı açı ve ışık). Test tablosuna her deneme için “gösterilen sayı” ve “model ne dedi?” yazın.',
         '<strong>Doğruluğu hesaplayın:</strong> doğru tahmin sayısı ÷ 20. Örnek: 17 doğru → 17 ÷ 20 = %85.',
-        '<strong>Yanlışları sayın:</strong> Test tablosundaki yanlış tahminleri “Gerçekte → Model dedi” biçiminde yazın (ör. Plastik → Kâğıt: 2). En çok karışan sınıf çiftini bulun.',
-        'Karışan sınıflar için farklı açı, ışık ve zeminde yeni örnekler ekleyin; sınıflardaki örnek sayılarını birbirine yaklaştırın; yeniden eğitip <strong>aynı 20 testi</strong> tekrarlayın. Doğruluk değişti mi?',
+        '<strong>Yanlışları sayın:</strong> Test tablosundaki yanlış tahminleri “Gösterilen → Model dedi” biçiminde yazın (ör. 4 → 5: 2). En çok karışan sayı çiftini bulun.',
+        'Karışan sayılar için farklı el, açı ve uzaklıkta yeni örnekler ekleyin; sınıflardaki örnek sayılarını birbirine yaklaştırın; yeniden eğitip <strong>aynı 20 testi</strong> tekrarlayın. Doğruluk değişti mi?',
         '<strong>Export Model</strong> → <strong>Tensorflow.js</strong> sekmesi → <strong>Download</strong> → <strong>Download my model</strong>. İnen zip’i açın: <code>model.json</code>, <code>metadata.json</code>, <code>weights.bin</code>.',
         'Masaüstündeki <code>ml-sayfam</code> klasöründe <code>model</code> adlı bir klasör açın ve bu üç dosyayı içine koyun.',
         'Antigravity’de <code>ml-sayfam</code> klasörünü açın → “<strong>Modelimi sayfaya ekle</strong>” istemini yapıştırın → planı okuyup onaylayın. Ajan yalnız “Modelim” bölümünü değiştirmeli.',
         'GitHub’da <code>ml-sayfam</code> deposu → <strong>Add file → Upload files</strong> → yeni <code>index.html</code>’yi ve <strong>model klasörünü</strong> birlikte sürükleyin → <strong>Commit changes</strong>. 1–2 dakika bekleyin.',
-        'Sayfanızı telefonda açın (<code>https://kullaniciadi.github.io/ml-sayfam/</code>) → <strong>Modeli yükle ve kamerayı aç</strong> → kamera izni verin → bir atığı gösterin. Modeliniz artık sizin sayfanızda çalışıyor.',
+        'Sayfanızı telefonda açın (<code>https://kullaniciadi.github.io/ml-sayfam/</code>) → <strong>Modeli yükle ve kamerayı aç</strong> → kamera izni verin → parmaklarınızla bir sayı gösterin. Sayfa tahmini büyük rakamla yazar; modeliniz artık sizin sayfanızda çalışıyor.',
         '<strong>B planı:</strong> Export Model → Tensorflow.js → <strong>Upload my model</strong> → bağlantıyı kopyalayın → <a href="araclar/tm-test.html" target="_blank" rel="noopener">Model Test Sayfası</a>’na yapıştırın → <strong>Modeli yükle ve kamerayı başlat</strong>.',
-        'Tartışın: Bu model sınıfta neyle eğitilir, neyle eğitilmez? Nesne ve yaprak fotoğrafı evet; öğrenci fotoğrafı, başarısı ve davranışı hayır.'
+        'Tartışın: Bu model sınıfta neyle eğitilir, neyle eğitilmez? El hareketi, nesne ve yaprak fotoğrafı evet; öğrenci yüzü, başarısı ve davranışı hayır.'
       ],
       istemler: [
-        { baslik: 'Test sonuçlarını yorumla', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine modelimin 20 testlik sonuçları: Kâğıt 6/7 doğru, Plastik 5/7 doğru, Metal 6/6 doğru. Genel doğruluğu hesapla, en zayıf sınıfı belirt ve modeli iyileştirmek için veri toplama açısından 3 öneri ver.', not: 'Doğru cevap: 17/20 = %85; en zayıf sınıf Plastik (%71).' },
-        { baslik: 'Modelimi sayfaya ekle', arac: 'Antigravity – Agent Manager (Planning)', metin: 'GÖREV: index.html’deki "Modelim" bölümüne Teachable Machine görüntü modelimi ekle.\n\nMODEL: Bu klasördeki model/ klasöründe (model.json, metadata.json, weights.bin). Sınıflar: [Kâğıt, Plastik, Metal, Boş].\n\nİSTENEN:\n- TensorFlow.js ve @teachablemachine/image kütüphanelerini jsDelivr’den sürüm numarasıyla yükle.\n- "Modeli yükle ve kamerayı aç" düğmesi: Model ./model/ klasöründen yüklensin, web kamerası açılsın.\n- Her karede tahmin yap; en olası sınıfı büyük harfle ve yüzdesiyle, tüm sınıfları da yüzde çubuklarıyla göster.\n- Model veya kamera açılmazsa Türkçe, anlaşılır bir uyarı göster.\n- Sayfanın geri kalanını değiştirme; telefonda düzgün görünsün.\n\nÖNCE: Planını göster ve onayımı bekle. Bittiğinde neyi değiştirdiğini maddeler hâlinde yaz.', not: 'Örnek sonuç: Dosyalar → ml-sayfam/index.html (Modelim bölümü). Kamera ve model yükleme yalnız https:// adresinde çalışır; denemeyi yayından sonra yapın.' },
-        { baslik: 'Sınıfta tartışma soruları', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine ile atık ayıran bir model eğittik. [Ortaokul] öğrencileriyle "Model neden yanıldı?" ve "Bu model nerede kullanılmamalı?" konularında 5 tartışma sorusu yaz. Sorulardan biri öğrenci fotoğrafı ve kişisel veriyle model eğitilmemesi gerektiğini tartıştırsın. Kısa ve sade yaz.' }
+        { baslik: 'Test sonuçlarını yorumla', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine’de eğittiğim Parmak Sayacı modelinin 20 testlik sonuçları: 0 → 3/3, 1 → 3/3, 2 → 3/4, 3 → 3/3, 4 → 2/4, 5 → 3/3 doğru. Genel doğruluğu hesapla, en zayıf sınıfı belirt ve modeli iyileştirmek için veri toplama açısından 3 öneri ver.', not: 'Doğru cevap: 17/20 = %85; en zayıf sınıf 4 (%50).' },
+        { baslik: 'Modelimi sayfaya ekle', arac: 'Antigravity – Agent Manager (Planning)', metin: 'GÖREV: index.html’deki "Modelim" bölümüne Teachable Machine görüntü modelimi ekle. Model, elde kaç parmak açık olduğunu tahmin ediyor.\n\nMODEL: Bu klasördeki model/ klasöründe (model.json, metadata.json, weights.bin). Sınıflar: [0, 1, 2, 3, 4, 5, Boş].\n\nİSTENEN:\n- TensorFlow.js ve @teachablemachine/image kütüphanelerini jsDelivr’den sürüm numarasıyla yükle.\n- "Modeli yükle ve kamerayı aç" düğmesi: Model ./model/ klasöründen yüklensin, web kamerası açılsın.\n- Her karede tahmin yap; en olası sınıfı büyük rakamla ("Gösterilen sayı: 3") ve yüzdesiyle, tüm sınıfları da yüzde çubuklarıyla göster. En olası sınıf "Boş" ise "Kameraya elinizi gösterin" yaz.\n- Model veya kamera açılmazsa Türkçe, anlaşılır bir uyarı göster.\n- Sayfanın geri kalanını değiştirme; telefonda düzgün görünsün.\n\nÖNCE: Planını göster ve onayımı bekle. Bittiğinde neyi değiştirdiğini maddeler hâlinde yaz.', not: 'Örnek sonuç: Dosyalar → ml-sayfam/index.html (Modelim bölümü). Kamera ve model yükleme yalnız https:// adresinde çalışır; denemeyi yayından sonra yapın.' },
+        { baslik: 'Sınıfta tartışma soruları', arac: 'ChatGPT / Gemini', metin: 'Teachable Machine ile elde kaç parmak açık olduğunu tahmin eden bir model eğittik. [Ortaokul] öğrencileriyle "Model neden yanıldı?" ve "Bu model nerede kullanılmamalı?" konularında 5 tartışma sorusu yaz. Sorulardan biri öğrenci yüzü ve kişisel veriyle model eğitilmemesi gerektiğini tartıştırsın. Kısa ve sade yaz.' }
       ],
-      urun: 'İki turluk test tablosu (iyileştirme öncesi/sonrası doğruluk) ve kursiyerin GitHub Pages’teki ders sayfasında çalışan kendi modeli.',
+      urun: 'İki turluk test tablosu (iyileştirme öncesi/sonrası doğruluk) ve kursiyerin GitHub Pages’teki ders sayfasında çalışan, gösterilen parmak sayısını yazan kendi modeli.',
       notlar: [
-        '<strong>Basit anlatım:</strong> <em>Test</em> = modele sınav; sorular, çalışırken görmediği nesnelerdir. <em>Doğruluk</em> = doğru sayısı ÷ soru sayısı (17/20 = %85). <em>Yanlışları saymak</em> = 7 plastikten 2’sine “kâğıt” dediyse tabloya “Plastik → Kâğıt: 2” yazılır. <em>İyileştirme</em> = öğrencinin eksik konusunu tekrar çalışması gibi, karışan sınıfa yeni örnek eklemek. <em>Dışa aktarım</em> = modeli Teachable Machine’den alıp başka bir sayfada ya da cihazda kullanmak; bir belgeyi bağlantıyla paylaşmak gibi.',
+        '<strong>Basit anlatım:</strong> <em>Test</em> = modele sınav; sorular, eğitimde görmediği el hareketleridir. <em>Doğruluk</em> = doğru sayısı ÷ soru sayısı (17/20 = %85). <em>Yanlışları saymak</em> = gösterilen dört “4”ün 2’sine “5” dediyse tabloya “4 → 5: 2” yazılır. <em>İyileştirme</em> = öğrencinin eksik konusunu tekrar çalışması gibi, karışan sınıfa yeni örnek eklemek. <em>Dışa aktarım</em> = modeli Teachable Machine’den alıp başka bir sayfada ya da cihazda kullanmak; bir belgeyi bağlantıyla paylaşmak gibi.',
         'Program bu konuda <strong>tek bir örnek sınıflandırma modelinin eğitimi ve dışa aktarımını</strong> ister; bu yüzden iki ders aynı model üzerinde ilerler (ilk ders veri etiketleme ve eğitim, ikinci ders test-iyileştirme-dışa aktarım).',
         'Bu derste yalnız <strong>Tensorflow.js</strong> sekmesi kullanılır: Upload bağlantı verir, Download dosyaları indirir. Download ile model dosyaları sizde kalır ve kendi sayfanızla birlikte yayımlanır.',
         '<strong>Neden önce yayın, sonra deneme?</strong> Tarayıcılar kamerayı yalnız güvenli (<code>https://</code>) sayfalarda açar ve model dosyaları <code>file://</code> ile çift tıklanarak açılan sayfadan yüklenemez. Bu yüzden deneme GitHub Pages adresinde yapılır. Bilgisayardaki yerel deneme hata verirse bu normaldir.',
-        'İndirilen model küçüktür (<code>weights.bin</code> genellikle birkaç MB); GitHub’ın web yüklemesi için uygundur. Klasör adı tam olarak <code>model</code> olmalı ve üç dosya doğrudan içinde durmalıdır.',
+        'İndirilen model küçüktür (<code>weights.bin</code> genellikle birkaç MB); GitHub’ın web yüklemesi için uygundur. Klasör adı tam olarak <code>model</code> olmalı ve üç dosya doğrudan içinde durmalıdır. Model dosyaları eğitim fotoğraflarını içermez.',
         'Model Test Sayfası (B planı) yalnızca <strong>görüntü</strong> modelleriyle çalışır. Upload ile model Google sunucusunda barındırılır; bağlantıya sahip herkes kullanabilir.',
-        'Eğitim ekranında görülen başarı, gerçek ortamdakinden yüksek olabilir; bu yüzden “hiç görmediği nesnelerle sınav” adımı önemlidir.',
-        '<strong>Doğru kullanım:</strong> Nesne, yaprak ya da atık türünü ayıran model sınıfa girer. Öğrencinin başarısını ya da davranışını tahmin eden, öğrenci fotoğrafıyla eğitilen model girmez. Tereddütte kurumunuza danışın.'
+        'Eğitim ekranında görülen başarı, gerçek ortamdakinden yüksek olabilir; bu yüzden “hiç görmediği el hareketleriyle sınav” adımı önemlidir.',
+        '<strong>Ders fikri:</strong> Sayfaya “2 + 3 = ?” gibi bir soru ekletin; öğrenci cevabı parmaklarıyla gösterir, tahmin doğruysa sayfa “Doğru!” yazar. Bunu Antigravity’ye ikinci bir istemle yaptırabilirsiniz.',
+        '<strong>Doğru kullanım:</strong> Parmakla sayma, nesne, yaprak ya da atık türünü ayıran model sınıfa girer. Öğrencinin başarısını ya da davranışını tahmin eden, öğrenci yüzüyle eğitilen model girmez. Tereddütte kurumunuza danışın.'
       ],
       sorular: [
         ['20 testten 17’si doğruysa doğruluk kaçtır?', '%85 (17 ÷ 20).'],
-        ['Test tablosunda “Plastik → Kâğıt: 2” ne demektir?', 'Model 2 plastiği kâğıt sandı; iyileştirmeye plastiğe yeni ve çeşitli örnekler ekleyerek başlanır.'],
+        ['Test tablosunda “4 → 5: 2” ne demektir?', 'Model gösterilen 4’ü iki kez 5 sandı; iyileştirmeye “4” sınıfına yeni ve çeşitli örnekler ekleyerek başlanır.'],
         ['Modeli kendi sayfanıza eklemek için hangi yol seçilir?', 'Export Model → Tensorflow.js → Download. Üç dosya (model.json, metadata.json, weights.bin) sayfayla birlikte yayımlanır.'],
         ['Modeli eklediğiniz sayfayı neden bilgisayarda çift tıklayarak değil, GitHub Pages adresinde denersiniz?', 'Kamera yalnız https:// sayfalarda açılır ve model dosyaları file:// ile açılan sayfadan yüklenemez.'],
-        ['Öğrenci fotoğraflarıyla model eğitilir mi?', 'Hayır. Öğrenci verisiyle model eğitilmez; nesne fotoğrafları kullanılır.']
+        ['Öğrenci yüzüyle model eğitilir mi?', 'Hayır. Yüz kişisel veridir; el hareketi ya da nesne kullanılır ve kameraya yüz girmez.']
       ]
     },
 
@@ -424,7 +430,7 @@ window.KURS.gunler.push({
         '<strong>Piknik ağacının beklenen yapısı:</strong> Kök = hava. Bulutlu → evet. Güneşli → nem (yüksek → hayır, normal → evet). Yağmurlu → rüzgâr (var → hayır, yok → evet). Sıcaklık sütunu ağaçta yer almaz – “her özellik işe yaramaz” mesajı.',
         'Piknik verisinde Tree ayarları değişir (Induce binary tree kapalı, Min. number of instances in leaves = 1, Do not split subsets smaller than = 2); çünkü varsayılan ayarlar 14 satırlık küçük veride bölme yapmaz. İris için varsayılan ayarlar kullanılır.',
         '<strong>İris ağacı (eğitmen için referans; Orange 3.41, Tree varsayılan ayarları):</strong> Kök <code>petal length ≤ 1.9</code> → 50 setosa. Ardından <code>petal width ≤ 1.7</code>: 54 çiçeğin 49’u versicolor; öteki 46 çiçeğin 45’i virginica. Ağaç birkaç küçük dal daha açar. Predictions’ta 150 çiçekten 147’si doğru (CA ≈ 0,98); 3 yanlışın hepsi versicolor ile virginica arasındadır.',
-        'Bu başarı, modelin eğitimde gördüğü çiçeklerle ölçüldü; yeni çiçeklerde biraz düşük olabilir. Teachable Machine dersindeki “hiç görmediği nesnelerle sınav” fikrinin aynısıdır.',
+        'Bu başarı, modelin eğitimde gördüğü çiçeklerle ölçüldü; yeni çiçeklerde biraz düşük olabilir. Teachable Machine dersindeki “hiç görmediği el hareketleriyle sınav” fikrinin aynısıdır.',
         '<strong>Etik:</strong> Çiçek türünü ayırmak doğru kullanımdır; öğrencinin başarısını ya da davranışını tahmin edip etiketlemek değildir. Etiketlenen öğrenci kendini o etikete göre görebilir; yanlış tahminin bedelini gerçek bir öğrenci öder. Karar her zaman öğretmendedir.'
       ],
       sorular: [

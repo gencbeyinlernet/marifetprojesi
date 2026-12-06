@@ -108,7 +108,7 @@ window.KURS.hazirlik = [
       'Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029) PDF’i (YEĞİTEK) – yerel kopyası ortak klasörde.',
       'MEB YZ etik belgeleri: Yapay Zekâ Uygulamaları Etik Kurulu Yönergesi, Eğitimde YZ Uygulamaları Etik Kılavuzu, YAZEK bilgilendirmesi (yazek.meb.gov.tr) – güncel sürümler.',
       'Fon rehberleri (güncel): TÜBİTAK 2204-A/B ve 4006 çağrıları, ilinizdeki kalkınma ajansının son program rehberi, Erasmus+ Program Rehberi (Türkiye Ulusal Ajansı).',
-      'Teachable Machine için temiz atık nesneleri: kâğıt/karton, plastik şişe, metal kutu (her kursiyere yetecek kadar; 2–3 kişi bir seti sırayla kullanabilir).',
+      'Teachable Machine için düz renkli A3 karton (Parmak Sayacı modelinde el bu kartonun önünde gösterilir; her kursiyere bir tane). “Kural mı, örnek mi?” gösterimi için temiz bir atık seti: kâğıt, plastik şişe, metal kutu.',
       'Flipchart, yapışkan not (3 renk), kalın kalemler, bant; yazdırılmış kartlar (Dosyalar → Yazdırılabilir Kartlar ve Kanvaslar).',
       'Bu sitedeki dosyalar: veri setleri, Proje Şablonları.xlsx, marifet-ajan.zip (Antigravity örnek klasörü), B planı için Proje Ajanı kodu ve SKILL.md → ortak Drive klasörüne.',
       '3. gün ajan vakaları: Claude vakalarının ve Claude Code + Cowork / ChatGPT Codex karşılaştırmasının kaynak sayfaları (3. gün, 2. ders eğitmen notları) – gösterimden önce açıp rakamları, plan ve özellik adlarını kontrol edin.',

@@ -60,13 +60,14 @@ window.KURS.etkinlik = {
     { a: 6, yer: 'son', tur: 'pano', soru: 'Spyder projesindeki uygulamalardan hangisini web’e taşıyıp hangi derste ya da projede kullanırdınız?' }
   ],
   g2s4: [
-    { a: 0, tur: 'test', soru: 'Bir modele “plastik” etiketiyle 20 kâğıt fotoğrafı da gösterilirse sizce ne olur?', sec: ['Yanlış etiketleri fark edip atlar', 'Bazı kâğıtlara “plastik” demeye başlar', 'Eğitim hata verip durur', 'Hiç etkilenmez'], dogru: 1 },
+    { a: 0, tur: 'test', soru: '“4” kutusuna 20 tane üç parmaklı fotoğraf da atılırsa sizce model ne yapar?', sec: ['Yanlış etiketleri fark edip atlar', 'Bazı 3’lere “4” demeye başlar', 'Eğitim hata verip durur', 'Hiç etkilenmez'], dogru: 1 },
+    { a: 1, tur: 'test', soru: '0–5 ile eğitilen Parmak Sayacı’na iki elle 6 gösterirsek sizce ne der?', sec: ['6', '0–5 etiketlerinden birini', 'Hiçbir şey demez', 'Hata verir'], dogru: 1 },
     { a: 2, tur: 'test', soru: 'Bir sınıfın örneklerini 20’ye düşürüp modeli yeniden eğitirsek sizce ne olur?', sec: ['Hiç değişmez', 'Çoğunluk sınıflarına kayar', 'Daha iyi olur', 'Eğitilemez', 'Yalnız o sınıfı tanır'], dogru: 1 },
-    { a: 3, tur: 'pano', soru: 'Modeliniz en çok neyi neyle karıştırdı, neden?' }
+    { a: 3, tur: 'pano', soru: 'Modeliniz en çok hangi sayıyı hangisiyle karıştırdı, neden?' }
   ],
   g2s5: [
     { a: 2, tur: 'test', soru: 'Modeli eklediğiniz sayfayı sizce neden bilgisayardaki dosyadan değil GitHub Pages adresinden denemeliyiz?', sec: ['Daha hızlı olduğu için', 'Kamera yalnız https:// sayfalarda açılır', 'Teachable Machine ister', 'Bilgisayarda çalışmaz', 'Zorunlu değildir'], dogru: 1 },
-    { a: 3, tur: 'test', soru: 'Sizce hangi model sınıfta kullanılabilir?', sec: ['Öğrencinin başarısını tahmin eden model', 'Atıkları türüne göre ayıran model', 'Öğrenci fotoğraflarıyla eğitilen model', 'Öğrencinin davranışını tahmin eden model'], dogru: 1 }
+    { a: 3, tur: 'test', soru: 'Sizce hangi model sınıfta kullanılabilir?', sec: ['Öğrencinin başarısını tahmin eden model', 'Parmak sayısını tahmin eden model', 'Öğrenci yüzüyle eğitilen model', 'Öğrencinin davranışını tahmin eden model'], dogru: 1 }
   ],
   g2s6: [
     { a: 2, yer: 'son', tur: 'test', soru: 'Grafiklerinizde hangi tür ötekilerden ayrı duruyor?', sec: ['setosa', 'versicolor', 'virginica', 'Hiçbiri; üçü iç içe'], dogru: 0 },

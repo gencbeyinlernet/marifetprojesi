@@ -190,9 +190,11 @@
       l.forEach(function (b, i) {
         b.sira = i + 1; b.toplam = l.length; b.id = b.sube + '-' + b.modul + '-' + (i + 1);
         b.onceki = l[i - 1] || null; b.sonraki = l[i + 1] || null;
-        var plan = (BPLAN[b.modul] || {})[l.length];
-        b.dersler = plan && plan[i] ? plan[i].slice() : [];
+        var plan = (BPLAN[b.modul] || {})[l.length], ozel = (K.blokDers || {})[b.id];
+        b.dersler = ozel ? ozel.slice() : plan && plan[i] ? plan[i].slice() : [];
         blokEkUygula(b);
+        var bdk = (K.blokDk || {})[b.id];
+        if (bdk && b.dersler.every(function (id) { return bdk[id] > 0; }) && b.dersler.reduce(function (t, id) { return t + bdk[id]; }, 0) === sDk(b.bit) - sDk(b.bas)) { b.dk = {}; b.dersler.forEach(function (id) { b.dk[id] = bdk[id]; }); }
         blokSureSigdir(b);
       });
     });

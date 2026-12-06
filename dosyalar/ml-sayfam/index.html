@@ -40,7 +40,7 @@
   @media (max-width: 640px) { .model .izgara { grid-template-columns: 1fr; } }
   button.ana { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; background: var(--ana); color: #fff; cursor: pointer; }
   input[type=url] { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--bg); color: var(--yazi); margin: 8px 0; }
-  #sonuc { font-size: 1.8rem; font-weight: 800; margin: 0 0 8px; }
+  #sonuc { font-size: 1.8rem; font-weight: 800; margin: 0 0 8px; } #sonuc .sayi { font-size: 4.5rem; line-height: 1; color: var(--ana); vertical-align: middle; } #sonuc small { font-size: 1rem; font-weight: 600; opacity: .7; }
   .cubuk { margin: 6px 0; } .cubuk .arka { height: 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--cizgi); overflow: hidden; } .cubuk .on { height: 100%; width: 0; background: var(--ana); transition: width .15s; }
   .not { color: var(--soluk); font-size: .9rem; }
   footer { text-align: center; color: var(--soluk); font-size: .85rem; padding: 24px 16px; border-top: 1px solid var(--cizgi); }
@@ -77,9 +77,9 @@
   </section>
 
   <section class="model">
-    <h2>Modelim: Atık Ayrıştırıcı</h2>
+    <h2>Modelim: Parmak Sayacı</h2>
     <div class="kart">
-      <p>Teachable Machine’de eğittiğim görüntü modeli bu sayfada çalışıyor. Kamerayı açıp bir atığı gösterin.</p>
+      <p>Teachable Machine’de eğittiğim görüntü modeli bu sayfada çalışıyor: Elde kaç parmak açık olduğunu (0–5) tahmin eder. Kamerayı açıp parmaklarınızla bir sayı gösterin.</p>
       <label for="url" class="not">Model bağlantısı (boş bırakılırsa bu depodaki <code>model/</code> klasörü kullanılır)</label>
       <input id="url" type="url" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXXX/">
       <button class="ana" id="basla">Modeli yükle ve kamerayı aç</button>
@@ -139,7 +139,7 @@
       webcam = new tmImage.Webcam(320, 320, true);
       await webcam.setup(); await webcam.play();
       var k = document.getElementById('kamera'); k.innerHTML = ''; k.appendChild(webcam.canvas);
-      durum.textContent = 'Hazır. Nesneyi kameraya gösterin.';
+      durum.textContent = 'Hazır. Kameraya parmaklarınızla bir sayı gösterin.';
       window.requestAnimationFrame(dongu);
     } catch (e) {
       durum.textContent = 'Model veya kamera açılamadı. Bağlantıyı ya da model klasörünü kontrol edin; kamera izni verin.';
@@ -153,7 +153,10 @@
       cubuklar[i].querySelector('span').textContent = Math.round(p.probability * 100) + '%';
       cubuklar[i].querySelector('.on').style.width = (p.probability * 100) + '%';
     });
-    document.getElementById('sonuc').textContent = en.className.toLocaleUpperCase('tr') + ' · %' + Math.round(en.probability * 100);
+    var ad = String(en.className).trim();
+    document.getElementById('sonuc').innerHTML = /^\d+$/.test(ad)
+      ? 'Gösterilen sayı: <b class="sayi">' + ad + '</b> <small>%' + Math.round(en.probability * 100) + '</small>'
+      : ad.toLocaleLowerCase('tr') === 'boş' ? 'Kameraya elinizi gösterin.' : ad.replace(/</g, '&lt;') + ' <small>%' + Math.round(en.probability * 100) + '</small>';
     window.requestAnimationFrame(dongu);
   }
 </script>

@@ -74,7 +74,7 @@ Object.assign(window.KURS.konusma, {
       'İkincisi regresyon: “Kaç?” sorusu. Cevap bir sayıdır: Bu ev kaç lira eder? Kantin yarın kaç tost satar? En bilineni doğrusal regresyon: Noktalara en uygun çizgiyi çeker, yeni değeri bu çizgiden okur. Grafikte 140 metrekarelik evin fiyatını böyle okuyoruz.',
       'Üçüncüsü kümeleme: “Kimler benzer?” sorusu. Burada etiket yok. Model, alışverişi birbirine benzeyen müşterileri kendisi gruplar; grupların adını sonra insan koyar. Hiçbir gruba uymayan şüpheli bir kart harcaması da böyle fark edilir; buna anomali tespiti denir. En bilinen algoritma K-Means.',
       'Dördüncüsü boyut azaltma: Çok sütunlu veriyi az sütuna indirir. İris çiçeğinin dört ölçüsü var; dört sütunu tek grafikte çizemeyiz. PCA bu dört sütunu iki eksene indiriyor ve üç tür yine ayrı görünüyor. Karnedeki notların tek ortalamaya inmesi de böyle: Ayrıntı azalır, genel tablo görünür.',
-      'Algoritma adlarını ezberlemek gerekmiyor; önemli olan sorunun türünü tanımak. Atölyede sınıflandırma yapacağız: Teachable Machine’de atıkları, Orange’da çiçekleri ayıracağız.',
+      'Algoritma adlarını ezberlemek gerekmiyor; önemli olan sorunun türünü tanımak. Atölyede sınıflandırma yapacağız: Teachable Machine’de elde kaç parmak açık olduğunu tahmin edeceğiz, Orange’da çiçekleri ayıracağız. Sayı tahmini olsa da her sayı bir etiket olduğu için bu da sınıflandırma.',
       'Son kural: Veri olmadan model olmaz. Boş hücreler ya da “günde 30 saat uyku” gibi olamayacak değerler varsa model yanlış öğrenir. Çöp veri, çöp model.',
       'Son bir soru: Kütüphanede etiketsiz binlerce kitap var; model benzer kitapları kendisi gruplayacak. Sizce bu hangi tür?',
       '▸ Cevaplar gelince doğruyu gösterin: Kümeleme; etiket yok, grupları model buluyor.'
@@ -123,30 +123,31 @@ Object.assign(window.KURS.konusma, {
   g2s4: [
     [
       '▸ Teachable Machine’de canlı olarak 2 sınıflı model eğitin.',
-      'Bakın, iki kutu açıyorum: “el açık” ve “el kapalı”. Her kutuya kamerayla örnek fotoğraf atıyorum, “Eğit” diyorum. İki dakikada çalışan bir model.',
+      'Bakın, iki kutu açıyorum: “0”, yani yumruk, ve “5”, yani açık el. Her kutuya kamerayla örnek fotoğraf atıyorum, “Eğit” diyorum. İki dakikada çalışan bir model.',
       'Dört adım: sınıf aç, örnek topla, eğit, dene. Hiç kural yazmadım; yalnızca örnek gösterdim.',
       'Kutunun adı bir etiket. Kutuya attığım her fotoğraf o etiketi alıyor; buna veri etiketleme diyoruz.',
-      'Model, etiketli örneklerden hangi görüntünün hangi etikete ait olduğunu çıkarıyor. Yeni bir fotoğrafta her etiketin olasılığını veriyor; en yüksek olan cevap oluyor.',
-      'Model etiketin doğru olduğunu varsayar: Yanlış kutuya atılan fotoğraf, modele yanlışı öğretir.'
+      'Model, etiketli örneklerden hangi görüntünün hangi etikete ait olduğunu çıkarıyor. Yeni bir görüntüde her etiketin olasılığını veriyor; en yüksek olan cevap oluyor.',
+      'Model etiketin doğru olduğunu varsayar: Üç parmaklı fotoğraf “4” kutusuna atılırsa model yanlışı öğrenir.'
     ],
     [
-      '▸ Atık nesnelerini masalara dağıtın; herkes kendi modelini eğitecek.',
-      'Göreviniz bir “Atık Ayrıştırıcı” eğitmek. Dört kutu: Kâğıt, Plastik, Metal ve Boş. Boş kutusuna yalnızca arka planı gösterin; “burada bir şey yok” cevabını da öğretiyoruz.',
-      'Her kutuya en az 30 fotoğraf; düğmeyi basılı tutunca hızla çoğalır, 100–150 iyi olur. Nesneyi döndürün, yaklaştırın, uzaklaştırın; bir kısmını elde, bir kısmını masada çekin.',
-      'Zayıf set: hepsi aynı masada, aynı açıda, bir kutuda 100 öteki kutuda 5 fotoğraf. İyi set: farklı açı, uzaklık ve ışık; her kutuda benzer sayıda fotoğraf.',
-      'Kameraya yüzünüzün girmemesine dikkat edin. Eğitirken tarayıcı sekmesini değiştirmeyin.'
+      '▸ Herkes A3 kartonu kameranın karşısına koysun; herkes kendi modelini eğitecek.',
+      'Göreviniz bir “Parmak Sayacı” eğitmek: Model, elde kaç parmak açık olduğunu tahmin edecek. Altı kutu: 0, 1, 2, 3, 4 ve 5.',
+      'Her kutuya en az 30 fotoğraf; düğmeyi basılı tutunca hızla çoğalır, 100 iyi olur. Eli çevirin, avuç içi ve el sırtını gösterin, yaklaştırın, uzaklaştırın. Aynı sayıyı farklı parmaklarla da gösterin.',
+      'Dikkat: Bu model sayı tahmin ediyor ama yaptığı iş sınıflandırma. Her sayı bir etiket; model bu altı etiketten birini seçiyor. Öğretmediğimiz 6’yı söyleyemez. Yarın havanın kaç derece olacağını tahmin etmek ise regresyon olurdu; orada cevap sürekli bir sayıdır.',
+      'Kameraya yalnızca eliniz girsin, yüzünüz girmesin. Eğitirken tarayıcı sekmesini değiştirmeyin.'
     ],
     [
-      'Şimdi modelinizi kandırmayı deneyin; üç deney.',
-      'Birinci deney: Plastik kutusunda 20 fotoğraf bırakın, gerisini silin, yeniden eğitin. Plastiği hâlâ tanıyor mu?',
-      'İkinci deney: Nesneyi başka renkte bir zeminde gösterin. Tahmin değişiyorsa model nesneye değil zemine bakıyordur.',
-      'Üçüncü deney: Işığı azaltın ya da nesneyi gölgede gösterin. Karanlıkta fotoğraf göstermediysek model karanlıkta yanılır.',
+      'Şimdi modelinizi kandırmayı deneyin; dört deney.',
+      'Birinci deney: “4” kutusunda 20 fotoğraf bırakın, gerisini silin, yeniden eğitin. 4 gösterince model ne diyor?',
+      'İkinci deney: Diğer elinizi ya da yanınızdakinin elini gösterin. Tahmin bozuluyorsa veri yalnız bir eli temsil ediyordur.',
+      'Üçüncü deney: Elinizi kameradan çekin. Model yine bir sayı söylüyor mu? Söylüyorsa “Boş” adlı yedinci bir kutu açın, yalnız kartonu gösterip yeniden eğitin.',
+      'Dördüncü deney: İki elle 6 gösterin. Model 6 diyemez; yalnız öğrettiğimiz etiketleri bilir.',
       'Modelin nerede yanıldığını bulmak, iyileştirmenin ilk adımıdır.'
     ],
     [
-      'Modeliniz en çok neyi neyle karıştırdı? Neden?',
+      'Modeliniz en çok hangi sayıyı hangisiyle karıştırdı? Neden?',
       '▸ 2–3 cevap alın.',
-      'Üç neden var. Eksik örnek: Karanlıkta fotoğraf yoksa karanlıkta yanılır. Yanlış ipucu: Hep aynı masada çekildiyse nesneye değil masaya bakar. Dengesiz veri: 100 kâğıt, 3 plastik görürse kararsız kaldığında “kâğıt” der.',
+      'Dört neden var. Eksik örnek: “4”te az fotoğraf varsa 4’ü 3 ya da 5 sanır. Dar veri: Hep aynı elle çekildiyse başka elde yanılır. Dengesiz veri: 100 tane “5”, 20 tane “4” görürse kararsız kaldığında “5” der. Öğretilmeyen durum: Boş ekran için etiket yoksa yine de bir sayı seçer.',
       'Model veriyi yansıtır, gerçeği değil. Gerçek hayatta buna veri önyargısı diyoruz.',
       'Projenizi Drive’a kaydedin; Teachable Machine’in ikinci dersinde modele sınav yapıp kendi sayfanıza ekleyeceğiz.'
     ]
@@ -154,15 +155,15 @@ Object.assign(window.KURS.konusma, {
 
   g2s5: [
     [
-      'Teachable Machine’in ilk dersinde modelinizi eğittiniz; şimdi ona sınav yapacağız. Projenizi Drive’dan açın.',
-      'Sınavın kuralı: Sorular, modelin hiç görmediği nesneler ya da açılar olacak. Yirmi deneme yapın; tabloya “Gerçekte ne?” ve “Model ne dedi?” yazın.',
+      'Teachable Machine’in ilk dersinde Parmak Sayacı’nı eğittiniz; şimdi ona sınav yapacağız. Projenizi Drive’dan açın.',
+      'Sınavın kuralı: Sorular, modelin hiç görmediği el hareketleri olacak: başka el, farklı açı, farklı ışık. Her sayıdan üç-dört tane, toplam yirmi deneme yapın; tabloya “Gösterilen sayı” ve “Model ne dedi?” yazın.',
       'Doğruluk basit: doğru sayısı bölü yirmi. On yedi doğru varsa yüzde seksen beş.',
       'Ama doğruluk tek başına yetmez: Kaç doğru değil, hangileri yanlış? Yanlışları sayalım.',
-      'Bu örnekte model iki plastiğe “kâğıt”, bir kâğıda “plastik” demiş. En çok plastiği kâğıtla karıştırmış; iyileştirmeye buradan başlıyoruz.'
+      'Bu örnekte model iki kez 4’e “5”, bir kez 2’ye “3” demiş. En çok 4’ü 5 ile karıştırmış; iyileştirmeye buradan başlıyoruz.'
     ],
     [
-      'Modeliniz en çok hangi iki kutuyu karıştırdı? O kutulara yeni fotoğraflar ekleyin: farklı açılar, farklı zeminler. Kutulardaki fotoğraf sayılarını birbirine yaklaştırın.',
-      'Yeniden eğitin ve aynı yirmi soruyla tekrar sınayın. Not yükseldi mi? Makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir; tıpkı öğrencinin eksik konusunu tekrar çalışması gibi.'
+      'Modeliniz en çok hangi iki sayıyı karıştırdı? O kutulara yeni fotoğraflar ekleyin: başka el, farklı açı ve uzaklık. Kutulardaki fotoğraf sayılarını birbirine yaklaştırın.',
+      'Yeniden eğitin ve aynı yirmi hareketle tekrar sınayın. Not yükseldi mi? Makine öğrenmesinde iyileştirmenin yolu çoğu zaman daha iyi veridir; tıpkı öğrencinin eksik konusunu tekrar çalışması gibi.'
     ],
     [
       'Modeli eğitmek yetmez, başka yerde de kullanabilmeliyiz. Buna dışa aktarım diyoruz. Şimdi modelinizi problem türleri dersinde yayımladığınız kendi sayfanıza taşıyacağız.',
@@ -171,13 +172,13 @@ Object.assign(window.KURS.konusma, {
       '▸ “Modelimi sayfaya ekle” istemini yansıtın.',
       'Antigravity’de ml-sayfam klasörünü açıp istemi yapıştırın. Plan yalnız “Modelim” bölümünü değiştirmeli; uygunsa onaylayın.',
       'GitHub’da Add file, Upload files: yeni index.html ile model klasörünü birlikte sürükleyip Commit changes deyin.',
-      'Bir iki dakika sonra sayfanızı telefonda açın ve kamerayla bir atık gösterin. Kamera yalnız https sayfalarda açılır; bu yüzden denemeyi yayından sonra yapıyoruz.',
+      'Bir iki dakika sonra sayfanızı telefonda açın ve kameraya parmaklarınızla bir sayı gösterin; sayfa tahmini büyük rakamla yazacak. Kamera yalnız https sayfalarda açılır; bu yüzden denemeyi yayından sonra yapıyoruz.',
       'Takılan olursa B planı: Upload my model ile bağlantı alın ve Model Test Sayfası’na yapıştırın.'
     ],
     [
-      'Hangi model sınıfa girer? Yaprak türünü tanıyan, atıkları ayıran, nesne fotoğraflarıyla eğitilen model girer.',
-      'Öğrencinin başarısını ya da davranışını tahmin eden, öğrenci fotoğraflarıyla eğitilen model girmez. Öğrenci verisiyle model eğitilmez; tereddütte kurumunuza danışın.',
-      'Teachable Machine’i öğrencilerle kullanırken modeli öğrenci kendisi kursun: nesneyi seçsin, örnek toplasın. Model yanılınca “Neden yanıldı?” diye tartışın.',
+      'Hangi model sınıfa girer? Parmak sayısını tahmin eden, yaprak türünü tanıyan, el ve nesne görüntüleriyle eğitilen model girer.',
+      'Öğrencinin başarısını ya da davranışını tahmin eden, öğrenci yüzüyle eğitilen model girmez. Öğrenci verisiyle model eğitilmez; tereddütte kurumunuza danışın.',
+      'Teachable Machine’i öğrencilerle kullanırken modeli öğrenci kendisi kursun: sınıfları seçsin, örnek toplasın. Matematikte “iki artı üç kaç?” sorusuna parmakla cevap verip modelin kontrol etmesi güzel bir etkinlik olur. Model yanılınca “Neden yanıldı?” diye tartışın.',
       'Akılda kalacak cümle: Modeli veri yapar, veriyi öğretmen seçer.'
     ]
   ],

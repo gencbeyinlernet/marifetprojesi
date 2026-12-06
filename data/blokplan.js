@@ -34,6 +34,23 @@ window.KURS.blokPlan = {
   },
   M12: { 1: [['g5s7']] }
 };
+/* Bloğa özel ders listesi (blokPlan'ın önüne geçer). Teachable Machine (sayı tahmini) her şubede hem Mehmet Ural'ın hem
+   Burak Turgut'un makine öğrenmesi bloğunda işlenir: g2s4 modeli eğitir, g2s5 sınar ve dışa aktarır (g2s3'ten sonra gelir).
+   A: Mehmet g2s4 · Burak g2s5   B: Burak g2s4   C: Mehmet g2s4 · Burak g2s5   D: Mehmet g2s4 · Burak g2s5 */
+window.KURS.blokDers = {
+  'B-M4-1': ['g2s4', 'g2s3'],
+  'B-M4-2': ['x_py1', 'g2s5'],
+  'C-M4-1': ['x_py1', 'g2s3'],
+  'C-M4-2': ['x_py2', 'g2s4'],
+  'D-M4-2': ['g2s3', 'g2s5'],
+  'D-M4-3': ['x_py2', 'x_py3']
+};
+/* Bloğa özel süreler (dk; toplam blok süresi). Burak Turgut'un bloklarında Playground 20 dk, Teachable Machine 40 dk. */
+window.KURS.blokDk = {
+  'B-M4-1': { x_pg: 20, g2s4: 40, g2s3: 30 },
+  'C-M4-3': { x_pg: 20, g2s5: 40, x_py3: 30 },
+  'D-M4-2': { x_pg: 20, g2s3: 30, g2s5: 40 }
+};
 /* Eğitmene özel ek ders: eşleşen bloğun başına eklenir; bloğun öteki dersleri kalan süreye orantılı sığdırılır.
    Eşleşme: blok (belirli blok kodu) ya da eğitmen + modül; haric listesindeki bloklara eklenmez.
    TensorFlow Playground, yapay zekânın (sinir ağının) çalışma mantığı anlatılmadan önce Burak Turgut'un dersinde işlenir:

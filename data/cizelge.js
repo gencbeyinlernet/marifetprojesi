@@ -594,14 +594,14 @@ window.KURS.cizelge = {
    "saat": 2
   },
   {
-   "egitmen": "mustafa-cevik",
+   "egitmen": "mehmet-ural",
    "tarih": "2026-12-09",
    "gun": "Çarşamba",
    "bas": "10.40",
    "bit": "12.10",
    "sube": "C",
-   "konu": "Proje Ekip Yönetimi, Risk ve Sürdürülebilirlik",
-   "modul": "M10",
+   "konu": "Derin Öğrenme, Yapay Sinir Ağları ve STEM",
+   "modul": "M5",
    "saat": 2
   },
   {
@@ -671,14 +671,14 @@ window.KURS.cizelge = {
    "saat": 2
   },
   {
-   "egitmen": "mehmet-ural",
+   "egitmen": "mustafa-cevik",
    "tarih": "2026-12-11",
    "gun": "Cuma",
    "bas": "09.00",
    "bit": "10.30",
    "sube": "C",
-   "konu": "Derin Öğrenme, Yapay Sinir Ağları ve STEM",
-   "modul": "M5",
+   "konu": "Proje Ekip Yönetimi, Risk ve Sürdürülebilirlik",
+   "modul": "M10",
    "saat": 2
   },
   {
