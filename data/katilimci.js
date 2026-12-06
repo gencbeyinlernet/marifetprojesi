@@ -32,7 +32,7 @@ window.KURS.katilimci = {
         '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> adresini açın (hesap ve kurulum gerekmez). <strong>DATA</strong> bölümünde <strong>iki kümeden</strong> oluşan veri setini (Gaussian) seçin.',
         '<strong>HIDDEN LAYERS</strong> yanındaki <strong>−</strong> ile gizli katmanların hepsini kaldırın, <strong>▶</strong> ile çalıştırın. Düz bir sınır yetiyor mu?',
         '<strong>Daire</strong> (Circle) veri setini seçin, <strong>↺</strong> ile sıfırlayıp çalıştırın. Sonra <strong>+</strong> ile 1 gizli katman ekleyin, katmanın üstündeki + ile nöronu 4’e çıkarıp yeniden çalıştırın.',
-        '<strong>Sarmal</strong> (Spiral) veri setini seçin. Önce 1 katman × 4 nöronla deneyin; sonra <strong>6 katman × 8 nöron</strong> yapın (Tanh, öğrenme oranı 0.03). Zemin sarmala oturana kadar çalıştırın (1.000–2.000 epoch).',
+        '<strong>Sarmal</strong> (Spiral) veri setini seçin. Önce 1 katman × 4 nöronla deneyin; sonra <strong>6 katman × 8 nöron</strong> yapın (Tanh, öğrenme oranı 0.03). Sarmal yavaş öğrenir: zemin sarmala oturana kadar çalıştırın; birkaç bin epoch sürebilir.',
         'Ezber testi: <strong>Ratio of training to test data</strong>’yı %10’a indirin, <strong>Noise</strong>’u 25 yapın, ↺ ile sıfırlayıp çalıştırın. <strong>Training loss</strong> ile <strong>Test loss</strong>’u karşılaştırın; <strong>Show test data</strong>’yı işaretleyip yanlış taraftaki test noktalarını bulun.',
         'Sarmalı çözen ayarınızı (katman × nöron, epoch, test kaybı) Fikir Panosu’na yazın.'
       ]

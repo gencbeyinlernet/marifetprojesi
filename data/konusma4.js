@@ -167,7 +167,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       'Bugün bir projenin bütün planlama araçlarını gördük: paydaş analizi, sorun ve amaç ağacı, mantıksal çerçeve matrisi, Gantt, bütçe, RACI ve iletişim planı.',
-      'Bunlardan okulunuzda ilk hangisini kullanırsınız? Bir cümleyle Fikir Panosu’na yazın. Yarın risk yönetimi ve izleme-değerlendirmeyle devam ediyoruz.'
+      'Bunlardan okulunuzda ilk hangisini kullanırsınız? Bir cümleyle Fikir Panosu’na yazın. Sıradaki dersimizde risk yönetimi ve izleme-değerlendirmeyle devam ediyoruz.'
     ]
   ]
 });

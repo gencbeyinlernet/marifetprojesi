@@ -55,7 +55,7 @@ Object.assign(window.KURS.konusma, {
       'Katılımcı merkezli dört teknik: Vaka çalışmasında gerçekçi bir durum analiz edilir. Senaryo tabanlı öğrenmede karar noktaları vardır ve her kararın sonucu görülür. Simülasyonda roller canlandırılır. Oyunlaştırmada puan, rozet, seviye ve meydan okuma kullanılır.',
       'Bu tekniklerde eğitici bir kolaylaştırıcıdır: Bilgiyi tek yönlü aktarmaz; amacı ve kuralları netleştirir, açık uçlu sorular sorar, söz hakkını dengeler, zamanı yönetir ve özetler.',
       'Bir ipucu: Cevabını hemen veremediğiniz soruları “otopark” panosuna yazın ve dersin sonunda dönün.',
-      'Programımız bir beceri daha istiyor: mentorluk. Mentor, deneyimini paylaşır ama çözümü hazır vermez; soru sorarak karşısındakinin kendi çözümünü bulmasını sağlar. Bunu bugün hazırlık dersindeki provada uygulayacağız.'
+      'Programımız bir beceri daha istiyor: mentorluk. Mentor, deneyimini paylaşır ama çözümü hazır vermez; soru sorarak karşısındakinin kendi çözümünü bulmasını sağlar. Bunu hazırlık dersindeki provada uygulayacağız.'
     ],
     [
       'Her birinizin görevi: Kursun bir konusunda vereceğiniz mini eğitim oturumu için bir etkinlik tasarlamak. Bir teknik seçin ve ekrandaki istemlerden uygun olanıyla taslak alın.',
@@ -121,7 +121,7 @@ Object.assign(window.KURS.konusma, {
     ],
     [
       '▸ Akran değerlendirme sonuçlarını sınıf ortalaması olarak yansıtın.',
-      'Hepinizi tebrik ederim. Beş gün önce boş bir Fikir Panosu’le başladık; bugün her birinizin uyguladığı bir mini eğitim oturumu ve ilinize götüreceğiniz hazır materyaller var.',
+      'Hepinizi tebrik ederim. Pazartesi boş bir Fikir Panosu’yla başladık; bugün her birinizin uyguladığı bir mini eğitim oturumu ve ilinize götüreceğiniz hazır materyaller var.',
       'Son görev: İlinizde önümüzdeki üç ayda vereceğiniz eğitimler için bir eylem planı hazırlayın. Ekrandaki istemi kullanabilirsiniz. İlk eğitiminiz kısa ve uygulamalı olsun.',
       'Fikir Panosu’na tek cümle yazın: “Bu kurstan ilime götüreceğim tek şey…”',
       '▸ Sınav kurallarını hatırlatın ve 10 dakika ara verin.'

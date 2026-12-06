@@ -772,7 +772,7 @@
       }).join('') + '</tr>';
     });
     h += '<tr class="toplam"><td><strong>Toplam</strong></td><td><strong>40</strong></td>' + SUBELER.map(function (s) { return '<td><strong>' + top[s] + '</strong></td>'; }).join('') + '</tr></tbody></table></div>';
-    return h + '<p class="ipucu"><span class="renk-ornek fazla"></span> programdan fazla · <span class="renk-ornek eksik"></span> programdan az. Fazla saat verilen konularda bloklara aynı alt konuyu derinleştiren uygulama dersleri, az saat verilenlerde yoğunlaştırılmış dersler konmuştur. Sınav çizelgede yer almamaktadır; zamanı kurs yönetimince belirlenmelidir.</p>';
+    return h + '<p class="ipucu"><span class="renk-ornek fazla"></span> programdan fazla · <span class="renk-ornek eksik"></span> programdan az. Fazla saat verilen konularda bloklara aynı alt konuyu derinleştiren uygulama dersleri, az saat verilenlerde yoğunlaştırılmış dersler konmuştur.</p>';
   }
   /* Katılımcı: şubenin dersi şu an sürüyorsa her sayfanın üstünde “Derse katıl” şeridi */
   function canliSerit() {

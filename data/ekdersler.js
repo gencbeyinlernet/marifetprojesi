@@ -718,14 +718,14 @@ window.KURS.ekDersler = [
     akis: [
       ['0–3', 'Ağ sınırı nasıl bulur?', 'Tahmin: Bir sinir ağı mavi ve turuncu noktaları ayıran sınırı nasıl bulur? Playground tahtada ve bilgisayarlarda açılır.'],
       ['3–6', 'Ekranı tanıyalım', 'Soldan sağa: veri (DATA), girdi (FEATURES: X₁, X₂), gizli katmanlar (HIDDEN LAYERS), çıktı (OUTPUT). Üstte epoch sayacı, öğrenme oranı, aktivasyon. ▶ ile 10 saniyelik deneme.'],
-      ['6–16', 'Üç veri, üç ayar', 'Tahmin: Sarmal veriyi ayırmak için ağda ne değişmeli? İki küme: gizli katman yok, düz sınır yeter. Daire: 1 katman × 4 nöron, sınır eğrilir. Sarmal: 6 katman × 8 nöron, 1.000–2.000 epoch.'],
-      ['16–20', 'Öğrendi mi, ezberledi mi?', 'Eğitim verisi %10, gürültü 25: eğitim kaybı sıfıra iner, test kaybı yüksek kalır. Aşırı öğrenme ve çaresi. Ağın içini derin öğrenme dersinde açacağız.']
+      ['6–16', 'Üç veri, üç ayar', 'Tahmin: Sarmal veriyi ayırmak için ağda ne değişmeli? İki küme: gizli katman yok, düz sınır yeter. Daire: 1 katman × 4 nöron, sınır eğrilir. Sarmal: 6 katman × 8 nöron, birkaç bin epoch.'],
+      ['16–20', 'Öğrendi mi, ezberledi mi?', 'Eğitim verisi %10’a indirilir, gürültü 25 yapılır; eğitim ve test kaybı karşılaştırılır. Örnek: eğitim 0,000, test 0,226 → aşırı öğrenme ve çaresi. Ağın içini derin öğrenme dersinde açacağız.']
     ],
     adimlar: [
       '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> adresini açın (hesap ve kurulum gerekmez). <strong>DATA</strong> bölümünde <strong>iki kümeden</strong> oluşan veri setini (Gaussian) seçin.',
       '<strong>HIDDEN LAYERS</strong> yanındaki <strong>−</strong> ile gizli katmanların hepsini kaldırın, <strong>▶</strong> ile çalıştırın. Düz bir sınır yetiyor mu?',
       '<strong>Daire</strong> (Circle) veri setini seçin, <strong>↺</strong> ile sıfırlayıp çalıştırın. Sonra <strong>+</strong> ile 1 gizli katman ekleyin, katmanın üstündeki + ile nöronu 4’e çıkarıp yeniden çalıştırın.',
-      '<strong>Sarmal</strong> (Spiral) veri setini seçin. Önce 1 katman × 4 nöronla deneyin; sonra <strong>6 katman × 8 nöron</strong> yapın (Tanh, öğrenme oranı 0.03). Zemin sarmala oturana kadar çalıştırın (1.000–2.000 epoch).',
+      '<strong>Sarmal</strong> (Spiral) veri setini seçin. Önce 1 katman × 4 nöronla deneyin; sonra <strong>6 katman × 8 nöron</strong> yapın (Tanh, öğrenme oranı 0.03). Sarmal yavaş öğrenir: zemin sarmala oturana kadar çalıştırın; birkaç bin epoch sürebilir.',
       'Ezber testi: <strong>Ratio of training to test data</strong>’yı %10’a indirin, <strong>Noise</strong>’u 25 yapın, ↺ ile sıfırlayıp çalıştırın. <strong>Training loss</strong> ile <strong>Test loss</strong>’u karşılaştırın; <strong>Show test data</strong>’yı işaretleyip yanlış taraftaki test noktalarını bulun.',
       'Sarmalı çözen ayarınızı (katman × nöron, epoch, test kaybı) Fikir Panosu’na yazın.'
     ],
@@ -733,7 +733,7 @@ window.KURS.ekDersler = [
     notlar: [
       'Bu ders, yapay zekânın (sinir ağının) çalışma mantığı anlatılmadan önce işlenir; içerideki hesaplara girmeyin, gözleme odaklanın. Nöron, ağırlık ve aktivasyon derin öğrenme bloğunda açılır.',
       'Tahtada Playground’u açık tutun; her veri setinde önce kursiyerlerin tahminini alın, sonra ▶ ile çalıştırın.',
-      'Sarmal yavaş öğrenir; 6 × 8 ağda zemin genellikle 1.000–2.000 epoch’ta oturur. Erken biten FEATURES’ta sin(X₁) ve sin(X₂)’yi de ekleyip daha az katmanla deneyebilir.',
+      'Sarmal yavaş öğrenir; 6 × 8 ağda zeminin oturması birkaç bin epoch sürebilir (örnek ekran: 5.226 epoch). Beklerken kursiyerlerle zeminin değişimini yorumlayın. Erken biten FEATURES’ta sin(X₁) ve sin(X₂)’yi de ekleyip daha az katmanla deneyebilir.',
       'Ezber testinde tek doğru sonuç yoktur; amaç eğitim kaybı ile test kaybı arasındaki farkı görmek. Çare olarak daha çok ve çeşitli veri, daha sade ağ ve düzenlileştirme (Regularization: L2) gösterilebilir.',
       'Arayüz İngilizcedir; tahtada her bölümün Türkçe adını söyleyin: DATA = veri, FEATURES = girdi özellikleri, HIDDEN LAYERS = gizli katmanlar, OUTPUT = çıktı, loss = kayıp.'
     ],
@@ -1098,7 +1098,7 @@ window.KURS.ekDersler = [
     urun: 'Uygulanmış mini oturum ve kişisel eğitici eylem planı.',
     notlar: [
       'Süre çok dardır: zamanlayıcıyı yansıtın ve 8. dakikada sunumu kibarca kesin.',
-      'Ölçme-değerlendirme sınavı çizelgede yer almıyor; kurum tarafından belirlenecek zamanı kursiyerlere duyurun.'
+      'Ölçme-değerlendirme sınavı 11 Aralık Cuma 15.00–16.30’da, şubenin son bloğundadır; kursiyerlere hatırlatın.'
     ],
     sorular: [
       ['Eğitici eylem planınızda hangi 3 öge mutlaka bulunmalı?', 'Hedef kitle, zaman ve kullanılacak araç/materyal (ayrıca ölçme yolu).']

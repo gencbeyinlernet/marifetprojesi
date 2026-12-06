@@ -43,7 +43,7 @@ Object.assign(window.KURS.konusma, {
       'Düşünce zinciri: Model cevabı hemen vermek yerine problemi ara adımlara böler. Örnekte doğrudan cevap veren model defteri 5 lira sanıp 29 lira diyor; adım adım düşünen model önce defterin 12 lira olduğunu buluyor ve 50 liraya ulaşıyor. Zor sorularda düşünme süresi uzadıkça başarı genellikle artıyor.',
       'Bazı işlerde doğruluk kesin kontrol edilebilir: Kod çalışıyor mu, testleri geçiyor mu? İspat doğru mu? Bunlara doğrulanabilir alanlar diyoruz. Model binlerce kez dener, doğrulayıcı anında “doğru” ya da “yanlış” der; yapay zekâ matematikte ve kodda bu yüzden çok hızlı ilerliyor.',
       'Matematikte bu doğrulayıcının adı Lean. İspat adım adım yazılır, bilgisayar her adımı kontrol eder. Ekrandaki ilk ifade doğrulandı; “2 + 2 = 5” ise kabul edilmedi. Bir şiirin ya da ders planının doğruluğunu ise makine böyle kesin kontrol edemez; orada insan değerlendirir.',
-      'Son kavram harness: Dil modelini dosyalara, internete, kod çalıştırma ortamına ve araçlara bağlayan yazılım katmanı. Model bununla plan yapar, araç kullanır, sonucu kontrol eder ve çok adımlı bir işi kendisi yürütür. 3. gün kullanacağımız Antigravity böyle bir harness.',
+      'Son kavram harness: Dil modelini dosyalara, internete, kod çalıştırma ortamına ve araçlara bağlayan yazılım katmanı. Model bununla plan yapar, araç kullanır, sonucu kontrol eder ve çok adımlı bir işi kendisi yürütür. Ajanlar dersinde kullanacağımız Antigravity böyle bir harness.',
       'Baştaki soruya dönelim: Bu senaryo gerçek oldu. 8 Eylül 2026’da OpenAI, Navier–Stokes için 166 sayfalık bir ispat ve Lean dosyaları yayımladı; işi yaklaşık 10.000 yapay zekâ ajanı yürüttü. Bugün konuştuğumuz her şey orada: büyük modeller, uzun düşünme, ajan altyapısı ve Lean ile doğrulama.',
       'Ama hikâye bitmedi: Bağımsız inceleme sürüyor. Bir çalışma, Lean’de doğrulanan ifadenin yazılı ispatla tam örtüşmediğini gösterdi. Ders şu: Lean ispatı doğrular; doğru soruyu ispatladığımızı ise insan kontrol eder.'
     ],
@@ -107,7 +107,7 @@ Object.assign(window.KURS.konusma, {
   x_py1: [
     [
       '▸ Spyder ve Python yükleyicilerini ders öncesi indirmeyenlere indirmeyi şimdi başlattırın; giriş bitene kadar iner.',
-      'Makine öğrenmesi modülüne başlıyoruz. Önce bir soru: Bu sabah uyandığınızdan beri kaç kez makine öğrenmesi kullandınız?',
+      'Makine öğrenmesinde ilk uygulamamıza geçiyoruz. Önce bir soru: Bu sabah uyandığınızdan beri kaç kez makine öğrenmesi kullandınız?',
       'Klasik bir programda kuralı insan yazar. Makine öğrenmesinde ise bilgisayara doğru cevabı belli örnekler veririz; kuralı kendisi çıkarır. Bu kurala model diyoruz.',
       'Örnek: Spam ya da normal diye işaretlenmiş binlerce e-posta. Model ödül, hemen, şifre gibi ipuçlarını kendisi bulur ve hiç görmediği yeni bir e-posta için tahmin yapar: yüzde 96 spam.',
       'Peki nasıl öğrenir? Önce kötü bir tahminle başlar, yanlışlarını sayar, kendini biraz düzeltir ve yeniden dener. Hata azalana kadar sürer. Bu tekrara eğitim diyoruz.',
@@ -163,7 +163,7 @@ Object.assign(window.KURS.konusma, {
       'Önce tahmin: Sarmal gibi kıvrımlı bir veriyi ayırmak için ağda ne değişmeli?',
       'İki kümeyle başlayın ve gizli katmanların hepsini kaldırın: düz bir sınır yetiyor.',
       'Daireye geçin: gizli katman yokken ağ daireyi çizemiyor; bir katman ve dört nöron ekleyince sınır eğriliyor.',
-      'Sarmalda 6 katman ve 8 nöronla bin, iki bin epoch beklemek gerekebilir. Veri zorlaştıkça ağ derinleşiyor; derin öğrenmenin adı buradan geliyor.',
+      'Sarmal yavaş öğreniyor; 6 katman ve 8 nöronla birkaç bin epoch beklemek gerekebilir. Veri zorlaştıkça daha derin bir ağ gerekiyor; derin öğrenmedeki “derin” de katman sayısını anlatır.',
       '▸ Dolaşın; sarmalı çözen ayarlarını Fikir Panosu’na yazdırın.'
     ],
     [
