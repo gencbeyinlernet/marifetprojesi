@@ -3,26 +3,32 @@ window.KURS = window.KURS || {}; window.KURS.konusma = window.KURS.konusma || {}
 Object.assign(window.KURS.konusma, {
   g3s1: [
     [
-      '▸ Dünün 3-2-1 sorularından birini yanıtlayın. Sonra Quick, Draw! açtırın.',
-      'Güne bir oyunla başlıyoruz. Quick, Draw!’da altı çizim yapın; her biri için 20 saniyeniz var.',
-      'Sonuç ekranında model hangi çizimlerinizi tanıdı, hangisinde yanıldı? Bu model milyonlarca insanın çiziminden öğrendi. Sizin çiziminiz o milyonlara benzemiyorsa tanıyamıyor.'
+      '▸ Quick, Draw! açtırın; bu sırada herkes Dosyalar’dan tahmin-atolyesi.ipynb dosyasını indirsin.',
+      'Bir oyunla başlıyoruz. Quick, Draw!’da birkaç çizim yapın; her biri için 20 saniyeniz var.',
+      'Sonuç ekranında model hangi çizimlerinizi tanıdı, hangisinde yanıldı? Bu model milyonlarca insanın çiziminden öğrendi. Sizin çiziminiz o örneklere benzemiyorsa tanıyamıyor.',
+      'Şimdi biz de bir model eğiteceğiz: el yazısı rakamları tanıyan bir sinir ağı.'
     ],
     [
-      '▸ “Katman katman” slaytını yansıtın.',
-      'Önce bir fark: Klasik makine öğrenmesinde neye bakılacağını insan seçer; dün Orange’da taç yaprak ölçülerini biz verdik. Derin öğrenmede ağ, neye bakacağını piksellerden kendisi bulur; bunun bedeli çok veri ve işlem gücü.',
-      'Bir fotoğraf nasıl tanınır? İlk katmanlar kenarları bulur. Sonrakiler kenarlardan şekil ve parça çıkarır. Son katman karar verir: “Bu bir fincan.” Fotoğraf tanıyan bu ağlara evrişimli sinir ağı, kısaca CNN deniyor.',
-      'Derin öğrenmeyi bugün sohbet araçlarında, ses tanımada, çeviride ve fotoğraftan bitki ya da nesne tanımada görüyoruz.'
+      '▸ Not defterini kendi ekranınızda açın; adımları birlikte yapın.',
+      'Colab, tarayıcıda çalışan bir Python ortamı; kurulum gerekmiyor. Google hesabınızla girin, Dosya menüsünden Not defteri yükle’yi seçin ve indirdiğiniz dosyayı açın.',
+      'Kod yazmayacağız. Her hücrenin solundaki çalıştır düğmesine sırayla basacağız ve ekranda ne olduğunu okuyacağız.',
+      '1A veriyi indirir: 70.000 el yazısı rakam. 1B ağı kurar ve üç tur eğitir; her turda accuracy, yani doğruluk artıyor mu, loss, yani hata azalıyor mu, bakın.',
+      '1C modeli hiç görmediği 10.000 rakamla sınar. 1D bir rakamı tahmin eder ve skor grafiğini çizer. En yüksek çubuk modelin tahmini.',
+      '▸ Takılan kursiyere yardım edin; en sık sorun hücrelerin sırayla çalıştırılmaması.',
+      'i sayısını değiştirip yeniden çalıştırın. Yanlış tahmin edilen bir örnek bulan var mı? Skorlar ne kadar yakın?'
+    ],
+    [
+      'Bugün kendi modelimizi eğittik: Etiketli veriyi verdik, ağırlıkları eğitim ayarladı. El hareketi uygulamalarında ise başkasının eğittiği hazır bir modeli kullanmıştık; biz yalnızca kuralı yazdık.',
+      'İki durumda da modelin nerede yanıldığını test etmek bize düşüyor. Model yüksek skorla da yanılabilir.',
+      'Kâğıda kendi rakamını yazan varsa 1E hücresiyle deneyebilir. Tanımadıysa neden olabilir?'
     ],
     [
       '▸ “STEM vakaları” slaytını yansıtın.',
-      'Üç gerçek alan: Tarımda yaprak hastalığını erken fark etmek, afette hasarlı binaları hızlı bulmak, sağlıkta röntgende şüpheli bölgeyi işaretlemek.',
-      'Her vaka için üç soru: Problem ne? Veri nereden geliyor? İnsan nerede karar veriyor?',
-      'Sağlık örneğine özellikle dikkat edin: Yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor. Afette ekipler sahada doğruluyor; tarımda kararı çiftçi veriyor.',
-      'Son bir soru: Hangi yapay zekâdan bahsediyoruz? Kanser hücresini erken evrede yakalayan sistem de, insanları hedef alan silahlı dronlardaki sistem de benzer görüntü tanıma tekniklerine dayanıyor. Fark tekniğin kendisinde değil; kimin, hangi amaçla ve hangi denetimle kullandığında.'
-    ],
-    [
-      'Şimdi bir örnekle deneyelim: lise öğrencileri, Afet Bilinci. Yapay zekâdan öğrencilerin Teachable Machine, Orange veya basit bir sensörle yapabileceği üç STEM fikri isteyin.',
-      'Sonra birini “Jüri gözüyle eleştir” istemiyle değerlendirin: Özgün mü, uygulanabilir mi, etik riski ne? Bu tür fikirler öğrencilerle TÜBİTAK 2204 araştırma projelerinde kullanılabilir.'
+      'Üç gerçek alan: Tarımda yaprak hastalığını erken fark etmek, afette hasarlı binaları hızlı bulmak, sağlıkta röntgende şüpheli bölgeyi işaretlemek. Her vakada sorun: Problem ne? Veri nereden? İnsan nerede karar veriyor?',
+      'Sağlıkta yapay zekâ taramayı hızlandırıyor ama tanıyı hekim koyuyor. Afette ekipler sahada doğruluyor; tarımda kararı çiftçi veriyor.',
+      'Hangi yapay zekâdan bahsediyoruz? Hastalığı erken yakalayan sistem de silahlı dronlardaki sistem de benzer görüntü tanıma tekniklerine dayanıyor. Fark tekniğin kendisinde değil; kimin, hangi amaçla ve hangi denetimle kullandığında.',
+      '▸ “STEM fikir bankası” slaytına geçin.',
+      'Her branşta bir tahmin fikri var: Girdi ne, tahmin ne, tahmin yanlışsa ne olur, kim düzeltir? Branşınıza uygun bir fikri bu sırayla panoya yazın.'
     ]
   ],
 

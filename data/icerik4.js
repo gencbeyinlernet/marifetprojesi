@@ -35,7 +35,7 @@ Object.assign(window.KURS.icerik, {
     { a: 2, e: 'AMAÇ AĞACI', b: 'Sorun ağacından amaç ağacına', g: ['assets/gorsel/amac-agaci.svg', 'Aynı ağacın olumlu hâli: amaç ağacı'], t: [['Sorun ağacında', 'Amaç ağacında', 'Sonraki adımda (MÇM)'], ['Nedenler', 'Araçlar (olumlu durumlar)', 'Sonuçlar ve faaliyetler'], ['Ana sorun', 'Proje amacı', 'Proje amacı'], ['Etkiler', 'Genel amaç', 'Genel amaç']],
       k: ['NASIL?', 'Her olumsuz ifade olumlu bir duruma çevrilir: “Tatbikatlar göstermelik” → “Tatbikatlar düzenli ve uygulamalı yapılıyor”.'] },
     { a: 2, e: 'DİYAGRAM', b: 'Sorun ağacını çizmek', m: ['Ağacı metin olarak yazıp YZ’ye eleştirtin: tek sorun kuralı, çözüm yokluğu hatası, mantık.', 'YZ’den <strong>Mermaid</strong> koduna çevirmesini isteyin.', 'Kodu <strong>mermaid.live</strong>’a yapıştırın; diyagramı görüp PNG/SVG indirin.'],
-      k: ['MERMAID ÖRNEĞİ', 'flowchart BT · N1["Neden"] --> A["Ana sorun"] · A --> E1["Etki"]'] },
+      k: ['KOD YAZMIYORUZ', 'Mermaid kodunu YZ yazar; siz yalnızca yapıştırıp diyagramı görürsünüz.'] },
     { a: 3, e: 'İHTİYAÇ ANALİZİ', b: 'Sorun gerçekten var mı?', m: ['Ana sorunun <strong>kanıtı</strong> gerekir.', 'Yöntemler: anket, görüşme, gözlem, resmî istatistik (TÜİK, AFAD, MEB), okulun kişisel veri içermeyen toplu kayıtları.', 'Anket: anonim, kişisel veri toplamayan, 8 soru civarında (Google Formlar).', 'Kişisel veri gerekiyorsa aydınlatma, açık rıza ve okul yönetimi onayı şarttır.'],
       k: ['AKILDA TUT', 'Kanıtlanmamış sorun, hakemin ilk sorusudur: “Bu sorunun var olduğunu nereden biliyorsunuz?”'] }
   ],
@@ -53,7 +53,7 @@ Object.assign(window.KURS.icerik, {
     { a: 0, e: 'SMART', b: 'İyi göstergenin beş özelliği', t: [['Harf', 'Anlamı', 'Soru'], ['S – Specific', 'Özgül', 'Tam olarak ne ölçülecek?'], ['M – Measurable', 'Ölçülebilir', 'Hangi araçla, hangi sayıyla?'], ['A – Achievable', 'Ulaşılabilir', 'Gerçekçi mi?'], ['R – Relevant', 'İlgili', 'Amaçla doğrudan ilgili mi?'], ['T – Time-bound', 'Zamanlı', 'Ne zamana kadar?']],
       k: ['NİCEL VE NİTEL', 'Gösterge sayı/yüzde olabilir ya da rubrikle ölçülen bir nitelik; her durumda ölçme aracı belli olmalıdır.'] },
     { a: 1, e: 'DİĞER SÜTUNLAR', b: 'Doğrulama kaynakları ve varsayımlar', m: ['<strong>Doğrulama kaynağı</strong>: Göstergenin nereden kanıtlanacağı: ön-son test sonuçları, katılım listesi, anket raporu, ürün dosyası.', 'Başlangıç değerini bilmiyorsanız: “İhtiyaç analiziyle belirlenecek.”', '<strong>Varsayım</strong>: Projenin kontrolü dışında olan ama başarı için gerçekleşmesi gereken koşul: “Veliler izin verir”, “Okul yönetimi faaliyet saatlerini programa yerleştirir.”', 'Projenin kontrolünde olan bir şey varsayım değil, <strong>faaliyettir</strong>.'] },
-    { a: 2, e: 'VARSAYIM ALGORİTMASI', b: 'Bir dış koşulu ne yaparız?', t: [['Soru', 'Cevap', 'Ne yaparız?'], ['Dış koşul önemli mi?', 'Hayır', 'Yazmayız'], ['Gerçekleşme olasılığı?', 'Neredeyse kesin', 'Yazmayız'], ['', 'Olası', 'Varsayım olarak yazar ve izleriz'], ['', 'Olası değil', 'Projeyi yeniden tasarlarız (öldürücü varsayım)']],
+    { a: 2, e: 'VARSAYIM KARARI', b: 'Bir dış koşulu ne yaparız?', t: [['Soru', 'Cevap', 'Ne yaparız?'], ['Dış koşul önemli mi?', 'Hayır', 'Yazmayız'], ['Gerçekleşme olasılığı?', 'Neredeyse kesin', 'Yazmayız'], ['', 'Olası', 'Varsayım olarak yazar ve izleriz'], ['', 'Olası değil', 'Projeyi yeniden tasarlarız (öldürücü varsayım)']],
       k: ['BAĞLANTI', 'Varsayımlar risk yönetiminin girdisidir (5. gün).'] }
   ],
   g4s7: [

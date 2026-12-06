@@ -3,14 +3,18 @@ window.KURS = window.KURS || {}; window.KURS.icerik = window.KURS.icerik || {};
 Object.assign(window.KURS.icerik, {
   g3s1: [
     { a: 0, e: 'DERİN ÖĞRENME', b: 'Quick, Draw! bize ne gösteriyor?', g: ['assets/gorsel/quickdraw.svg', 'Çizdikçe tahmin eden model'], m: ['Model milyonlarca insanın çiziminden öğrendi.', 'Çiziminiz o örneklere benziyorsa tanır, benzemiyorsa yanılır.', 'Oynarken biz de <strong>veri üretiyoruz</strong>.'],
-      k: ['AKILDA TUT', 'Model, öğrendiği veri kadar başarılıdır.'] },
-    { a: 1, e: 'KLASİK ML VE DERİN ÖĞRENME', b: 'Neye bakacağını kim seçer?', t: [['', 'Klasik makine öğrenmesi', 'Derin öğrenme'], ['Neye bakılacağı', 'İnsan seçer (taç yaprak boyu)', 'Ağ kendisi bulur (pikseller)'], ['Veri', 'Daha az', 'Çok fazla'], ['Örnek', 'Orange’da karar ağacı', 'Fotoğraftan nesne tanıma']],
-      k: ['NEREDE?', 'Sohbet araçları, ses tanıma, çeviri, fotoğraftan bitki ve nesne tanıma.'] },
-    { a: 1, e: 'KATMAN KATMAN', b: 'Bir fotoğraf nasıl tanınır?', g: ['assets/gorsel/cnn.svg', 'Kenardan nesneye'], m: ['İlk katmanlar <strong>kenarları</strong> bulur.', 'Sonrakiler kenarlardan <strong>şekil ve parça</strong> çıkarır.', 'Son katman karar verir: “Bu bir fincan.”'],
-      k: ['ADI', 'Fotoğraf tanıyan bu ağlara evrişimli sinir ağı (CNN) denir.'] },
-    { a: 2, e: 'STEM VAKALARI', b: 'Gerçek hayatta YZ çözümleri', t: [['Alan', 'Problem', 'İnsanın rolü'], ['Tarım', 'Yaprak hastalığını erken fark etmek', 'Çiftçi karar verir'], ['Afet', 'Hasarlı binaları hızlı bulmak', 'Ekipler sahada doğrular'], ['Sağlık', 'Röntgende şüpheli bölgeyi işaretlemek', 'Tanıyı hekim koyar']],
+      k: ['ŞİMDİ', 'Biz de bir model eğiteceğiz: el yazısı rakamları tanıyan bir ağ.'] },
+    { a: 1, e: 'COLAB ATÖLYESİ', b: 'Rakam tanıyan modeli eğitelim', g: ['assets/gorsel/dl-colab-adimlar.svg', 'Not defterini çalıştırmak'], m: ['Dosyayı indirin: <strong>Dosyalar → tahmin-atolyesi.ipynb</strong>.', 'colab.research.google.com → <strong>Dosya → Not defteri yükle</strong>.', 'Hücreleri <strong>sırayla</strong> çalıştırın: 1A, 1B, 1C, 1D.'],
+      k: ['KOD YAZMIYORUZ', 'Yalnızca çalıştırıyor ve sonucu okuyoruz.'] },
+    { a: 1, e: 'NE GÖRECEKSİNİZ?', b: 'Dört hücre, dört iş', t: [['Hücre', 'Ne yapar?', 'Ekranda ne var?'], ['1A', 'Veriyi yükler', 'İlk 10 rakam ve doğru cevapları'], ['1B', 'Ağı kurar, 3 tur eğitir', 'accuracy artar, loss azalır'], ['1C', '10.000 yeni rakamla sınar', 'Test doğruluğu'], ['1D', 'Bir rakamı tahmin eder', 'Resim ve 0–9 skor grafiği']],
+      k: ['TERİMLER', 'accuracy = doğruluk · loss = hata · epoch = tur'] },
+    { a: 1, e: 'TAHMİN GRAFİĞİ', b: 'Skorları nasıl okuruz?', g: ['assets/gorsel/dl-tahmin-skoru.svg', 'Net ve belirsiz iki örnek'], m: ['En yüksek çubuk = modelin tahmini.', 'İki çubuk yakınsa model kararsızdır.', '<code>i</code> sayısını değiştirip yanlış tahmin edilen bir örnek arayın.'],
+      k: ['DİKKAT', 'Yüksek skor “kesin doğru” demek değildir.'] },
+    { a: 2, e: 'İKİ YAKLAŞIM', b: 'Kendi modelimiz mi, hazır model mi?', g: ['assets/gorsel/dl-hazir-kendi.svg', 'Kendi eğittiğimiz ve hazır model'], m: ['<strong>Kendi modelimiz:</strong> Etiketli veriyle ağı biz eğittik.', '<strong>Hazır model:</strong> El tanıma modelini başkası eğitti; biz kuralı yazdık.', 'İkisinde de hataları test etmek bize düşer.'],
+      k: ['KENDİ RAKAMINIZ', 'İsteyen 1E hücresiyle kendi yazdığı rakamı dener.'] },
+    { a: 3, e: 'STEM VAKALARI', b: 'Gerçek hayatta YZ çözümleri', t: [['Alan', 'Problem', 'İnsanın rolü'], ['Tarım', 'Yaprak hastalığını erken fark etmek', 'Çiftçi karar verir'], ['Afet', 'Hasarlı binaları hızlı bulmak', 'Ekipler sahada doğrular'], ['Sağlık', 'Röntgende şüpheli bölgeyi işaretlemek', 'Tanıyı hekim koyar']],
       k: ['VAKA SORULARI', 'Problem ne? Veri nereden? İnsan nerede karar verir?'] },
-    { a: 3, e: 'UYGULAMA', b: 'Örnek: Afet Bilinci, lise', g: ['assets/gorsel/stem-fikir-akisi.svg', 'İhtiyaçtan STEM fikrine'], m: ['YZ’den öğrencilerin yapabileceği <strong>üç STEM fikri</strong> isteyin.', 'İyi fikir okulun ya da çevrenin gerçek bir ihtiyacından çıkar.', 'Fikirlerden birini “jüri gözüyle” değerlendirin.'],
+    { a: 3, e: 'STEM FİKİR BANKASI', b: 'Branşınızda tahmin nerede?', g: ['assets/gorsel/stem-fikir-bankasi.svg', 'Altı branştan tahmin fikri'], m: ['<strong>Girdi:</strong> Model neye bakıyor?', '<strong>Tahmin:</strong> Bir sınıf mı, bir sayı mı?', '<strong>Eylem:</strong> Tahmin yanlışsa kim düzeltir?'],
       k: ['KURAL', 'Veriyi öğrenciler toplar; kişisel veri kullanılmaz.'] }
   ],
   g3s2: [

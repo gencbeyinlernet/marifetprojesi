@@ -3,53 +3,62 @@ window.KURS = window.KURS || {}; window.KURS.gunler = window.KURS.gunler || [];
 window.KURS.gunler.push({
   no: 3, renk: 'g3', kisa: 'Derin Öğrenme, Ajanlar, Etik ve Pedagoji',
   baslik: 'Derin Öğrenme ve STEM · YZ Ajanları ve İnsan Denetimli İş Akışları · Etik, Veri Güvenliği ve Yetişkin Eğitimi Pedagojisi',
-  ozet: 'Derin öğrenmenin görüntüleri nasıl “gördüğü” ve STEM problemlerine çözümleri incelenir. Dört saat boyunca YZ ajanları önce gerçek vakalarla ve Claude Code + Cowork ile ChatGPT Codex karşılaştırmasıyla (projeler, zamanlanmış görevler, site oluşturma, buluttan çalışma) tanınır, sonra Google Antigravity ile somut görevlerde kurulur ve test edilir. Öğleden sonra KVKK, telif, yanlış bilgi ve kaynak doğrulama ile yetişkin eğitimi ilkeleri işlenir; YZ bölümü (24 saat) YZ entegreli ders tasarımıyla kapanır.',
-  urunler: ['Örnek konuda YZ’nin önerdiği STEM fikirleri ve jüri değerlendirmesi', 'Antigravity ile hazırlanan özet + görev listesi', 'Antigravity ile yaptırılan eğitim/proje yönetimi aracı', 'Altı testlik ajan test planı ve sonuçları (gizli talimat testi dahil)', 'Okul YZ etik kontrol listesi, doğrulama kartı', 'YZ entegreli ders/eğitim oturumu planı'],
-  hazirlik: ['Antigravity laboratuvar bilgisayarlarında kurulu; eğitmen kişisel hesabıyla Örnek 1’i ve en az bir aracı (A–D) baştan sona denedi', 'marifet-ajan.zip (Dosyalar) ortak klasörde; Claude vaka ve Claude/Codex karşılaştırma kaynak sayfaları sekmelerde açık', 'B planı: Gemini “Proje Asistanı” becerisi ve Proje Ajanı e-tablosu eğitmen hesabında hazır', 'STEM ve etik vaka kartları, ajan senaryo kartları yazdırıldı', 'Doğrulama istasyonu için 2 görsel (biri gerçek fotoğraf, biri YZ üretimi) hazır'],
+  ozet: 'Gün, Colab’da el yazısı rakamları tanıyan bir sinir ağını eğiterek ve derin öğrenmenin STEM problemlerine çözümlerini inceleyerek başlar. Dört saat boyunca YZ ajanları önce gerçek vakalarla ve Claude Code + Cowork ile ChatGPT Codex karşılaştırmasıyla (projeler, zamanlanmış görevler, site oluşturma, buluttan çalışma) tanınır, sonra Google Antigravity ile somut görevlerde kurulur ve test edilir. Öğleden sonra KVKK, telif, yanlış bilgi ve kaynak doğrulama ile yetişkin eğitimi ilkeleri işlenir; YZ bölümü (24 saat) YZ entegreli ders tasarımıyla kapanır.',
+  urunler: ['Colab’da eğitilen rakam tanıma modeli ve branşa uygun STEM tahmin fikri', 'Antigravity ile hazırlanan özet + görev listesi', 'Antigravity ile yaptırılan eğitim/proje yönetimi aracı', 'Altı testlik ajan test planı ve sonuçları (gizli talimat testi dahil)', 'Okul YZ etik kontrol listesi, doğrulama kartı', 'YZ entegreli ders/eğitim oturumu planı'],
+  hazirlik: ['tahmin-atolyesi.ipynb eğitmen hesabıyla Colab’da baştan sona denendi; kursiyerlerin Google hesabı var', 'Antigravity laboratuvar bilgisayarlarında kurulu; eğitmen kişisel hesabıyla Örnek 1’i ve en az bir aracı (A–D) baştan sona denedi', 'marifet-ajan.zip (Dosyalar) ortak klasörde; Claude vaka ve Claude/Codex karşılaştırma kaynak sayfaları sekmelerde açık', 'B planı: Gemini “Proje Asistanı” becerisi ve Proje Ajanı e-tablosu eğitmen hesabında hazır', 'STEM ve etik vaka kartları, ajan senaryo kartları yazdırıldı', 'Doğrulama istasyonu için 2 görsel (biri gerçek fotoğraf, biri YZ üretimi) hazır'],
   saatler: [
     /* ---------------- 1. DERS ---------------- */
     {
       id: 'g3s1', modul: 'M5', parca: '2/2', kisa: 'Derin öğrenme ve STEM çözüm örnekleri',
       baslik: 'Derin Öğrenmenin Çalışma Mantığı ve Gerçek Hayat Problemlerine STEM Odaklı YZ Çözüm Örnekleri',
-      ozet: 'Quick, Draw! ile derin öğrenmenin çok sayıda örnekten öğrendiği gözlenir; bir fotoğrafın katman katman (kenar → şekil → karar) nasıl tanındığı görselle anlatılır. Tarım, afet ve sağlık alanlarından STEM vakaları incelenir; ardından “Afet Bilinci” örneğinde YZ’ye öğrencilerle yapılabilecek STEM fikirleri ürettirilir ve jüri gözüyle değerlendirilir.',
+      ozet: 'Quick, Draw! ile modellerin çok sayıda örnekten öğrendiği gözlenir. Ardından herkes Google Colab’da hazır bir not defteriyle el yazısı rakamları tanıyan bir sinir ağını eğitir, test eder ve tahmin grafiğini okur; kod yazmak gerekmez. Kendi eğittiğimiz model ile hazır eğitilmiş model (el tanıma) karşılaştırılır. Tarım, afet ve sağlık vakaları ile branşlara göre STEM fikir bankası “girdi → tahmin → eylem → insan kontrolü” sırasıyla incelenir.',
       kazanimlar: [
-        'Derin öğrenmenin çok katmanlı ağlarla öğrenme mantığını açıklar.',
-        'Klasik makine öğrenmesi ile derin öğrenmeyi “Neye bakılacağını kim seçer?” sorusuyla karşılaştırır.',
-        'Tarım, afet ve sağlık alanlarından STEM odaklı YZ çözüm örneklerini fayda ve insan rolü açısından inceler.',
-        'YZ’nin önerdiği STEM fikirlerini özgünlük, uygulanabilirlik ve etik açısından değerlendirir.'
+        'Hazır bir not defteriyle bir sinir ağını eğitir, test eder ve tahmin yaptırır.',
+        'Tahmin grafiğindeki skorları yorumlar; yüksek skorun kesinlik olmadığını açıklar.',
+        'Kendi eğitilen model ile hazır eğitilmiş model arasındaki farkı açıklar.',
+        'STEM odaklı YZ çözüm fikirlerini girdi, tahmin, eylem ve insan rolü açısından inceler.'
       ],
-      araclar: ['quickdraw', 'autodraw', 'chatgpt', 'gemini'],
-      materyal: ['STEM vaka kartları (Dosyalar → Kartlar; isteğe bağlı)'],
+      araclar: ['quickdraw', 'colab', 'chatgpt'],
+      materyal: ['tahmin-atolyesi.ipynb (Dosyalar; ders başında bilgisayara indirilir)', 'Beyaz kâğıt ve kalın kalem (isteğe bağlı: kendi rakamını deneme)', 'STEM vaka kartları (Dosyalar → Kartlar; isteğe bağlı)'],
       akis: [
-        ['0–10', 'Quick, Draw!', 'Herkes 6 çizim yapar. Model nasıl tanıyor? Hangi çizimde yanıldı? Model milyonlarca insanın çiziminden öğrendi.'],
-        ['10–22', 'Katman katman', 'Klasik makine öğrenmesi ile derin öğrenme: Neye bakılacağını kim seçer? Bir fotoğraf nasıl tanınır: kenarlar → şekiller → karar (CNN).'],
-        ['22–40', 'STEM vakaları', 'Tarım (yaprak hastalığı), afet (hasarlı bina tespiti), sağlık (röntgende şüpheli bölge). Her vakada üç soru: Problem ne? Veri nereden? İnsan nerede karar verir?'],
-        ['40–50', 'Örnekle STEM fikri', '“Afet Bilinci” örneğinde YZ’ye öğrencilerin yapabileceği üç STEM fikri ürettirilir; biri jüri gözüyle değerlendirilir; TÜBİTAK 2204 ile ilişkisi konuşulur.']
+        ['0–5', 'Quick, Draw!', 'Herkes birkaç çizim yapar: Model nasıl tanıyor, nerede yanılıyor? Bu sırada not defteri indirilir.'],
+        ['5–30', 'Rakam tanıyan model', 'Colab’da not defteri yüklenir; 1A–1D hücreleri sırayla çalıştırılır: veriyi yükle, ağı kur ve 3 tur eğit, test et, tahmin yap. Tahmin grafiği okunur; i değeri değiştirilir.'],
+        ['30–37', 'Kendi modelimiz, hazır model', 'İsteyen kendi yazdığı rakamı dener (1E). Kendi eğittiğimiz model ile hazır el tanıma modeli karşılaştırılır.'],
+        ['37–50', 'STEM fikirleri', 'Tarım, afet ve sağlık vakaları; branşlara göre STEM fikir bankası: girdi → tahmin → eylem → insan kontrolü. Herkes branşına uygun bir fikri panoya yazar.']
       ],
       adimlar: [
-        '<a href="https://quickdraw.withgoogle.com" target="_blank" rel="noopener">Quick, Draw!</a> → “Hadi çizelim!” → 6 çizim; sonuç ekranında modelin her çizim için tahminlerine bakın.',
-        '“Katman katman” görselini birlikte okuyun: İlk katmanlar kenarları, sonrakiler şekilleri bulur, son katman karar verir.',
-        'Her STEM vakası için üç soruyu yanıtlayın: Problem ne? Veri nereden? İnsan nerede karar verir?',
-        '“STEM proje fikri” istemini ekrandaki örnekle (Afet Bilinci, lise) çalıştırın; çıkan fikirlerden birini “Jüri gözüyle eleştir” istemiyle değerlendirin.',
-        'Seçtiğiniz fikri Fikir Panosu’na ekleyin.'
+        '<a href="https://quickdraw.withgoogle.com" target="_blank" rel="noopener">Quick, Draw!</a> → “Hadi çizelim!” → birkaç çizim; sonuç ekranında modelin tahminlerine bakın.',
+        '<a href="dosyalar/derin-ogrenme/tahmin-atolyesi.ipynb" download>tahmin-atolyesi.ipynb</a> dosyasını bilgisayarınıza indirin.',
+        '<a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> → Google hesabınızla giriş → <strong>Dosya → Not defteri yükle</strong> → indirdiğiniz dosyayı seçin.',
+        '<strong>1A</strong> hücresinin solundaki ▶ düğmesine basın: Veri iner, ilk 10 rakam görünür.',
+        '<strong>1B</strong> ▶: Ağ kurulur ve 3 tur eğitilir. Her turda <em>accuracy</em> (doğruluk) artıyor, <em>loss</em> (hata) azalıyor mu?',
+        '<strong>1C</strong> ▶: Test doğruluğunu okuyun ve oylamada işaretleyin.',
+        '<strong>1D</strong> ▶: Tahmin grafiğini okuyun. <code>i=17</code> sayısını değiştirip (0–9999) yeniden çalıştırın: Yanlış tahmin edilen bir örnek bulabilir misiniz?',
+        'İsteğe bağlı <strong>1E</strong>: Kâğıda kalın bir rakam yazın, fotoğrafını yükleyin. Model tanıdı mı? Tanımadıysa neden?',
+        'STEM fikir bankasından branşınıza uygun bir fikri “girdi → tahmin → eylem → insan kontrolü” sırasıyla panoya yazın.'
       ],
       istemler: [
-        { baslik: 'Katman katman tanımayı anlat', arac: 'ChatGPT / Gemini', metin: 'Bir yapay sinir ağının bir fincan fotoğrafını nasıl tanıdığını lise öğrencilerine 3 adımda, sade dille anlat: kenarlar → şekiller → karar. Her adım için bir günlük hayat benzetmesi kullan ve "Neden çok veri gerekir?" sorusunu yanıtla.' },
-        { baslik: 'STEM proje fikri', arac: 'ChatGPT / Gemini', metin: '"[Afet Bilinci]" konusunda [lise] öğrencilerinin Teachable Machine, Orange veya basit sensörlerle yapabileceği 3 YZ destekli STEM proje fikri öner. Her fikir için tablo: Problem | Veri kaynağı | YZ yöntemi (sınıflandırma/regresyon vb.) | Gerekli malzeme | Tahmini bütçe (TL, [DOĞRULANACAK]) | Etik risk | TÜBİTAK 2204 araştırma alanlarından hangisine uygun olabileceği ([DOĞRULANACAK]). Kişisel veri gerektirmeyen fikirleri önceliklendir.' },
-        { baslik: 'Jüri gözüyle eleştir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki STEM proje fikrini bir bilim fuarı jüri üyesi gibi değerlendir: özgünlük, bilimsel yöntem, uygulanabilirlik, toplumsal fayda ve etik açısından 1–5 puan ver; her ölçüt için bir somut iyileştirme önerisi yaz.\nFikir: [FİKİR]' }
+        { baslik: 'Hata mesajını açıkla', arac: 'ChatGPT / Gemini', metin: 'Google Colab’da bir hücreyi çalıştırınca şu hata çıktı:\n[HATA METNİ]\nKod bilmeyen bir öğretmene sade dille açıkla: Ne oldu, nasıl düzeltirim? En fazla 3 madde yaz.', not: 'En sık neden: Hücreler sırayla çalıştırılmamıştır. Üst menüden Çalışma zamanı → Tümünü çalıştır da kullanılabilir.' },
+        { baslik: 'Eğitim sonucunu yorumla', arac: 'ChatGPT / Gemini', metin: 'El yazısı rakam tanıyan bir sinir ağını 3 tur eğittim. Son turda eğitim doğruluğu [..], doğrulama doğruluğu [..]; test doğruluğu [..]. Bu sonuçları teknik terim kullanmadan yorumla: Model öğrenmiş mi, ezberlemiş mi? Sınıfta öğrencilere nasıl anlatırım?' },
+        { a: 3, baslik: 'STEM proje fikri', arac: 'ChatGPT / Gemini', metin: '"[Afet Bilinci]" konusunda [lise] öğrencilerinin Teachable Machine, Orange veya basit sensörlerle yapabileceği 3 YZ destekli STEM proje fikri öner. Her fikir için tablo: Problem | Girdi (veri) | Tahmin | Eylem | İnsan kontrolü | Gerekli malzeme | Etik risk. Kişisel veri gerektirmeyen fikirleri önceliklendir.' },
+        { a: 3, baslik: 'Jüri gözüyle eleştir', arac: 'ChatGPT / Gemini', metin: 'Aşağıdaki STEM proje fikrini bir bilim fuarı jüri üyesi gibi değerlendir: özgünlük, bilimsel yöntem, uygulanabilirlik, toplumsal fayda ve etik açısından 1–5 puan ver; her ölçüt için bir somut iyileştirme önerisi yaz.\nFikir: [FİKİR]' }
       ],
-      urun: 'Örnek konu için YZ’nin ürettiği üç STEM fikri ve birinin jüri gözüyle değerlendirmesi (özgünlük, yöntem, uygulanabilirlik, etik risk, insan rolü).',
+      urun: 'Eğitilmiş rakam tanıma modelinin test doğruluğu ve branşa uygun bir STEM tahmin fikri (girdi → tahmin → eylem → insan kontrolü).',
       notlar: [
-        '<strong>Kaynak:</strong> Klasik makine öğrenmesi ile derin öğrenme farkı (özellikleri uzmanın çıkarması / ağın ham veriden öğrenmesi) ve derin öğrenmenin başlıca uygulamaları MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
-        '<strong>Derin öğrenme</strong>: çok sayıda gizli katmanı olan yapay sinir ağlarıyla öğrenme. Klasik ML’de özellikleri insan seçer; derin öğrenmede ağ, ham veriden (piksel) özellikleri kendisi öğrenir – bunun bedeli çok veri ve işlem gücüdür.',
-        '<strong>CNN (evrişimli sinir ağı):</strong> Fotoğraf tanıyan derin ağların adı. Kursiyerlere teknik katman adları gerekmez; “kenar → şekil → karar” sırası yeterlidir.',
-        'Quick, Draw! veri seti açık lisanslıdır (CC BY 4.0) ve araştırmacılarca kullanılır – “oyun oynarken veri üretiyoruz” fikrini tartışın.',
-        'STEM vakalarında her zaman “insan rolü” sorusunu sorun: sağlıkta YZ karar destek aracıdır, tanıyı hekim koyar; afette uydu analizi ekiplerin önceliklendirmesine yardım eder.',
-        'Vaka kartlarındaki örnekler genel ve iyi bilinen uygulama alanlarıdır; belirli bir şirket/ürün övgüsünden kaçının.'
+        '<strong>Kaynak:</strong> Klasik makine öğrenmesi ile derin öğrenme farkı ve derin öğrenmenin başlıca uygulamaları MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır. Rakam tanıma atölyesi TensorFlow’un resmî başlangıç örneğine (MNIST) dayanır.',
+        '<strong>Ders öncesi:</strong> Not defterini kendi Google hesabınızla Colab’da baştan sona bir kez çalıştırın (eğitim birkaç dakika sürer). Kursiyerlerin Google hesabı olmalıdır; hesabı olmayan yanındakiyle birlikte çalışır.',
+        '<strong>B planı:</strong> Colab açılmazsa ya da internet yavaşsa not defterini kendi ekranınızda çalıştırın, kursiyerler grafikleri sizinle okusun. Sonuçları önceden kaydedin.',
+        '<strong>Temel seviye:</strong> Kod satırlarını tek tek açıklamayın. Her hücre için yalnızca “Ne yaptı, ekranda ne gördük?” sorusunu sorun. Kod okuma ilgisi olan kursiyerlere ek olarak Flatten (resmi sayı dizisine çevirir), Dense (nöron katmanı) ve softmax (10 rakama toplamı 1 olan skor verir) kelimelerini gösterebilirsiniz.',
+        'Bu ortamda yapılan deneme çalıştırmasında test doğruluğu yaklaşık %97 çıktı; her çalıştırmada biraz değişir. Kursiyere belirli bir sonuç vaat etmeyin.',
+        'Not defterindeki Bölüm 2 (kıyafet tanıma) ve Bölüm 3 (sera sıcaklığı, sayı tahmini) ek uygulamadır; hızlı bitirenlere verin. Sera verisi yapaydır.',
+        '<strong>Kendi modelimiz / hazır model:</strong> Rakam modelini biz eğittik; el hareketi uygulamalarında başkasının eğittiği hazır modeli kullandık. İkisinde de modelin nerede yanıldığını test etmek bize düşer.',
+        'STEM vakalarında her zaman “insan rolü” sorusunu sorun: Sağlıkta YZ karar destek aracıdır, tanıyı hekim koyar; afette uydu analizi ekiplerin önceliklendirmesine yardım eder. Örnekler genel uygulama alanlarıdır; belirli bir şirket ya da ürün övgüsünden kaçının.',
+        'Quick, Draw! veri seti açık lisanslıdır (CC BY 4.0) ve araştırmacılarca kullanılır: “Oyun oynarken veri üretiyoruz” fikrini tartışın.'
       ],
       sorular: [
-        ['Derin öğrenmeyi klasik makine öğrenmesinden ayıran temel fark nedir?', 'Çok katmanlı ağların ham veriden özellikleri otomatik öğrenmesi; insanın özellik seçmesine daha az ihtiyaç.'],
-        ['Fotoğraf tanıyan bir ağın ilk katmanları neyi bulur?', 'Kenarları; sonraki katmanlar kenarlardan şekil ve parça çıkarır, son katman karar verir.']
+        ['Bir modeli kendimiz eğitmek ile hazır bir modeli kullanmak arasındaki fark nedir?', 'Kendi modelimizde etiketli veriyle ağırlıkları biz ayarlarız (eğitim); hazır modelde eğitimi başkası yapmıştır, biz yalnızca kullanır ve test ederiz.'],
+        ['Model bir rakam için %86 skor verdi. Tahmin kesin doğru mudur?', 'Hayır. En yüksek skor modelin tahminidir; model yüksek skorla da yanılabilir. Belirsiz örneklerde insan kontrolü gerekir.'],
+        ['El hareketini tanıyan model akıllı yaya geçidinde yanlış sınıflandırırsa hangi risk doğar?', 'Yanlış zamanda geçiş izni ya da gereksiz bekleme; gerçek bir sistemde insan denetimi ve emniyet kuralları gerekir.']
       ]
     },
 

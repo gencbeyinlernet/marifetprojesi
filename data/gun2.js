@@ -376,20 +376,22 @@ window.KURS.gunler.push({
     {
       id: 'g2s8', modul: 'M5', parca: '1/2', kisa: 'Yapay sinir ağlarının temel yapısı',
       baslik: 'Yapay Sinir Ağlarının Temel Yapısı',
-      ozet: '“İnsan nöron” etkinliğiyle yapay nöronun girdi–ağırlık–toplam–karar mantığı kâğıt üzerinde hesaplanır. Nöronların katman katman dizilmesi ve ağın “tahmin et, hatana bak, düzelt” döngüsüyle öğrenmesi anlatılır. TensorFlow Playground’da üç görevle veri zorlaştıkça katman ve nöron ihtiyacının arttığı görülür.',
+      ozet: 'Bilgisayarın el yazısı bir rakamı nasıl tanıyabileceği üç yolla karşılaştırılır: kural yazmak, makine öğrenmesi, derin öğrenme. “İnsan nöron” etkinliğiyle yapay nöronun girdi–ağırlık–toplam–karar mantığı kâğıt üzerinde hesaplanır. Rakam tanıyan bir ağın katmanları, tur tur öğrenmesi ve eğitim–doğrulama–test ayrımı görselle anlatılır; TensorFlow Playground’da veri zorlaştıkça katman ve nöron ihtiyacının arttığı görülür.',
       kazanimlar: [
+        'Kural yazmak, makine öğrenmesi ve derin öğrenme arasındaki farkı bir örnekle açıklar.',
         'Yapay nöronun girdi, ağırlık, toplama, eşik ve çıktı bileşenlerini açıklar.',
-        'Girdi, gizli ve çıktı katmanlarından oluşan ağ yapısını çizer.',
-        'TensorFlow Playground’da katman ve nöron sayısının öğrenmeye etkisini deneyimler.',
-        'Derin öğrenmeyi çok katmanlı yapay sinir ağı olarak tanımlar.'
+        'Bir sinir ağının tahmin et–hatayı ölç–düzelt döngüsüyle öğrendiğini açıklar.',
+        'Eğitim, doğrulama ve test verisinin görevini ayırt eder.',
+        'TensorFlow Playground’da katman ve nöron sayısının öğrenmeye etkisini deneyimler.'
       ],
       araclar: ['tfplayground', 'chatgpt'],
       materyal: ['Nöron hesap kartları (girdi değerleri, ağırlıklar)', 'Playground görev kartı (aşağıdaki adımlar)'],
       akis: [
-        ['0–12', 'İnsan nöron', 'Piknik kararı: x1 güneşli (1/0), x2 rüzgârlı (1/0), x3 hafta sonu (1/0); ağırlıklar w1=+2, w2=−3, w3=+2; eşik 2. Toplam ≥ 2 → “Git”. Herkes 4 durumu kendi hesaplar; sonra ağırlıkları değiştirerek “öğrenme”yi canlandırır.'],
-        ['12–20', 'Katmanlar', 'Nöronlar katman katman dizilir: girdi → gizli katmanlar → çıktı. Ağ tahmin eder, hatasına bakar, ağırlıkları biraz düzeltir; bunu binlerce kez tekrarlar.'],
-        ['20–42', 'Playground görevleri', '3 görev: İki ayrı küme → Daire → Sarmal. Veri zorlaştıkça katman ve nöron artar.'],
-        ['42–50', 'Toparlama', '“Derin” öğrenme = çok sayıda gizli katman. Yarın: Derin öğrenmeyle çalışan STEM örnekleri.']
+        ['0–6', 'Kural mı, örnek mi?', 'Oylama: Bilgisayara el yazısı bir 7’yi nasıl tanıtırsınız? Kural yazmak, makine öğrenmesi ve derin öğrenme karşılaştırılır.'],
+        ['6–17', 'İnsan nöron', 'Piknik kararı: x1 güneşli (1/0), x2 rüzgârlı (1/0), x3 hafta sonu (1/0); ağırlıklar w1=+2, w2=−3, w3=+2; eşik 2. Toplam ≥ 2 → “Git”. Herkes 4 durumu kendi hesaplar; sonra ağırlıkları değiştirerek “öğrenme”yi canlandırır.'],
+        ['17–27', 'Ağ nasıl öğrenir?', 'Rakam tanıyan ağ: 784 piksel → 128 → 64 nöron → 10 rakam. Her turda (epoch) tahmin eder, hatasına bakar, ağırlıkları biraz düzeltir. Eğitim, doğrulama ve test verisi; ezberleme.'],
+        ['27–46', 'Playground görevleri', '3 görev: İki ayrı küme → Daire → Sarmal. Veri zorlaştıkça katman ve nöron artar.'],
+        ['46–50', 'Toparlama', '“Derin” öğrenme = çok sayıda gizli katman. Sonraki ders: Rakam tanıyan ağı Colab’da kendimiz eğitiyoruz.']
       ],
       adimlar: [
         'Nöron hesabı: Güneşli + rüzgârsız + hafta sonu → 2 + 0 + 2 = 4 ≥ 2 → <strong>Git</strong>. Güneşli + rüzgârlı + hafta içi → 2 − 3 + 0 = −1 → <strong>Gitme</strong>. Diğer 2 durumu herkes kendi hesaplar.',
@@ -397,24 +399,27 @@ window.KURS.gunler.push({
         '<strong>Görev 1 – İki ayrı küme:</strong> Veri = <strong>Gaussian</strong> (iki ayrı küme); gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
         '<strong>Görev 2 – Daire:</strong> Veri = <strong>Circle</strong>; önce gizli katmansız deneyin (ayıramaz) → 1 gizli katman, 4 nöron ekleyin → ▶. Mavi ve turuncu noktalar ayrıldı mı?',
         '<strong>Görev 3 – Sarmal:</strong> Veri = <strong>Spiral</strong>; 2–3 gizli katman, 6–8 nöron ekleyin → ▶ ve bir süre bekleyin. Kaç katman ve nöron gerekti?',
+        'Zaman kalırsa: <strong>Noise</strong> (gürültü) değerini artırın. Test kaybı (Test loss) eğitim kaybından ayrılıyor mu?',
         'Her görev için bulguyu tek cümleyle not edin.'
       ],
       istemler: [
-        { baslik: 'Nöronu sayısal örnekle açıkla', arac: 'ChatGPT / Gemini', metin: 'Bir yapay nöronun nasıl çalıştığını "pikniğe gidelim mi?" örneğiyle açıkla: 3 girdi (güneşli, rüzgârlı, hafta sonu – 1/0), ağırlıklar (+2, −3, +2) ve eşik 2. Dört farklı durum için hesabı tablo olarak göster. Ardından ağırlıklar değişince kararın nasıl değiştiğini gösteren 2 örnek ver ve bunun "öğrenme" ile ilişkisini açıkla.' },
+        { a: 1, baslik: 'Nöronu sayısal örnekle açıkla', arac: 'ChatGPT / Gemini', metin: 'Bir yapay nöronun nasıl çalıştığını "pikniğe gidelim mi?" örneğiyle açıkla: 3 girdi (güneşli, rüzgârlı, hafta sonu – 1/0), ağırlıklar (+2, −3, +2) ve eşik 2. Dört farklı durum için hesabı tablo olarak göster. Ardından ağırlıklar değişince kararın nasıl değiştiğini gösteren 2 örnek ver ve bunun "öğrenme" ile ilişkisini açıkla.' },
         { baslik: 'Playground sorun giderme', arac: 'ChatGPT / Gemini', metin: 'TensorFlow Playground’da sarmal (spiral) veriyi ayıramadım. Ayarlarım: [1 gizli katman, 2 nöron]. Ne değiştirmeliyim? 3 öneriyi sade dille, her birini tek cümleyle açıkla.' },
         { baslik: 'Öğrenciler için fişsiz etkinlik', arac: 'ChatGPT / Gemini', metin: '[Ortaokul] öğrencileriyle bilgisayarsız yapılabilecek, öğrencilerin "nöron" rolüne girdiği 20 dakikalık bir yapay sinir ağı etkinliği tasarla. Malzeme listesi, roller, adımlar ve etkinlik sonunda sorulacak 3 soru olsun.' }
       ],
       urun: 'Nöron hesap tablosu ve 3 Playground görevinin tek cümlelik bulguları (Fikir Panosu).',
       notlar: [
         '<strong>Kaynak:</strong> Yapay sinir ağlarının temel yapısı ve kullanım alanları MEB <em>Yapay Zekâ ve Makine Öğrenmesi 11-12</em> ders materyalinin 3. öğrenme biriminden uyarlanmıştır; metin kitaptan alınmamıştır.',
+        '<strong>Temel seviye:</strong> Ağırlık, katman, epoch gibi terimleri ezberletmeyin; her birini bir cümleyle açıklayın: Ağırlık = bir girdinin önemi; katman = nöron sırası; epoch = bütün örnekleri bir kez görmek. Geri yayılım, gradyan, aktivasyon fonksiyonu gibi ayrıntılara girmeyin; “hatasına bakıp ağırlıkları biraz düzeltir” yeterlidir.',
         'Yapay nöron biyolojik nörondan <strong>esinlenmiştir</strong>, onun kopyası değildir; “YZ beyin gibi düşünür” yanılgısını düzeltin.',
-        'Playground görevlerinde amaç ayarları ezberlemek değil, şunu görmektir: Veri zorlaştıkça ağın katmanı ve nöronu artar.',
-        'Playground tamamen tarayıcıda çalışır; kurulum ve hesap gerekmez. Bağlantı açılmazsa görevleri eğitmen ekranından gösterin.',
-        'Gün sonu 3-2-1 yansıtmasını toplayın. Yarın sabah ilk 5 dakikada en çok sorulan soruyu yanıtlayın.'
+        '“Rakam tanıyan ağ” görselindeki skorlar temsilîdir; sonraki derste aynı ağı Colab’da gerçekten eğiteceksiniz. Gerçek sonuç her çalıştırmada biraz değişir.',
+        'Playground görevlerinde amaç ayarları ezberlemek değil, şunu görmektir: Veri zorlaştıkça ağın katmanı ve nöronu artar. Playground her başlatmada rastgele başlar; belirli bir başarı değeri vaat etmeyin.',
+        'Playground tamamen tarayıcıda çalışır; kurulum ve hesap gerekmez. Bağlantı açılmazsa görevleri eğitmen ekranından gösterin.'
       ],
       sorular: [
         ['Yapay nöronun bileşenleri nelerdir?', 'Girdiler, ağırlıklar, toplama, eşik (karar kuralı) ve çıktı.'],
         ['Daire verisi neden gizli katmansız ağla ayrılamaz?', 'Düz bir çizgi daireyi ayıramaz; eğri bir sınır için gizli katman gerekir.'],
+        ['Bir model eğitimde %99, testte %80 başarı gösteriyorsa ne olmuştur?', 'Model örnekleri ezberlemiş (aşırı öğrenme); hiç görmediği örneklerde zayıf kalıyor.'],
         ['“Derin” öğrenmedeki “derin” ne anlama gelir?', 'Ağda çok sayıda gizli katman olması.']
       ]
     }

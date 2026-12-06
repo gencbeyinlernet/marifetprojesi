@@ -75,11 +75,15 @@ window.KURS.etkinlik = {
     { a: 4, tur: 'oylama', soru: 'Aynı yöntemle öğrencileri “başarılı / destek gerekli” diye etiketleyen bir model kurulsa kullanılmalı mı?', sec: ['Evet', 'Hayır', 'Yalnız öğretmen kararına destek olarak'] }
   ],
   g2s8: [
-    { a: 0, yer: 'son', tur: 'test', soru: 'Güneşli (1), rüzgârsız (0), hafta sonu (1); ağırlıklar +2, −3, +2; eşik 2. Karar?', sec: ['Git (toplam 4)', 'Gitme (toplam 1)', 'Git (toplam 2)', 'Gitme (toplam −1)', 'Hesaplanamaz'], dogru: 0 },
-    { a: 2, tur: 'test', soru: 'Daire biçimindeki veriyi gizli katmanı olmayan bir ağ ayırabilir mi?', sec: ['Evet, düz bir çizgi yeter', 'Hayır, eğri bir sınır için gizli katman gerekir', 'Yalnız çok veri olursa', 'Yalnız renkler değişirse'], dogru: 1 }
+    { a: 0, tur: 'oylama', soru: 'Bilgisayara el yazısı rakamları tanımayı nasıl öğretirdiniz?', sec: ['Her rakam için kurallar yazarak', 'Binlerce örnek göstererek', 'Her rakamın tek bir resmini kaydederek', 'Emin değilim'] },
+    { a: 1, yer: 'son', tur: 'test', soru: 'Güneşli (1), rüzgârsız (0), hafta sonu (1); ağırlıklar +2, −3, +2; eşik 2. Karar?', sec: ['Git (toplam 4)', 'Gitme (toplam 1)', 'Git (toplam 2)', 'Gitme (toplam −1)', 'Hesaplanamaz'], dogru: 0 },
+    { a: 2, yer: 'son', tur: 'test', soru: 'Bir model eğitimde %99, testte %80 başarı gösteriyor. En olası açıklama hangisi?', sec: ['Model örnekleri ezberlemiş; yeni örneklerde zayıf', 'Test örnekleri eğitimdekilerden kolay', 'Model her durumda güvenilir', 'Doğrulama verisine gerek yokmuş'], dogru: 0 },
+    { a: 3, yer: 'son', tur: 'test', soru: 'Daire biçimindeki veriyi gizli katmanı olmayan bir ağ ayırabilir mi?', sec: ['Evet, düz bir çizgi yeter', 'Hayır, eğri bir sınır için gizli katman gerekir', 'Yalnız çok veri olursa', 'Yalnız renkler değişirse'], dogru: 1 }
   ],
   g3s1: [
-    { a: 3, tur: 'pano', soru: 'Jüri gözüyle: YZ’nin önerdiği fikirlerden hangisi sınıfta en uygulanabilir, neden?' }
+    { a: 1, yer: 'son', tur: 'oylama', soru: 'Modelinizin test doğruluğu kaç çıktı?', sec: ['%90’ın altında', '%90–95', '%95–97', '%97’nin üstünde', 'Çalıştıramadım'] },
+    { a: 1, yer: 'son', tur: 'test', soru: 'Model bir rakam için 4’e %41, 9’a %44 skor verdi. Ne yapılmalı?', sec: ['9 kabul edilir, sorun yok', 'Model kararsız; örnek insan tarafından incelenmeli', 'Model bozulmuş, baştan kurulmalı', 'İki skor toplanıp %85 sayılır'], dogru: 1 },
+    { a: 3, yer: 'son', tur: 'pano', soru: 'Branşınızda bir tahmin fikri: Girdi → tahmin → eylem → insan kontrolü' }
   ],
   g3s2: [
     { a: 1, yer: 'son', tur: 'oylama', soru: 'Okulunuzda ilk hangisini denemek isterdiniz?', sec: ['Proje (kalıcı bağlam)', 'Zamanlanmış rapor', 'Site oluşturma', 'Telefondan/buluttan görev', 'Bilgisayar ve tarayıcı kullanımı'] },

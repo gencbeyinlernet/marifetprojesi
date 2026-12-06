@@ -22,6 +22,7 @@ window.KURS.katilimci = {
         '<strong>Görev 1 – İki ayrı küme:</strong> Veri = Gaussian; gizli katmanların hepsini silin → ▶. Düz bir çizgi iki kümeyi ayırıyor mu?',
         '<strong>Görev 2 – Daire:</strong> Veri = Circle; önce gizli katmansız, sonra 1 gizli katman ve 4 nöronla deneyin. Noktalar ayrıldı mı?',
         '<strong>Görev 3 – Sarmal:</strong> Veri = Spiral; 2–3 gizli katman ve 6–8 nöron ekleyip bir süre bekleyin. Kaç katman ve nöron gerekti?',
+        'Zaman kalırsa: <strong>Noise</strong> (gürültü) değerini artırın. Test kaybı (Test loss) eğitim kaybından ayrılıyor mu?',
         'Her görev için bulgunuzu tek cümleyle Fikir Panosu’na yazın.'
       ]
     },
