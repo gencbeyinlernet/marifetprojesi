@@ -786,3 +786,10 @@ body.sunum-acik { overflow: hidden; }
 /* Çok satırlı Python kodu kırılmaz (girinti korunur); tahtada yazı küçülerek sığar, katılımcıda yatay kaydırılır */
 .sl-istem .sla-kodlar pre.cok { white-space: pre; overflow-wrap: normal; }
 .mk-adim-kod .adim-komut pre.cok { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+
+/* Kodun yazılacağı pencere (slayt kod paneli başlığı) */
+.sli-bas .sli-yer { margin-left: auto; font-size: 20px; font-weight: 800; color: #F4F6FA; white-space: nowrap; }
+.sli-bas .sli-yer small { font-size: .8em; font-weight: 600; opacity: .8; margin-left: 6px; }
+.sli-bas .sli-yer + span { margin-left: 18px; }
+.sli-bas .sli-yer-editor { color: #7FD3E0; } .sli-bas .sli-yer-konsol { color: #D2B8F7; }
+.mk-adim-kod .kod-yer, .mk-adim .kod-yer { margin: 0; }

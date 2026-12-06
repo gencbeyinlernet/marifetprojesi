@@ -123,17 +123,18 @@ Object.assign(window.KURS.konusma, {
       '▸ Oylamayı açın; sonuçları gösterin.',
       'Modeli sıfırdan eğitmek gerçekten uzun sürer; binlerce etiketli el görüntüsü gerekir. Biz modeli eğitmeyeceğiz: Google’ın hazır eğittiği MediaPipe modelini kendi kodumuzda kullanacağız. Bu yüzden bir ders saati yetiyor.',
       'İki uygulama yapacağız. Akıllı Yaya Geçidi: Kameraya açık avucunuzu gösterince ışık 30 saniye yeşil yanıyor. Virtual Paint: İşaret parmağınızla havada çiziyorsunuz.',
-      'Toplam 40 adım var. Bu derste 1’den 20’ye kadar: kurulum, Spyder bağlantısı, kamera ve el tanıma. Her adımı tahtada birlikte yapacağız; komutları kendi sayfanızdan tek tek kopyalayacaksınız.'
+      'Kılavuzda 46 adım var. Bu derste 1’den 20’ye kadar: kurulum, Spyder bağlantısı, kamera ve el tanıma. Her adımı tahtada birlikte yapacağız; komutları kendi sayfanızdan tek tek kopyalayacaksınız.'
     ],
     [
-      'Kurulum on adım: Önce Spyder ve Python, sonra Terminal’de proje klasörü, sanal ortam ve kütüphaneler.',
+      'Kurulum on adım: Önce Python ve Spyder’ı kuruyoruz. Sonra Terminal’de proje klasörü, sanal ortam ve kütüphaneler. Bunlar bitmeden Spyder’da kod çalıştırmıyoruz.',
+      '3. adım önemli: Kod nereye yazılır? Her kod kutusunun üstünde bir etiket var: Terminal ya da Komut İstemi, Spyder Editör, Spyder Konsol. Kodu yalnız o pencereye yapıştırın.',
       'Sanal ortam bu projeye ayrılmış bir Python. Kütüphaneleri buraya kuruyoruz; bilgisayardaki diğer işler etkilenmiyor.',
       '▸ Katılımcı sayfasında “Bilgisayarım: macOS / Windows” seçtirin; her adımda yalnız kendi komutlarını görsünler.',
       'Her adımın altında “Doğru sonuç” yazıyor. Onu görmeden sonraki adıma geçmeyin; görmüyorsanız “Olmazsa” kutusuna bakın.',
       'Hangi adımdasınız? İşaretleyin; takılanlara önce geleceğim.'
     ],
     [
-      'Spyder kendi Python’uyla geliyor. Ona “bizim sanal ortamımızı kullan” diyeceğiz: 11’den 14’e kadar dört adım.',
+      'Spyder kendi Python’uyla geliyor. Ona “bizim sanal ortamımızı kullan” diyeceğiz: 11’den 14’e kadar dört adım. 14. adımda ilk dosyamızı, merhaba.py’yi Editör’de çalıştırıyoruz.',
       '▸ 11. adımı tahtada kendi Spyder’ınızda gösterin; kopyalanan yolu yapıştırdığınız yeri işaret edin.'
     ],
     [

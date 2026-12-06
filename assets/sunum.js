@@ -108,7 +108,9 @@
     not.push('▸ Adımı tahtadan okuyun; komutları kursiyerler katılımcı sayfasından tek tek kopyalasın. Doğru sonucu gören el kaldırsın.');
     not.push('Doğru sonuç: ' + duz(p.sonuc || ''));
     if (p.hata) not.push('ℹ Olmazsa: ' + duz(p.hata));
-    return { tur: 'adim', etiket: 'ADIM ' + p.adim + ' / ' + adimToplam(), adim: p.adim, baslik: p.baslik, yer: p.yer || '', yap: p.yap || [], kodlar: p.kodlar || [],
+    var ky = A.K.kodYeri && (p.kodlar || p.dosya) ? A.K.KOD_YER[A.K.kodYeri(p)] : null;
+    if (ky) not.splice(1, 0, '⌨ Kod nereye: ' + ky.ad + ' · ' + ky.is + '.');
+    return { tur: 'adim', etiket: 'ADIM ' + p.adim + ' / ' + adimToplam(), adim: p.adim, baslik: p.baslik, yer: p.yer || '', ky: A.K.kodYeri ? A.K.kodYeri(p) : '', yap: p.yap || [], kodlar: p.kodlar || [],
       sonuc: p.sonuc || '', hata: p.hata || '', dosya: p.dosya || '', g: p.g || null, metin: p.metin || '',
       amac: 'Herkesin ' + p.adim + '. adımı tamamlayıp doğru sonucu görmesi.', not: not };
   }
@@ -117,6 +119,9 @@
   }
   function adimOsVar(sl) { return (sl.kodlar || []).some(function (k) { return k[0]; }) || (sl.yap || []).some(function (y) { return Array.isArray(y) && y[0]; }); }
   function osSecH() { return '<div class="os-sec" role="group" aria-label="İşletim sistemi"><span>Bilgisayarım:</span><button type="button" data-kos-sec="mac">macOS</button><button type="button" data-kos-sec="win">Windows</button></div>'; }
+  // Kodun yazılacağı pencere etiketi (data/ekdersler.js → KOD_YER)
+  function kodYerH(ky) { var y = ky && (A.K.KOD_YER || {})[ky]; return y ? '<div class="kod-yer kod-yer-' + ky + '"><b>' + y.ik + ' ' + esc(y.ad) + '</b><span>' + esc(y.is) + '</span></div>' : ''; }
+  function kodYerBas(ky, yedek) { var y = ky && (A.K.KOD_YER || {})[ky]; return y ? '<span class="sli-yer sli-yer-' + ky + '">' + y.ik + ' ' + esc(y.ad) + ' <small>' + esc(y.is) + '</small></span>' : '<span>' + esc(yedek) + '</span>'; }
   // Komutları işletim sistemine göre gruplar; kopya=true ise her komutun yanına Kopyala düğmesi konur
   function adimKodH(kodlar, kopya, btnSinif) {
     var h = '', son = null;
@@ -467,8 +472,8 @@
           (kisa ? '<div class="sl-istem-yan">' + kahramanH([sl.baslik, sl.metin, sl.arac], { ana: 'message-square-text' }) + '<ol class="sl-istem-akis"><li><i class="ik-kap">' + MI.svg('copy') + '</i>Kopyala</li><li><i class="ik-kap r1">' + MI.svg('clipboard-paste') + '</i>Yapıştır</li><li><i class="ik-kap r2">' + MI.svg('pencil') + '</i>Uyarla</li></ol></div></div>' : '') +
           '<p class="sl-istem-not">Köşeli parantezleri kendi bilgilerinizle değiştirin · İstemi katılımcı sayfanızdan kopyalayın</p>', sl, 'sl-istem-sl', i, n);
       case 'adim':
-        var sag = sl.kodlar.length ? '<div class="sl-istem sla-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.yer) + '</span></div><div class="sla-kodlar" data-sigdir="12">' + adimKodH(sl.kodlar) + '</div></div>'
-          : sl.dosya ? '<div class="sl-istem sl-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya.split('/').pop()) + '</span></div><pre data-sigdir="10" class="iki-sutun" data-dosya="' + esc(sl.dosya) + '">' + esc(sl.metin) + '</pre></div>'
+        var sag = sl.kodlar.length ? '<div class="sl-istem sla-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i>' + kodYerBas(sl.ky, sl.yer) + '</div><div class="sla-kodlar" data-sigdir="12">' + adimKodH(sl.kodlar) + '</div></div>'
+          : sl.dosya ? '<div class="sl-istem sl-kod sl-kol"><div class="sli-bas"><i></i><i></i><i></i>' + (sl.ky ? kodYerBas(sl.ky, '') : '') + '<span>' + esc(sl.dosya.split('/').pop()) + '</span></div><pre data-sigdir="10" class="iki-sutun" data-dosya="' + esc(sl.dosya) + '">' + esc(sl.metin) + '</pre></div>'
           : sl.g ? gorselH(sl.g, 'sl-gorsel') : kahramanH([sl.baslik, sl.yer, sl.sonuc], { ana: 'list-checks' });
         return acik('<div class="sla-iki' + (sl.kodlar.length || sl.dosya ? ' kodlu' : '') + '"><div class="sl-kol sla-sol"><div class="sla-ic" data-sigdir="13">' +
           '<div class="sla-yer"><i class="ik-kap r1">' + MI.svg(MI.bul(sl.yer, 'monitor')) + '</i><span>' + esc(sl.yer) + '</span></div>' +
@@ -534,8 +539,8 @@
       case 'adim':
         h = '<div class="os-filtre"><div class="mk-adim-yer">📍 ' + esc(sl.yer) + '</div>' + (adimOsVar(sl) ? osSecH() : '') +
           (sl.yap.length ? '<ol class="mk-adim-yap">' + adimYapH(sl) + '</ol>' : '') +
-          (sl.kodlar.length ? '<div class="mk-adim-kod">' + adimKodH(sl.kodlar, true, 'mk-btn kucuk') + '</div>' : '') +
-          (sl.dosya ? '<div class="mk-istem mk-kod"><div class="mk-istem-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya.split('/').pop()) + '</span></div><pre data-dosya="' + esc(sl.dosya) + '">' + esc(sl.metin) + '</pre></div>' +
+          (sl.kodlar.length ? '<div class="mk-adim-kod">' + kodYerH(sl.ky) + adimKodH(sl.kodlar, true, 'mk-btn kucuk') + '</div>' : '') +
+          (sl.dosya ? kodYerH(sl.ky) + '<div class="mk-istem mk-kod"><div class="mk-istem-bas"><i></i><i></i><i></i><span>' + esc(sl.dosya.split('/').pop()) + '</span></div><pre data-dosya="' + esc(sl.dosya) + '">' + esc(sl.metin) + '</pre></div>' +
             '<div class="mk-eylem"><button class="mk-btn birincil" data-mk="kopya">📋 Tamamını kopyala</button><a class="mk-btn" href="' + esc(sl.dosya) + '" download>⬇ Dosyayı indir</a></div>' : '') +
           '<div class="mk-panel mk-sonuc"><div class="mk-etiket">✓ DOĞRU SONUÇ</div><p>' + sl.sonuc + '</p></div>' +
           (sl.hata ? '<div class="mk-panel mk-hata"><div class="mk-etiket">OLMAZSA</div><p>' + sl.hata + '</p></div>' : '') + '</div>';

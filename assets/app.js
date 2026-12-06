@@ -507,7 +507,8 @@
     var h = '<div class="istem kod istem-adim os-filtre"><div class="istem-bas"><b class="adim-no">' + p.adim + '</b><strong>' + esc(p.baslik) + '</strong><span class="istem-arac">📍 ' + esc(p.yer || '') + '</span></div><div class="adim-ic">';
     if (osVar) h += '<div class="os-sec" role="group" aria-label="İşletim sistemi"><span>Bilgisayarım:</span><button type="button" data-kos-sec="mac">macOS</button><button type="button" data-kos-sec="win">Windows</button></div>';
     if ((p.yap || []).length) h += '<ol class="adim-yap">' + p.yap.map(function (y) { var os = Array.isArray(y) ? y[0] : '', t = Array.isArray(y) ? y[1] : y; return '<li' + (os ? ' data-os="' + os + '"' : '') + '>' + (os ? '<em class="os-rozet ' + os + '">' + OS_AD[os] + '</em> ' : '') + t + '</li>'; }).join('') + '</ol>';
-    var son = null;
+    var son = null, ky = K.kodYeri ? K.kodYeri(p) : '', kyH = ky && K.KOD_YER[ky] ? '<div class="kod-yer kod-yer-' + ky + '"><b>' + K.KOD_YER[ky].ik + ' ' + esc(K.KOD_YER[ky].ad) + '</b><span>' + esc(K.KOD_YER[ky].is) + '</span></div>' : '';
+    if ((p.kodlar || []).length || p.dosya) h += kyH;
     (p.kodlar || []).forEach(function (k) {
       if (k[0] !== son) { if (son !== null) h += '</div>'; h += '<div class="adim-grup"' + (k[0] ? ' data-os="' + k[0] + '"' : '') + '>' + (k[0] ? '<div class="adim-grup-ad">' + OS_AD[k[0]] + '</div>' : ''); son = k[0]; }
       h += '<div class="adim-komut"><pre' + (k[1].indexOf('\n') >= 0 ? ' class="cok"' : '') + '>' + esc(k[1]) + '</pre><button class="btn kucuk" data-kopyala-metin="' + esc(k[1]) + '">Kopyala</button></div>';

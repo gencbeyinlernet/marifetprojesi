@@ -945,3 +945,11 @@ details.pano-ders[open] > .pano-ders-bas { border-bottom: 1px solid var(--line);
   .pano-yan h5 { display: none; }
   .pano-yan a { white-space: nowrap; flex: none; }
 }
+
+/* Kodun yazılacağı pencere: Terminal / Spyder Editör / Spyder Konsol */
+.kod-yer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 12px; border-radius: 8px; border-left: 5px solid; font-size: .9rem; line-height: 1.35; }
+.kod-yer b { font-weight: 800; }
+.kod-yer span { font-size: .88em; opacity: .85; }
+.kod-yer-terminal { background: #EDF0F6; border-color: #0E2551; color: #0E2551; }
+.kod-yer-editor { background: #E4F5F7; border-color: #0E8FA2; color: #0A6573; }
+.kod-yer-konsol { background: #F2ECFA; border-color: #7A4DB8; color: #55308C; }
