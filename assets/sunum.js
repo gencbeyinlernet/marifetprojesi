@@ -909,7 +909,7 @@
         '<nav class="sn-alt-nav"><button class="sn-btn buyuk" data-sn="geri" aria-label="Önceki">◀</button><button class="sn-btn sn-liste-btn" data-sn="liste"><span class="sn-sayac-yazi"></span><small>slaytlar</small></button><button class="sn-btn buyuk birincil" data-sn="ileri" aria-label="Sonraki">▶</button></nav>' + liste;
     }
     document.body.appendChild(KOK);
-    document.body.classList.add('sunum-acik');
+    document.body.classList.add('sunum-acik'); document.body.setAttribute('data-sn', S.mod);
     KOK.addEventListener('click', tikla);
     KOK.addEventListener('toggle', function () { notSigdir(); }, true);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { notSigdir(); });
@@ -1181,7 +1181,7 @@
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
     if (S.bag) { S.bag.kapat(); S.bag = null; }
     KOK.remove(); KOK = null; S.deste = null;
-    document.body.classList.remove('sunum-acik');
+    document.body.classList.remove('sunum-acik'); document.body.removeAttribute('data-sn');
   }
   document.addEventListener('keydown', function (e) {
     if (!KOK || !S.deste) return;
@@ -1263,7 +1263,7 @@
         '<section class="sk-liste"><div class="sa-etiket">TÜM DERSLERİM</div>' + liste + '</section></main>';
     }
     document.body.appendChild(KOK);
-    document.body.classList.add('sunum-acik');
+    document.body.classList.add('sunum-acik'); document.body.setAttribute('data-sn', 'ana-' + tur);
     KOK.addEventListener('click', function (e) {
       var b = e.target.closest('[data-sa]'); if (!b) return;
       var k = b.getAttribute('data-sa');

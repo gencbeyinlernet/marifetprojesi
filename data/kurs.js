@@ -164,3 +164,10 @@ window.KURS.dosyalar = [
   { ad: 'Yazdırılabilir Kartlar ve Kanvaslar', tur: 'Web sayfası (yazdır)', yol: 'araclar/kartlar.html', ac: true, aciklama: 'ML senaryo kartları, ajan senaryo kartları, STEM vaka kartları, etik vaka kartları, ML Problem Kanvası, Ajan Tasarım Kanvası, sunum değerlendirme rubriği. Tarayıcıdan yazdırın.', ilgili: ['g2s3', 'g2s5', 'g3s1', 'g3s2', 'g3s3', 'g3s6', 'g5s5'] },
   { ad: 'Deneme Sınavı → Google Form oluşturucu', egitmen: true, tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }
 ];
+
+/* Sınıfla paylaşım düğmesi (sağ alt köşedeki penguen): eğitmen ve katılımcı ekranlarında görünür, belge yeni sekmede açılır */
+window.KURS.paylasim = {
+  ad: 'Lazguen',
+  metin: 'Sınıfla paylaş',
+  url: 'https://docs.google.com/document/d/1uHDHZiOPSoU4wqxYW12BlLDZmyx2L-ISVqUb78ioC64/edit?usp=sharing'
+};

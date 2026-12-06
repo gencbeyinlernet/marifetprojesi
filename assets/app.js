@@ -1508,6 +1508,43 @@
   $('#aramaSonuc').addEventListener('click', function (e) { if (e.target.closest('a')) { $('#aramaSonuc').hidden = true; aramaK.value = ''; } });
 
 
+  /* ---------- Lazguen: sınıfla paylaşım düğmesi (sağ alt köşe) ----------
+     Tahtadaki sunum ekranında ve giriş ekranında gizlenir (style.css); bağlantı data/kurs.js → paylasim.url */
+  (function () {
+    var P = K.paylasim; if (!P || !P.url) return;
+    var svg = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+      '<circle cx="32" cy="37" r="25.5" fill="#fff" stroke="#0E8FA2" stroke-width="2.5"/>' +
+      '<g class="lz-govde">' +
+      '<path d="M32 21.6C32 18.4 32.4 16.4 33 14.4" fill="none" stroke="#2F8F3F" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M32.6 15.6C27.6 15.6 25.2 11.2 26.6 8.4C30.4 9 33.4 11.6 32.6 15.6Z" fill="#3FA34D"/>' +
+      '<path d="M33 14.6C36.6 14.1 39.4 11 38.8 8.6C35.8 8.6 33.2 11 33 14.6Z" fill="#63C26F"/>' +
+      '<ellipse cx="26.5" cy="57" rx="4.6" ry="2.4" fill="#F7931E"/><ellipse cx="37.5" cy="57" rx="4.6" ry="2.4" fill="#F7931E"/>' +
+      '<ellipse cx="17.8" cy="41" rx="3.8" ry="8.5" transform="rotate(18 17.8 41)" fill="#16223D"/>' +
+      '<g class="lz-kanat"><ellipse cx="46.2" cy="41" rx="3.8" ry="8.5" transform="rotate(-18 46.2 41)" fill="#16223D"/></g>' +
+      '<ellipse cx="32" cy="39" rx="15" ry="18" fill="#1F2D4D"/>' +
+      '<ellipse cx="32" cy="44.5" rx="10.5" ry="11.2" fill="#fff"/>' +
+      '<circle cx="27.2" cy="31.5" r="7.2" fill="#fff"/><circle cx="36.8" cy="31.5" r="7.2" fill="#fff"/><ellipse cx="32" cy="35.5" rx="9" ry="6" fill="#fff"/>' +
+      '<g class="lz-goz"><ellipse cx="27.6" cy="31.2" rx="2.5" ry="3" fill="#1B1B2F"/><ellipse cx="36.4" cy="31.2" rx="2.5" ry="3" fill="#1B1B2F"/>' +
+      '<circle cx="28.5" cy="30" r="1" fill="#fff"/><circle cx="37.3" cy="30" r="1" fill="#fff"/></g>' +
+      '<ellipse cx="23.6" cy="35.6" rx="2.3" ry="1.4" fill="#FF8FA3" opacity=".85"/><ellipse cx="40.4" cy="35.6" rx="2.3" ry="1.4" fill="#FF8FA3" opacity=".85"/>' +
+      '<path d="M29.8 34.6Q32 38.4 34.2 34.6Q32 33.4 29.8 34.6Z" fill="#F7931E"/>' +
+      '<path d="M18 40.6Q32 46.6 46 40.6L46 44.2Q32 50.2 18 44.2Z" fill="#E5484D"/><path d="M37.6 46.4L41.2 54.2L37 53.6L35.6 46.9Z" fill="#C23A3F"/>' +
+      '</g>' +
+      '<g class="lz-rozet"><circle cx="53" cy="53" r="8.2" fill="#0E8FA2" stroke="#fff" stroke-width="2"/>' +
+      '<path d="M50 53L55.6 50M50 53L55.6 56" stroke="#fff" stroke-width="1.4"/>' +
+      '<circle cx="50" cy="53" r="1.7" fill="#fff"/><circle cx="55.6" cy="50" r="1.7" fill="#fff"/><circle cx="55.6" cy="56" r="1.7" fill="#fff"/></g></svg>';
+    var a = document.createElement('a');
+    a.className = 'lazguen'; a.href = P.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (paylaşım belgesi yeni sekmede açılır)');
+    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><b>' + esc(P.ad) + '</b>' + esc(P.metin) + '</span>' + svg;
+    document.body.appendChild(a);
+    // Oturumda ilk görünüşte kendini kısaca tanıtır
+    setTimeout(function () {
+      var ilk = false; try { if (getComputedStyle(a).display === 'none') return; ilk = !sessionStorage.getItem(ONEK + 'lazguen'); sessionStorage.setItem(ONEK + 'lazguen', '1'); } catch (e) {}
+      if (ilk) { a.classList.add('selam'); setTimeout(function () { a.classList.remove('selam'); }, 4500); }
+    }, 900);
+  })();
+
   // Ayarlar
   $('#ayarBtn').addEventListener('click', function () {
     var f = $('#ayarForm');
