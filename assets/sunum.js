@@ -302,7 +302,8 @@
       if (b.onceki) n.push('▸ Bu konunun önceki bloğu ' + A.blokEtiket(b.onceki) + ' tarihinde ' + A.egtAd(b.onceki.egitmen) + ' ile işlendi; ürünlere kısaca bakarak başlayın.');
       if (b.subeOnceki) n.push('▸ Bu şubede sizden önceki ders: ' + A.blokKisa(b.subeOnceki) + ' – ' + A.egtAd(b.subeOnceki.egitmen) + '.');
     }
-    if (b.son) n.push('▸ Bu, şubenin son dersi: kapanışta sınav ve Kurs Belgesi bilgisini verin.');
+    if (b.son) n.push(b.modul === 'M12' ? '▸ Bu, şubenin son bloğu: sınav, kurs değerlendirme anketi ve kapanış.' : '▸ Bu, şubenin son bloğu: kapanışta Kurs Belgesi bilgisini verin.');
+    else if (b.subeSonraki && b.subeSonraki.modul === 'M12') n.push('▸ Bu şubede sonraki blok ölçme-değerlendirme sınavı: ' + A.blokEtiket(b.subeSonraki) + '.');
     return n;
   }
   function blokDestesi(b) {
@@ -317,16 +318,16 @@
     sl.push({ tur: 'gundem', etiket: 'KONU BAŞLIKLARI', baslik: 'Bu blokta neler var?', altBilgi: ab, plan: { bas: bas, bit: A.sDk(b.bit) },
       satirlar: dersler.map(function (s, i) { return [s.baslik, (s.akis || []).map(function (r) { return duz(r[1]); }).join(' · '), A.dkYaz(bs[i]) + '–' + A.dkYaz(bd(i))]; })
         .concat([['Kapanış ve sonraki adım', 'Ürünlerin paylaşımı, sorular', '']]),
-      amac: 'Bu bloktaki iki dersi ve zaman planını baştan göstermek.',
-      not: ['Bugün iki dersimiz var: ' + dersler.map(function (s) { return s.baslik; }).join(' ve ') + '.', '▸ Süreler: ' + dersler.map(function (s) { return A.blokDk(s) + ' dk'; }).join(' + ') + '; aralarda kısa toparlama yapın.'] });
-    dersler.forEach(function (s, i) { sl = sl.concat(dersDestesi(s, { no: iki(i), olcek: A.blokDk(s) / (s.dk || 50), sure: A.blokDk(s), basDk: bs[i], altBilgi: ab }).map(function (x) { x.ders = i + 1; return x; })); });
+      amac: 'Bu bloktaki dersleri ve zaman planını baştan göstermek.',
+      not: [(dersler.length === 1 ? 'Bu blokta tek bir oturum var: ' + dersler[0].baslik : 'Bugün ' + ['', 'bir', 'iki', 'üç', 'dört'][dersler.length] + ' dersimiz var: ' + dersler.map(function (s) { return s.baslik; }).join(', ').replace(/, ([^,]*)$/, ' ve $1')) + '.', '▸ Süreler: ' + dersler.map(function (s) { return A.blokDk(s, b) + ' dk'; }).join(' + ') + '; aralarda kısa toparlama yapın.'] });
+    dersler.forEach(function (s, i) { var g = A.dersSaatGrubu(b, i); sl = sl.concat(dersDestesi(s, { no: iki(i), olcek: A.blokDk(s, b) / (s.dk || 50), sure: A.blokDk(s, b), basDk: bs[i], altBilgi: ab }).map(function (x) { x.ders = i + 1; x.dersSaat = g; return x; })); });
     var sn = b.subeSonraki;
     sl.push({ tur: 'kapanis', baslik: 'Kapanış', etiket: (b.son ? 'KURS' : 'BLOK') + ' TAMAMLANDI · ' + A.blokKisa(b).toLocaleUpperCase('tr'), altBilgi: ab,
       gorev: kisalt(urun(dersler[dersler.length - 1] || {}) || 'Ürünlerinizi Fikir Panosu’na yükleyin.', 190),
       sonrakiEtiket: sn ? 'SONRAKİ DERS' : 'SONRAKİ ADIM',
-      sonraki: sn ? A.blokKisa(sn) + ' · ' + A.egtAd(sn.egitmen) + ' · ' + A.blokEtiket(sn) : 'Ölçme-değerlendirme sınavı ve Kurs Belgesi (tarih kurs yönetimince duyurulur)',
+      sonraki: sn ? A.blokKisa(sn) + ' · ' + A.egtAd(sn.egitmen) + ' · ' + A.blokEtiket(sn) : 'Kurs Belgesi süreci',
       plan: { bas: A.sDk(b.bit) - 5, bit: A.sDk(b.bit) }, amac: 'Ürünleri toplamak, sonraki adımı duyurmak ve bloğu tamamlandı olarak işaretlemek.',
-      not: ['Teşekkür ederim. Bugünkü ürünlerinizi Fikir Panosu’na yüklemeyi unutmayın.', '▸ Ürünlerin Fikir Panosu’na yüklendiğini kontrol edin.', sn ? 'Sonraki ders: ' + A.blokKisa(sn) + ' – ' + A.egtAd(sn.egitmen) + ' (' + A.blokEtiket(sn) + ').' : 'Bu, şubenin son dersi: eylem planlarını toplayın, sınav ve Kurs Belgesi bilgisini verin.', '▸ Bloğu kılavuzda “Tamamlandı” olarak işaretleyin.'] });
+      not: ['Teşekkür ederim. Bugünkü ürünlerinizi Fikir Panosu’na yüklemeyi unutmayın.', '▸ Ürünlerin Fikir Panosu’na yüklendiğini kontrol edin.', sn ? 'Sonraki ders: ' + A.blokKisa(sn) + ' – ' + A.egtAd(sn.egitmen) + ' (' + A.blokEtiket(sn) + ').' : 'Kursumuz burada tamamlanıyor. Kurs Belgesi süreci kurs yönetimince yürütülecek; emeğiniz için teşekkür ederim.', '▸ Bloğu kılavuzda “Tamamlandı” olarak işaretleyin.'] });
     return sl;
   }
   function tekDersDestesi(s) {
@@ -1029,10 +1030,13 @@
     if (!S.blokId || A.KAT) return '';
     var bit = A.durumBit(S.blokId);
     if (s.tur === 'kapanis') return bit === 3 ? '<div class="sn-tamam-kutu ok">✓ Bu blok tamamlandı olarak işaretli; tüm eğitmenler görüyor. <button class="sn-btn" data-sn="tamam-0">Geri al</button></div>'
-      : '<div class="sn-tamam-kutu"><button class="sn-btn birincil buyuk" data-sn="tamam-3">✅ Bloğu (iki dersi) tamamlandı olarak işaretle</button><small>İşaret tüm eğitmenlerin ekranına düşer; şubenin sıradaki eğitmeni görür.</small></div>';
+      : '<div class="sn-tamam-kutu"><button class="sn-btn birincil buyuk" data-sn="tamam-3">✅ Bloğu tamamlandı olarak işaretle</button><small>İşaret tüm eğitmenlerin ekranına düşer; şubenin sıradaki eğitmeni görür.</small></div>';
     var sonuncu = s.ders && (s.tur === 'sorular' || (S.deste[S.i + 1] && S.deste[S.i + 1].ders !== s.ders && S.deste[S.i + 1].tur !== 'sorular'));
     if (!sonuncu) return '';
-    var d = s.ders, b = d === 1 ? 1 : 2;
+    // Ek dersli blokta (3 ders) ek ders ile ilk ders 1. ders saatidir: işaret o grubun son dersinde çıkar
+    var sonra = S.deste.slice(S.i + 1).filter(function (x) { return x.ders && x.ders !== s.ders; })[0];
+    if (s.dersSaat && sonra && sonra.dersSaat === s.dersSaat) return '';
+    var d = s.dersSaat || (s.ders === 1 ? 1 : 2), b = d === 1 ? 1 : 2;
     return bit & b ? '<div class="sn-tamam-kutu ok">✓ ' + d + '. ders tamamlandı olarak işaretli. <button class="sn-btn" data-sn="tamam-ders-' + d + '">Geri al</button></div>'
       : '<div class="sn-tamam-kutu"><button class="sn-btn birincil buyuk" data-sn="tamam-ders-' + d + '">✅ ' + d + '. dersi tamamladım</button><small>Tüm eğitmenlerin ekranında görünür.</small></div>';
   }

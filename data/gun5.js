@@ -278,7 +278,7 @@ window.KURS.gunler.push({
 
     /* ---------------- 7–8. DERS ---------------- */
     {
-      id: 'g5s7', modul: 'M12', sure: 2, kisa: 'Ölçme ve değerlendirme (sınav)',
+      id: 'g5s7', modul: 'M12', sure: 2, dk: 90, blokDk: 90, kisa: 'Ölçme ve değerlendirme (sınav)',
       baslik: 'Ölçme ve Değerlendirme (Sınav)',
       ozet: 'Tüm konuları kapsayan 50 soruluk, 5 seçenekli çoktan seçmeli sınav uygulanır; 100 tam puan üzerinden 50 ve üzeri alanlar başarılı sayılır ve “Kurs Belgesi” (sertifika) alır. Sınavın ardından kurs değerlendirme anketi ve kapanış yapılır.',
       kazanimlar: [
@@ -288,10 +288,10 @@ window.KURS.gunler.push({
       araclar: ['forms'],
       materyal: ['Soru kitapçıkları ve cevap kâğıtları VEYA Google Formlar testi', 'Kurs değerlendirme anketi', 'Bu sitedeki Deneme Sınavı (tekrar ve soru havuzu için)'],
       akis: [
-        ['0–10', 'Sınav düzeni', 'Oturma düzeni, telefonlar kapalı, kurallar: 50 soru, 5 seçenek, her soru 2 puan, süre.'],
-        ['10–85', 'Sınav (75 dk)', 'Çoktan seçmeli test. Dijital uygulamada Google Formlar test modu.'],
-        ['85–95', 'Kurs değerlendirme anketi', 'Anonim anket (Kirkpatrick 1. düzey).'],
-        ['95–100', 'Kapanış', 'Teşekkür, belge süreci bilgisi, kursiyer ağının (Fikir Panosu/WhatsApp grubu) devamı.']
+        ['0–5', 'Sınav düzeni', 'Oturma düzeni, telefonlar kapalı, kurallar: 50 soru, 5 seçenek, her soru 2 puan, süre.'],
+        ['5–75', 'Sınav (70 dk)', 'Çoktan seçmeli test. Dijital uygulamada Google Formlar test modu.'],
+        ['75–85', 'Kurs değerlendirme anketi', 'Anonim anket (Kirkpatrick 1. düzey).'],
+        ['85–90', 'Kapanış', 'Teşekkür, belge süreci bilgisi, kursiyer ağının (Fikir Panosu/WhatsApp grubu) devamı.']
       ],
       adimlar: [
         'Sınav sorularını Deneme Sınavı havuzundan <strong>değiştirerek</strong> hazırlayın (site herkese açıktır).',
@@ -309,7 +309,7 @@ window.KURS.gunler.push({
       notlar: [
         'Resmî ölçüt: 50 soru, 5 seçenekli, tüm konuları kapsayan test; 100 tam puan üzerinden 50 ve üzeri alanlar başarılı sayılır ve “Kurs Belgesi” alır. Programda yanlışların doğruları götüreceğine dair bir hüküm yoktur.',
         'Deneme sınavındaki 50 soru modüllere ders saatiyle orantılı dağıtılmıştır (M1: 2, M2: 4, M3: 6, M4: 6, M5: 3, M6: 5, M7: 4, M8: 4, M9: 6, M10: 5, M11: 5).',
-        'Sınav süresi programda belirtilmemiştir; 2 ders saatlik blok içinde 75 dakika öneri olarak verilmiştir.',
+        'Sınav süresi programda belirtilmemiştir; 90 dakikalık sınav bloğu içinde 70 dakika öneri olarak verilmiştir.',
         'Sınav öncesi tekrar için Deneme Sınavı’nı “Projeksiyonda sınav modu” ile önceki günlerin son 10 dakikasında birkaç soru olarak kullanabilirsiniz (aynı soruları gerçek sınavda kullanmayın).'
       ],
       sorular: []

@@ -161,6 +161,19 @@
   /* ---------- Eğitmen ders çizelgesi (çizelgedeki 90 dakikalık bloklar) ---------- */
   var CZ = K.cizelge || { kurs: {}, egitmenler: [], bloklar: [] };
   var BPLAN = K.blokPlan || {};
+  /* Eğitmene özel ek ders (data/blokplan.js → blokEk): ör. Burak Turgut'un her şubedeki M4 bloğunun başına TensorFlow Playground.
+     Ek ders kendi süresini alır; bloğun öteki dersleri kalan süreye orantılı sığdırılır (b.dk). */
+  function blokEkUygula(b) {
+    (K.blokEk || []).forEach(function (e) {
+      if (e.egitmen !== b.egitmen || e.modul !== b.modul || b.dersler.indexOf(e.ders) > -1 || !EK[e.ders]) return;
+      var ek = EK[e.ders], top = sDk(b.bit) - sDk(b.bas), ekDk = ek.blokDk || ek.dk || 20;
+      var eski = b.dersler.map(function (id) { var x = dersAl(id); return (x && x.blokDk) || 45; });
+      var esk = eski.reduce(function (t, x) { return t + x; }, 0), kalan = top - ekDk, dk = {}, birik = 0;
+      b.dersler.forEach(function (id, i) { var d = i === b.dersler.length - 1 ? kalan - birik : Math.round(eski[i] * kalan / esk); dk[id] = d; birik += d; });
+      dk[e.ders] = ekDk;
+      b.dersler.unshift(e.ders); b.dk = dk; b.ek = e.ders;
+    });
+  }
   var EGT = {}; CZ.egitmenler.forEach(function (e) { EGT[e.slug] = e; });
   function sDk(t) { var p = String(t).split(/[.:]/); return (+p[0]) * 60 + (+p[1] || 0); }
   function dkYaz(dk) { var h = Math.floor(dk / 60), m = dk % 60; return (h < 10 ? '0' : '') + h + '.' + (m < 10 ? '0' : '') + m; }
@@ -180,6 +193,7 @@
         b.onceki = l[i - 1] || null; b.sonraki = l[i + 1] || null;
         var plan = (BPLAN[b.modul] || {})[l.length];
         b.dersler = plan && plan[i] ? plan[i].slice() : [];
+        blokEkUygula(b);
       });
     });
     SUBELER.forEach(function (sb) {
@@ -430,7 +444,7 @@
       '<div class="btn-satir"><a class="btn birincil" href="#/hazirlik' + (secSube ? '/' + secSube : '') + '">Kursa Hazırlık sayfasını aç</a><a class="btn" href="' + TOPLU_ZIP + '" download>📦 Tüm dosyalar (ZIP) ⬇</a></div></div>';
     h += '<div class="kart"><h2>Uygulamalar nasıl yapılır?</h2>' + m.grupProjesi + '</div></div>';
     h += '<div class="kart"><h2>Kursun kazanımları</h2><ol>' + m.kazanimlar.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ol></div>';
-    h += '<div class="kart"><h2>Ölçme ve değerlendirme</h2>' + liste(PR.olcme ? PR.olcme.map(esc) : []) + '<p>Sınavın tarih ve saati kurs yönetimince duyurulur.</p></div>';
+    h += '<div class="kart"><h2>Ölçme ve değerlendirme</h2>' + liste(PR.olcme ? PR.olcme.map(esc) : []) + (function () { var sb = BLOKLAR.filter(function (b) { return b.modul === 'M12' && (!secSube || b.sube === secSube); })[0]; return sb ? '<p>Sınav: <strong>' + esc(blokEtiket(sb)) + '</strong>' + (secSube ? '' : ' (tüm şubeler)') + '.</p>' : '<p>Sınavın tarih ve saati kurs yönetimince duyurulur.</p>'; })() + '</div>';
     return h;
   }
   function baglantiKarti() {
@@ -621,17 +635,20 @@
   function blokKisa(b) { return b.modul === 'M4O' ? 'Orange ile Veri Analizi' : (MOD[b.modul] ? MOD[b.modul].kisa : b.konu); }
   function blokRenk(b) { var s = dersAl(b.dersler[0]); return s ? dersGun(s).renk : 'g1'; }
   /* Blokta her ders 45 dk sayılır; ders verisinde blokDk varsa o süre kullanılır (toplam yine blok süresi). */
-  function blokDk(s) { return (s && s.blokDk) || 45; }
-  function blokBaslar(b) { var t = sDk(b.bas), r = []; b.dersler.forEach(function (id) { r.push(t); t += blokDk(dersAl(id)); }); return r; }
+  function blokDk(s, b) { return (b && b.dk && s && b.dk[s.id]) || (s && s.blokDk) || 45; }
+  function blokBaslar(b) { var t = sDk(b.bas), r = []; b.dersler.forEach(function (id) { r.push(t); t += blokDk(dersAl(id), b); }); return r; }
+  /* Bloğun tamamlama bitleri ders saatine göredir (1. ders = 1, 2. ders = 2). Ek dersli blokta ek ders ile ilk ders 1. ders saatini oluşturur. */
+  function dersSaatGrubu(b, i) { var n = b.dersler.length; return n < 2 ? 2 : (i === n - 1 ? 2 : 1); }
   function blokDersSaat(b, i) { var r = blokBaslar(b); return dkYaz(r[i]) + '–' + (i === r.length - 1 ? b.bit : dkYaz(r[i + 1])); }
   function blokBaglam(b) {
     var h = '';
-    if (b.ilk) h += '<li class="baglam-onemli">🚪 <strong>Bu, ' + b.sube + ' şubesinin kurstaki ilk dersi.</strong> Açılışı siz yapacaksınız: kendinizi tanıtın, kursun amacını ve 40 saatlik programı kısaca anlatın, kursiyerlere ' + b.sube + ' şubesinin Katılımcı Sayfası bağlantısını QR koduyla verin. <button class="btn kucuk" data-qr-yansit="' + b.sube + '">📽️ ' + b.sube + ' şubesi QR kodunu yansıt</button></li>';
+    if (b.ilk) h += '<li class="baglam-onemli">🚪 <strong>Bu, ' + b.sube + ' şubesinin kurstaki ilk dersi.</strong> ' + (CZ.kurs.acilis ? 'Açılış ' + CZ.kurs.acilis.bas + '–' + CZ.kurs.acilis.bit + ' arasındadır; ders ondan sonra başlar. ' : '') + 'Kendinizi tanıtın, kursun amacını ve 40 saatlik programı kısaca anlatın, kursiyerlere ' + b.sube + ' şubesinin Katılımcı Sayfası bağlantısını QR koduyla verin. <button class="btn kucuk" data-qr-yansit="' + b.sube + '">📽️ ' + b.sube + ' şubesi QR kodunu yansıt</button></li>';
     if (b.subeOnceki) h += '<li>⬅️ Bu şubede sizden önceki ders' + (durumBit(b.subeOnceki.id) === 3 ? ' <span class="durum-rozet tamam">✓ tamamlandı</span>' : durumBit(b.subeOnceki.id) ? ' <span class="durum-rozet yarim">◐ yarım</span>' : ' <span class="durum-rozet bekliyor">henüz işaretlenmedi</span>') + ': <a href="#/blok/' + b.subeOnceki.id + '">' + esc(blokKisa(b.subeOnceki)) + '</a> – ' + esc(egtAd(b.subeOnceki.egitmen)) + ' <small>(' + esc(blokEtiket(b.subeOnceki)) + ')</small></li>';
     if (b.onceki) h += '<li>🔁 Bu konunun önceki bloğu bu şubede ' + (b.onceki.egitmen === b.egitmen ? 'yine sizde' : esc(egtAd(b.onceki.egitmen)) + ' tarafından işlendi') + ': <a href="#/blok/' + b.onceki.id + '">' + esc(blokEtiket(b.onceki)) + '</a>. Kursiyerlerin ürünlerine kısaca bakarak başlayın.</li>';
     if (b.sonraki) h += '<li>➡️ Bu konu bu şubede <a href="#/blok/' + b.sonraki.id + '">' + esc(blokEtiket(b.sonraki)) + '</a> bloğunda ' + (b.sonraki.egitmen === b.egitmen ? 'sizinle' : esc(egtAd(b.sonraki.egitmen)) + ' ile') + ' devam edecek; ürünlerin Fikir Panosu’nda kaldığından emin olun.</li>';
     if (!b.sonraki && b.subeSonraki) h += '<li>⏭️ Sizden sonra bu şubede: <a href="#/blok/' + b.subeSonraki.id + '">' + esc(blokKisa(b.subeSonraki)) + '</a> – ' + esc(egtAd(b.subeSonraki.egitmen)) + ' <small>(' + esc(blokEtiket(b.subeSonraki)) + ')</small></li>';
-    if (b.son) h += '<li class="baglam-onemli">🏁 <strong>Bu, ' + b.sube + ' şubesinin son dersi.</strong> Kapanışta kursiyerlerin eğitici eylem planlarını toplayın; ölçme-değerlendirme sınavı ve Kurs Belgesi hakkında bilgi verin (sınav çizelgede yer almıyor, tarihi kurs yönetimince duyurulur).</li>';
+    if (b.son) h += '<li class="baglam-onemli">🏁 <strong>Bu, ' + b.sube + ' şubesinin son bloğu.</strong> ' + (b.modul === 'M12' ? 'Ölçme-değerlendirme sınavı, kurs değerlendirme anketi ve kapanış bu blokta yapılır; Kurs Belgesi sürecini anlatın.' : 'Kapanışta kursiyerlerin eğitici eylem planlarını toplayın; Kurs Belgesi hakkında bilgi verin.') + '</li>';
+    else if (b.subeSonraki && b.subeSonraki.modul === 'M12') h += '<li class="baglam-onemli">📝 Bu şubede sizden sonraki blok <strong>ölçme-değerlendirme sınavı</strong> (' + esc(blokEtiket(b.subeSonraki)) + '). Kapanışta kursiyerlerin eğitici eylem planlarını toplayın.</li>';
     var ms = MOD[b.modul === 'M4O' ? 'M4' : b.modul];
     if (b.toplam && ms) {
       var ayni = BLOKLAR.filter(function (x) { return x.sube === b.sube && (x.modul === b.modul || (b.modul.indexOf('M4') === 0 && x.modul.indexOf('M4') === 0)); }).length;
@@ -664,7 +681,7 @@
     h += '<div class="blok-dersler">';
     b.dersler.forEach(function (id, i) {
       var s = dersAl(id); if (!s) return;
-      h += dersKarti(s, dersGun(s), !!acik, { blok: b.id, dom: b.id + '_' + id, olcek: blokDk(s) / (s.dk || 50), dk: blokDk(s), no: (i + 1) + '/' + b.dersler.length, saat: blokDersSaat(b, i), tamam: tamam });
+      h += dersKarti(s, dersGun(s), !!acik, { blok: b.id, dom: b.id + '_' + id, olcek: blokDk(s, b) / (s.dk || 50), dk: blokDk(s, b), no: (i + 1) + '/' + b.dersler.length, saat: blokDersSaat(b, i), tamam: tamam });
     });
     return h + '</div></article>';
   }
@@ -707,7 +724,7 @@
     subeler.sort();
     var tamamS = l.filter(function (b) { return blokTamam[b.id]; }).length;
     var h = '<div class="ust-baslik"><span class="ust-etiket">Hazırlık ve program · ' + esc(CZ.kurs.yer || '') + ' · ' + esc(CZ.kurs.tarih || '') + '</span>' +
-      '<h1>' + esc(e.ad) + '</h1><p>' + (slug === secEgitmen ? 'Hoş geldiniz. ' : '') + 'Bu sayfada çizelgedeki <strong>' + l.length + ' bloğunuz</strong> (her biri 90 dakika = 2 ders saati) yer alır. Her blokta iki ders vardır; derslerin akışı 45 dakikaya göre düzenlenmiştir. Ders kartlarını açarak akışı, söyleyeceğiniz cümleleri, hazır istemleri ve eğitmen notlarını görebilirsiniz.</p>' +
+      '<h1>' + esc(e.ad) + '</h1><p>' + (slug === secEgitmen ? 'Hoş geldiniz. ' : '') + 'Bu sayfada çizelgedeki <strong>' + l.length + ' bloğunuz</strong> (her biri 90 dakika = 2 ders saati) yer alır. Bloklarda çoğunlukla 45’er dakikalık iki ders vardır; derslerin süresi blok kartında yazılıdır. Ders kartlarını açarak akışı, söyleyeceğiniz cümleleri, hazır istemleri ve eğitmen notlarını görebilirsiniz.</p>' +
       (slug !== secEgitmen ? '<button class="btn birincil kucuk" data-egitmen-sec="' + slug + '">Bu benim – programım olarak ayarla</button>' : '<a class="btn kucuk" href="#/egitmen-sec">Eğitmen değiştir</a>') + '</div>';
     h += '<div class="kart iki-ekran"><h2>Derste yalnız iki ekran kullanırsınız</h2><div class="izgara iki">' +
       '<div class="ie-kutu"><b>📱 Kılavuz</b><p>Telefonunuzda veya kendi bilgisayarınızda. Dersin tüm akışı: söyleyeceğiniz cümleler, örnekler, ara sorular ve beklenen cevaplar, etkinlik sonuçları. <strong>Yalnız siz görürsünüz.</strong> Dersi buradan <strong>▶ başlatırsınız</strong>; katılımcılar dersi ancak o zaman görür.</p><a class="btn birincil kucuk" href="#/kilavuz">📱 Kılavuzu aç</a></div>' +
@@ -754,7 +771,6 @@
         return '<td class="' + (n > m.saat ? 'fazla' : n < m.saat ? 'eksik' : '') + '">' + n + '</td>';
       }).join('') + '</tr>';
     });
-    h += '<tr><td>Ölçme-değerlendirme sınavı</td><td>2</td>' + SUBELER.map(function () { return '<td class="eksik">—</td>'; }).join('') + '</tr>';
     h += '<tr class="toplam"><td><strong>Toplam</strong></td><td><strong>40</strong></td>' + SUBELER.map(function (s) { return '<td><strong>' + top[s] + '</strong></td>'; }).join('') + '</tr></tbody></table></div>';
     return h + '<p class="ipucu"><span class="renk-ornek fazla"></span> programdan fazla · <span class="renk-ornek eksik"></span> programdan az. Fazla saat verilen konularda bloklara aynı alt konuyu derinleştiren uygulama dersleri, az saat verilenlerde yoğunlaştırılmış dersler konmuştur. Sınav çizelgede yer almamaktadır; zamanı kurs yönetimince belirlenmelidir.</p>';
   }
@@ -791,7 +807,7 @@
     // Konu × şube matrisi
     var konular = [];
     BLOKLAR.forEach(function (b) { var k = b.modul === 'M4O' ? 'M4O' : b.modul; if (konular.indexOf(k) < 0) konular.push(k); });
-    var sira = ['M1', 'M2', 'M3', 'M4', 'M4O', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11'];
+    var sira = ['M1', 'M2', 'M3', 'M4', 'M4O', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'];
     konular.sort(function (a, b) { return sira.indexOf(a) - sira.indexOf(b); });
     h += '<div class="kart"><h2>Konu × şube</h2><div class="tablo-sar"><table class="ilerleme-matris"><thead><tr><th>Konu</th>' + SUBELER.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr></thead><tbody>' +
       konular.map(function (k) {
@@ -1556,7 +1572,7 @@
   /* Sunum modülüne (assets/sunum.js) açılan işlevler */
   var SUNUM_API = {
     K: K, KAT: KAT, esc: esc, dersAl: dersAl, dersGun: dersGun, saatBul: saatBul, dersNo: dersNo, TUM_SAATLER: TUM_SAATLER,
-    BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz, blokDk: blokDk, blokBaslar: blokBaslar,
+    BLOK: BLOK, MOD: MOD, blokKisa: blokKisa, blokEtiket: blokEtiket, egtAd: egtAd, tarihYaz: tarihYaz, sDk: sDk, dkYaz: dkYaz, blokDk: blokDk, blokBaslar: blokBaslar, dersSaatGrubu: dersSaatGrubu,
     katilimciUrl: katilimciUrl, qrSvg: qrSvg, bildir: bildir, kopyala: kopyala, yerTutucu: yerTutucu,
     egitmen: function () { return secEgitmen; }, sube: function () { return secSube; },
     sha256: sha256, kontrol: function () { return KAT ? '' : depo.al('kontrol', ''); },

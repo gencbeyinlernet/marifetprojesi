@@ -147,6 +147,32 @@ Object.assign(window.KURS.konusma, {
       'el_test.py’de ne görüyorsunuz? Durumunuzu işaretleyin. Sonraki derste bu etiketi bir trafik ışığına ve Paint’e bağlayacağız.'
     ]
   ],
+  x_pg: [
+    [
+      'Bir sinir ağı mavi ve turuncu noktaları ayıran sınırı nasıl buluyor? Önce tahmininizi alalım.',
+      '▸ Sonuçları gördükten sonra playground.tensorflow.org’u tahtada açın; kursiyerler de kendi bilgisayarında açsın.',
+      'Ağ rastgele bir sınırla başlıyor; her turda hatasına bakıp ayarlarını biraz değiştiriyor. Bunu şimdi kendi gözümüzle izleyeceğiz.'
+    ],
+    [
+      'Ekranı soldan sağa okuyalım: veri, ağa giren bilgiler, gizli katmanlar ve çıktı.',
+      'Mavi ve turuncu iki sınıf. Çıktıdaki renkli zemin ağın kararı; noktalar kendi renginde zemine düştükçe ağ öğreniyor.',
+      'Epoch, ağın bütün eğitim verisini bir kez görmesi. Loss, yani kayıp, ağın hatası; küçüldükçe ağ daha iyi.',
+      '▸ ▶ düğmesine basıp 10 saniye çalıştırın; epoch sayacını ve kayıp değerini gösterin.'
+    ],
+    [
+      'Önce tahmin: Sarmal gibi kıvrımlı bir veriyi ayırmak için ağda ne değişmeli?',
+      'İki kümeyle başlayın ve gizli katmanların hepsini kaldırın: düz bir sınır yetiyor.',
+      'Daireye geçin: gizli katman yokken ağ daireyi çizemiyor; bir katman ve dört nöron ekleyince sınır eğriliyor.',
+      'Sarmalda 6 katman ve 8 nöronla bin, iki bin epoch beklemek gerekebilir. Veri zorlaştıkça ağ derinleşiyor; derin öğrenmenin adı buradan geliyor.',
+      '▸ Dolaşın; sarmalı çözen ayarlarını Fikir Panosu’na yazdırın.'
+    ],
+    [
+      'Tahmin edin: Eğitim kaybı sıfır, test kaybı 0,226. Ağ öğrendi mi?',
+      'Eğitim kaybı ağın gördüğü noktalardaki hata; test kaybı hiç görmediği noktalardaki hata. Aradaki fark büyükse ağ ezberlemiştir; buna aşırı öğrenme diyoruz.',
+      'Çaresi daha çok ve çeşitli veri, daha sade bir ağ ya da düzenlileştirme.',
+      'Bu ağın içinde nöronlar ve ağırlıklar ne yapıyor? Bunu derin öğrenme dersinde açacağız.'
+    ]
+  ],
   x_py2: [
     [
       'Geçen derste model elimizi tanıdı. Şimdi bu tanımayı bir karara çeviriyoruz: Açık avuç görülünce ışık yeşile dönecek. Bugün 21’den 28’e kadar sekiz adım var.',

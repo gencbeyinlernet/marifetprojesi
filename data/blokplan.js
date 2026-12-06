@@ -28,7 +28,14 @@ window.KURS.blokPlan = {
     1: [['y_egit', 'y_sunum']],
     2: [['g5s3', 'g5s4'], ['g5s5', 'g5s6']],
     3: [['g5s3', 'x_egit1'], ['g5s4', 'x_egit2'], ['g5s5', 'g5s6']]
-  }
+  },
+  M12: { 1: [['g5s7']] }
 };
+/* Eğitmene özel ek ders: eşleşen bloğun başına eklenir; bloğun öteki dersleri kalan süreye orantılı sığdırılır.
+   TensorFlow Playground, yapay zekânın (sinir ağının) çalışma mantığı anlatılmadan önce her şubede Burak Turgut'un
+   Makine Öğrenmesi bloğunda işlenir (A, B, C, D şubelerinin hepsinde M4 bloğu derin öğrenme bloğundan önce gelir). */
+window.KURS.blokEk = [
+  { egitmen: 'burak-turgut', modul: 'M4', ders: 'x_pg' }
+];
 /* Çizelgedeki konu adı → resmî programdaki modül (karşılaştırma için) */
-window.KURS.blokModulProgram = { M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4', M4O: 'M4', M5: 'M5', M6: 'M6', M7: 'M7', M8: 'M8', M9: 'M9', M10: 'M10', M11: 'M11' };
+window.KURS.blokModulProgram = { M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4', M4O: 'M4', M5: 'M5', M6: 'M6', M7: 'M7', M8: 'M8', M9: 'M9', M10: 'M10', M11: 'M11', M12: 'M12' };

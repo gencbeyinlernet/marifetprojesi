@@ -132,7 +132,7 @@ Object.assign(window.KURS.konusma, {
     [
       '▸ Oturma düzenini sınava göre ayarlayın; kitapçıkları veya Google Formlar bağlantısını dağıtın.',
       'Sınavımız 50 soru, her soru beş seçenekli ve 2 puan. 100 üzerinden 50 ve üzeri alan arkadaşlarımız başarılı sayılacak ve kurs belgesi alacak.',
-      'Süreniz 75 dakika. Telefonlarınızı lütfen kapatın. Sorusu olan elini kaldırsın, yanına geleceğim.',
+      'Süreniz 70 dakika. Telefonlarınızı lütfen kapatın. Sorusu olan elini kaldırsın, yanına geleceğim.',
       'Hepinize başarılar.'
     ],
     [

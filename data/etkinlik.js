@@ -201,6 +201,12 @@ window.KURS.etkinlik = {
     { a: 2, yer: 'son', tur: 'oylama', soru: 'Paint’te hangi adımdasınız?', sec: ['27. adım: Çizimim PNG olarak kaydedildi', '24. adım: Renk seçilmiyor', '25. adım: Çizgi başlamıyor', '23. adım: Kod hata verdi'], ipucu: 'Renk: parmak ucu kutunun ortasında 0,8 sn sabit. Çizgi: orta parmak tam kapalı. Kod hatası: 309 satırın tamamı yapışmamış; Dosyayı indir ile alınır.' },
     { a: 3, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
   ],
+  x_pg: [
+    { a: 0, tur: 'test', soru: 'Sizce bir sinir ağı mavi ve turuncu noktaları ayıran sınırı nasıl bulur?', sec: ['Programcı sınırın formülünü ağa yazar', 'Rastgele bir sınırla başlar, hatasına bakarak adım adım düzeltir', 'Bütün olası sınırları tek tek dener, en iyisini seçer', 'Her noktanın rengini tek tek ezberler'], dogru: 1, ipucu: 'Cevabı söylemeden Playground’da ▶’a basın; zeminin adım adım değişmesi cevabın kendisi.' },
+    { a: 2, tur: 'test', soru: 'Sizce sarmal veriyi ayırmak için ağda ne değişmeli?', sec: ['Öğrenme oranı çok büyütülmeli', 'Daha çok katman ve nöron, daha uzun eğitim gerekir', 'Eğitim verisi azaltılmalı', 'Gizli katmanlar kaldırılmalı'], dogru: 1, ipucu: 'Önce 1 × 4 ağla deneyin, başarısız olduğunu görsünler; sonra 6 × 8’e çıkın.' },
+    { a: 2, yer: 'son', tur: 'pano', soru: 'Sarmalı çözen ayarınız: katman × nöron, epoch, test kaybı' },
+    { a: 3, tur: 'test', soru: 'Sizce eğitim kaybı 0,000, test kaybı 0,226 olan ağ için hangisi doğrudur?', sec: ['Ağ kusursuz öğrenmiştir', 'Ağ eğitim noktalarını ezberlemiş, yeni noktalarda yanılıyor', 'Ağ hiç öğrenmemiştir', 'Test verisi eğitim verisinin aynısıdır'], dogru: 1, ipucu: 'Show test data işaretliyken yanlış taraftaki test noktalarını tahtada gösterin.' }
+  ],
   x_py3: [
     { a: 0, tur: 'oylama', soru: 'Tahmin: Yüz modeli bir yüzde kaç nokta bulur?', sec: ['21', '68', '478', '1000’den fazla'], ipucu: 'Face Landmarker 478 nokta ve 52 yüz hareketi skoru verir; el modeli 21, vücut modeli 33 nokta.' },
     { a: 1, tur: 'test', soru: 'Panelde “Gülümseme %80” yazıyor. Bu ne anlama gelir?', sec: ['Kişi %80 mutlu', 'Ağız köşelerinin hareketi gülümsemeye %80 benziyor', 'Model %80 olasılıkla doğru duyguyu buldu'], dogru: 1, ipucu: 'Skor yüz hareketini ölçer, duyguyu değil. Gülümseyen biri üzgün, kaşını çatan biri yalnızca dikkatli olabilir.' },
