@@ -877,3 +877,51 @@ body:has(#snCekmece:not([hidden])) .lazguen { display: none; }
 @media (max-width: 600px) { .lazguen { width: 52px; height: 52px; right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .lazguen .lz-govde, .lazguen .lz-kanat, .lazguen .lz-goz, .lazguen.aciliyor .lz-govde, .lazguen.aciliyor .lz-kanat { animation: none; } }
 @media print { .lazguen { display: none !important; } }
+
+/* ---------- Sınıf paylaşım alanı (#/pano) ---------- */
+.pano { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pano-yan { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
+.pano-yan h5 { margin: 2px 6px 6px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pano-yan a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; line-height: 1.3; }
+.pano-yan a:hover { background: var(--panel-2); }
+.pano-yan a.aktif { background: var(--brand); color: #fff; }
+.pano-ana { min-width: 0; }
+.pano-bas h1 { margin: 4px 0 6px; }
+.pano-bas .ust-etiket { color: var(--teal); font-weight: 800; font-size: .74rem; letter-spacing: .08em; }
+.pano-bas .ipucu { margin: 6px 0 0; }
+.pano-durum { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .86rem; color: var(--muted); }
+.pano-nokta { width: 9px; height: 9px; border-radius: 50%; background: #C2CAD6; flex: none; }
+.pano-nokta.acik { background: #22A55B; box-shadow: 0 0 0 3px rgba(34, 165, 91, .18); }
+.pano-bolumler { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 18px; }
+@media (min-width: 1640px) { .pano-bolumler { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; } }
+.pano-bolum h2 { font-size: 1.08rem; margin: 0 0 12px; }
+.pano-bolum h2 small { color: var(--muted); font-weight: 600; }
+.pano-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; }
+.pano-form input, .pano-form textarea { font: inherit; font-size: .9rem; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); width: 100%; box-sizing: border-box; }
+.pano-form textarea { font-family: var(--mono); font-size: .8rem; line-height: 1.5; resize: vertical; min-height: 92px; }
+.pano-form input:focus, .pano-form textarea:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
+.pano-form .btn { justify-self: start; }
+.pano-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pano-bos { color: var(--muted); font-size: .88rem; padding: 10px 2px; }
+.pano-oge { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel); }
+.pano-link { font-weight: 700; color: var(--brand); text-decoration: none; overflow-wrap: anywhere; }
+.pano-link:hover { text-decoration: underline; }
+.pano-adres { display: block; font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+.pano-not { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pano-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.pano-meta { font-size: .74rem; color: var(--muted); }
+.pano-meta b { color: var(--teal); }
+.pano-eylem { display: flex; flex-wrap: wrap; gap: 6px; }
+.pano-kod-bas { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.pano-kod-bas strong { font-family: var(--mono); font-size: .86rem; overflow-wrap: anywhere; }
+.pano-kod-bas small { color: var(--muted); font-size: .74rem; white-space: nowrap; }
+.pano-kod pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: #0E2551; color: #F4F6FA; font-family: var(--mono); font-size: .78rem; line-height: 1.5; white-space: pre; overflow: auto; max-height: 460px; position: relative; tab-size: 4; }
+.pano-kod.kisa pre { max-height: 8.4em; overflow: hidden; }
+.pano-kod pre code { background: none; color: inherit; padding: 0; border: 0; border-radius: 0; font: inherit; white-space: inherit; }
+.pano-kod.kisa pre::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3em; background: linear-gradient(rgba(14, 37, 81, 0), #0E2551); pointer-events: none; }
+@media (max-width: 900px) {
+  .pano { grid-template-columns: minmax(0, 1fr); }
+  .pano-yan { position: static; flex-direction: row; overflow-x: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
+  .pano-yan h5 { display: none; }
+  .pano-yan a { white-space: nowrap; flex: none; }
+}

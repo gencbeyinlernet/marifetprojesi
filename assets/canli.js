@@ -68,15 +68,25 @@
   }
 
   /* ---------- ntfy.sh istemcisi (443 portu) ---------- */
-  function NtfyIstemci(taban, konu, alindi, durum) {
+  function NtfyIstemci(taban, konu, alindi, durum, kanallar, hepsi) {
     var ws = null, kapandi = false, bagli = false, tekrarZ = null, bekleme = 3000, ilk = true;
+    kanallar = kanallar || ['k', 's', 'y'];
     function baglan() {
       if (kapandi) return;
-      var u = taban.replace(/^http/, 'ws') + '/' + ['k', 's', 'y'].map(function (k) { return konu + k; }).join(',') + '/ws' + (ilk ? '?since=latest' : '');
+      // hepsi: pano gibi kalıcı kayıtlar için önbellekteki tüm mesajları ister (ntfy.sh önbelleği sınırlı süre tutar)
+      var u = taban.replace(/^http/, 'ws') + '/' + kanallar.map(function (k) { return konu + k; }).join(',') + '/ws' + (hepsi ? '?since=all' : ilk ? '?since=latest' : '');
       var acilis = Date.now();
       try { ws = new WebSocket(u); } catch (e) { sonraki(); return; }
       ws.onopen = function () { bagli = true; bekleme = 3000; ilk = false; durum('ntfy', true); };
-      ws.onmessage = function (e) { try { var m = JSON.parse(e.data); if (m.event === 'message' && m.message) alindi(m.message, m.time && m.time * 1000 < acilis - 3000 ? 'ntfy-sakli' : 'ntfy'); } catch (x) {} };
+      ws.onmessage = function (e) {
+        try {
+          var m = JSON.parse(e.data); if (m.event !== 'message') return;
+          var kaynak = m.time && m.time * 1000 < acilis - 3000 ? 'ntfy-sakli' : 'ntfy';
+          // 4 KB'tan büyük gövdeleri ntfy ek dosyaya çevirir: içeriği ekten oku
+          if (m.attachment && m.attachment.url && /^https:/.test(m.attachment.url) && window.fetch) fetch(m.attachment.url).then(function (r) { return r.text(); }).then(function (t) { alindi(t, kaynak); }).catch(function () {});
+          else if (m.message) alindi(m.message, kaynak);
+        } catch (x) {}
+      };
       ws.onclose = ws.onerror = function () { if (ws) ws.onclose = ws.onerror = ws.onmessage = null; if (!bagli) ilk = false; ws = null; bagli = false; durum('ntfy', false); sonraki(); };
     }
     function sonraki() { if (kapandi) return; clearTimeout(tekrarZ); tekrarZ = setTimeout(baglan, bekleme); bekleme = Math.min(bekleme * 1.8, 30000); }
@@ -85,7 +95,7 @@
       yayinla: function (metin, sakla, kanal) {
         if (!window.fetch) return false;
         var h = { 'Content-Type': 'text/plain' }; if (!sakla) h.Cache = 'no';
-        fetch(taban + '/' + konu + (kanal || 'k'), { method: 'POST', body: metin, headers: h, mode: 'cors' }).catch(function () {});
+        fetch(taban + '/' + konu + String(kanal || 'k').split('/')[0], { method: 'POST', body: metin, headers: h, mode: 'cors' }).catch(function () {});
         return true;
       },
       bagli: function () { return bagli; },
@@ -114,7 +124,7 @@
     window.addEventListener('storage', depoDinle);
     var cevrim = !(AYAR.kapali);
     if (cevrim && enc && window.WebSocket && MQTT_ADRES.length) tasiyicilar.push(MqttIstemci(MQTT_ADRES, kimlik, konu, al, durum));
-    var ntfyKur = function () { if (cevrim && NTFY && window.WebSocket && secenek.ntfy !== false && !kapali) tasiyicilar.push(NtfyIstemci(NTFY, ntfyKonu, al, durum)); };
+    var ntfyKur = function () { if (cevrim && NTFY && window.WebSocket && secenek.ntfy !== false && !kapali) tasiyicilar.push(NtfyIstemci(NTFY, ntfyKonu, al, durum, secenek.ntfyKanallar, secenek.ntfyHepsi)); };
     var kapali = false, yedekZ = null;
     // Katılımcılar yedek yola yalnız MQTT 5 sn'de bağlanamazsa geçer (ntfy'nin IP başına bağlantı sınırını korur)
     if (secenek.ntfyYedek) yedekZ = setTimeout(function () { if (!durumlar.mqtt) ntfyKur(); }, 5000); else ntfyKur();

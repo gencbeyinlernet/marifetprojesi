@@ -165,10 +165,9 @@ window.KURS.dosyalar = [
   { ad: 'Deneme Sınavı → Google Form oluşturucu', egitmen: true, tur: 'Google Apps Script', yol: 'dosyalar/sinav-google-form.gs', aciklama: 'Deneme sınavındaki 50 soruyu, her biri 2 puanlık, otomatik puanlanan bir Google Formlar testine dönüştürür (soru sırası karıştırılır). script.google.com → Yeni proje → kodu yapıştır → formOlustur’u çalıştır.', ilgili: ['g5s7'] }
 ];
 
-/* Sınıfla paylaşım düğmesi (sağ alt köşedeki penguen): eğitmen ve katılımcı ekranlarında görünür, ortak pano yeni sekmede açılır.
-   Excalidraw ortak odası: uygulama ve hesap gerekmez; telefon tarayıcısından da yazılıp çizilebilir. */
+/* Sınıfla paylaşım düğmesi (sağ alt köşedeki penguen): eğitmen ve katılımcı ekranlarında görünür,
+   tıklanınca sitenin kendi sınıf paylaşım alanını (#/pano/<eğitmen>, assets/pano.js) açar. */
 window.KURS.paylasim = {
   ad: 'Lazguen',
-  metin: 'Sınıfla paylaş',
-  url: 'https://excalidraw.com/#room=456a57736682fab48173,rTWiHNPgnZHXIDH1Ly4eoA'
+  metin: 'Sınıfla paylaş'
 };

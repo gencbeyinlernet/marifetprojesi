@@ -376,6 +376,7 @@
       }
     });
     h += '<h5>Kaynaklar</h5>';
+    h += '<a href="#/pano" class="' + (aktif.sayfa === 'pano' ? 'aktif' : '') + '">🤝 Paylaşım Alanı</a>';
     h += '<a href="#/istemler" class="' + (aktif.sayfa === 'istemler' ? 'aktif' : '') + '">💬 ' + (KAT ? 'Derslerin istemleri' : 'İstem Kütüphanesi') + ' <small style="margin-left:auto;color:var(--muted)">' + (KAT ? katIstemler().length : TUM_ISTEMLER.length) + '</small></a>';
     h += '<a href="#/araclar" class="' + (aktif.sayfa === 'araclar' ? 'aktif' : '') + '">🛠️ Araç Kütüphanesi <small style="margin-left:auto;color:var(--muted)">' + Object.keys(K.araclar).length + '</small></a>';
     h += '<a href="#/dosyalar" class="' + (aktif.sayfa === 'dosyalar' ? 'aktif' : '') + '">📁 Dosyalar' + (KAT ? '' : ' ve Şablonlar') + '</a>';
@@ -1373,9 +1374,11 @@
     else if (p[0] === 'hazirlik' && KAT) html = katHazirlikSayfasi((p[1] || '').toUpperCase());
     else if (p[0] === 'hazirlik' || p[0] === 'sinav') html = KAT ? '<div class="kart"><h2>Bu bölüm katılımcı sayfasında yer almaz.</h2><p><a href="#/">Başlangıca dön</a></p></div>' : (p[0] === 'sinav' ? sinavSayfasi() : hazirlikSayfasi());
     else if (p[0] === 'dosyalar') html = dosyaSayfasi();
+    else if (p[0] === 'pano') html = panoSayfasi(p[1]);
     else html = '<div class="kart"><h2>Sayfa bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';
     if (KAT) html = canliSerit() + html;
     $('#icerik').innerHTML = html;
+    if (p[0] === 'pano') panoBagla(); else if (window.MarifetPano) window.MarifetPano.kapat();
     SON_AKTIF = aktif; yanMenu(aktif);
     $('#yanMenu').classList.remove('acik'); $('#menuBtn').setAttribute('aria-expanded', 'false');
     dosyalariYukle();
@@ -1508,10 +1511,113 @@
   $('#aramaSonuc').addEventListener('click', function (e) { if (e.target.closest('a')) { $('#aramaSonuc').hidden = true; aramaK.value = ''; } });
 
 
+  /* ---------- Sınıf paylaşım alanı (#/pano/<eğitmen>) ----------
+     Her eğitmenin sınıfına ayrı pano: herkes bağlantı/not ve kod ekleyebilir, kopyalayabilir; ekleyen kendi kaydını,
+     eğitmen tüm kayıtları silebilir. Eşitleme assets/pano.js üzerinden canlı bağlantıyla yapılır. */
+  var PANO_ACIK = {}, PANO_Z = null;
+  // Penguenin açacağı pano: açık sunumun/bloğun eğitmeni; yoksa eğitmenin kendisi ya da katılımcının şu anki/son açılan dersi
+  function panoHedefSlug() {
+    var p = location.hash.replace(/^#\/?/, '').split('/');
+    if (p[0] === 'pano' && EGT[p[1]]) return p[1];
+    var b = BLOK[p[1]] || BLOK[p[2]];
+    if (b && /^(canli|yonet|sunum|sunucu|blok|sube)$/.test(p[0])) return b.egitmen;
+    if (!KAT && secEgitmen) return secEgitmen;
+    if (KAT) {
+      var n = simdiDk(), l = katAcikBloklar().slice().sort(function (x, y) { return (x.tarih + x.bas) < (y.tarih + y.bas) ? 1 : -1; });
+      var simdi = l.filter(function (x) { return x.tarih === n.t && sDk(x.bas) <= n.dk && n.dk <= sDk(x.bit); })[0] || l.filter(function (x) { return x.tarih + x.bas <= n.t + dkToSaat(n.dk).replace(':', '.'); })[0] || l[0];
+      if (simdi) return simdi.egitmen;
+    }
+    var son = depo.al('pano', ''); return EGT[son] ? son : '';
+  }
+  function panoZaman(z) {
+    var d = new Date(z), n = new Date(), s = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    return d.toDateString() === n.toDateString() ? s : d.getDate() + ' ' + ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'][d.getMonth()] + ' ' + s;
+  }
+  function panoSayfasi(slug) {
+    if (!EGT[slug]) {
+      var h0 = panoHedefSlug();
+      if (h0) { location.replace('#/pano/' + h0); return ''; }
+    }
+    var e = EGT[slug];
+    var h = '<div class="pano" id="panoKok"' + (e ? ' data-slug="' + esc(slug) + '"' : '') + '><nav class="pano-yan" aria-label="Eğitmenler"><h5>Eğitmenler</h5>' +
+      CZ.egitmenler.map(function (x) { return '<a href="#/pano/' + x.slug + '" class="' + (x.slug === slug ? 'aktif' : '') + '"' + (x.slug === slug ? ' aria-current="page"' : '') + '>' + esc(x.ad) + '</a>'; }).join('') + '</nav>';
+    if (!e) return h + '<section class="pano-ana"><div class="kart pano-bas"><span class="ust-etiket">SINIF PAYLAŞIM ALANI</span><h1>Paylaşım Alanı</h1><p>Soldan eğitmeninizi seçin; o sınıfın paylaşım alanı açılır.</p></div></section></div>';
+    h += '<section class="pano-ana"><div class="kart pano-bas"><span class="ust-etiket">SINIF PAYLAŞIM ALANI</span><h1>' + esc(e.ad) + '</h1>' +
+      '<p class="pano-durum" id="panoDurum"></p>' +
+      '<p class="ipucu">Buraya eklenenleri bu sınıftaki herkes görür ve kopyalayabilir. Kişisel bilgi, şifre ve öğrenci verisi paylaşmayın.</p></div>' +
+      '<div class="pano-bolumler">' +
+      '<section class="kart pano-bolum"><h2>🔗 Bağlantılar ve notlar <small id="panoBagSay"></small></h2>' +
+      '<form class="pano-form" id="panoBagForm" autocomplete="off"><input name="u" type="text" inputmode="url" placeholder="Bağlantı (https://…)" maxlength="' + window.MarifetPano.SINIR.u + '" aria-label="Bağlantı">' +
+      '<input name="m" type="text" placeholder="Açıklama ya da kısa not" maxlength="' + window.MarifetPano.SINIR.n + '" aria-label="Açıklama ya da kısa not">' +
+      '<button class="btn birincil" type="submit">Ekle</button></form><ul class="pano-liste" id="panoBag"></ul></section>' +
+      '<section class="kart pano-bolum"><h2>💻 Kodlar <small id="panoKodSay"></small></h2>' +
+      '<form class="pano-form kod" id="panoKodForm" autocomplete="off"><input name="b" type="text" placeholder="Kodun adı (ör. el_tanima.py)" maxlength="' + window.MarifetPano.SINIR.b + '" aria-label="Kodun adı">' +
+      '<textarea name="m" rows="4" placeholder="Kodu buraya yapıştırın" spellcheck="false" maxlength="' + window.MarifetPano.SINIR.k + '" aria-label="Kod"></textarea>' +
+      '<button class="btn birincil" type="submit">Kodu ekle</button></form><ul class="pano-liste" id="panoKod"></ul></section>' +
+      '</div></section></div>';
+    return h;
+  }
+  function panoSilBtn(o) { return window.MarifetPano.silebilir(o) ? '<button class="btn kucuk tehlike" data-pano-sil="' + o.id + '" title="Sil">Sil</button>' : ''; }
+  function panoMeta(o) { return '<span class="pano-meta">' + (o.e ? '<b>Eğitmen</b> · ' : '') + panoZaman(o.z) + '</span>'; }
+  function panoBagSatir(o) {
+    var adres = ''; if (o.u) { try { var x = new URL(o.u); adres = x.hostname.replace(/^www\./, '') + (x.pathname.length > 1 ? x.pathname : ''); } catch (er) { adres = o.u; } }
+    return '<li class="pano-oge">' +
+      (o.u ? '<a class="pano-link" href="' + esc(o.u) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(o.m || adres) + '</a><span class="pano-adres">' + esc(adres) + '</span>'
+        : '<p class="pano-not">' + esc(o.m) + '</p>') +
+      '<div class="pano-alt">' + panoMeta(o) + '<span class="pano-eylem"><button class="btn kucuk" data-pano-kopya="' + o.id + '">Kopyala</button>' +
+      (o.u ? '<a class="btn kucuk" href="' + esc(o.u) + '" target="_blank" rel="noopener noreferrer nofollow">Aç ↗</a>' : '') + panoSilBtn(o) + '</span></div></li>';
+  }
+  function panoKodSatir(o) {
+    var satir = o.m.split('\n').length, uzun = satir > 6 || o.m.length > 420, acik = !!PANO_ACIK[o.id];
+    return '<li class="pano-oge pano-kod' + (uzun && !acik ? ' kisa' : '') + '">' +
+      '<div class="pano-kod-bas"><strong>' + esc(o.b || 'Kod') + '</strong><small>' + satir + ' satır</small></div>' +
+      '<pre><code>' + esc(o.m) + '</code></pre>' +
+      '<div class="pano-alt">' + panoMeta(o) + '<span class="pano-eylem"><button class="btn kucuk birincil" data-pano-kopya="' + o.id + '">Kopyala</button>' +
+      (uzun ? '<button class="btn kucuk" data-pano-ac="' + o.id + '" aria-expanded="' + acik + '">' + (acik ? 'Kısalt' : 'Tamamını aç') + '</button>' : '') + panoSilBtn(o) + '</span></div></li>';
+  }
+  function panoCiz() {
+    if (!$('#panoBag') || !window.MarifetPano) return;
+    var l = window.MarifetPano.liste(), bag = l.filter(function (o) { return o.tur === 'b'; }), kod = l.filter(function (o) { return o.tur === 'k'; });
+    $('#panoBag').innerHTML = bag.length ? bag.map(panoBagSatir).join('') : '<li class="pano-bos">Henüz bağlantı yok. İlk paylaşımı siz ekleyin.</li>';
+    $('#panoKod').innerHTML = kod.length ? kod.map(panoKodSatir).join('') : '<li class="pano-bos">Henüz kod yok.</li>';
+    $('#panoBagSay').textContent = bag.length ? '(' + bag.length + ')' : '';
+    $('#panoKodSay').textContent = kod.length ? '(' + kod.length + ')' : '';
+    $('#panoDurum').innerHTML = window.MarifetPano.bagli() ? '<span class="pano-nokta acik"></span>Canlı: eklenenler herkese anında gider.'
+      : '<span class="pano-nokta"></span>Bağlanıyor… Eklediğiniz paylaşımlar bu cihazda saklanır, bağlantı kurulunca gönderilir.';
+  }
+  function panoCizPlan() { clearTimeout(PANO_Z); PANO_Z = setTimeout(panoCiz, 60); }
+  function panoBagla() {
+    var kok = $('#panoKok'), slug = kok && kok.getAttribute('data-slug');
+    if (!slug || !window.MarifetPano) { if (window.MarifetPano) window.MarifetPano.kapat(); return; }
+    depo.yaz('pano', slug);
+    window.MarifetPano.ac(SUNUM_API, slug, panoCizPlan); panoCiz();
+    $('#panoBagForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var u = this.u.value.trim(), m = this.m.value.trim();
+      if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+      if (u && (!window.MarifetPano.urlGecerli(u) || !/\./.test(new URL(u).hostname))) { bildir('Geçerli bir bağlantı yazın'); this.u.focus(); return; }
+      if (!u && !m) { bildir('Bağlantı ya da not yazın'); this.u.focus(); return; }
+      if (window.MarifetPano.ekle({ tur: 'b', u: u, m: m })) { this.reset(); bildir('Eklendi'); }
+    });
+    $('#panoKodForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = this.m.value.replace(/\s+$/, ''), b = this.b.value.trim();
+      if (!m.trim()) { bildir('Kodu yapıştırın'); this.m.focus(); return; }
+      if (window.MarifetPano.ekle({ tur: 'k', b: b, m: m })) { this.reset(); bildir('Kod eklendi'); }
+    });
+    kok.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-pano-kopya],[data-pano-ac],[data-pano-sil]'); if (!t) return;
+      var id = t.getAttribute('data-pano-kopya') || t.getAttribute('data-pano-ac') || t.getAttribute('data-pano-sil'), o = window.MarifetPano.al(id); if (!o) return;
+      if (t.hasAttribute('data-pano-kopya')) kopyala(o.tur === 'k' ? o.m : (o.u || o.m));
+      else if (t.hasAttribute('data-pano-ac')) { PANO_ACIK[id] = !PANO_ACIK[id]; panoCiz(); }
+      else if (confirm('Bu paylaşım herkesin ekranından silinsin mi?')) { window.MarifetPano.sil(id); bildir('Silindi'); }
+    });
+  }
+
   /* ---------- Lazguen: sınıfla paylaşım düğmesi (sağ alt köşe) ----------
-     Tahtadaki sunum ekranında ve giriş ekranında gizlenir (style.css); bağlantı data/kurs.js → paylasim.url */
+     Tahtadaki sunum ekranında ve giriş ekranında gizlenir (style.css). Tıklanınca sınıfın paylaşım alanını (#/pano) açar. */
   (function () {
-    var P = K.paylasim; if (!P || !P.url) return;
+    var P = K.paylasim; if (!P) return;
     var svg = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
       '<circle cx="32" cy="37" r="25.5" fill="#fff" stroke="#0E8FA2" stroke-width="2.5"/>' +
       '<g class="lz-govde">' +
@@ -1535,22 +1641,28 @@
       '<path d="M50 53L55.6 50M50 53L55.6 56" stroke="#fff" stroke-width="1.4"/>' +
       '<circle cx="50" cy="53" r="1.7" fill="#fff"/><circle cx="55.6" cy="50" r="1.7" fill="#fff"/><circle cx="55.6" cy="56" r="1.7" fill="#fff"/></g></svg>';
     var a = document.createElement('a');
-    a.className = 'lazguen'; a.href = P.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (ortak pano yeni sekmede açılır)');
-    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><span class="lz-y1"><b>' + esc(P.ad) + ':</b> ' + esc(P.metin) + '</span><span class="lz-y2">Ortak paylaşım alanı açılıyor…</span></span>' + svg;
+    a.className = 'lazguen'; a.href = '#/pano';
+    a.title = P.metin; a.setAttribute('aria-label', P.ad + ': ' + P.metin + ' (sınıfın paylaşım alanını açar)');
+    a.innerHTML = '<span class="lazguen-balon" aria-hidden="true"><span class="lz-y1"><b>' + esc(P.ad) + ':</b> ' + esc(P.metin) + '</span><span class="lz-y2">Paylaşım alanı açılıyor…</span></span>' + svg;
     document.body.appendChild(a);
-    // Tıklanınca: penguen gülümser, "açılıyor" der, ardından pano yeni sekmede açılır (açılmazsa ikinci dokunuş bağlantıyı doğrudan açar)
+    // Tıklanınca penguen gülümser ve "açılıyor" der; ardından sınıfın paylaşım alanı açılır.
+    // Sunum/kılavuz/canlı ders açıksa ders kapanmasın diye yeni sekmede açılır (engellenirse ikinci dokunuş aynı sekmede açar).
     var bekle = 0, ikinci = false;
     a.addEventListener('click', function (e) {
-      if (ikinci || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      var hedef = '#/pano' + (panoHedefSlug() ? '/' + panoHedefSlug() : '');
+      if (ikinci) { location.hash = hedef; return; }
       clearTimeout(bekle); a.classList.remove('selam'); a.classList.add('aciliyor');
       setTimeout(function () {
-        var w = null; try { w = window.open(P.url, '_blank'); } catch (x) {}
-        if (w) { try { w.opener = null; } catch (x) {} }
-        else { ikinci = true; a.querySelector('.lz-y2').textContent = 'Açmak için tekrar dokunun'; }
-        bekle = setTimeout(function () { a.classList.remove('aciliyor'); ikinci = false; a.querySelector('.lz-y2').textContent = 'Ortak paylaşım alanı açılıyor…'; }, w ? 2500 : 6000);
-      }, 650);
+        var w = true;
+        if (document.body.hasAttribute('data-sn')) {
+          w = null; try { w = window.open(location.pathname + hedef, '_blank'); } catch (x) {}
+          if (w) { try { w.opener = null; } catch (x) {} }
+          else { ikinci = true; a.querySelector('.lz-y2').textContent = 'Açmak için tekrar dokunun'; }
+        } else location.hash = hedef;
+        bekle = setTimeout(function () { a.classList.remove('aciliyor'); ikinci = false; a.querySelector('.lz-y2').textContent = 'Paylaşım alanı açılıyor…'; }, w ? 1800 : 6000);
+      }, 550);
     });
     // Yazı yalnız fareyle üzerine gelince ve 2,5 dakikada bir 4 saniyeliğine görünür
     setInterval(function () {
