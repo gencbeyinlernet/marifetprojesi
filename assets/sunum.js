@@ -244,7 +244,30 @@
     // Kılavuzdaki saat çubuğu için: bu slayt hangi dersin, ders hangi saatler arasında?
     if (c.basDk != null) sl.forEach(function (y) { if (!y.dersPlan) y.dersPlan = { bas: c.basDk, bit: c.basDk + sure }; });
     tekrarAyikla(sl);
+    dilimYay(sl, asamalar.length ? plan(asamalar[0].a, asamalar[0].b) : null);
     return sl;
+  }
+  /* Slayt süresi: her bölümün süresi (plan) o bölümdeki slaytlara paylaştırılır; bölüm ve ders saatleri değişmez.
+     Pay = slayt türünün tabanı + anlatım uzunluğu (söylenecek cümleler). Açılış slaytları (bölüm, kazanım, akış) ilk bölümün içindedir. */
+  var DILIM_TABAN = { bolum: 0.3, kazanim: 0.6, akis: 0.5, asama: 0.5, icerik: 1, istem: 1, kod: 1, adim: 2, uygulama: 2, araclar: 0.5, materyal: 1, sorular: 1.5 };
+  var DILIM_ETK = { test: 1.5, oylama: 1.5, pano: 2, bulut: 1.5, olcek: 0.5 };
+  function dilimYay(sl, ilk) {
+    function pay(y) {
+      var w = y.tur === 'etkinlik' ? (DILIM_ETK[y.et && y.et.tur] || 1.5) : (DILIM_TABAN[y.tur] != null ? DILIM_TABAN[y.tur] : 1);
+      var soz = (y.not || []).filter(function (x) { return !/^(▸|ℹ|📌|—)/.test(x); }).join(' ').split(/\s+/).filter(Boolean).length;
+      return w + Math.min(2, soz / 150);
+    }
+    var gr = {}, sira = [];
+    sl.forEach(function (y) {
+      if (!y.plan) return;
+      var p = ilk && /^(bolum|kazanim|akis)$/.test(y.tur) ? ilk : y.plan, k = p.bas + '-' + p.bit;
+      if (!gr[k]) { gr[k] = { p: p, l: [] }; sira.push(k); }
+      gr[k].l.push(y);
+    });
+    sira.forEach(function (k) {
+      var g = gr[k], w = g.l.map(pay), top = w.reduce(function (a, b) { return a + b; }, 0), D = g.p.bit - g.p.bas, t = 0;
+      g.l.forEach(function (y, j) { var bas = g.p.bas + D * t / top; t += w[j]; y.dilim = { bas: bas, bit: g.p.bas + D * t / top, bolum: g.p }; });
+    });
   }
   // Kılavuz: bir önceki slaytta söylenen cümle bir sonrakinde tekrar yazılmaz (eğitmen iki kez söylemesin)
   function tekrarAyikla(sl) {
@@ -1079,7 +1102,12 @@
     var h = '<span class="sn-saat" title="Şu anki saat">🕘 ' + A.dkYaz(n.dk) + '</span>';
     var dp = s.dersPlan ? { et: 'Ders', bas: s.dersPlan.bas, bit: s.dersPlan.bit } : (b ? { et: 'Blok', bas: A.sDk(b.bas), bit: A.sDk(b.bit) } : null);
     if (dp) h += '<span class="sn-aralik">' + dp.et + ' <strong>' + A.dkYaz(dp.bas) + '–' + A.dkYaz(dp.bit) + '</strong>' + (bugun ? zamanDurumu(dp, n.dk) : '') + '</span>';
-    if (s.plan && !(dp && s.plan.bas === dp.bas && s.plan.bit === dp.bit)) h += '<span class="sn-aralik">Bu bölüm <strong>' + A.dkYaz(s.plan.bas) + '–' + A.dkYaz(s.plan.bit) + '</strong>' + (bugun ? zamanDurumu(s.plan, n.dk) : '') + '</span>';
+    if (s.dilim) {
+      // Bu slaytın payı (bölüm süresi slaytlara yayılmıştır): ortalama süre ve saat aralığı
+      var sd = { bas: Math.round(s.dilim.bas), bit: Math.round(s.dilim.bit) }, uz = s.dilim.bit - s.dilim.bas, bp = s.dilim.bolum;
+      h += '<span class="sn-aralik" title="Bölüm ' + A.dkYaz(bp.bas) + '–' + A.dkYaz(bp.bit) + '">Bu slayt <strong>' + A.dkYaz(sd.bas) + (sd.bit > sd.bas ? '–' + A.dkYaz(sd.bit) : '') + '</strong> <small class="sn-pay">≈' + (uz < 0.75 ? '1' : Math.round(uz)) + ' dk</small>' +
+        (bugun ? zamanDurumu({ bas: Math.floor(s.dilim.bas), bit: Math.max(Math.ceil(s.dilim.bit), Math.floor(s.dilim.bas) + 1) }, n.dk) : '') + '</span>';
+    } else if (s.plan && !(dp && s.plan.bas === dp.bas && s.plan.bit === dp.bit)) h += '<span class="sn-aralik">Bu bölüm <strong>' + A.dkYaz(s.plan.bas) + '–' + A.dkYaz(s.plan.bit) + '</strong>' + (bugun ? zamanDurumu(s.plan, n.dk) : '') + '</span>';
     if (el.innerHTML !== h) el.innerHTML = h;
   }
   var gizleZ = null;
@@ -1284,6 +1312,7 @@
      DIŞA AÇIK
      ===================================================================== */
   window.MarifetSunum = {
+    desteAl: function () { return S.deste; }, // test ve denetim için (salt okunur kullanım)
     ac: function (api, p) {
       A = api;
       var mod = A.KAT ? 'canli' : (p[0] === 'sunum' ? 'sunum' : (p[0] === 'canli' ? 'canli' : 'yonet'));
