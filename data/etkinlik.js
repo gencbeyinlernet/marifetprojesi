@@ -203,6 +203,9 @@ window.KURS.etkinlik = {
     { a: 2, yer: 'son', tur: 'oylama', soru: 'Paint’te hangi adımdasınız?', sec: ['27. adım: Çizimim PNG olarak kaydedildi', '24. adım: Renk seçilmiyor', '25. adım: Çizgi başlamıyor', '23. adım: Kod hata verdi'], ipucu: 'Renk: parmak ucu kutunun ortasında 0,8 sn sabit. Çizgi: orta parmak tam kapalı. Kod hatası: 309 satırın tamamı yapışmamış; Dosyayı indir ile alınır.' },
     { a: 3, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
   ],
+  x_mlg: [
+    { a: 2, tur: 'test', soru: 'Sizce bir sohbet botunun kullanıcıların “iyi / kötü cevap” işaretleriyle iyileştirilmesi hangi öğrenme türüdür?', sec: ['Denetimli öğrenme', 'Denetimsiz öğrenme', 'Pekiştirmeli öğrenme'], dogru: 2, ipucu: 'İyi cevap ödül, kötü cevap ceza gibi işler.' }
+  ],
   x_pg: [
     { a: 0, tur: 'test', soru: 'Sizce bir sinir ağı mavi ve turuncu noktaları ayıran sınırı nasıl bulur?', sec: ['Programcı sınırın formülünü ağa yazar', 'Rastgele bir sınırla başlar, hatasına bakarak adım adım düzeltir', 'Bütün olası sınırları tek tek dener, en iyisini seçer', 'Her noktanın rengini tek tek ezberler'], dogru: 1, ipucu: 'Cevabı söylemeden Playground’da ▶’a basın; zeminin adım adım değişmesi cevabın kendisi.' },
     { a: 2, tur: 'test', soru: 'Sizce sarmal veriyi ayırmak için ağda ne değişmeli?', sec: ['Öğrenme oranı çok büyütülmeli', 'Daha çok katman ve nöron, daha uzun eğitim gerekir', 'Eğitim verisi azaltılmalı', 'Gizli katmanlar kaldırılmalı'], dogru: 1, ipucu: 'Önce 1 × 4 ağla deneyin, başarısız olduğunu görsünler; sonra 6 × 8’e çıkın.' },

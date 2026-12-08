@@ -718,6 +718,38 @@ window.KURS.ekDersler = [
 
   /* ===================== M4 · eğitmene özel ek ders (data/blokplan.js → blokEk) ===================== */
   {
+    id: 'x_mlg', modul: 'M4', dk: 10, blokDk: 10, kaynak: ['g2s3'], altKonu: 'Problem Türleri ve Temel Veri Ön İşleme',
+    kisa: 'Makine öğrenmesine giriş: nedir, türleri',
+    baslik: 'Makine Öğrenmesine Giriş: Nedir, Nasıl Öğrenir, Türleri',
+    ozet: 'Uygulamalara geçmeden önce makine öğrenmesinin ne olduğu animasyonlu görsellerle anlatılır: model kuralı insandan almaz, örneklerden örüntü çıkarır ve hatasını ölçerek adım adım düzelir. Denetimli, denetimsiz ve pekiştirmeli öğrenme güncel örneklerle ayırt edilir; günün uygulamalarının hangi türe girdiği gösterilir.',
+    kazanimlar: [
+      'Makine öğrenmesini “veriden örüntü öğrenip yeni örnek için tahmin yapma” olarak tanımlar.',
+      'Bir modelin hatasını ölçüp ayarlarını değiştirerek öğrendiğini açıklar.',
+      'Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi verinin etiketli olup olmamasına ve ödül kullanımına göre ayırt eder.',
+      'Güncel bir yapay zekâ uygulamasının hangi öğrenme türünü kullandığını örnekle eşleştirir.'
+    ],
+    araclar: [],
+    materyal: ['Tahta (sunum ekranı)'],
+    akis: [
+      ['0–2', 'Makine öğrenmesi nedir?', 'Veri → örüntü → tahmin → geri bildirim. Kuralı insan yazmaz; model örneklerden çıkarır.'],
+      ['2–5', 'Hata yaparak öğrenme', 'Kurgusal sıcaklık–satış örneği: model bir çizgiyle başlar, hatayı ölçer, çizgiyi ayarlar; üç turda hata 20 → 11 → 5.'],
+      ['5–8', 'Üç öğrenme türü', 'Denetimli (etiketli veri), denetimsiz (etiketsiz veride gruplar), pekiştirmeli (deneme-yanılma ve ödül); güncel örnekler.'],
+      ['8–10', 'Bugün hangi türle çalışacağız?', 'Playground ve Teachable Machine denetimli öğrenmedir; Orange’da hem sınıflandırma hem kümeleme görülebilir.']
+    ],
+    urun: 'Güncel bir uygulamanın öğrenme türü tahmini (anlık oylama).',
+    notlar: [
+      'Bu ders yalnız Burak Turgut’un 2. gün makine öğrenmesi bloklarının başında işlenir; ayrıntıya girmeden kavram haritası kurar.',
+      'Sayılar kurgusaldır; amaç hatanın turdan tura azaldığını göstermek.',
+      'Sohbet botlarında pekiştirmeli öğrenme, insan geri bildirimiyle ince ayar aşamasını anlatır; modelin ilk eğitimi büyük metin verisiyle yapılır.',
+      'Görseller animasyonludur; her slaytta animasyonun bitmesini bekleyip sonra açıklayın.'
+    ],
+    sorular: [
+      ['Makine öğrenmesini klasik programlamadan ayıran nedir?', 'Klasik programlamada kuralı insan yazar; makine öğrenmesinde model kuralı örneklerden kendisi çıkarır.'],
+      ['Denetimli ile denetimsiz öğrenmenin farkı nedir?', 'Denetimlide veriler etiketlidir (doğru cevap bellidir); denetimsizde etiket yoktur, model benzer örnekleri gruplar.'],
+      ['Pekiştirmeli öğrenmede model neye göre öğrenir?', 'Deneme-yanılmayla; iyi hamlede ödül, kötü hamlede ceza alır ve toplam ödülü artırmaya çalışır.']
+    ]
+  },
+  {
     id: 'x_pg', modul: 'M4', dk: 20, blokDk: 20, kaynak: ['g2s3'], altKonu: 'Problem Türleri ve Temel Veri Ön İşleme',
     kisa: 'TensorFlow Playground: ağ nasıl öğreniyor?',
     baslik: 'TensorFlow Playground: Bir Sinir Ağının Öğrenmesini İzlemek',

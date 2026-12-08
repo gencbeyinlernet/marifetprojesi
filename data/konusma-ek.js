@@ -148,6 +148,34 @@ Object.assign(window.KURS.konusma, {
       'el_test.py’de ne görüyorsunuz? Durumunuzu işaretleyin. Kılavuzun 21–28. adımlarında bu etiket bir trafik ışığına ve Paint’e bağlanıyor.'
     ]
   ],
+  x_mlg: [
+    [
+      'Uygulamalara geçmeden önce makine öğrenmesinin ne olduğunu netleştirelim.',
+      'Model önce veriyi, yani geçmiş örnekleri görür; bu örnekler arasındaki ilişkiyi, örüntüyü bulur.',
+      'Sonra hiç görmediği yeni bir örneğe tahminde bulunur; tahmin yanlışsa hata ölçülür ve model düzeltilir.',
+      'Klasik programda kuralı biz yazarız. Makine öğrenmesinde kuralı model örneklerden kendisi çıkarır.'
+    ],
+    [
+      'Model nasıl düzeliyor? Kurgusal bir örnek: hava sıcaklığı arttıkça limonata satışı da artıyor.',
+      'Model ilk turda rastgele bir çizgiyle başlıyor; kırmızı kesikli çizgiler her noktadaki hatayı gösteriyor.',
+      'Hatayı ölçüyor, çizgiyi biraz ayarlıyor, tekrar deniyor. Üç turda hata 20’den 11’e, sonra 5’e iniyor.',
+      'Tahmin et, hatayı ölç, ayarla, tekrar et. Eğitim dediğimiz şey bu döngü.'
+    ],
+    [
+      'Makine öğrenmesinin üç temel türü var; farkı verinin nasıl olduğunda.',
+      'Denetimli öğrenmede veriler etiketli; doğru cevap belli. Model iki türü ayıran sınırı öğrenir, yeni gelen noktayı sınıflandırır.',
+      'Denetimsiz öğrenmede etiket yok. Model benzer örnekleri kendisi gruplar; gri noktalar renklenip kümelere ayrılıyor.',
+      'Pekiştirmeli öğrenmede model deneme-yanılmayla öğrenir: kötü hamlede ceza, hedefe ulaşınca ödül alır.',
+      'Bugün nerede kullanılıyor? Deprem sonrası uydu görüntüsünden hasarlı bina tespiti ve hava tahmini denetimli öğrenmeye örnek.',
+      'Şüpheli kart işlemlerini yakalamak ve müzik-video önerileri denetimsiz öğrenmeye; sohbet botlarının insan geri bildirimiyle iyileşmesi ve robotların simülasyonda hareket öğrenmesi pekiştirmeli öğrenmeye örnek.'
+    ],
+    [
+      'Bugünkü uygulamalarımızın hepsi bu türlerden birine giriyor.',
+      'Playground’da ve Teachable Machine’de etiketli örneklerle sınıflandırma yapacağız; yani denetimli öğrenme.',
+      'Orange’da hem sınıflandırma hem de benzer örnekleri gruplama görülebilir.',
+      'Hepsinde ortak soru şu: Model hiç görmediği veride de doğru mu? Bunu her uygulamada sınayacağız.'
+    ]
+  ],
   x_pg: [
     [
       'Bir sinir ağı mavi ve turuncu noktaları ayıran sınırı nasıl buluyor? Önce tahmininizi alalım.',

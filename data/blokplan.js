@@ -45,20 +45,24 @@ window.KURS.blokDers = {
   'D-M4-2': ['g2s3', 'g2s5'],
   'D-M4-3': ['x_py2', 'x_py3']
 };
-/* Bloğa özel süreler (dk; toplam blok süresi). Burak Turgut'un bloklarında Playground 20 dk, Teachable Machine 40 dk. */
+/* Bloğa özel süreler (dk; toplam blok süresi). Burak Turgut'un 2. gün bloklarında Makine Öğrenmesine Giriş 10 dk,
+   Playground 15 dk, Teachable Machine 40 dk (A şubesi Playground'u 1. gün gördü). */
 window.KURS.blokDk = {
-  'B-M4-1': { x_pg: 20, g2s4: 40, g2s3: 30 },
-  'C-M4-3': { x_pg: 20, g2s5: 40, x_py3: 30 },
-  'D-M4-2': { x_pg: 20, g2s3: 30, g2s5: 40 }
+  'B-M4-1': { x_mlg: 10, x_pg: 15, g2s4: 40, g2s3: 25 },
+  'A-M4-2': { x_mlg: 10, g2s3: 35, g2s5: 45 },
+  'C-M4-3': { x_mlg: 10, x_pg: 15, g2s5: 40, x_py3: 25 },
+  'D-M4-2': { x_mlg: 10, x_pg: 15, g2s3: 25, g2s5: 40 }
 };
 /* Eğitmene özel ek ders: eşleşen bloğun başına eklenir; bloğun öteki dersleri kalan süreye orantılı sığdırılır.
    Eşleşme: blok (belirli blok kodu) ya da eğitmen + modül; haric listesindeki bloklara eklenmez.
    TensorFlow Playground, yapay zekânın (sinir ağının) çalışma mantığı anlatılmadan önce Burak Turgut'un dersinde işlenir:
    A şubesinde 1. gün 12.50 bloğunun (A-M2-1) başında; B, C, D şubelerinde Makine Öğrenmesi (M4) bloğunun başında.
-   Her şube Playground'u bir kez görür (A şubesinin M4 bloğuna yeniden eklenmez). */
+   Her şube Playground'u bir kez görür (A şubesinin M4 bloğuna yeniden eklenmez).
+   Makine Öğrenmesine Giriş (x_mlg) Burak Turgut'un 2. gün M4 bloklarının en başında işlenir (sonra eklendiği için öne geçer). */
 window.KURS.blokEk = [
   { egitmen: 'burak-turgut', blok: 'A-M2-1', ders: 'x_pg' },
-  { egitmen: 'burak-turgut', modul: 'M4', ders: 'x_pg', haric: ['A-M4-2'] }
+  { egitmen: 'burak-turgut', modul: 'M4', ders: 'x_pg', haric: ['A-M4-2'] },
+  { egitmen: 'burak-turgut', modul: 'M4', ders: 'x_mlg' }
 ];
 /* Çizelgedeki konu adı → resmî programdaki modül (karşılaştırma için) */
 window.KURS.blokModulProgram = { M1: 'M1', M2: 'M2', M3: 'M3', M4: 'M4', M4O: 'M4', M5: 'M5', M6: 'M6', M7: 'M7', M8: 'M8', M9: 'M9', M10: 'M10', M11: 'M11', M12: 'M12' };
