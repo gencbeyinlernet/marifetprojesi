@@ -50,7 +50,7 @@ Object.assign(window.KURS.icerik, {
   x_mlg: [
     { a: 0, e: 'MAKİNE ÖĞRENMESİ', b: 'Makine öğrenmesi nedir?', g: ['assets/gorsel/mlg-tanim.svg', 'Veri, örüntü, tahmin, geri bildirim'], m: ['<strong>Veri</strong>: geçmiş örnekler', '<strong>Örüntü</strong>: model örnekler arasındaki ilişkiyi bulur', '<strong>Tahmin</strong>: hiç görmediği örneğe cevap verir', '<strong>Geri bildirim</strong>: hata ölçülür, model düzelir'],
       k: ['FARK', 'Klasik programda kuralı insan yazar; makine öğrenmesinde model kuralı örneklerden çıkarır.'] },
-    { a: 1, e: 'EĞİTİM', b: 'Model hata yaparak öğrenir', g: ['assets/gorsel/mlg-hata.svg', 'Kurgusal örnek: sıcaklık ve satış'] },
+    { a: 1, e: 'EĞİTİM', b: 'Model hata yaparak öğrenir', g: ['assets/gorsel/mlg-hata.svg', 'Kurgusal örnek: hava sıcaklığı ve limonata satışı'] },
     { a: 2, e: 'TÜRLER', b: 'Üç öğrenme türü', g: ['assets/gorsel/mlg-uc-tur.svg', 'Denetimli, denetimsiz, pekiştirmeli'] },
     { a: 2, e: 'GÜNCEL ÖRNEKLER', b: 'Bugün makine öğrenmesi nerede?', g: ['assets/gorsel/mlg-guncel.svg', 'Altı güncel uygulama ve öğrenme türü'] },
     { a: 3, e: 'BUGÜN', b: 'Bugün hangi türle çalışacağız?', t: [['Uygulama', 'Ne yapacağız?', 'Tür'], ['TensorFlow Playground', 'Mavi ve turuncu noktaları ayıran ağı eğitmek', 'Denetimli (sınıflandırma)'], ['Teachable Machine', 'Parmak sayısını (0–5) tanıyan model', 'Denetimli (sınıflandırma)'], ['Orange', 'Veriyi sınıflandırmak ya da benzerleri gruplamak', 'Denetimli / denetimsiz']],

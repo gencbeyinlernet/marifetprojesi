@@ -728,7 +728,7 @@ window.KURS.ekDersler = [
       'Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi verinin etiketli olup olmamasına ve ödül kullanımına göre ayırt eder.',
       'Güncel bir yapay zekâ uygulamasının hangi öğrenme türünü kullandığını örnekle eşleştirir.'
     ],
-    araclar: [],
+    araclar: [], dosyaYok: true,
     materyal: ['Tahta (sunum ekranı)'],
     akis: [
       ['0–2', 'Makine öğrenmesi nedir?', 'Veri → örüntü → tahmin → geri bildirim. Kuralı insan yazmaz; model örneklerden çıkarır.'],
@@ -736,7 +736,7 @@ window.KURS.ekDersler = [
       ['5–8', 'Üç öğrenme türü', 'Denetimli (etiketli veri), denetimsiz (etiketsiz veride gruplar), pekiştirmeli (deneme-yanılma ve ödül); güncel örnekler.'],
       ['8–10', 'Bugün hangi türle çalışacağız?', 'Playground ve Teachable Machine denetimli öğrenmedir; Orange’da hem sınıflandırma hem kümeleme görülebilir.']
     ],
-    urun: 'Güncel bir uygulamanın öğrenme türü tahmini (anlık oylama).',
+    urun: 'Bir örnek durumun öğrenme türünü belirleme (anlık test).',
     notlar: [
       'Bu ders yalnız Burak Turgut’un 2. gün makine öğrenmesi bloklarının başında işlenir; ayrıntıya girmeden kavram haritası kurar.',
       'Sayılar kurgusaldır; amaç hatanın turdan tura azaldığını göstermek.',

@@ -204,7 +204,7 @@ window.KURS.etkinlik = {
     { a: 3, tur: 'pano', soru: 'Karşılaştığınız bir hata ve çözümü' }
   ],
   x_mlg: [
-    { a: 2, tur: 'test', soru: 'Sizce bir sohbet botunun kullanıcıların “iyi / kötü cevap” işaretleriyle iyileştirilmesi hangi öğrenme türüdür?', sec: ['Denetimli öğrenme', 'Denetimsiz öğrenme', 'Pekiştirmeli öğrenme'], dogru: 2, ipucu: 'İyi cevap ödül, kötü cevap ceza gibi işler.' }
+    { a: 2, yer: 'son', tur: 'test', soru: 'Bir okul kütüphanesi, öğrencileri hiçbir etiket vermeden ödünç aldıkları kitap türlerine göre benzer gruplara ayırıyor. Bu hangi öğrenme türüdür?', sec: ['Denetimli öğrenme', 'Denetimsiz öğrenme', 'Pekiştirmeli öğrenme'], dogru: 1, ipucu: 'Etiket yok, model benzer örnekleri kendisi grupluyor: denetimsiz öğrenme (kümeleme).' }
   ],
   x_pg: [
     { a: 0, tur: 'test', soru: 'Sizce bir sinir ağı mavi ve turuncu noktaları ayıran sınırı nasıl bulur?', sec: ['Programcı sınırın formülünü ağa yazar', 'Rastgele bir sınırla başlar, hatasına bakarak adım adım düzeltir', 'Bütün olası sınırları tek tek dener, en iyisini seçer', 'Her noktanın rengini tek tek ezberler'], dogru: 1, ipucu: 'Cevabı söylemeden Playground’da ▶’a basın; zeminin adım adım değişmesi cevabın kendisi.' },

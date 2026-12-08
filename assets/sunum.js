@@ -32,6 +32,7 @@
   function urun(s) { return katD(s).urun || s.urun || ''; }
   function ekMetin(s) { return katD(s).ek || s.ek || ''; }
   function dersDosyalari(s) {
+    if (s.dosyaYok) return [];
     var ids = [s.id].concat(s.kaynak || []);
     return (A.K.dosyalar || []).filter(function (d) { return !d.egitmen && (d.ilgili || []).some(function (x) { return ids.indexOf(x) > -1; }); });
   }
