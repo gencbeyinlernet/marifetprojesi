@@ -340,7 +340,7 @@
   function blokDestesi(b) {
     var sl = [], ab = b.sube + ' Şubesi · ' + A.blokKisa(b) + ' · ' + A.egtAd(b.egitmen);
     var bas = A.sDk(b.bas), dersler = b.dersler.map(A.dersAl).filter(Boolean), bs = A.blokBaslar(b), bd = function (i) { return i < bs.length - 1 ? bs[i + 1] : A.sDk(b.bit); };
-    sl.push({ tur: 'kapak', baslik: b.konu, no: modNo(b.modul === 'M4O' ? 'M4' : b.modul), kategori: b.sube + ' ŞUBESİ',
+    sl.push({ tur: 'kapak', baslik: b.konu, no: modNo(b.modulGoster || (b.modul === 'M4O' ? 'M4' : b.modul)), kategori: b.sube + ' ŞUBESİ',
       alt: '2 ders saati · 90 dakika' + (b.toplam > 1 ? ' · ' + b.sira + '. blok / ' + b.toplam : ''), egitmen: A.egtAd(b.egitmen), bilgi: A.blokEtiket(b),
       plan: { bas: bas, bit: bas + 5 }, amac: b.ilk ? 'Kendinizi ve kursu tanıtmak; katılımcıları derse hazırlamak.' : 'Kendinizi tanıtmak; bugünkü konuyu önceki derslerle bağlamak.', not: kapakNotu(b), altBilgi: ab });
     sl.push({ tur: 'qr', etiket: 'KATILIMCI SAYFASI', baslik: 'Dersi telefonunuzdan takip edin', url: canliUrl(b.id, b.sube), plan: { bas: bas, bit: bas + 3 }, altBilgi: ab,

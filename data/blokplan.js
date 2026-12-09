@@ -53,6 +53,13 @@ window.KURS.blokDers = {
 };
 /* Bloğa özel süreler (dk; toplam blok süresi). Burak Turgut'un 2. gün bloklarında Makine Öğrenmesine Giriş 10 dk,
    Playground 15 dk, Teachable Machine 40 dk (A şubesi Playground'u 1. gün gördü). */
+/* Burak Turgut 3. gün blokları kapakta, çizelgede ve blok sayfasında işlenen konunun adıyla görünür (çizelgedeki konu b.konuCizelge'de kalır). */
+window.KURS.blokBaslik = {
+  'A-M5-1': { konu: 'Yapay Zekâ Ajanları: AI Studio, Claude, ChatGPT ve Antigravity ile Uygulama', kisa: 'YZ Ajanları ve Uygulama', modul: 'M6' },
+  'B-M5-1': { konu: 'Yapay Zekâ Ajanları: AI Studio, Claude, ChatGPT ve Antigravity ile Uygulama', kisa: 'YZ Ajanları ve Uygulama', modul: 'M6' },
+  'C-M6-1': { konu: 'Yapay Zekâ Ajanları: AI Studio, Claude, ChatGPT ve Antigravity ile Uygulama', kisa: 'YZ Ajanları ve Uygulama', modul: 'M6' },
+  'D-M6-1': { konu: 'Yapay Zekâ Ajanları: AI Studio, Claude, ChatGPT ve Antigravity ile Uygulama', kisa: 'YZ Ajanları ve Uygulama', modul: 'M6' }
+};
 window.KURS.blokDk = {
   'B-M4-1': { x_mlg: 10, x_pg: 15, g2s4: 40, g2s3: 25 },
   'A-M4-2': { x_mlg: 10, g2s3: 35, g2s5: 45 },

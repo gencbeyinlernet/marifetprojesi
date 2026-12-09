@@ -196,6 +196,8 @@
         var bdk = (K.blokDk || {})[b.id];
         if (bdk && b.dersler.every(function (id) { return bdk[id] > 0; }) && b.dersler.reduce(function (t, id) { return t + bdk[id]; }, 0) === sDk(b.bit) - sDk(b.bas)) { b.dk = {}; b.dersler.forEach(function (id) { b.dk[id] = bdk[id]; }); }
         blokSureSigdir(b);
+        var bb = (K.blokBaslik || {})[b.id];
+        if (bb) { b.konuCizelge = b.konu; b.konu = bb.konu; b.kisaBaslik = bb.kisa; b.modulGoster = bb.modul; }
       });
     });
     SUBELER.forEach(function (sb) {
@@ -636,7 +638,7 @@
   }
 
   /* ---------- Eğitmen ve şube programları (çizelge) ---------- */
-  function blokKisa(b) { return b.modul === 'M4O' ? 'Orange ile Veri Analizi' : (MOD[b.modul] ? MOD[b.modul].kisa : b.konu); }
+  function blokKisa(b) { return b.kisaBaslik ? b.kisaBaslik : b.modul === 'M4O' ? 'Orange ile Veri Analizi' : (MOD[b.modul] ? MOD[b.modul].kisa : b.konu); }
   function blokRenk(b) { var s = dersAl(b.dersler[0]); return s ? dersGun(s).renk : 'g1'; }
   /* Blokta her ders 45 dk sayılır; ders verisinde blokDk varsa o süre kullanılır (toplam yine blok süresi). */
   function blokDk(s, b) { return (b && b.dk && s && b.dk[s.id]) || (s && s.blokDk) || 45; }
@@ -671,7 +673,7 @@
     }
     var h = '<article class="blok' + (tamam ? ' tamamlandi' : '') + '" id="blk-' + b.id + '" style="--gc:var(--' + blokRenk(b) + ')">';
     h += '<div class="blok-bas"><div class="blok-zaman"><b>' + esc(b.gun) + '</b><span>' + tarihYaz(b.tarih) + '</span><strong>' + esc(b.bas) + '–' + esc(b.bit) + '</strong></div>' +
-      '<div class="blok-bilgi"><div class="blok-etiketler"><span class="etiket sube-etiket">' + esc(b.sube) + ' Şubesi</span><span class="etiket">' + (b.modul === 'M4O' ? 'M4' : b.modul) + '</span>' +
+      '<div class="blok-bilgi"><div class="blok-etiketler"><span class="etiket sube-etiket">' + esc(b.sube) + ' Şubesi</span><span class="etiket">' + (b.modulGoster || (b.modul === 'M4O' ? 'M4' : b.modul)) + '</span>' +
       (b.toplam > 1 ? '<span class="etiket">' + b.sira + '. blok / ' + b.toplam + '</span>' : '') + '<span class="etiket">2 ders saati</span></div>' +
       '<h3><a href="#/blok/' + b.id + '">' + esc(b.konu) + '</a></h3><small>👤 ' + esc(egtAd(b.egitmen)) + '</small></div>' +
       (KAT ? (durumBit(b.id) ? '<span class="tamam durum-yazi">' + durumIsaret(b.id) + (tamam ? ' Tamamlandı' : ' Devam ediyor') + '</span>' : '') + '</div>'
