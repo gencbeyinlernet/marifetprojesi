@@ -217,6 +217,10 @@ window.KURS.etkinlik = {
     { a: 3, yer: 'son', tur: 'test', soru: 'Her cuma 16.00’da haftanın duyurularını özetleyip size bildirmesini istediğiniz iş için hangi özellik uygundur?', sec: ['Proje', 'Zamanlanmış görev', 'Artifact', 'Derin araştırma'], dogru: 1, ipucu: 'Belirli saatte kendiliğinden çalışan iş zamanlanmış görevdir.' },
     { a: 4, yer: 'son', tur: 'pano', soru: 'Buluta taşımak istediğiniz bir okul projesi ve onu hangi cihazlardan geliştireceğiniz' }
   ],
+  x_ais: [
+    { a: 1, yer: 'son', tur: 'oylama', soru: 'Uygulamanız önizlemede çalışıyor mu?', sec: ['Çalışıyor, düzeltme turunu da yaptım', 'Çalışıyor, düzeltme yapmadım', 'Build açılmadı', 'Hesabımla giremedim'], ipucu: 'Build açılmayan ya da giremeyen B planına geçsin: İstem AI Studio sohbetinde veya Gemini’de, kod GitHub’da Add file → Create new file → index.html.' },
+    { a: 3, yer: 'son', tur: 'oylama', soru: 'Uygulamanız telefonda açıldı mı?', sec: ['Evet, çalışıyor', 'Adres 404 veriyor', 'Adres açıldı ama sayfa boş', 'GitHub’a gönderemedim'], ipucu: '404: 1–2 dk bekleyin, Settings → Pages’de main ve /(root) kayıtlı mı? Boş sayfa: depoda .tsx var → Tek dosya istemi.' }
+  ],
   x_aj2: [
     { a: 0, yer: 'son', tur: 'oylama', soru: 'Hazırlıkta hangi adımdasınız?', sec: ['Klasör açık, Planning modundayım', 'Antigravity açıldı, giriş yapamadım', 'Antigravity kurulu değil', '“Hesap uygun değil” uyarısı aldım'], ipucu: 'Giriş ya da hesap sorunu yaşayan, yanındakinin ekranından izlesin veya B planına geçsin (Görev 3 istemi Gemini/ChatGPT’de, GitHub adımları aynı).' },
     { a: 2, yer: 'son', tur: 'oylama', soru: 'Konu tekrar sayfanız ne durumda?', sec: ['Çalışıyor, düzeltme turunu da yaptım', 'Çalışıyor, düzeltme yapmadım', 'Sayfa açılmadı', 'Ajan dosyayı yazmadı'], ipucu: 'Açılmadıysa: Dosya adı index.html mi, masaüstündeki klasörde mi? Ajana “Dosyayı hangi klasöre yazdın?” diye sorun.' },

@@ -44,12 +44,12 @@ window.KURS.blokDers = {
   'C-M4-2': ['x_py2', 'g2s4'],
   'D-M4-2': ['g2s3', 'g2s5'],
   'D-M4-3': ['x_py2', 'x_py3'],
-  /* Burak Turgut 3. gün (Çarşamba) dört bloğu: önce ajan araçları ve bulut (x_aj1), sonra Antigravity ile masaüstü uygulaması (x_aj2).
+  /* Burak Turgut 3. gün (Çarşamba) dört bloğu: önce ajan araçları ve bulut (x_aj1), giriş uygulaması olarak AI Studio ile uygulama yapıp GitHub’da yayımlama (x_ais), sonra Antigravity ile masaüstü uygulaması (x_aj2).
      A ve B şubelerinde çizelgedeki Derin Öğrenme (M5) bloğunun yerine işlenir. */
-  'A-M5-1': ['x_aj1', 'x_aj2'],
-  'B-M5-1': ['x_aj1', 'x_aj2'],
-  'C-M6-1': ['x_aj1', 'x_aj2'],
-  'D-M6-1': ['x_aj1', 'x_aj2']
+  'A-M5-1': ['x_aj1', 'x_ais', 'x_aj2'],
+  'B-M5-1': ['x_aj1', 'x_ais', 'x_aj2'],
+  'C-M6-1': ['x_aj1', 'x_ais', 'x_aj2'],
+  'D-M6-1': ['x_aj1', 'x_ais', 'x_aj2']
 };
 /* Bloğa özel süreler (dk; toplam blok süresi). Burak Turgut'un 2. gün bloklarında Makine Öğrenmesine Giriş 10 dk,
    Playground 15 dk, Teachable Machine 40 dk (A şubesi Playground'u 1. gün gördü). */
@@ -57,7 +57,11 @@ window.KURS.blokDk = {
   'B-M4-1': { x_mlg: 10, x_pg: 15, g2s4: 40, g2s3: 25 },
   'A-M4-2': { x_mlg: 10, g2s3: 35, g2s5: 45 },
   'C-M4-3': { x_mlg: 10, x_pg: 15, g2s5: 40, x_py3: 25 },
-  'D-M4-2': { x_mlg: 10, x_pg: 15, g2s3: 25, g2s5: 40 }
+  'D-M4-2': { x_mlg: 10, x_pg: 15, g2s3: 25, g2s5: 40 },
+  'A-M5-1': { x_aj1: 35, x_ais: 20, x_aj2: 35 },
+  'B-M5-1': { x_aj1: 35, x_ais: 20, x_aj2: 35 },
+  'C-M6-1': { x_aj1: 35, x_ais: 20, x_aj2: 35 },
+  'D-M6-1': { x_aj1: 35, x_ais: 20, x_aj2: 35 }
 };
 /* Eğitmene özel ek ders: eşleşen bloğun başına eklenir; bloğun öteki dersleri kalan süreye orantılı sığdırılır.
    Eşleşme: blok (belirli blok kodu) ya da eğitmen + modül; haric listesindeki bloklara eklenmez.

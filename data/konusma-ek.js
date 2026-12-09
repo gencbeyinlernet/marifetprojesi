@@ -242,6 +242,27 @@ Object.assign(window.KURS.konusma, {
       'Beş adım: depo oluştur, dosyaları yükle, yayınla, her cihazdan aç, ajanla geliştir. Sonraki derste bunu kendi klasörünüzle yapacaksınız.'
     ]
   ],
+  x_ais: [
+    [
+      'Ajanların mantığını gördük; ilk uygulamayı şimdi yapıyoruz. Google AI Studio’nun Build modunda bir istem yazacağız, uygulamayı ajan yazacak.',
+      '▸ Herkes aistudio.google.com’u açsın, kişisel Google hesabıyla giriş yapsın ve sol menüden Build’i seçsin.'
+    ],
+    [
+      'İstemde dört şey var: görev, teknik koşul, görünüm ve sınır. Teknik koşul önemli: tek index.html dosyası ve API yok.',
+      '▸ Köşeli parantezleri branşınıza göre doldurun ve gönderin. Önizlemede deneyin, bir eksik bulun, düzeltme turunu gönderin.',
+      'Dene, geri bildir, tekrar: Bu, ajan döngüsünün ta kendisi.'
+    ],
+    [
+      'Şimdi uygulamayı buluta taşıyoruz. İki yol var: AI Studio’daki GitHub düğmesi ya da ZIP indirip GitHub’a yüklemek.',
+      '▸ Depo adı ders-uygulamam olsun, depo herkese açık olsun. Sonra Settings, Pages, main ve root, Save.',
+      'Kod görünümünde .tsx dosyası görürseniz Tek dosya istemini gönderin: GitHub Pages derleme yapmaz.'
+    ],
+    [
+      'Bir iki dakika içinde adresiniz hazır: kullanıcı adınız nokta github nokta io, eğik çizgi, depo adı.',
+      '▸ Adresi telefonunuzda açın ve yanınızdakine gönderin.',
+      'Kod yazmadan bir uygulama yaptık ve her cihazdan açılır hâle getirdik. Şimdi aynı işi bilgisayarımızdaki bir klasörde, Antigravity ile yapacağız.'
+    ]
+  ],
   x_aj2: [
     [
       'Şimdi ajanı kendi bilgisayarımızda çalıştıracağız: Masaüstünde boş bir klasör açacak, işleri ajana yaptıracağız.',

@@ -91,6 +91,15 @@ Object.assign(window.KURS.icerik, {
     { a: 4, e: 'CANLI ÖRNEK', b: 'Bu kurs sitesi böyle yapıldı', m: ['Bütün dosyalar bir <strong>GitHub deposunda</strong> duruyor.', 'Ajan (Claude Code) <strong>bulutta</strong> çalıştı, değişiklikleri depoya gönderdi.', '<strong>GitHub Pages</strong> siteyi yayımladı; telefondan da açılıyor.', 'Her değişiklik kayıtlı; gerekirse eski sürüme dönülür.'],
       k: ['DENEYİN', 'Telefonunuzdan bu siteyi açın: aynı içerik, her cihazda.'] }
   ],
+  x_ais: [
+    { a: 0, e: 'GİRİŞ UYGULAMASI', b: 'İstemden yayına: AI Studio Build', g: ['assets/gorsel/ais-akis.svg', 'Beş adım'] },
+    { a: 1, e: 'İSTEM', b: 'İyi uygulama istemi', m: ['<strong>Görev</strong>: Branşınız için küçük bir uygulama (kelime kartları, konu testi, süre sayacı)', '<strong>Teknik</strong>: tek <code>index.html</code>, düz HTML, CSS, JavaScript', '<strong>API yok</strong>: anahtar gerekmesin', '<strong>Görünüm</strong>: Türkçe, büyük butonlar, telefona uygun', '<strong>Sınır</strong>: kişi adı ve kişisel veri yok'],
+      k: ['NEDEN?', 'GitHub Pages derleme yapmaz, API anahtarını gizleyemez: Tek dosyalık uygulama orada doğrudan çalışır.'] },
+    { a: 2, e: 'GITHUB', b: 'Uygulamayı GitHub’a gönderin', t: [['Yol', 'Adımlar'], ['1 · AI Studio’dan', 'GitHub düğmesi → hesabı bağla → depo adı: ders-uygulamam → gönder'], ['2 · ZIP ile', 'Download → ZIP’i çıkar → github.com/new → Public → uploading an existing file → Commit']] },
+    { a: 2, e: 'YAYIN', b: 'GitHub Pages ile yayımlayın', m: ['Depo → <strong>Settings → Pages</strong>', 'Branch: <code>main</code> · <code>/ (root)</code> → <strong>Save</strong>', 'Depo özelse: Settings → General → <strong>Public</strong>', '1–2 dk sonra: <code>kullaniciadi.github.io/ders-uygulamam</code>'] },
+    { a: 3, e: 'TELEFON', b: 'Uygulamanız yayında', m: ['Adresi telefonda açın, yanınızdakine gönderin.', 'Boş sayfa: depoda <code>.tsx</code> var → “Tek dosya” istemi.', '404: 1–2 dk bekleyin, Pages ayarını kontrol edin.'],
+      k: ['VURGU', 'Kod yazmadan yapılan uygulama, bir adresle her cihazda açılıyor.'] }
+  ],
   x_aj2: [
     { a: 0, e: 'UYGULAMA', b: 'Masaüstünde ajanla çalışmak', g: ['assets/gorsel/aj-ag-masaustu.svg', 'Klasör, ajan, dosyalar'] },
     { a: 0, e: 'HAZIRLIK', b: 'Dört adımda hazırlık', g: ['assets/gorsel/agent-manager.svg', 'Antigravity Agent Manager'], m: ['Masaüstünde boş klasör: <code>ajan-masaustu</code>', 'Antigravity → kişisel Google hesabıyla giriş', 'Ayarlar: komut, plan, tarayıcı için <strong>Request review</strong>', '<strong>Open Folder</strong> → ajan-masaustu · mod: <strong>Planning</strong>'] },

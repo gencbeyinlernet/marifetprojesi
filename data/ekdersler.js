@@ -840,6 +840,54 @@ window.KURS.ekDersler = [
     ]
   },
   {
+    id: 'x_ais', modul: 'M6', dk: 20, blokDk: 20, kaynak: ['g3s3'], altKonu: 'Görev Tanımlama, Araç Kullanımı ve İnsan Onayı',
+    kisa: 'AI Studio ile uygulama yapıp GitHub’da yayımlama',
+    baslik: 'Giriş Uygulaması: Google AI Studio ile Uygulama Yapıp GitHub’da Yayımlama',
+    ozet: 'Kursiyerler Google AI Studio’nun Build modunda tek bir istemle derslerinde kullanacakları küçük bir uygulama yaptırır, önizlemede dener ve bir düzeltme turu gönderir. Uygulamayı GitHub deposuna gönderir, GitHub Pages ile yayımlar ve adresi telefondan açar.',
+    kazanimlar: [
+      'Google AI Studio Build modunda hedef, teknik koşul ve sınır içeren bir istemle uygulama oluşturur.',
+      'Uygulamayı önizlemede dener ve geri bildirimle düzelttirir.',
+      'Uygulamayı GitHub deposuna gönderir, GitHub Pages ile yayımlar ve telefondan açar.'
+    ],
+    araclar: ['aistudio', 'github'], uygSlaytYok: true,
+    materyal: ['Kişisel Google hesabı (18 yaş üstü)', 'GitHub hesabı (2. gün açıldı)', 'Telefon'],
+    akis: [
+      ['0–3', 'AI Studio Build', 'aistudio.google.com → Build: İstem yazılır, ajan uygulamanın kodunu yazar ve önizlemede çalıştırır.'],
+      ['3–10', 'Uygulamayı yaptır', 'Uygulama istemi (tek index.html, API yok, telefona uygun) → önizlemede dene → düzeltme turu.'],
+      ['10–17', 'GitHub’a gönder, yayımla', 'AI Studio’dan GitHub’a gönder (ya da ZIP indir → github.com/new → yükle) → Settings → Pages → main / root.'],
+      ['17–20', 'Telefondan aç', 'kullaniciadi.github.io/ders-uygulamam adresini telefonda açın, yanınızdakine gönderin.']
+    ],
+    adimlar: [
+      '<a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> adresini açın, kişisel Google hesabınızla giriş yapın. Sol menüden <strong>Build</strong>’i seçin.',
+      '<strong>Uygulama istemi</strong>ndeki köşeli parantezleri branşınıza göre doldurup gönderin. Ajan dosyaları yazar; yanda önizleme açılır.',
+      'Önizlemede uygulamayı deneyin, bir eksik bulun ve <strong>Düzeltme turu</strong> istemini gönderin: dene → geri bildir → tekrar.',
+      'Kod görünümünde dosya listesine bakın: Kökte <code>index.html</code> olmalı. <code>.tsx</code> / <code>.ts</code> dosyaları varsa <strong>Tek dosya</strong> istemini gönderin.',
+      '<strong>Yol 1:</strong> Build ekranındaki <strong>GitHub</strong> düğmesiyle GitHub hesabınızı bağlayın, depo adı verin (ör. <code>ders-uygulamam</code>) ve gönderin.',
+      '<strong>Yol 2:</strong> <strong>Download</strong> ile ZIP indirin ve klasöre çıkarın → <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> → <code>ders-uygulamam</code> → <strong>Public</strong> → <strong>uploading an existing file</strong> → dosyaları sürükleyin → <strong>Commit changes</strong>.',
+      'Depoda <strong>Settings → Pages</strong> → Branch: <code>main</code>, klasör: <code>/ (root)</code> → <strong>Save</strong>. Depo özel (Private) ise önce <strong>Settings → General → Change visibility → Public</strong>.',
+      '1–2 dakika sonra adresi telefonda açın: <code>kullaniciadi.github.io/ders-uygulamam</code>. Adresi yanınızdakine gönderin.'
+    ],
+    istemler: [
+      { baslik: 'Uygulama istemi', arac: 'Google AI Studio – Build', a: 1, metin: 'GÖREV: [BRANŞINIZ VE SINIF DÜZEYİ] için derste kullanılacak küçük bir uygulama yap: [ör. kelime kartları / 5 soruluk konu tekrar testi / etkinlik süresi sayacı].\nTEKNİK: Her şey tek bir index.html dosyasında olsun; düz HTML, CSS ve JavaScript kullan. React, TypeScript, derleme adımı ve Gemini API çağrısı kullanma; API anahtarı gerekmesin.\nGÖRÜNÜM: Türkçe arayüz, büyük butonlar, telefonda düzgün görünsün.\nSINIR: Kişi adı ve kişisel veri yok; örnek içerik kurgusal olsun.' },
+      { baslik: 'Düzeltme turu', arac: 'Google AI Studio – aynı uygulama', a: 1, metin: 'Uygulamayı denedim. Şunları düzelt: [GÖZLEMİNİZ; ör. butonlar telefonda küçük, puan görünmüyor, bir cevap yanlış].\nYine tek index.html dosyası ve API’siz kalsın. Neyi değiştirdiğini madde madde yaz.' },
+      { baslik: 'Tek dosya', arac: 'Google AI Studio – aynı uygulama', a: 2, metin: 'Uygulamanın tamamını kök klasörde tek bir index.html dosyasına taşı; CSS ve JavaScript aynı dosyada olsun. .tsx ve .ts dosyalarını kaldır. Uygulama GitHub Pages’te derleme olmadan çalışmalı.', not: 'GitHub Pages dosyaları derlemeden sunar: .tsx dosyalı uygulama orada boş sayfa verir.' }
+    ],
+    urun: 'GitHub deposu (<code>ders-uygulamam</code>) ve telefondan açılan GitHub Pages adresi.',
+    notlar: [
+      'Bu ders Burak Turgut’un 3. gün (Çarşamba) dört bloğunda (A-M5-1, B-M5-1, C-M6-1, D-M6-1) x_aj1’den sonra, ilk uygulama olarak işlenir; ardından x_aj2 gelir.',
+      '<strong>Erişim:</strong> AI Studio kişisel Google hesabıyla ücretsiz kullanılır (18 yaş üstü; okul/Workspace hesaplarında yönetici izni gerekebilir). Ücretsiz katmanda gönderilen içerik ürün iyileştirme için kullanılabilir: Kişisel veya öğrenci verisi yazmayın.',
+      '<strong>Build ve GitHub:</strong> Build modu istemden uygulama oluşturur ve önizlemede çalıştırır. GitHub’a gönderme ve değişiklikleri geri çekme Build’deki GitHub bağlantısıyla yapılır; ZIP indirme de vardır. Menü adları sık değişir: Düğme bulunamazsa Yol 2 (ZIP) kullanılır.',
+      '<strong>Neden tek index.html ve API’siz?</strong> AI Studio uygulamaları genellikle React/TypeScript ile yazılır ve Gemini API çağırır. GitHub Pages yalnız hazır dosyaları sunar: Derleme yapmaz ve API anahtarını gizleyemez. API kullanan uygulamalar AI Studio’dan Cloud Run ile yayımlanır (anahtar sunucuda kalır); bu, dersin kapsamı dışındadır.',
+      '<strong>Sorun giderme:</strong> 404: 1–2 dk bekleyin; Pages ayarının kaydedildiğini ve dosya adının index.html olduğunu kontrol edin. Boş sayfa: Depoda .tsx dosyası vardır → Tek dosya istemi ya da B planı. Pages ücretsiz planda yalnız herkese açık depoda çalışır.',
+      '<strong>B planı:</strong> Build açılmazsa aynı istemi AI Studio sohbetinde ya da Gemini’de “kodu tek index.html olarak ver” diye çalıştırın → GitHub’da <strong>Add file → Create new file</strong> → ad: <code>index.html</code> → kodu yapıştırın → <strong>Commit</strong> → Pages adımları aynı.',
+      'x_aj2’de aynı yayın adımları Antigravity klasörüyle tekrarlanır: AI Studio uygulamayı bulutta yazar, Antigravity bilgisayarınızdaki klasörde çalışır.'
+    ],
+    sorular: [
+      ['AI Studio istemi neden “tek index.html, API yok” der?', 'GitHub Pages derleme yapmaz ve API anahtarını gizleyemez; tek dosyalık, API’siz uygulama orada doğrudan çalışır.'],
+      ['Uygulamayı GitHub Pages ile yayımlamak ne kazandırır?', 'Uygulama bir adresle her cihazda açılır; dosyalar depoda kayıtlı kalır, sonra düzeltilip yeniden yayımlanabilir.']
+    ]
+  },
+  {
     id: 'x_aj2', modul: 'M6', dk: 45, blokDk: 45, kaynak: ['g3s3'], altKonu: 'Görev Tanımlama, Araç Kullanımı ve İnsan Onayı',
     kisa: 'Antigravity ile masaüstünde ajan görevleri',
     baslik: 'Antigravity ile Masaüstünde Ajan Görevleri ve Projeyi Buluta Taşıma',
@@ -885,7 +933,7 @@ window.KURS.ekDersler = [
     ],
     urun: '<code>ajan-masaustu</code> klasörü (haftalik-plan.md, materyaller, icindekiler.md, index.html), GitHub deposu ve telefondan açılan GitHub Pages sayfası.',
     notlar: [
-      'Bu ders Burak Turgut’un 3. gün (Çarşamba) dört bloğunda x_aj1’den sonra işlenir (A ve B şubelerinde Derin Öğrenme bloğunun, C ve D şubelerinde g3s3’ün yerine). Görev tanımı, araç kullanımı ve insan onayı g3s3 ile aynı kazanımlara hizmet eder; kursiyerler sonraki ajan derslerine Antigravity’yi tanıyarak gelir.',
+      'Bu ders Burak Turgut’un 3. gün (Çarşamba) dört bloğunda x_aj1 ve x_ais’ten sonra işlenir (A ve B şubelerinde Derin Öğrenme bloğunun, C ve D şubelerinde g3s3’ün yerine). Görev tanımı, araç kullanımı ve insan onayı g3s3 ile aynı kazanımlara hizmet eder; kursiyerler sonraki ajan derslerine Antigravity’yi tanıyarak gelir.',
       '<strong>Erişim koşulları:</strong> Antigravity bireysel kullanım için 18 yaş üstü kişisel Google hesabı ister; okul/Workspace hesaplarında erişim kurumsal kayda bağlıdır. “Your current account is not eligible” uyarısı alan kursiyer başka bir kişisel hesap denesin ya da yanındakinin ekranından izlesin. Ücretsiz kullanımın kotası vardır; tamamlanmış bir örnek klasörü yedekte tutun.',
       '<strong>Komut onayı:</strong> <code>mkdir</code>, <code>New-Item</code> (oluşturma), <code>ls</code>, <code>dir</code>, <code>Get-ChildItem</code> (listeleme) bu görevlerde zararsızdır. <code>rm</code>, <code>del</code>, <code>Remove-Item</code> (silme), <code>npm install</code>, <code>pip install</code> (kurma), <code>curl</code>, <code>wget</code> (indirme) içeren komutları reddedin.',
       '<strong>Dosyayı açmak:</strong> index.html masaüstündeki klasörde çift tıklanınca varsayılan tarayıcıda açılır; Antigravity’nin tarayıcı uzantısını kurmak gerekmez.',
