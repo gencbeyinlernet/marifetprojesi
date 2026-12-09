@@ -790,7 +790,7 @@ window.KURS.ekDersler = [
       ['Eğitim kaybı 0,000, test kaybı 0,226 ise ağ hakkında ne söylenir?', 'Ağ eğitim noktalarını ezberlemiştir (aşırı öğrenme); hiç görmediği noktalarda yanılır.']
     ]
   },
-  /* ===================== M6 · Burak Turgut 3. gün (data/blokplan.js → blokDers C-M6-1, D-M6-1) ===================== */
+  /* ===================== M6 · Burak Turgut 3. gün (data/blokplan.js → blokDers A-M5-1, B-M5-1, C-M6-1, D-M6-1) ===================== */
   {
     id: 'x_aj1', modul: 'M6', dk: 45, blokDk: 45, kaynak: ['g3s2'], altKonu: 'Ajan, Sohbet Botu ve Otomasyon Ayrımı',
     kisa: 'Sohbetten ajana: Claude, ChatGPT, Codex ve bulut',
@@ -824,7 +824,7 @@ window.KURS.ekDersler = [
     ],
     urun: 'Kendi branşınızdan bir işin beş satırlık ajan görev tanımı ve buluta taşınacak bir proje fikri (Fikir Panosu).',
     notlar: [
-      'Bu ders Burak Turgut’un 3. gün ajan bloklarında (C ve D şubeleri) g3s2’nin yerine işlenir; sohbet botu–ajan ayrımı, ajan döngüsü, insan onayı ve riskler aynı kazanımlara hizmet eder.',
+      'Bu ders Burak Turgut’un 3. gün (Çarşamba) dört bloğunda işlenir: A ve B şubelerinde Derin Öğrenme bloğunun, C ve D şubelerinde g3s2’nin yerine. Sohbet botu–ajan ayrımı, ajan döngüsü, insan onayı ve riskler g3s2 ile aynı kazanımlara hizmet eder.',
       '<strong>Ürün bilgileri (Aralık 2026):</strong> <em>Claude</em> – Projeler; Artifact (Free dahil tüm planlarda); zamanlanmış görevler (Şubat 2026’da Cowork’te çıktı, cihaz kapalıyken de çalışır); bağlayıcılar; Chrome’da Claude (Aralık 2025’ten itibaren ücretli planlar); beceriler ve eklentiler; Cowork (kod dışı masaüstü işleri; özellikleri Claude uygulamasına katılıyor); Claude Code (terminal, masaüstü, web, telefon; GitHub deposunda bulut oturumu). <em>ChatGPT</em> – Projeler; zamanlanmış görevler (Haziran 2026’dan itibaren kenar çubuğunda “Scheduled” sayfası; Plus, Pro, Business, Enterprise); Uygulamalar (bağlı hizmetlerde okuma ve işlem); ajan modu (sanal tarayıcı); derin araştırma; Codex (Temmuz 2026’dan itibaren ChatGPT masaüstü uygulamasında; bulut görevleri Plus ve üstü). Temmuz 2026’da duyurulan ChatGPT Work, uygulamalar ve dosyalar arasında saatlerce çalışabilen, zamanlanmış görev yürütebilen bir ajan olarak tanıtıldı. Menü adları ve plan koşulları sık değişir; dersten önce resmî sayfalardan kontrol edin.',
       'Ücretli hesap gerekmez: Bu derste gösterim yapılır; uygulama sonraki derste ücretsiz Antigravity ile yapılır. Gösterimde kendi hesabınızı açarsanız ekranda kişisel veya öğrenci verisi olmasın.',
       'Zamanlanmış görev örneğindeki toplantı notları, artifact’teki test ve tarayıcı formundaki okul bilgileri kurgusaldır.',
@@ -885,7 +885,7 @@ window.KURS.ekDersler = [
     ],
     urun: '<code>ajan-masaustu</code> klasörü (haftalik-plan.md, materyaller, icindekiler.md, index.html), GitHub deposu ve telefondan açılan GitHub Pages sayfası.',
     notlar: [
-      'Bu ders Burak Turgut’un 3. gün ajan bloklarında g3s3’ün yerine işlenir: Görev tanımı, araç kullanımı ve insan onayı aynı kazanımlara hizmet eder. Sonraki M6 bloğuna (g3s4–g3s5) kursiyerler Antigravity’yi tanıyarak gelir.',
+      'Bu ders Burak Turgut’un 3. gün (Çarşamba) dört bloğunda x_aj1’den sonra işlenir (A ve B şubelerinde Derin Öğrenme bloğunun, C ve D şubelerinde g3s3’ün yerine). Görev tanımı, araç kullanımı ve insan onayı g3s3 ile aynı kazanımlara hizmet eder; kursiyerler sonraki ajan derslerine Antigravity’yi tanıyarak gelir.',
       '<strong>Erişim koşulları:</strong> Antigravity bireysel kullanım için 18 yaş üstü kişisel Google hesabı ister; okul/Workspace hesaplarında erişim kurumsal kayda bağlıdır. “Your current account is not eligible” uyarısı alan kursiyer başka bir kişisel hesap denesin ya da yanındakinin ekranından izlesin. Ücretsiz kullanımın kotası vardır; tamamlanmış bir örnek klasörü yedekte tutun.',
       '<strong>Komut onayı:</strong> <code>mkdir</code>, <code>New-Item</code> (oluşturma), <code>ls</code>, <code>dir</code>, <code>Get-ChildItem</code> (listeleme) bu görevlerde zararsızdır. <code>rm</code>, <code>del</code>, <code>Remove-Item</code> (silme), <code>npm install</code>, <code>pip install</code> (kurma), <code>curl</code>, <code>wget</code> (indirme) içeren komutları reddedin.',
       '<strong>Dosyayı açmak:</strong> index.html masaüstündeki klasörde çift tıklanınca varsayılan tarayıcıda açılır; Antigravity’nin tarayıcı uzantısını kurmak gerekmez.',

@@ -44,7 +44,10 @@ window.KURS.blokDers = {
   'C-M4-2': ['x_py2', 'g2s4'],
   'D-M4-2': ['g2s3', 'g2s5'],
   'D-M4-3': ['x_py2', 'x_py3'],
-  /* Burak Turgut 3. gün ajan blokları: önce ajan araçları ve bulut (x_aj1), sonra Antigravity ile masaüstü uygulaması (x_aj2) */
+  /* Burak Turgut 3. gün (Çarşamba) dört bloğu: önce ajan araçları ve bulut (x_aj1), sonra Antigravity ile masaüstü uygulaması (x_aj2).
+     A ve B şubelerinde çizelgedeki Derin Öğrenme (M5) bloğunun yerine işlenir. */
+  'A-M5-1': ['x_aj1', 'x_aj2'],
+  'B-M5-1': ['x_aj1', 'x_aj2'],
   'C-M6-1': ['x_aj1', 'x_aj2'],
   'D-M6-1': ['x_aj1', 'x_aj2']
 };
