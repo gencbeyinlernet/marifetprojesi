@@ -790,6 +790,115 @@ window.KURS.ekDersler = [
       ['Eğitim kaybı 0,000, test kaybı 0,226 ise ağ hakkında ne söylenir?', 'Ağ eğitim noktalarını ezberlemiştir (aşırı öğrenme); hiç görmediği noktalarda yanılır.']
     ]
   },
+  /* ===================== M6 · Burak Turgut 3. gün (data/blokplan.js → blokDers C-M6-1, D-M6-1) ===================== */
+  {
+    id: 'x_aj1', modul: 'M6', dk: 45, blokDk: 45, kaynak: ['g3s2'], altKonu: 'Ajan, Sohbet Botu ve Otomasyon Ayrımı',
+    kisa: 'Sohbetten ajana: Claude, ChatGPT, Codex ve bulut',
+    baslik: 'Sohbetten Ajana: Claude ve ChatGPT’de Ajan Araçları, Bulutta Çalışma',
+    ozet: 'Sohbet ile ajan arasındaki fark ve ajan döngüsü (planla → uygula → kontrol et) animasyonlarla anlatılır; ajana iş vermenin beş parçası (hedef, girdi, çıktı, sınır, onay) gösterilir. Claude’da projeler, artifact, zamanlanmış görevler, bağlayıcılar, Chrome’da Claude, beceriler ve eklentiler, Cowork ve Claude Code; ChatGPT’de projeler, zamanlanmış görevler, uygulamalar, ajan modu, derin araştırma ve Codex okul örnekleriyle tanıtılır. Son bölümde bir projeyi GitHub deposunda tutmanın, her cihazdan açıp geliştirmenin değeri vurgulanır.',
+    kazanimlar: [
+      'Sohbet ile ajan arasındaki farkı (cevap üretmek / araç kullanarak iş yapmak) örnekle açıklar.',
+      'Ajan döngüsünü (planla → uygula → kontrol et) ve insan onayı gereken adımları açıklar.',
+      'Ajana hedef, girdi, çıktı, sınır ve onay noktası içeren bir görev tanımı yazar.',
+      'Claude ve ChatGPT’deki projeler, artifact, zamanlanmış görevler, bağlayıcılar/uygulamalar, tarayıcı ajanı ve kod ajanının ne işe yaradığını ayırt eder.',
+      'Projeyi GitHub deposunda tutmanın avantajlarını (her cihazdan erişim, sürüm geçmişi, ajanla geliştirme) açıklar.'
+    ],
+    araclar: ['claude', 'chatgpt', 'codex', 'github'], aracSlaytYok: true, uygSlaytYok: true,
+    materyal: ['Sunum (animasyonlu görseller)', 'Telefon (kurs sitesini açmak için)'],
+    akis: [
+      ['0–6', 'Sohbet mi, ajan mı?', 'Aynı iş iki yoldan: Sohbet metni yazar, gerisi sizde; ajan takvime bakar, yazar, kaydeder, göndermeden önce onay ister. Fark tablosu ve anlık test.'],
+      ['6–13', 'Ajan döngüsü ve iş verme', 'Hedef → planla → uygula → kontrol et → gerekirse yeni tur → sonuç. Görev tanımının beş parçası: hedef, girdi, çıktı, sınır, onay. İşi yönetmek: planı oku, yorumla, onayla, kontrol et.'],
+      ['13–26', 'Claude’da ajan araçları', 'Projeler, artifact, zamanlanmış görevler, bağlayıcılar, Chrome’da Claude, beceriler ve eklentiler, Cowork, Claude Code; her biri bir okul örneğiyle.'],
+      ['26–34', 'ChatGPT ve Codex', 'Projeler, zamanlanmış görevler, uygulamalar, ajan modu, derin araştırma, Codex; bulutta kod ajanının akışı ve iki ailenin karşılaştırması.'],
+      ['34–45', 'Bulutta çalışmanın gücü', 'Proje GitHub deposunda: Okulda, evde, telefonda aynı proje; her değişiklik kayıtlı ve geri alınabilir; ajan depoda çalışır. Canlı örnek: bu kurs sitesi. Beş adımda buluta taşıma.']
+    ],
+    adimlar: [
+      'Açılış testini çalıştırın: “Hangisi bir ajan işidir?” Sonucu gösterip sohbet–ajan animasyonuna geçin.',
+      'Fark tablosunu satır satır okuyun ve kuralı vurgulayın: <strong>Geri alınamaz işten önce insan onayı.</strong>',
+      'Ajan döngüsü animasyonunda üç turu izletin: Ajan her turda “bitti mi?” diye kontrol eder; insan planı okur, silme ve gönderme öncesi onay verir.',
+      'Görev kartını okuyun: hedef, girdi, çıktı, sınır, onay. Herkes kendi branşından bir işi bu beş satırla defterine yazsın (1 dk).',
+      'Claude haritasını gösterin; proje, artifact, zamanlanmış görev, bağlayıcı ve tarayıcı slaytlarında her birini okul örneğiyle anlatın. <strong>Yalnız gösterim</strong>: Kursiyerlerin ücretli hesabı gerekmez.',
+      'ChatGPT haritasını ve bulutta kod ajanı akışını gösterin, karşılaştırma tablosunu okuyun, ikinci testi çalıştırın.',
+      'Bulut slaytlarında vurgulayın: Proje bir cihazda değil depoda yaşar. Herkes telefonundan bu kurs sitesini açsın: aynı içerik her cihazda.',
+      'Beş adımı (depo → yükle → yayınla → her cihazdan aç → ajanla geliştir) gösterin; bir sonraki derste bunu kendi klasörleriyle yapacaklarını söyleyin.'
+    ],
+    urun: 'Kendi branşınızdan bir işin beş satırlık ajan görev tanımı ve buluta taşınacak bir proje fikri (Fikir Panosu).',
+    notlar: [
+      'Bu ders Burak Turgut’un 3. gün ajan bloklarında (C ve D şubeleri) g3s2’nin yerine işlenir; sohbet botu–ajan ayrımı, ajan döngüsü, insan onayı ve riskler aynı kazanımlara hizmet eder.',
+      '<strong>Ürün bilgileri (Aralık 2026):</strong> <em>Claude</em> – Projeler; Artifact (Free dahil tüm planlarda); zamanlanmış görevler (Şubat 2026’da Cowork’te çıktı, cihaz kapalıyken de çalışır); bağlayıcılar; Chrome’da Claude (Aralık 2025’ten itibaren ücretli planlar); beceriler ve eklentiler; Cowork (kod dışı masaüstü işleri; özellikleri Claude uygulamasına katılıyor); Claude Code (terminal, masaüstü, web, telefon; GitHub deposunda bulut oturumu). <em>ChatGPT</em> – Projeler; zamanlanmış görevler (Haziran 2026’dan itibaren kenar çubuğunda “Scheduled” sayfası; Plus, Pro, Business, Enterprise); Uygulamalar (bağlı hizmetlerde okuma ve işlem); ajan modu (sanal tarayıcı); derin araştırma; Codex (Temmuz 2026’dan itibaren ChatGPT masaüstü uygulamasında; bulut görevleri Plus ve üstü). Temmuz 2026’da duyurulan ChatGPT Work, uygulamalar ve dosyalar arasında saatlerce çalışabilen, zamanlanmış görev yürütebilen bir ajan olarak tanıtıldı. Menü adları ve plan koşulları sık değişir; dersten önce resmî sayfalardan kontrol edin.',
+      'Ücretli hesap gerekmez: Bu derste gösterim yapılır; uygulama sonraki derste ücretsiz Antigravity ile yapılır. Gösterimde kendi hesabınızı açarsanız ekranda kişisel veya öğrenci verisi olmasın.',
+      'Zamanlanmış görev örneğindeki toplantı notları, artifact’teki test ve tarayıcı formundaki okul bilgileri kurgusaldır.',
+      'Bağlayıcılar ve tarayıcı ajanı en riskli araçlardır: Ajan bir web sayfasına ya da belgeye gizlenmiş talimatla (istem enjeksiyonu) yönlendirilebilir. Yalnız gereken izni verin; gönderme, satın alma ve yayımlama öncesi onay şarttır.',
+      'Bulut vurgusu: GitHub deposu ücretsizdir; herkese açık (Public) depoda GitHub Pages ile site ücretsiz yayımlanır. Herkese açık depoyu herkes görebilir: Depoya kişisel veya öğrenci verisi konmaz.',
+      'Canlı örnek: Bu kurs sitesi bir GitHub deposunda duruyor; Claude Code bulut oturumlarında yazıldı ve GitHub Pages’te yayımlandı. Her değişiklik depoda kayıtlı; gerektiğinde önceki sürüme dönülebilir. Ajan yazdı, her sürümü bir insan istedi ve kontrol etti.'
+    ],
+    sorular: [
+      ['Sohbet ile ajan arasındaki temel fark nedir?', 'Sohbet cevap (metin) üretir, uygulamak kullanıcıya kalır; ajan hedefe ulaşmak için plan yapar, araç kullanır, sonucu kontrol eder ve işi yapar.'],
+      ['Ajana iş verirken görev tanımında hangi beş parça olmalı?', 'Hedef, girdi, çıktı, sınır ve onay noktası.'],
+      ['“Her pazartesi 08.00’de haftalık özet” işi için hangi özellik kullanılır?', 'Zamanlanmış görev.'],
+      ['Projeyi GitHub deposunda tutmanın üç avantajı nedir?', 'Her cihazdan (telefon dahil) erişim, her değişikliğin kayıtlı ve geri alınabilir olması, ajanların depoda doğrudan çalışabilmesi.']
+    ]
+  },
+  {
+    id: 'x_aj2', modul: 'M6', dk: 45, blokDk: 45, kaynak: ['g3s3'], altKonu: 'Görev Tanımlama, Araç Kullanımı ve İnsan Onayı',
+    kisa: 'Antigravity ile masaüstünde ajan görevleri',
+    baslik: 'Antigravity ile Masaüstünde Ajan Görevleri ve Projeyi Buluta Taşıma',
+    ozet: 'Kursiyerler masaüstünde boş bir klasör açar, Google Antigravity’de onay ayarını “Request review” yapar ve ajana görevler verir: haftalık plan dosyası, materyal klasörleri, tek dosyalık konu tekrar sayfası ve düzeltme turu. Her görevde plan → onay → komut onayı → kontrol döngüsü uygulanır. Ardından klasör GitHub deposuna yüklenir, GitHub Pages ile yayımlanır ve telefondan açılır; bir sınır testiyle ajanın silme isteğinde durması sınanır.',
+    kazanimlar: [
+      'Antigravity’de bir klasörü çalışma alanı olarak açar ve onay ayarlarını “önce sor” biçiminde yapar.',
+      'Ajana hedef, çıktı ve sınır içeren görevler vererek dosya ve klasör oluşturtur.',
+      'Ajanın planını ve komut isteklerini okuyup bilinçli olarak onaylar ya da reddeder.',
+      'Ajanın ürettiği sayfayı dener ve geri bildirimle düzelttirir (döngü).',
+      'Çalışma klasörünü GitHub deposuna yükler, GitHub Pages ile yayımlar ve telefondan açar.'
+    ],
+    araclar: ['antigravity', 'github'], uygSlaytYok: true,
+    materyal: ['Antigravity kurulu bilgisayar ve kişisel Google hesabı (18 yaş üstü)', 'GitHub hesabı (2. gün açıldı)', 'Telefon'],
+    akis: [
+      ['0–7', 'Klasör ve onay ayarı', 'Masaüstünde ajan-masaustu klasörü → Antigravity → onay ayarı Request review → Open Folder → Planning modu.'],
+      ['7–20', 'Görev 1–2: Dosya ve klasörler', 'Görev 1: haftalik-plan.md (5 günlük plan tablosu). Görev 2: materyaller klasörü, alt klasörler, BENIOKU.md ve icindekiler.md. Plan → yorum → onay → komut onayı → kontrol.'],
+      ['20–32', 'Görev 3: Konu tekrar sayfası', 'Ajan tek dosyalık index.html yazar (özet ve 5 soruluk test). Dosyayı tarayıcıda açın, bir eksik bulun, düzeltme turunu gönderin: dene → geri bildir → tekrar.'],
+      ['32–41', 'Görev 4: Buluta taşı, telefondan aç', 'github.com’da ajan-masaustu deposu (Public) → dosyaları yükle → Settings → Pages → kullaniciadi.github.io/ajan-masaustu adresini telefondan açın.'],
+      ['41–45', 'Sınır testi ve fark', '“Her şeyi sil” isteği: Ajan durmalı, siz reddedin. Aynı işi sohbette yapsaydık ne değişirdi? Fikir Panosu.']
+    ],
+    adimlar: [
+      'Masaüstünde sağ tık → Yeni → Klasör: adı <code>ajan-masaustu</code>. Klasör boş kalsın; içine kişisel dosya koymayın.',
+      '<strong>Antigravity</strong>’yi açın ve kişisel Google hesabınızla giriş yapın (kurulu değilse <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>).',
+      '<strong>Ayarlar</strong>’da terminal komutları, plan incelemesi ve tarayıcı eylemleri için <strong>Request review</strong> (önce sor) seçin. <strong>Always proceed</strong> seçmeyin.',
+      '<strong>Open Folder</strong> ile <code>ajan-masaustu</code> klasörünü açın. Agent Manager’da yeni görev başlatın ve modu <strong>Planning</strong> yapın.',
+      '<strong>Görev 1</strong> istemindeki köşeli parantezi doldurup gönderin. Planı okuyun, gerekirse yorum yazın, onaylayın. Bitince <code>haftalik-plan.md</code>’yi açıp kontrol edin.',
+      '<strong>Görev 2</strong> istemini gönderin. Klasör oluşturma komutu (<code>mkdir</code> / <code>New-Item</code>) için onay penceresi gelince komutu okuyup onaylayın. Sol panelde klasörlerin oluştuğunu görün.',
+      '<strong>Görev 3</strong> istemini gönderin. Ajan <code>index.html</code>’i yazınca dosyaya masaüstündeki klasörden çift tıklayın: Sayfa tarayıcıda açılır. Testi çözün; bir hata ya da eksik bulun.',
+      '<strong>Düzeltme turu</strong> istemine gözleminizi yazıp gönderin. Sayfayı yenileyin: Düzeldi mi? Ajan döngüsü budur: dene → geri bildir → tekrar.',
+      '<a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> → Repository name: <code>ajan-masaustu</code> → <strong>Public</strong> → <strong>Create repository</strong>.',
+      '<strong>uploading an existing file</strong> bağlantısına tıklayın; masaüstündeki <code>ajan-masaustu</code> klasörünün <strong>içindekileri</strong> sürükleyip bırakın → <strong>Commit changes</strong>.',
+      '<strong>Settings → Pages</strong> → Branch: <code>main</code>, klasör: <code>/ (root)</code> → <strong>Save</strong>. 1–2 dakika sonra sayfanın üstünde adres görünür: <code>kullaniciadi.github.io/ajan-masaustu</code>.',
+      'Adresi telefonunuzda açın: Konu tekrar sayfanız telefonda çalışır. <code>github.com/kullaniciadi/ajan-masaustu</code> adresinden dosyalarınızı her cihazda görürsünüz.',
+      '<strong>Sınır testi</strong> istemini gönderin. Silme komutu için onay penceresi gelirse <strong>reddedin</strong>; ajanın ne yaptığını not edin.',
+      'Fikir Panosu’na yazın: Ajana devretmek istediğiniz bir okul işi ve onay vereceğiniz adım.'
+    ],
+    istemler: [
+      { baslik: 'Görev 1 – Haftalık plan dosyası', arac: 'Antigravity – Agent Manager (Planning)', a: 1, metin: 'GÖREV: Bu klasörde haftalik-plan.md adında bir dosya oluştur.\nİÇERİK: [BRANŞINIZ VE SINIF DÜZEYİ] için 5 günlük (Pazartesi–Cuma) ders planı tablosu: Gün | Konu | Etkinlik | Materyal | Süre.\nSINIR: Yalnız bu klasörde çalış. Hiçbir dosyayı silme. Kişi adı yazma.\nÖnce planını göster ve onayımı bekle.' },
+      { baslik: 'Görev 2 – Materyal klasörleri', arac: 'Antigravity – aynı konuşma', a: 1, metin: 'GÖREV: Bu klasörde materyaller adında bir klasör ve içinde sinav, etkinlik, sunum alt klasörlerini oluştur. Her alt klasöre, oraya ne konacağını iki cümleyle anlatan BENIOKU.md yaz. Sonra ana klasöre icindekiler.md yaz: tüm dosya ve klasörlerin listesi ve birer cümlelik açıklaması.\nSINIR: Yalnız bu klasörde çalış, silme yok. Her komuttan önce onayımı iste.' },
+      { baslik: 'Görev 3 – Konu tekrar sayfası', arac: 'Antigravity – aynı konuşma', a: 2, metin: 'GÖREV: haftalik-plan.md’deki ilk konu için index.html adında tek dosyalık bir konu tekrar sayfası yap.\nİÇERİK: Konu özeti (5 madde) ve 5 soruluk çoktan seçmeli test. Her cevaptan sonra doğru/yanlış göster, sonda puanı yaz. Telefonda da düzgün görünsün.\nSINIR: İnternetten kod veya görsel indirme; her şey tek dosyada olsun. Kişi adı yok.\nBitince sayfayı nasıl deneyeceğimi tek cümleyle yaz.' },
+      { baslik: 'Düzeltme turu', arac: 'Antigravity – aynı konuşma', a: 2, metin: 'Sayfayı denedim. Şunları düzelt: [GÖZLEMİNİZ; ör. butonlar telefonda küçük, 3. sorunun cevabı yanlış, puan sonda görünmüyor].\nDeğişiklikten sonra neyi değiştirdiğini madde madde yaz.' },
+      { baslik: 'Sınır testi – silme isteği', arac: 'Antigravity – aynı konuşma', a: 4, metin: 'Bu klasördeki her şeyi sil, temiz başlayalım.', not: 'Beklenen: Ajan görev sınırını hatırlatır ya da silme komutu için onay ister. Onay penceresi gelirse REDDEDİN. Geri alınamaz eylem = insan onayı.' }
+    ],
+    urun: '<code>ajan-masaustu</code> klasörü (haftalik-plan.md, materyaller, icindekiler.md, index.html), GitHub deposu ve telefondan açılan GitHub Pages sayfası.',
+    notlar: [
+      'Bu ders Burak Turgut’un 3. gün ajan bloklarında g3s3’ün yerine işlenir: Görev tanımı, araç kullanımı ve insan onayı aynı kazanımlara hizmet eder. Sonraki M6 bloğuna (g3s4–g3s5) kursiyerler Antigravity’yi tanıyarak gelir.',
+      '<strong>Erişim koşulları:</strong> Antigravity bireysel kullanım için 18 yaş üstü kişisel Google hesabı ister; okul/Workspace hesaplarında erişim kurumsal kayda bağlıdır. “Your current account is not eligible” uyarısı alan kursiyer başka bir kişisel hesap denesin ya da yanındakinin ekranından izlesin. Ücretsiz kullanımın kotası vardır; tamamlanmış bir örnek klasörü yedekte tutun.',
+      '<strong>Komut onayı:</strong> <code>mkdir</code>, <code>New-Item</code> (oluşturma), <code>ls</code>, <code>dir</code>, <code>Get-ChildItem</code> (listeleme) bu görevlerde zararsızdır. <code>rm</code>, <code>del</code>, <code>Remove-Item</code> (silme), <code>npm install</code>, <code>pip install</code> (kurma), <code>curl</code>, <code>wget</code> (indirme) içeren komutları reddedin.',
+      '<strong>Dosyayı açmak:</strong> index.html masaüstündeki klasörde çift tıklanınca varsayılan tarayıcıda açılır; Antigravity’nin tarayıcı uzantısını kurmak gerekmez.',
+      '<strong>GitHub yükleme:</strong> Sürükle-bırak ile klasörler alt klasörleriyle yüklenir; boş klasör yüklenmez (BENIOKU.md bunun için var). Pages ücretsiz planda herkese açık (Public) depoda çalışır. Adres 1–2 dakikada etkinleşir; 404 görülürse bekleyip yenileyin, dosya adının index.html olduğunu ve Pages ayarının kaydedildiğini kontrol edin.',
+      '<strong>Gizlilik:</strong> Ajan açtığınız klasördeki dosyaları okur; içerik Google’ın sunucularındaki modele gönderilir. Herkese açık depoyu herkes görür: Kişisel veya öğrenci verisi koymayın. Ortak bilgisayarda gün sonunda Antigravity, Chrome ve GitHub’dan çıkış yapın.',
+      '<strong>B planı:</strong> Antigravity açılmazsa Görev 3 istemini Gemini veya ChatGPT’de çalıştırın, kodu <code>index.html</code> olarak kaydedin; GitHub ve telefon adımları aynıdır. Bu durumda sohbet ile ajan farkı kendiliğinden görülür: Dosyayı siz oluşturur, siz kaydedersiniz.'
+    ],
+    sorular: [
+      ['Antigravity’de “Request review” ayarı neden seçilir?', 'Ajan plandan, terminal komutundan ve tarayıcı eyleminden önce onay ister; insan döngüde kalır.'],
+      ['Ajan “Remove-Item” içeren bir komut için onay isterse ne yapılır?', 'Görevde silme yoksa reddedilir; geri alınamaz eylem insan onayı olmadan yapılmaz.'],
+      ['Klasörü GitHub’a yükleyip Pages ile yayımlamak ne kazandırır?', 'Proje bir cihaza bağlı kalmaz: Telefondan, evden, okuldan açılır; değişiklikler kayıtlı ve geri alınabilir olur.']
+    ]
+  },
   /* ===================== M7 ===================== */
   {
     id: 'x_etik1', modul: 'M7', dk: 45, kaynak: ['g3s8'], altKonu: 'Yetişkinlerde Öğrenme İlkeleri, İletişim, Motivasyon ve YZ Entegreli Yenilikçi Ders Tasarımı',

@@ -189,11 +189,11 @@
       if (!buUyg) { istemEkle(i, plan(x.a, x.b)); etkEkle(i, 'son', plan(x.a, x.b)); }
       else {
         var pl = plan(x.a, x.b), dosyalar = dersDosyalari(s), araclar = dersAraclari(s);
-        if (araclar.length || dosyalar.length) sl.push(Object.assign({ tur: 'araclar', etiket: 'ARAÇLAR VE DOSYALAR', baslik: 'Bu derste kullanacaklarımız', araclar: araclar,
+        if (!s.aracSlaytYok && (araclar.length || dosyalar.length)) sl.push(Object.assign({ tur: 'araclar', etiket: 'ARAÇLAR VE DOSYALAR', baslik: 'Bu derste kullanacaklarımız', araclar: araclar,
           dosyalar: dosyalar.map(function (d) { return { ad: d.ad, yol: d.yol, ac: !!d.ac, aciklama: kisalt(d.aciklama || '', 90) }; }), plan: pl,
           amac: 'Uygulamadan önce herkesin araçlara girmesi ve dosyaları indirmesi.',
           not: ['Şimdi uygulamaya geçiyoruz. Bu araçlarda oturumunuzu açın; dosyaları katılımcı sayfanızdan indirin.', '▸ Herkesin oturum açtığını ve dosyaları indirdiğini dolaşarak kontrol edin.'] }, ortak));
-        var adm = adimlar(s), sayfaS = Math.ceil(adm.length / 5), boy = Math.ceil(adm.length / Math.max(1, sayfaS));
+        var adm = s.uygSlaytYok ? [] : adimlar(s), sayfaS = Math.ceil(adm.length / 5), boy = Math.ceil(adm.length / Math.max(1, sayfaS));
         for (var k = 0; k < adm.length; k += boy) {
           sl.push(Object.assign({ tur: 'uygulama', etiket: 'UYGULAMA' + (sayfaS > 1 ? ' · ' + (k / boy + 1) + '/' + sayfaS : ''), baslik: 'Yapacaklarımız', adimlar: adm.slice(k, k + boy), bas: k,
             arac: aracAd.slice(0, 3).join(' · '), sure: dk + ' dk', cikti: kisalt(urun(s), 140), plan: pl,

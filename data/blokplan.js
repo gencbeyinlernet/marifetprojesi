@@ -43,7 +43,10 @@ window.KURS.blokDers = {
   'C-M4-1': ['x_py1', 'g2s3'],
   'C-M4-2': ['x_py2', 'g2s4'],
   'D-M4-2': ['g2s3', 'g2s5'],
-  'D-M4-3': ['x_py2', 'x_py3']
+  'D-M4-3': ['x_py2', 'x_py3'],
+  /* Burak Turgut 3. gün ajan blokları: önce ajan araçları ve bulut (x_aj1), sonra Antigravity ile masaüstü uygulaması (x_aj2) */
+  'C-M6-1': ['x_aj1', 'x_aj2'],
+  'D-M6-1': ['x_aj1', 'x_aj2']
 };
 /* Bloğa özel süreler (dk; toplam blok süresi). Burak Turgut'un 2. gün bloklarında Makine Öğrenmesine Giriş 10 dk,
    Playground 15 dk, Teachable Machine 40 dk (A şubesi Playground'u 1. gün gördü). */

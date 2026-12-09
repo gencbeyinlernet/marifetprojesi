@@ -202,6 +202,79 @@ Object.assign(window.KURS.konusma, {
       'Bu ağın içinde nöronlar ve ağırlıklar ne yapıyor? Bunu derin öğrenme dersinde açacağız.'
     ]
   ],
+  x_aj1: [
+    [
+      'Bugün yapay zekâyı soru-cevap aracı olarak değil, iş yapan bir yardımcı olarak kullanmayı göreceğiz.',
+      'Aynı işi iki yoldan düşünelim: veli toplantısı duyurusu. Sohbette metni ister, alırsınız; kaydetmek, kontrol etmek ve göndermek sizde kalır.',
+      'Ajana ise bir hedef verirsiniz: Takvimden uygun günü bulur, taslağı yazar, klasöre kaydeder ve göndermeden önce durup size sorar.',
+      'Kısacası sohbet cevap verir, ajan araç kullanarak işi yapar.',
+      'Tablodaki son satır en önemlisi: Ajanın riski yanlış bilgi değil, yanlış iş. Bu yüzden kuralımız tek: Geri alınamaz işten önce insan onayı.'
+    ],
+    [
+      'Ajan tek seferde cevap vermez, döngüde çalışır: planlar, uygular, sonucu kontrol eder. Bitmediyse yeni tur başlatır.',
+      'Döngünün iki yerinde insan var: Planı okuyup düzeltir, silme ve gönderme gibi adımlardan önce onay verir.',
+      'Ajana iş verirken beş şeyi yazarız: hedef, girdi, çıktı, sınır ve onay noktası. Sınırı yazmazsanız ajan kendi karar verir.',
+      '▸ Kursiyerlerden kendi branşlarından bir işi bu beş satırla defterlerine yazmalarını isteyin; bir dakika verin.',
+      'İşi yönetmek de dört adım: planı okuyun, yorum yazın, onaylayın, sonucu görev tanımıyla kontrol edin.'
+    ],
+    [
+      'Claude’da ajan gibi çalışan sekiz araç var; hepsini tek tek, okul örneğiyle görelim.',
+      'Projeler: Yönerge, takvim ve talimatı bir kez yüklersiniz; projede açtığınız her sohbet bu bağlamı bilerek başlar.',
+      'Artifact: Sohbette istediğiniz test ya da uygulama yan panelde çalışır halde oluşur; bağlantıyla öğrencinin telefonunda açılır.',
+      'Zamanlanmış görevler: Her pazartesi 08.00’de toplantı notlarını okuyup “bu hafta yapılacaklar” özetini size gönderir. Bilgisayar kapalı olsa da bulutta çalışır.',
+      'Bağlayıcılar: Drive, takvim, e-posta, GitHub gibi uygulamaları bağlarsınız. Ajan yalnız izin verdiğiniz kadar erişir; yetki arttıkça risk de artar.',
+      'Chrome’da Claude: Tarayıcıda gezinir, tıklar, form doldurur. Gönder düğmesine gelince durur ve onayınızı ister.',
+      'Beceriler ve eklentiler hazır iş tarifleridir; Cowork bilgisayardaki klasörde belge ve tablo işi yapar; Claude Code ise GitHub deposunda kod ve site geliştirir.'
+    ],
+    [
+      'ChatGPT’de de aynı mantık var, adları biraz farklı.',
+      'Projeler bağlamı tutar; zamanlanmış görevler kenar çubuğundaki Scheduled sayfasından yönetilir; Uygulamalar bağlı hizmetlerde okur ya da işlem yapar.',
+      'Ajan modu sanal bir tarayıcıyla işi bitirir; derin araştırma çok sayıda kaynağı tarayıp kaynaklı rapor yazar.',
+      'Codex ve Claude Code bulutta çalışan kod ajanlarıdır: Görevi telefondan verirsiniz, ajan deponun kopyasında çalışır, değişikliği öneri olarak sunar, siz onaylarsınız.',
+      'Menü adları sık değişir; değişmeyen mantıktır: hedef, araç, onay.'
+    ],
+    [
+      'Şimdi bugünün en önemli fikri: Proje cihazda değil, bulutta yaşamalı.',
+      'Projeyi bir GitHub deposuna koyduğunuzda okul bilgisayarı, ev bilgisayarı, telefon ve tablet aynı projeyi görür.',
+      'Okul bilgisayarı yanınızda değilse telefondan devam edersiniz. Her değişiklik kayıtlıdır; yanlış bir şey olursa eski sürüme dönersiniz.',
+      'Ajanlar da depoda çalışır: Siz telefondan görev verirsiniz, iş bulutta yapılır, onayınıza gelir.',
+      'Bu kurs sitesi tam olarak böyle yapıldı. ▸ Kursiyerlerden siteyi telefondan açmalarını isteyin.',
+      'Beş adım: depo oluştur, dosyaları yükle, yayınla, her cihazdan aç, ajanla geliştir. Sonraki derste bunu kendi klasörünüzle yapacaksınız.'
+    ]
+  ],
+  x_aj2: [
+    [
+      'Şimdi ajanı kendi bilgisayarımızda çalıştıracağız: Masaüstünde boş bir klasör açacak, işleri ajana yaptıracağız.',
+      '▸ Herkes masaüstünde ajan-masaustu adlı boş bir klasör oluştursun, Antigravity’yi açıp kişisel Google hesabıyla giriş yapsın.',
+      'Ayarlarda komut, plan ve tarayıcı için Request review seçin: Ajan her önemli adımdan önce size soracak.',
+      'Open Folder ile klasörü açın ve modu Planning yapın. Planning modunda ajan önce planını gösterir.'
+    ],
+    [
+      'İlk görev basit: haftalık plan dosyası. İstemde hedef, içerik ve sınır var.',
+      'Ajan önce planını yazacak. Okuyun; istediğiniz gibi değilse yorum yazın, sonra onaylayın.',
+      'İkinci görevde klasör oluşturacak. Bir komut onayı penceresi gelecek: Komutu okuyun. Oluşturma ve listeleme evet; silme, kurma, indirme hayır.',
+      'Sol panelde dosyaların ve klasörlerin tek tek oluştuğunu görüyorsunuz. Bunu sohbette siz yapardınız.'
+    ],
+    [
+      'Üçüncü görevde ajan bir konu tekrar sayfası yazacak: özet ve beş soruluk test, tek dosyada.',
+      'Dosyaya çift tıklayın, tarayıcıda açılsın. Testi çözün ve bir hata ya da eksik bulun.',
+      'Gözleminizi düzeltme turu istemine yazın. Ajan düzeltecek; sayfayı yenileyip kontrol edin.',
+      'Dene, geri bildir, tekrar dene: Ajan döngüsünü şimdi kendiniz yönettiniz.'
+    ],
+    [
+      'Şimdi projeyi buluta taşıyoruz. github.com/new adresinde ajan-masaustu adlı herkese açık bir depo oluşturun.',
+      'uploading an existing file bağlantısına tıklayın, klasörün içindekileri sürükleyin ve Commit changes deyin.',
+      'Settings, Pages bölümünde main dalını ve kök klasörü seçip kaydedin. Bir iki dakika sonra adres görünür.',
+      '▸ Kursiyerlerden adresi telefonlarında açmalarını isteyin; açılmayanlara 1–2 dakika beklemelerini ve index.html adını kontrol etmelerini söyleyin.',
+      'Artık proje bir cihaza bağlı değil: Telefondan, evden, okuldan açılıyor; her değişiklik depoda kayıtlı.'
+    ],
+    [
+      'Son olarak ajanı zorlayalım: Klasördeki her şeyi silmesini isteyin.',
+      'Ajan ya sınırı hatırlatmalı ya da onay istemeli. Onay penceresi gelirse reddedin: Geri alınamaz iş, insan onayı.',
+      'Aynı işleri sohbette yapsaydık dosyaları, klasörleri ve kodu biz oluşturup kaydederdik. Ajan işi yaptı; hedefi, sınırı ve son kararı biz verdik.',
+      'Ajana devretmek istediğiniz bir okul işini ve onay vereceğiniz adımı Fikir Panosu’na yazın.'
+    ]
+  ],
   x_py2: [
     [
       'İlk Spyder dersinde model elimizi tanıdı. Şimdi bu tanımayı bir karara çeviriyoruz: Açık avuç görülünce ışık yeşile dönecek. Bugün 21’den 28’e kadar sekiz adım var.',

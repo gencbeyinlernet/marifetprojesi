@@ -27,6 +27,15 @@ window.KURS.katilimci = {
     '<strong>Öğrenci adı, numarası, notu veya fotoğrafı içeren hiçbir dosya getirmeyin ve hiçbir yapay zekâ aracına yazmayın.</strong>'
   ],
   dersler: {
+    x_aj1: {
+      adimlar: [
+        'Açılış testinde “Hangisi bir ajan işidir?” sorusunu cevaplayın.',
+        'Kendi branşınızdan bir işi beş satırla defterinize yazın: <strong>Hedef · Girdi · Çıktı · Sınır · Onay</strong>.',
+        'Claude ve ChatGPT araçlarının her biri için tek satır not alın: Okulda hangi işimde kullanırım?',
+        'Bu kurs sitesini telefonunuzdan açın: Aynı içerik her cihazda.',
+        'Fikir Panosu’na buluta taşımak istediğiniz bir okul projesini yazın.'
+      ]
+    },
     x_pg: {
       adimlar: [
         '<a href="https://playground.tensorflow.org" target="_blank" rel="noopener">playground.tensorflow.org</a> adresini açın (hesap ve kurulum gerekmez). <strong>DATA</strong> bölümünde <strong>iki kümeden</strong> oluşan veri setini (Gaussian) seçin.',

@@ -212,6 +212,17 @@ window.KURS.etkinlik = {
     { a: 2, yer: 'son', tur: 'pano', soru: 'Sarmalı çözen ayarınız: katman × nöron, epoch, test kaybı' },
     { a: 3, tur: 'test', soru: 'Sizce eğitim kaybı 0,000, test kaybı 0,226 olan ağ için hangisi doğrudur?', sec: ['Ağ kusursuz öğrenmiştir', 'Ağ eğitim noktalarını ezberlemiş, yeni noktalarda yanılıyor', 'Ağ hiç öğrenmemiştir', 'Test verisi eğitim verisinin aynısıdır'], dogru: 1, ipucu: 'Show test data işaretliyken yanlış taraftaki test noktalarını tahtada gösterin.' }
   ],
+  x_aj1: [
+    { a: 0, tur: 'test', soru: 'Sizce hangisi bir ajan işidir?', sec: ['Bir şiirin kısa özetini yazmak', 'Toplantı notlarını okuyup görev dosyası oluşturmak ve klasöre kaydetmek', 'Bir kavramın anlamını açıklamak', 'Bir e-postayı daha kibar yazmak'], dogru: 1, ipucu: 'Ajan araç kullanır (dosya okur, yazar, kaydeder) ve çok adımlı çalışır; diğerleri tek cevaplık sohbet işidir.' },
+    { a: 3, yer: 'son', tur: 'test', soru: 'Her cuma 16.00’da haftanın duyurularını özetleyip size bildirmesini istediğiniz iş için hangi özellik uygundur?', sec: ['Proje', 'Zamanlanmış görev', 'Artifact', 'Derin araştırma'], dogru: 1, ipucu: 'Belirli saatte kendiliğinden çalışan iş zamanlanmış görevdir.' },
+    { a: 4, yer: 'son', tur: 'pano', soru: 'Buluta taşımak istediğiniz bir okul projesi ve onu hangi cihazlardan geliştireceğiniz' }
+  ],
+  x_aj2: [
+    { a: 0, yer: 'son', tur: 'oylama', soru: 'Hazırlıkta hangi adımdasınız?', sec: ['Klasör açık, Planning modundayım', 'Antigravity açıldı, giriş yapamadım', 'Antigravity kurulu değil', '“Hesap uygun değil” uyarısı aldım'], ipucu: 'Giriş ya da hesap sorunu yaşayan, yanındakinin ekranından izlesin veya B planına geçsin (Görev 3 istemi Gemini/ChatGPT’de, GitHub adımları aynı).' },
+    { a: 2, yer: 'son', tur: 'oylama', soru: 'Konu tekrar sayfanız ne durumda?', sec: ['Çalışıyor, düzeltme turunu da yaptım', 'Çalışıyor, düzeltme yapmadım', 'Sayfa açılmadı', 'Ajan dosyayı yazmadı'], ipucu: 'Açılmadıysa: Dosya adı index.html mi, masaüstündeki klasörde mi? Ajana “Dosyayı hangi klasöre yazdın?” diye sorun.' },
+    { a: 3, yer: 'son', tur: 'oylama', soru: 'Sayfanız telefonda açıldı mı?', sec: ['Evet, telefonda çalışıyor', 'Depo oluştu, Pages adresi 404 veriyor', 'Dosyaları yükleyemedim', 'GitHub hesabıma giremedim'], ipucu: '404: 1–2 dk bekleyin; Settings → Pages’de main ve /(root) kayıtlı mı, dosya adı index.html mi?' },
+    { a: 4, yer: 'son', tur: 'pano', soru: 'Ajana devretmek istediğiniz bir okul işi ve onay vereceğiniz adım' }
+  ],
   x_py3: [
     { a: 0, tur: 'oylama', soru: 'Tahmin: Yüz modeli bir yüzde kaç nokta bulur?', sec: ['21', '68', '478', '1000’den fazla'], ipucu: 'Face Landmarker 478 nokta ve 52 yüz hareketi skoru verir; el modeli 21, vücut modeli 33 nokta.' },
     { a: 1, tur: 'test', soru: 'Panelde “Gülümseme %80” yazıyor. Bu ne anlama gelir?', sec: ['Kişi %80 mutlu', 'Ağız köşelerinin hareketi gülümsemeye %80 benziyor', 'Model %80 olasılıkla doğru duyguyu buldu'], dogru: 1, ipucu: 'Skor yüz hareketini ölçer, duyguyu değil. Gülümseyen biri üzgün, kaşını çatan biri yalnızca dikkatli olabilir.' },
